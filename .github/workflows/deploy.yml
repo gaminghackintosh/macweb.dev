@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: Deploy to GitHub Pages (React + Svelte)
 
 on:
   push:
@@ -16,19 +16,49 @@ jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
+      - name: Checkout React branch
+        uses: actions/checkout@v4
         with:
-          node-version: "20"
-          cache: npm
+          path: react-src
 
-      - run: npm ci
-      - run: npm run build
+      - name: Checkout Svelte branch
+        uses: actions/checkout@v4
+        with:
+          ref: svelte5
+          path: svelte-src
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: |
+            react-src/package-lock.json
+            svelte-src/package-lock.json
+
+      - name: Build React version
+        run: |
+          cd react-src
+          npm ci
+          npx vite build --base /macweb.dev/
+
+      - name: Build Svelte version
+        run: |
+          cd svelte-src
+          npm ci
+          npm run build
+
+      - name: Assemble site with version switcher
+        run: |
+          mkdir -p site/svelte
+          cp -R react-src/dist/. site/
+          cp -R svelte-src/build/. site/svelte/
+          node svelte-src/scripts/inject-switcher.mjs site/index.html
+          touch site/.nojekyll
 
       - name: Deploy to gh-pages
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: gh-pages
-          publish_dir: ./dist
+          publish_dir: ./site
