@@ -11,13 +11,13 @@
   let { sections, activeTab, onTabClick }: Props = $props();
 </script>
 
-<div class="tabs-list" role="tablist">
-  {#each sections as section, idx (section.id)}
+<div class="tabs-list flex-1 overflow-y-auto px-1.5 pb-3 pt-0.5" role="tablist">
+  {#each sections as section (section.id)}
     <div class="menu-section">
-      {#if idx > 0}<div class="section-divider"></div>{/if}
       {#each section.items as item (item.id)}
         <div
-          class="tab-item{activeTab === item.id ? ' active' : ''}"
+          class="tab-item box-border flex h-[26px] cursor-default items-center gap-2 rounded-md px-2 py-0 text-[12.5px] transition-colors duration-75"
+          class:active={activeTab === item.id}
           onclick={() => onTabClick(item.id)}
           onkeydown={(e) => {
             if (e.key === 'Enter' || e.key === ' ') {
@@ -30,8 +30,8 @@
           tabindex="0"
         >
           <MenuItemIcon {item} />
-          <span class="tab-label">{item.label}</span>
-          {#if item.badge}<span class="tab-badge">{item.badge}</span>{/if}
+          <span class="tab-label min-w-0 flex-1 truncate">{item.label}</span>
+          {#if item.badge}<span class="tab-badge ml-auto">{item.badge}</span>{/if}
         </div>
       {/each}
     </div>

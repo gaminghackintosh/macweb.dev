@@ -9,9 +9,9 @@
 </script>
 
 <SettingsPanel
-  title="Siri & Spotlight"
-  description="Ask Siri to open apps, find files, send messages, and more. Use Spotlight to search the web and your Mac."
-  icon="siri"
+  title="Apple Intelligence & Siri"
+  description="Ask Siri to open apps, find files, send messages, and more. Use Apple Intelligence to write and edit."
+  icon="appleintelligence"
 >
   <SettingsGroup label="Siri">
     <ToggleSwitch label="Ask Siri" description="Enable Siri assistant" checked={askSiri} onChange={() => (askSiri = !askSiri)} />

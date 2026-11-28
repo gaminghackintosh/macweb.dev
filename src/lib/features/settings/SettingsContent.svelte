@@ -44,7 +44,7 @@
   const PanelComponent = $derived(PANELS[activeTab]);
 </script>
 
-<div class="settings-container">
+<div class="settings-container flex h-full w-full overflow-hidden">
   <SettingsSidebar
     bind:searchQuery
     {activeTab}
@@ -53,7 +53,11 @@
     onZoom={handleZoom}
   />
 
-  <div class="settings-content{isExpanded ? ' settings-content--expanded' : ''}" role="tabpanel">
+  <div
+    class="settings-content min-w-0 flex-1 overflow-y-auto"
+    class:settings-content--expanded={isExpanded}
+    role="tabpanel"
+  >
     {#if activeTab === 'wallpaper'}
       <WallpaperPanel {currentWallpaper} onWallpaperChange={handleWallpaperChange} />
     {:else if activeTab === 'about' || activeTab === 'appleid'}

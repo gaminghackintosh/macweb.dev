@@ -10,7 +10,8 @@
 </script>
 
 <div
-  class="sidebar-apple-id{isActive ? ' active' : ''}"
+  class="sidebar-apple-id mx-1.5 flex cursor-default items-center gap-2 rounded-[7px] px-2.5 py-1.5"
+  class:active={isActive}
   onclick={onClick}
   onkeydown={(e) => {
     if (e.key === 'Enter' || e.key === ' ') {
@@ -24,6 +25,6 @@
   <AppleIdAvatar />
   <div class="apple-id-info">
     <div class="apple-id-name">Mari Vessence</div>
-    <div class="apple-id-email">Apple ID</div>
+    <div class="apple-id-email">Apple Account</div>
   </div>
 </div>

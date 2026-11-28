@@ -93,6 +93,7 @@ $magnification-timing: cubic-bezier(0.2, 0, 0, 1);
     cursor: pointer;
     transform-origin: bottom center;
     backface-visibility: hidden;
+    transition: transform 110ms cubic-bezier(0.2, 0, 0, 1);
     // Без paint: индикатор выходит за нижнюю границу элемента
     contain: layout style;
   }

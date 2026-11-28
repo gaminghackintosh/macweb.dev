@@ -5,8 +5,12 @@
   import ToggleSwitch from '../../ToggleSwitch.svelte';
 </script>
 
-<SettingsPanel title="Energy Saver" icon="energysaver">
-  <SettingsGroup label="Power Saving">
+<SettingsPanel
+  title="Battery"
+  description="Monitor battery health and optimize charging to extend battery life."
+  icon="battery"
+>
+  <SettingsGroup label="Battery">
     <ToggleSwitch label="Low Power Mode" checked={false} onChange={() => {}} />
     <div class="sg-divider"></div>
     <SettingsRow label="Turn display off after">
@@ -19,6 +23,10 @@
       </select>
     </SettingsRow>
     <div class="sg-divider"></div>
-    <ToggleSwitch label="Power nap" checked={false} onChange={() => {}} />
+    <ToggleSwitch label="Optimized Charging" checked={false} onChange={() => {}} />
+  </SettingsGroup>
+
+  <SettingsGroup label="Battery Health">
+    <SettingsRow label="Maximum Capacity" value="Normal" chevron onClick={() => {}} />
   </SettingsGroup>
 </SettingsPanel>

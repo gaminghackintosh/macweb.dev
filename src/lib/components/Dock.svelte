@@ -25,9 +25,9 @@
   const LINK_APPS = [GITHUB_APP, GITLAB_APP];
 
   const baseIconSize = 58;
-  const maxScale = 1.1;
-  const sigma = 62;
-  const lift = 22;
+  const maxScale = 2;
+  const sigma = 52;
+  const lift = 20;
 
   const ids = ['finder', 'safari', 'calendar', 'music', 'notes', 'calculator', 'terminal', 'settings'];
   const dockApps: AppDescriptor[] = ids.map(
@@ -45,8 +45,9 @@
   let linkCenters: number[] = [];
   let mainLeft = 0;
   let linksLeft = 0;
+  let mainMouseX: number | null = null;
+  let linksMouseX: number | null = null;
   let activeDock: 'main' | 'links' | null = null;
-  let mouseX: number | null = null;
 
   function centersFor(container: HTMLDivElement, elements: (HTMLDivElement | null)[]) {
     const containerRect = container.getBoundingClientRect();
@@ -59,13 +60,16 @@
 
   function applyMagnification() {
     raf = null;
-    // Во время перетаскивания окна магнификация дока только нагружает
-    // композитор и визуально не нужна (как в macos-web.app).
-    if (document.querySelector('.app-window--dragging, .app-window--resizing')) return;
-    const applyTo = (elements: (HTMLDivElement | null)[], centers: number[]) => {
+
+    const dragging = Boolean(document.querySelector('.app-window--dragging, .app-window--resizing'));
+    const applyTo = (
+      elements: (HTMLDivElement | null)[],
+      centers: number[],
+      mouseX: number | null
+    ) => {
       elements.forEach((el, i) => {
         if (!el) return;
-        if (mouseX == null) {
+        if (mouseX == null || dragging) {
           el.style.transform = '';
           el.style.zIndex = '';
           return;
@@ -78,8 +82,8 @@
       });
     };
 
-    applyTo(appEntries.map((app) => itemEls[app.id]), mainCenters);
-    applyTo(linkEls, linkCenters);
+    applyTo(appEntries.map((app) => itemEls[app.id]), mainCenters, mainMouseX);
+    applyTo(linkEls, linkCenters, linksMouseX);
   }
 
   function schedule() {
@@ -106,14 +110,15 @@
 
   function move(container: HTMLDivElement | null, isMain: boolean, event: MouseEvent) {
     if (!container) return;
-    // Геометрия контейнера кэшируется на enter/resize — без getBoundingClientRect
-    // на каждом mousemove.
-    mouseX = event.clientX - (isMain ? mainLeft : linksLeft);
+
+    if (isMain) mainMouseX = event.clientX - mainLeft;
+    else linksMouseX = event.clientX - linksLeft;
     schedule();
   }
 
-  function leave(container: HTMLDivElement | null) {
-    mouseX = null;
+  function leave(container: HTMLDivElement | null, isMain: boolean) {
+    if (isMain) mainMouseX = null;
+    else linksMouseX = null;
     activeDock = null;
     schedule();
     container?.classList.remove('dock--interacting');
@@ -145,14 +150,13 @@
     bind:this={mainDock}
     onmouseenter={() => enter(mainDock, true)}
     onmousemove={(event) => move(mainDock, true, event)}
-    onmouseleave={() => leave(mainDock)}
+    onmouseleave={() => leave(mainDock, true)}
     role="toolbar"
     tabindex="0"
     aria-label="Dock"
   >
     {#each dockApps as app (app.id)}
       <div class="dock__item-wrapper">
-        <!-- Тултип лежит вне трансформируемого dock__item, поэтому не масштабируется и не поднимается вместе с иконкой -->
         <div class="dock__tooltip" role="tooltip">{app.name}</div>
         <div
           class="dock__item"
@@ -195,7 +199,7 @@
     bind:this={linksDock}
     onmouseenter={() => enter(linksDock, false)}
     onmousemove={(event) => move(linksDock, false, event)}
-    onmouseleave={() => leave(linksDock)}
+    onmouseleave={() => leave(linksDock, false)}
     role="toolbar"
     tabindex="0"
     aria-label="Source repositories"

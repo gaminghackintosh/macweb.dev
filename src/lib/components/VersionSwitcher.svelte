@@ -2,8 +2,6 @@
   import { base } from '$app/paths';
   import { dev } from '$app/environment';
 
-  // Svelte — актуальная версия в корне, React — архив по отдельному пути.
-  // Локально обе версии живут на одном порту и тоже различаются путями.
   const reactHref = '/macweb.dev/react/';
   const svelteHref = base ? `${base}/` : '/';
   let open = $state(false);
@@ -29,7 +27,7 @@
     onclick={() => (open = !open)}
   >
     <span class="version-switcher__badge">S5</span>
-    <span>Версия</span>
+    <span>Version</span>
   </button>
 </div>
 

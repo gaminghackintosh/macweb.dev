@@ -76,6 +76,8 @@
     accessibility: AccessibilityIcon,
     controlcenter: ControlCenterIcon,
     siri: SiriIcon,
+    appleintelligence: SiriIcon,
+    spotlight: SiriIcon,
     privacy: SecurityIcon,
     security: SecurityIcon,
 
@@ -86,6 +88,7 @@
     wallpaper: WallpaperIcon,
     screensaver: ScreenSaverIcon,
     energysaver: EnergySaverIcon,
+    battery: EnergySaverIcon,
 
     // Безопасность и пользователи (Security & Users)
     lockscreen: LockScreenIcon,
@@ -100,6 +103,7 @@
     keyboard: notesIcon,
     mouse: finderIcon,
     trackpad: finderIcon,
+    loginitems: settingsIcon,
     printer: finderIcon,
     storage: calculatorIcon,
 
