@@ -35,9 +35,12 @@
     width: win.width ?? 600,
     height: win.height ?? 420
   }));
+  // Позиция живёт в state только на границах drag (start/end). во время
+  // движения пишем сразу в DOM — ни один Svelte-компонент не перерисовывается.
+  // Как и в macos-web.app от PuruVJ, используем CSS-свойство `translate`,
+  // а не `transform`: scale оверлеев не конфликтует с позицией окна.
   let pos = $state({ x: initial.x, y: initial.y });
   let size = $state({ width: initial.width, height: initial.height });
-  let interacting = $state(false);
 
   // Геометрия, которую мы последний раз получили из стора. Позволяет не
   // откатывать локальные изменения после drag/resize: effect реагирует только
@@ -91,12 +94,12 @@
 
     onFocus();
     dragging = true;
-    interacting = true;
     const rect = windowEl.getBoundingClientRect();
     offset = { x: event.clientX - rect.left, y: event.clientY - rect.top };
 
-    windowEl.classList.add('app-window--dragging');
-    windowEl.style.willChange = 'transform';
+    windowEl.classList.add('app-window--dragging', 'app-window--interacting');
+    windowEl.dataset.dragState = 'dragging';
+    windowEl.style.willChange = 'translate';
     windowEl.style.transition = 'none';
 
     const width = rect.width;
@@ -104,7 +107,7 @@
     const applyMove = () => {
       frame = null;
       if (!dragging || !windowEl) return;
-      windowEl.style.transform = `translate3d(${pending.x}px, ${pending.y}px, 0)`;
+      windowEl.style.translate = `${pending.x}px ${pending.y}px`;
     };
     const onMove = (ev: MouseEvent) => {
       if (!dragging) return;
@@ -119,9 +122,9 @@
       if (frame != null) cancelAnimationFrame(frame);
       frame = null;
       dragging = false;
-      interacting = false;
       if (windowEl) {
-        windowEl.classList.remove('app-window--dragging');
+        windowEl.classList.remove('app-window--dragging', 'app-window--interacting');
+        windowEl.dataset.dragState = 'idle';
         windowEl.style.willChange = '';
         windowEl.style.transition = '';
       }
@@ -152,12 +155,12 @@
     onFocus();
 
     resizing = true;
-    interacting = true;
     startSize = { width: size.width, height: size.height };
     const startX = event.clientX;
     const startY = event.clientY;
 
-    windowEl.classList.add('app-window--resizing');
+    windowEl.classList.add('app-window--resizing', 'app-window--interacting');
+    windowEl.dataset.dragState = 'resizing';
     windowEl.style.willChange = 'width, height';
     windowEl.style.transition = 'none';
 
@@ -181,13 +184,13 @@
       if (frame != null) cancelAnimationFrame(frame);
       frame = null;
       resizing = false;
-      interacting = false;
       const finalWidth = pendingSize.width;
       const finalHeight = pendingSize.height;
       if (windowEl) {
         windowEl.style.width = `${finalWidth}px`;
         windowEl.style.height = `${finalHeight}px`;
-        windowEl.classList.remove('app-window--resizing');
+        windowEl.classList.remove('app-window--resizing', 'app-window--interacting');
+        windowEl.dataset.dragState = 'idle';
         windowEl.style.willChange = '';
         windowEl.style.transition = '';
       }
@@ -229,11 +232,15 @@
   class:app-window--inactive={!isActive}
   class:app-window--minimized={isMinimized}
   class:app-window--fixed-size={!allowResize}
-  class:app-window--interacting={interacting}
+  data-drag-state="idle"
   oncontextmenu={(event) => event.stopPropagation()}
   onmousedown={onFocus}
   role="presentation"
-  style="position:fixed;transform:translate3d({pos.x}px,{pos.y}px,0);width:{size.width}px;height:{size.height}px;z-index:{win.zIndex};will-change:{interacting ? 'transform, width, height' : 'auto'};contain:layout paint;touch-action:none"
+  style="position:fixed;contain:layout paint;touch-action:none"
+  style:translate={`${pos.x}px ${pos.y}px`}
+  style:width={`${size.width}px`}
+  style:height={`${size.height}px`}
+  style:z-index={win.zIndex}
 >
   <div class="app-window__content">
     {@render children()}

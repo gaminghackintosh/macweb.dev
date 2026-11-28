@@ -6,8 +6,6 @@
   import type { AppDescriptor } from '$lib/types';
   import AssetIcon from './AssetIcon.svelte';
 
-  type DockEntry = AppDescriptor | { type: 'divider' };
-
   const GITHUB_APP = {
     id: 'github',
     name: 'View Source by GitHub',
@@ -31,11 +29,11 @@
   const sigma = 62;
   const lift = 22;
 
-  const ids = ['finder', 'safari', 'calendar', 'music', 'divider-1', 'notes', 'calculator', 'terminal', 'settings'];
-  const dockApps: DockEntry[] = ids.map((id) =>
-    id === 'divider-1' ? { type: 'divider' as const } : (APPS.find((app) => app.id === id)! as AppDescriptor)
+  const ids = ['finder', 'safari', 'calendar', 'music', 'notes', 'calculator', 'terminal', 'settings'];
+  const dockApps: AppDescriptor[] = ids.map(
+    (id) => APPS.find((app) => app.id === id)! as AppDescriptor
   );
-  const appEntries = dockApps.filter((app): app is AppDescriptor => !('type' in app));
+  const appEntries = dockApps;
 
   let mainDock: HTMLDivElement | null = $state(null);
   let linksDock: HTMLDivElement | null = $state(null);
@@ -152,47 +150,43 @@
     tabindex="0"
     aria-label="Dock"
   >
-    {#each dockApps as app, index (index)}
-      {#if 'type' in app}
-        <div class="dock__separator" aria-hidden="true"></div>
-      {:else}
-        <div class="dock__item-wrapper">
-          <!-- Тултип лежит вне трансформируемого dock__item, поэтому не масштабируется и не поднимается вместе с иконкой -->
-          <div class="dock__tooltip" role="tooltip">{app.name}</div>
-          <div
-            class="dock__item"
-            bind:this={itemEls[app.id]}
-            onclick={() => launch(app)}
-            onkeydown={(event) => {
-              if (event.key === 'Enter' || event.key === ' ') {
-                event.preventDefault();
-                launch(app);
-              }
-            }}
-            role="button"
-            tabindex="0"
-            aria-label={`Launch ${app.name} app`}
-          >
-            <AssetIcon
-              path={app.iconPath}
-              pathLight={app.iconPathLight}
-              fallback={app.icon}
-              size={baseIconSize}
-              alt={app.name}
-              isLightTheme={theme.isLightTheme}
-              imgStyle="width:{baseIconSize}px;height:{baseIconSize}px"
-            />
-            <div class="dock__indicator">
-              {#if windowManager.openApps.includes(app.id)}
-                <div
-                  class="dock__indicator-dot"
-                  class:dock__indicator-dot--minimized={windowManager.minimizedApps.includes(app.id)}
-                ></div>
-              {/if}
-            </div>
+    {#each dockApps as app (app.id)}
+      <div class="dock__item-wrapper">
+        <!-- Тултип лежит вне трансформируемого dock__item, поэтому не масштабируется и не поднимается вместе с иконкой -->
+        <div class="dock__tooltip" role="tooltip">{app.name}</div>
+        <div
+          class="dock__item"
+          bind:this={itemEls[app.id]}
+          onclick={() => launch(app)}
+          onkeydown={(event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault();
+              launch(app);
+            }
+          }}
+          role="button"
+          tabindex="0"
+          aria-label={`Launch ${app.name} app`}
+        >
+          <AssetIcon
+            path={app.iconPath}
+            pathLight={app.iconPathLight}
+            fallback={app.icon}
+            size={baseIconSize}
+            alt={app.name}
+            isLightTheme={theme.isLightTheme}
+            imgStyle="width:{baseIconSize}px;height:{baseIconSize}px"
+          />
+          <div class="dock__indicator">
+            {#if windowManager.openApps.includes(app.id)}
+              <div
+                class="dock__indicator-dot"
+                class:dock__indicator-dot--minimized={windowManager.minimizedApps.includes(app.id)}
+              ></div>
+            {/if}
           </div>
         </div>
-      {/if}
+      </div>
     {/each}
   </div>
 

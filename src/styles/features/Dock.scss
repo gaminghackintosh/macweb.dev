@@ -200,16 +200,6 @@ $magnification-timing: cubic-bezier(0.2, 0, 0, 1);
       }
     }
   }
-
-  &__separator {
-    width: 1.5px;
-    height: 36px;
-    background: linear-gradient(to bottom, transparent 0%, rgba(255, 255, 255, 0.35) 15%, rgba(255, 255, 255, 0.35) 85%, transparent 100%);
-    border-radius: 2px;
-    margin: 0 3px;
-    align-self: center;
-    flex-shrink: 0;
-  }
 }
 
 @media (max-width: 768px) {
@@ -261,10 +251,6 @@ $magnification-timing: cubic-bezier(0.2, 0, 0, 1);
       background: rgba(255, 255, 255, 0.35);
       border-color: rgba(255, 255, 255, 0.3);
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(255, 255, 255, 0.2) inset;
-    }
-
-    &__separator {
-      background: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.2) 15%, rgba(0, 0, 0, 0.2) 85%, transparent 100%);
     }
 
     &__tooltip {
