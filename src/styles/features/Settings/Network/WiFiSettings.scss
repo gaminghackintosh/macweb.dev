@@ -64,7 +64,6 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-top: 0.5px solid rgba(255, 255, 255, 0.08);
     padding: 10px 12px;
   }
 
@@ -100,7 +99,7 @@
 
   .network-subtitle-status {
     font-size: 11px;
-    color: rgba(255, 255, 255, 0.5);
+    color: #34c759;
   }
 
   .connected-card-right {
@@ -120,7 +119,7 @@
   .apple-section-header {
     font-size: 11px;
     font-weight: 600;
-    color: rgba(255, 255, 255, 0.45);
+    color: rgba(255, 255, 255, 0.78);
     padding: 0 0 6px 4px; 
   }
 
@@ -204,16 +203,23 @@
 
   // ─── OTHER NETWORKS BOX ──────────────────────────────────────────
   .apple-other-networks-box {
+    position: relative;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding: 10px 12px;
-    min-height: 38px;
+    justify-content: center;
+    min-height: 76px;
+    padding: 12px;
     width: 100%;
 
     .searching-text {
       font-size: 13px;
       color: rgba(255, 255, 255, 0.4);
+    }
+
+    .apple-btn-secondary {
+      position: absolute;
+      right: 10px;
+      bottom: 8px;
     }
   }
 
@@ -331,15 +337,10 @@
     color: #1d1d1f;
   }
 
-  .apple-wifi-connected-card {
-    border-top-color: rgba(0, 0, 0, 0.06);
+  .apple-section-header {
+    color: rgba(0, 0, 0, 0.62);
   }
 
-  .network-subtitle-status {
-    color: rgba(0, 0, 0, 0.5);
-  }
-
-  .apple-section-header,
   .searching-text,
   .toggle-hint-desc {
     color: rgba(0, 0, 0, 0.48);

@@ -11,10 +11,11 @@
     signal: number;
     connected: boolean;
     onMore?: () => void;
+    onConnect?: () => void;
     isHotspot?: boolean;
   }
 
-  let { name, secured, signal, connected, onMore, isHotspot = false }: Props = $props();
+  let { name, secured, signal, connected, onMore, onConnect, isHotspot = false }: Props = $props();
 </script>
 
 <div class="apple-list-row">
@@ -25,6 +26,9 @@
     <span class="apple-network-name">{name}</span>
   </div>
   <div class="row-right-content">
+    {#if onConnect}
+      <button class="apple-btn-secondary" onclick={onConnect}>Connect</button>
+    {/if}
     {#if secured}<LockIcon />{/if}
     {#if isHotspot}
       <HotspotLinkIcon />

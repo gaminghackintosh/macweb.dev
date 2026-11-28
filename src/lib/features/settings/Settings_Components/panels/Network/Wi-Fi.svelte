@@ -8,19 +8,57 @@
   import ToggleRow from './ToggleRow.svelte';
   import wifiIcon from '$lib/assets/icons/Settings_menuSections/Network/Wi-Fi.png';
 
+  interface Network {
+    id: number;
+    name: string;
+    secured: boolean;
+    signal: number;
+    connected: boolean;
+  }
+
+  const NAME_PREFIXES = ['Nova', 'Aurora', 'Orbit', 'Lumen', 'Zephyr', 'Nimbus', 'Vega', 'Quasar', 'Cobalt', 'Krypton'];
+  const NAME_SUFFIXES = ['Link', 'Wave', 'Net', 'Hub', 'Node', 'Sphere'];
+  const NAME_BANDS = ['2.4G', '5G'];
+
+  const pick = <T,>(items: T[]): T => items[Math.floor(Math.random() * items.length)];
+
+  const randomNetworkName = () => `${pick(NAME_PREFIXES)}${pick(NAME_SUFFIXES)}_${pick(NAME_BANDS)}`;
+
+  // Каждое имя генерируется случайно, но без дублей внутри списка
+  function createNetworks(): Network[] {
+    const used = new Set<string>();
+
+    const nextName = () => {
+      let name = randomNetworkName();
+      while (used.has(name)) name = randomNetworkName();
+      used.add(name);
+      return name;
+    };
+
+    // Как в macOS: подключённая сеть стоит в середине списка
+    return [0, 1, 2].map((index) => ({
+      id: index + 1,
+      name: nextName(),
+      secured: true,
+      signal: index === 1 ? 3 : pick([1, 2, 3]),
+      connected: index === 1
+    }));
+  }
+
   let wifiEnabled = $state(true);
   let askToJoin = $state(false);
   let askToJoinHotspots = $state(false);
+  let networks = $state<Network[]>(createNetworks());
 
-  const connectedNetwork = { name: 'AuroraNet_5G', secured: true, signal: 3 };
-  const knownNetworks = [
-    { id: 1, ...connectedNetwork, connected: true },
-    { id: 2, name: 'OrbitLink_2.4G', secured: true, signal: 2, connected: false }
-  ];
+  const connectedNetwork = $derived(networks.find((net) => net.connected) ?? networks[0]);
+
+  function connectTo(id: number) {
+    networks = networks.map((net) => ({ ...net, connected: net.id === id }));
+  }
 </script>
 
 <SettingsPanel
-  title="Wi‑Fi"
+  title="Wi-Fi"
   description="Connect to wireless networks and manage your Wi-Fi settings"
   icon="wifi"
 >
@@ -33,7 +71,7 @@
             <div class="wifi-status-icon-blue{!wifiEnabled ? ' disabled' : ''}">
               <img src={wifiIcon} alt="Wi-Fi" />
             </div>
-            <span class="apple-label-main">Wi‑Fi</span>
+            <span class="apple-label-main">Wi-Fi</span>
           </div>
           <ToggleSwitch
             checked={wifiEnabled}
@@ -72,17 +110,15 @@
       <div class="apple-section-container">
         <div class="apple-section-header">Known Networks</div>
         <SettingsGroup>
-          {#each knownNetworks as net (net.id)}
+          {#each networks as net (net.id)}
             <NetworkRow
               name={net.name}
               secured={net.secured}
               signal={net.signal}
               connected={net.connected}
+              onConnect={net.connected ? undefined : () => connectTo(net.id)}
               onMore={() => console.log('Options for:', net.name)}
             />
-            {#if net.id !== knownNetworks[knownNetworks.length - 1].id}
-              <div class="sg-divider"></div>
-            {/if}
           {/each}
         </SettingsGroup>
       </div>
@@ -91,9 +127,7 @@
         <div class="apple-section-header">Other Networks</div>
         <SettingsGroup>
           <div class="apple-other-networks-box">
-            <div class="searching-status">
-              <span class="searching-text">No Networks</span>
-            </div>
+            <span class="searching-text">No Networks</span>
             <button class="apple-btn-secondary">Other…</button>
           </div>
         </SettingsGroup>
@@ -107,10 +141,9 @@
             checked={askToJoin}
             onChange={() => (askToJoin = !askToJoin)}
           />
-          <div class="sg-divider"></div>
           <ToggleRow
             label="Ask to join hotspots"
-            description="Allow this Mac to automatically discover nearby personal hotspots when no Wi‑Fi network is available."
+            description="Allow this Mac to automatically discover nearby personal hotspots when no Wi-Fi network is available."
             checked={askToJoinHotspots}
             onChange={() => (askToJoinHotspots = !askToJoinHotspots)}
           />
@@ -118,13 +151,13 @@
       </div>
 
       <div class="apple-footer-controls">
-        <button class="apple-btn-help-circle">
+        <button class="apple-btn-action-panel">Advanced…</button>
+        <button class="apple-btn-help-circle" aria-label="Help">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="12" r="10" />
             <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01" />
           </svg>
         </button>
-        <button class="apple-btn-action-panel">Advanced…</button>
       </div>
     {/if}
   </div>
