@@ -49,6 +49,9 @@
   let offset = { x: 0, y: 0 };
   let startSize = { width: 0, height: 0 };
   let cleanup: (() => void) | null = null;
+  // Запись стилей батчится по кадрам: при частых mousemove браузер не делает
+  // несколько пересчётов стилей/compositing в одном кадре.
+  let frame: number | null = null;
 
   const isMaximized = $derived(
     win.x === 0 &&
@@ -97,14 +100,24 @@
     windowEl.style.transition = 'none';
 
     const width = rect.width;
-    const onMove = (ev: MouseEvent) => {
+    let pending = { x: pos.x, y: pos.y };
+    const applyMove = () => {
+      frame = null;
       if (!dragging || !windowEl) return;
-      const newX = Math.max(0, Math.min(window.innerWidth - width, ev.clientX - offset.x));
-      const newY = Math.max(28, ev.clientY - offset.y);
-      windowEl.style.transform = `translate3d(${newX}px, ${newY}px, 0)`;
+      windowEl.style.transform = `translate3d(${pending.x}px, ${pending.y}px, 0)`;
+    };
+    const onMove = (ev: MouseEvent) => {
+      if (!dragging) return;
+      pending = {
+        x: Math.max(0, Math.min(window.innerWidth - width, ev.clientX - offset.x)),
+        y: Math.max(28, ev.clientY - offset.y)
+      };
+      if (frame == null) frame = requestAnimationFrame(applyMove);
     };
     const onUp = (ev: MouseEvent) => {
       if (!dragging) return;
+      if (frame != null) cancelAnimationFrame(frame);
+      frame = null;
       dragging = false;
       interacting = false;
       if (windowEl) {
@@ -120,6 +133,8 @@
     };
 
     const detach = () => {
+      if (frame != null) cancelAnimationFrame(frame);
+      frame = null;
       document.removeEventListener('mousemove', onMove);
       document.removeEventListener('mouseup', onUp);
       cleanup = null;
@@ -146,22 +161,32 @@
     windowEl.style.willChange = 'width, height';
     windowEl.style.transition = 'none';
 
-    const onMove = (ev: MouseEvent) => {
+    let pendingSize = { ...startSize };
+    const applyResize = () => {
+      frame = null;
       if (!resizing || !windowEl) return;
-      const newWidth = Math.max(250, startSize.width + ev.clientX - startX);
-      const newHeight = Math.max(200, startSize.height + ev.clientY - startY);
-      windowEl.style.width = `${newWidth}px`;
-      windowEl.style.height = `${newHeight}px`;
+      windowEl.style.width = `${pendingSize.width}px`;
+      windowEl.style.height = `${pendingSize.height}px`;
+    };
+    const onMove = (ev: MouseEvent) => {
+      if (!resizing) return;
+      pendingSize = {
+        width: Math.max(250, startSize.width + ev.clientX - startX),
+        height: Math.max(200, startSize.height + ev.clientY - startY)
+      };
+      if (frame == null) frame = requestAnimationFrame(applyResize);
     };
     const onUp = () => {
       if (!resizing) return;
+      if (frame != null) cancelAnimationFrame(frame);
+      frame = null;
       resizing = false;
       interacting = false;
-      let finalWidth = startSize.width;
-      let finalHeight = startSize.height;
+      const finalWidth = pendingSize.width;
+      const finalHeight = pendingSize.height;
       if (windowEl) {
-        finalWidth = parseFloat(windowEl.style.width) || startSize.width;
-        finalHeight = parseFloat(windowEl.style.height) || startSize.height;
+        windowEl.style.width = `${finalWidth}px`;
+        windowEl.style.height = `${finalHeight}px`;
         windowEl.classList.remove('app-window--resizing');
         windowEl.style.willChange = '';
         windowEl.style.transition = '';
@@ -172,6 +197,8 @@
     };
 
     const detach = () => {
+      if (frame != null) cancelAnimationFrame(frame);
+      frame = null;
       document.removeEventListener('mousemove', onMove);
       document.removeEventListener('mouseup', onUp);
       cleanup = null;
@@ -189,7 +216,10 @@
     onTitleMouseDown: (event) => onTitleMouseDown(event)
   });
 
-  onDestroy(() => cleanup?.());
+  onDestroy(() => {
+    if (frame != null) cancelAnimationFrame(frame);
+    cleanup?.();
+  });
 </script>
 
 <div

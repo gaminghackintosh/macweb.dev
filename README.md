@@ -13,7 +13,7 @@
 | `/macweb.dev/` | оригинальная React 19-версия (как и раньше) |
 | `/macweb.dev/svelte/` | порт на Svelte 5 |
 
-Оба workflow (`.github/workflows/deploy.yml` в ветках `code-root` и `svelte5`) собирают обе версии, собирают общий каталог `site/` и публикуют его в `gh-pages`. React остаётся по исходному адресу `/macweb.dev/`; Svelte лежит в подкаталоге `/svelte/`. В `index.html` React внедряется компактный переключатель версий (`scripts/inject-switcher.mjs`), в Svelte-версии он встроен как компонент.
+Оба workflow (`.github/workflows/deploy.yml` в ветках `code-root` и `svelte5`) собирают обе версии, собирают общий каталог `site/` и публикуют его в `gh-pages`. React остаётся по исходному адресу `/macweb.dev/`; Svelte лежит в подкаталоге `/svelte/`. Переключатель версий встроен как компонент в обеих версиях (`class="version-switcher s-Xbn4ryc_2lrz"`), отдельная инъекция в React-сборку больше не нужна.
 
 ## Локальная разработка
 
@@ -47,7 +47,6 @@ src/
 ├── styles/                  # оригинальные SCSS-файлы, подключаются глобально
 └── assets/                  # иконки и обои (импортируются Vite)
 static/                      # favicons, manifest.json, robots.txt
-scripts/                     # inject-switcher.mjs (инъекция переключателя в React-сборку)
 ```
 
 ## Ключевые отличия от React-версии

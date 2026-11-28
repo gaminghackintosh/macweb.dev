@@ -5,7 +5,7 @@
   position: fixed;
   display: flex;
   flex-direction: column;
-  @include glass-dark(rgba(25, 25, 28, 0.88), 40px, 0.1, true);
+  @include glass-dark(rgba(25, 25, 28, 0.88), 20px, 0.1, true);
   border-radius: 20px;
   overflow: hidden;
   backface-visibility: hidden;
@@ -15,17 +15,17 @@
 
   &--active {
     border-color: rgba(255, 255, 255, 0.1);
-    box-shadow: 0 32px 100px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.05);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.05);
 
     &.app-window--resizing {
       border-color: rgba(255, 255, 255, 0.18);
-      box-shadow: 0 32px 100px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.25);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.25);
     }
   }
 
   &--inactive {
-    @include glass-dark(rgba(25, 25, 28, 0.75), 30px, 0.05, false);
-    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+    @include glass-dark(rgba(25, 25, 28, 0.75), 14px, 0.05, false);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
   }
 
   &__content {
@@ -74,15 +74,19 @@
   box-shadow: 0 18px 48px rgb(0 0 0 / 45%) !important;
   opacity: 1 !important;
 
-  .title-bar,
-  .app-window__title-bar {
+  // Внутри окон тоже есть собственные blur-слои (тулбары, сайдбары, хедеры).
+  // Во время drag/resize они заставляют браузер пересчитывать фильтр каждый
+  // кадр, поэтому снимаем их у всего поддерева.
+  *,
+  *::before,
+  *::after {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
+    filter: none !important;
   }
 
   .app-window__content {
     opacity: 1 !important;
-    filter: none !important;
   }
 }
 
@@ -94,7 +98,8 @@
   padding: 0 14px;
   cursor: move;
   background: rgba(0, 0, 0, 0.25);
-  backdrop-filter: blur(15px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.07);
   user-select: none;
   transition: background 0.2s;
@@ -113,7 +118,6 @@
   border-radius: 50%;
   position: relative;
   transition: background-color 0.15s ease-out, transform 0.1s ease-out;
-  will-change: transform;
   -webkit-font-smoothing: antialiased;
 
   /* Базовые цвета */
@@ -166,7 +170,6 @@
     transform: translate(-50%, -50%) scale(0);
     opacity: 0;
     transition: all 0.15s ease-out;
-    will-change: transform, opacity;
   }
 
   /* Close icon */

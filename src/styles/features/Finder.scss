@@ -51,7 +51,6 @@
     flex-shrink: 0;
     transition: transform 0.12s ease-out, filter 0.12s;
     position: relative;
-    will-change: transform;
 
     &:hover {
       transform: scale(1.08);
@@ -369,9 +368,7 @@
     pointer-events: none;
     z-index: 100;
     border-radius: 4px;
-    // GPU acceleration
     transform: translateZ(0);
-    will-change: left, top, width, height;
   }
 
   /* ===== GRID VIEW ===== */

@@ -19,22 +19,17 @@ export { default as VPNSettings } from './Network/VirtualPersonalNetwork-Setting
 
 // Security Settings
 export { default as PasswordsSettings } from './Security/PasswordsSettings.svelte';
-export { default as iCloudSettings } from './Security/ICloudSettings.svelte';
-export { default as ICloudSettings } from './Security/ICloudSettings.svelte';
 export { default as LockscreenSettings } from './Security/LockscreenSettings.svelte';
 export { default as LoginpasswordSettings } from './Security/LoginpasswordSettings.svelte';
 export { default as UsersgroupsSettings } from './Security/UsersgroupsSettings.svelte';
 export { default as GameCenterSettings } from './Security/GameCenterSettings.svelte';
 export { default as InternetAccountsSettings } from './Security/InternetAccountsSettings.svelte';
 export { default as WalletSettings } from './Security/WalletSettings.svelte';
-export { default as SecurityAccessibilitySettings } from './Security/AccessibilitySettings.svelte';
-export { default as SecurityPrivacySettings } from './Security/PrivacySettings.svelte';
 
 // System Settings
 export { default as NotificationsSettings } from './System/NotificationsSettings.svelte';
 export { default as SoundSettings } from './System/SoundSettings.svelte';
 export { default as FocusSettings } from './System/FocusSettings.svelte';
-export { default as ScreentimeSettings } from './System/ScreentimeSettings.svelte';
 
 // Hardware Settings
 export { default as KeyboardSettings } from './Hardware/KeyboardSettings.svelte';

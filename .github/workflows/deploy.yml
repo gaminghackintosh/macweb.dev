@@ -48,12 +48,11 @@ jobs:
           npm ci
           npm run build
 
-      - name: Assemble site with version switcher
+      - name: Assemble site
         run: |
           mkdir -p site/svelte
           cp -R react-src/dist/. site/
           cp -R svelte-src/build/. site/svelte/
-          node svelte-src/scripts/inject-switcher.mjs site/index.html
           touch site/.nojekyll
 
       - name: Deploy to gh-pages
