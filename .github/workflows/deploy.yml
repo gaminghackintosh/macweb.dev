@@ -1,8 +1,7 @@
 name: Deploy to GitHub Pages (React + Svelte)
 
 on:
-  push:
-    branches: [code-root]
+  # React ушёл в архив: автоматический деплой выполняет только ветка svelte.
   workflow_dispatch:
 
 permissions:
