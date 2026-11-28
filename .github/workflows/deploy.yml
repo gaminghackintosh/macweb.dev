@@ -1,8 +1,8 @@
-name: Deploy to GitHub Pages
+name: Deploy to GitHub Pages (React + Svelte)
 
 on:
   push:
-    branches: [code-root]
+    branches: [svelte5]
   workflow_dispatch:
 
 permissions:
@@ -16,19 +16,51 @@ jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
+      - name: Checkout Svelte branch
+        uses: actions/checkout@v4
         with:
-          node-version: "20"
-          cache: npm
+          path: svelte-src
 
-      - run: npm ci
-      - run: npm run build
+      - name: Checkout React branch
+        uses: actions/checkout@v4
+        with:
+          ref: code-root
+          path: react-src
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: |
+            svelte-src/package-lock.json
+            react-src/package-lock.json
+
+      - name: Build React version
+        run: |
+          cd react-src
+          npm ci
+          npx vite build --base /macweb.dev/react/
+
+      - name: Build Svelte version
+        run: |
+          cd svelte-src
+          npm ci
+          npm run build
+
+      - name: Assemble site with version switcher
+        run: |
+          mkdir -p site/react site/svelte site/favicons
+          cp -R react-src/dist/. site/react/
+          cp -R svelte-src/build/. site/svelte/
+          cp -R svelte-src/static/favicons/. site/favicons/
+          cp svelte-src/scripts/switcher.html site/index.html
+          node svelte-src/scripts/inject-switcher.mjs site/react/index.html
+          touch site/.nojekyll
 
       - name: Deploy to gh-pages
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: gh-pages
-          publish_dir: ./dist
+          publish_dir: ./site
