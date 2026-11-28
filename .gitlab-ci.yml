@@ -33,9 +33,9 @@ pages:
     - npx vite build --base /macweb.dev/
     - cd "$CI_PROJECT_DIR"
 
-    - mkdir -p public/svelte
-    - cp -R svelte-src/build/. public/svelte/
-    - cp -R react-src/dist/. public/
+    - mkdir -p public/react
+    - cp -R svelte-src/build/. public/
+    - cp -R react-src/dist/. public/react/
     - touch public/.nojekyll
   artifacts:
     paths:

@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import './VersionSwitcher.css';
 
-const isDev = import.meta.env.DEV;
+// Svelte — актуальная версия в корне, React — архив по отдельному пути.
 // Локально версии различаются путями на одном порту, а не портами.
-const reactHref = isDev ? '/macweb.dev/react/' : '/macweb.dev/';
-const svelteHref = '/macweb.dev/svelte/';
+const reactHref = '/macweb.dev/react/';
+const svelteHref = import.meta.env.DEV ? '/macweb.dev/svelte/' : '/macweb.dev/';
 
 /**
  * Переключатель версий сайта. Класс s-Xbn4ryc_2lrz сохраняется таким же,
@@ -26,14 +26,14 @@ export default function VersionSwitcher() {
             <span className="version-switcher__dot version-switcher__dot--react" />
             <span>
               <strong>React 19</strong>
-              <small>Оригинальная версия</small>
+              <small>Архивная версия</small>
             </span>
           </a>
           <a href={svelteHref} role="menuitem">
             <span className="version-switcher__dot version-switcher__dot--svelte" />
             <span>
               <strong>Svelte 5</strong>
-              <small>Порт на Svelte</small>
+              <small>Актуальная версия</small>
             </span>
           </a>
         </div>

@@ -57,7 +57,7 @@ export function TerminalContent({ openApp }) {
     async function fetchGitLog() {
       try {
         const response = await fetch(
-          "https://api.github.com/repos/marivessence/macweb.dev/commits?sha=code-root&per_page=10",
+          "https://api.github.com/repos/marivessence/macweb.dev/commits?sha=react-source&per_page=10",
           { signal: controller.signal }
         );
         if (!response.ok) throw new Error(`GitHub API returned ${response.status}`);
