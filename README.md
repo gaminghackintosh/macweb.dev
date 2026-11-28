@@ -4,7 +4,7 @@
 
 Svelte-версия — активная, она живёт в ветке `svelte`. Оригинальная React-версия уходит в архив: исходники остаются в ветке `code-root`, а снимок последнего задеплоенного React-сайта — в ветке `react` (создана из `gh-pages`). Обе реализации существуют параллельно, но развивается только `svelte`.
 
-## GitHub Pages
+## GitHub Pages и GitLab Pages
 
 Сайт собирается как единый ресурс с переключателем версий:
 
@@ -13,7 +13,24 @@ Svelte-версия — активная, она живёт в ветке `svelt
 | `/macweb.dev/` | оригинальная React 19-версия (как и раньше) |
 | `/macweb.dev/svelte/` | порт на Svelte 5 |
 
-Workflow в ветке `svelte` собирает обе версии, собирает общий каталог `site/` и публикует его в `gh-pages`. React остаётся по исходному адресу `/macweb.dev/`; Svelte лежит в подкаталоге `/svelte/`. Переключатель версий встроен как компонент в обеих версиях (`class="version-switcher s-Xbn4ryc_2lrz"`). Workflow в `code-root` отключён от автоматического деплоя — React-версия архивная.
+Обе площадки публикуют одну и ту же структуру:
+
+- GitHub: https://gaminghackintosh.github.io/macweb.dev/
+- GitLab: https://gaminghackintosh.gitlab.io/macweb.dev/
+
+Workflow в ветке `svelte` собирает обе версии, собирает общий каталог `site/` и публикует его в `gh-pages`. `.gitlab-ci.yml` делает то же самое в `public/` и отдаёт его в GitLab Pages. React остаётся по исходному адресу `/macweb.dev/`; Svelte лежит в подкаталоге `/svelte/`. Переключатель версий встроен как компонент в обеих версиях (`class="version-switcher s-Xbn4ryc_2lrz"`). Workflow/Job в `code-root` отключены от автоматического деплоя — React-версия архивная.
+
+## Зеркало на GitLab
+
+Все ветки GitHub (`svelte`, `react`, `code-root`, `gh-pages`, `main`) зеркалируются в https://gitlab.com/gaminghackintosh/macweb.dev. Для одного `git push` сразу в оба репозитория используйте второй pushurl:
+
+```bash
+git remote set-url --add --push origin https://gitlab.com/gaminghackintosh/macweb.dev.git
+git push origin --all      # GitHub + GitLab одновременно
+git push origin --tags
+```
+
+GitLab CI/Pages запускается только при push в ветку `svelte` и собирает сайт из `svelte` + `code-root`.
 
 ## Локальная разработка
 
