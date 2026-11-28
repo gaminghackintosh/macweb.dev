@@ -13,18 +13,13 @@ stages:
 variables:
   GIT_DEPTH: "0"
 
-cache:
-  key: "$CI_COMMIT_REF_SLUG"
-  paths:
-    - svelte-src/node_modules/
-    - react-src/node_modules/
-
 pages:
   stage: deploy
   script:
     - git fetch origin '+refs/heads/*:refs/remotes/origin/*'
-    # Runner очищает каталоги worktree между джобами, но registration остаётся.
+    # Runner может оставлять registration и каталоги worktree между джобами.
     - git worktree prune
+    - rm -rf svelte-src react-src
     - git worktree add --detach svelte-src origin/svelte
     - git worktree add --detach react-src origin/code-root
 
