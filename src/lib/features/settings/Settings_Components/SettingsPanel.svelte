@@ -100,6 +100,7 @@
     wallet: WalletIcon,
 
     // Устройства (Hardware)
+    airpods: BluetoothIcon,
     keyboard: notesIcon,
     mouse: finderIcon,
     trackpad: finderIcon,

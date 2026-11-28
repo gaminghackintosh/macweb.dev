@@ -12,6 +12,6 @@
     placeholder="Search"
     bind:value
     aria-label="Search settings"
-    class="h-[24px] w-full box-border rounded-[5px] pl-7 pr-2 text-[12px] outline-none"
+    class="h-[26px] w-full box-border rounded-[5px] pl-4 pr-2 text-[12px] outline-none"
   />
 </div>

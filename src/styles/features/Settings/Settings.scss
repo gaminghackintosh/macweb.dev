@@ -4,7 +4,7 @@
 //  macOS System Settings — Authentic Design Tokens
 // ═══════════════════════════════════════════════════════════════════
 
-$sidebar-w:       220px;
+$sidebar-w:       253px;
 $radius-card:     8px;
 $radius-sm:       5px;
 $accent:          #007aff;
@@ -16,7 +16,7 @@ $text-tertiary-d:   rgba(255, 255, 255, 0.32);
 $divider-d:         rgba(255, 255, 255, 0.07);
 $sidebar-bg-d:      rgba(40, 40, 42, 0.67);
 $sidebar-hover-d:   rgba(255, 255, 255, 0.06);
-$sidebar-active-d:  #007aff;
+$sidebar-active-d:  #1259b2;
 $search-bg-d:       rgba(40, 40, 42, 0.5);
 $search-border-d:   rgba(255, 255, 255, 0.08);
 $content-bg-d:      rgba(20, 20, 22, 0.99);
@@ -136,7 +136,7 @@ $badge-red-l:       #ff3b30;
     background: $search-bg-d;
     border: 0.5px solid $search-border-d;
     border-radius: $radius-sm;
-    padding: 5px 10px 5px 26px;
+    padding: 5px 10px 5px 16px;
     color: $text-primary-d;
     font-size: 12px;
     outline: none;
@@ -261,7 +261,7 @@ $badge-red-l:       #ff3b30;
 }
 
 // ─── Section Headers ─────────────────────────────────────────────────
-.sidebar-section { margin-bottom: 4px; }
+.sidebar-section { margin-bottom: 0; }
 
 .section-header {
   padding: 6px 14px 4px;
@@ -292,8 +292,7 @@ $badge-red-l:       #ff3b30;
 }
 
 .menu-section {
-  margin-bottom: 2px;
-  &:last-child { margin-bottom: 0; }
+  margin-bottom: 0;
 }
 
 .tab-item {
@@ -301,7 +300,7 @@ $badge-red-l:       #ff3b30;
   align-items: center;
   gap: 8px;
   padding: 5px 10px;
-  margin: 1px 0;
+  margin: 0;
   border-radius: 6px;
   cursor: pointer;
   transition: background 0.08s;
@@ -668,7 +667,7 @@ $badge-red-l:       #ff3b30;
     background-repeat: no-repeat;
     background-position: 8px center;
     background-size: 13px 13px;
-    padding-left: 26px;
+    padding-left: 16px;
     
     &::placeholder { color: rgba(29, 29, 31, 0.38); }
     

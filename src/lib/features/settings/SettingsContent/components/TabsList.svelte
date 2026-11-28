@@ -11,12 +11,12 @@
   let { sections, activeTab, onTabClick }: Props = $props();
 </script>
 
-<div class="tabs-list flex-1 overflow-y-auto px-1.5 pb-3 pt-0.5" role="tablist">
-  {#each sections as section (section.id)}
-    <div class="menu-section">
+<div class="tabs-list flex-1 overflow-y-auto pb-3 pl-[11px] pr-[25px] pt-0.5" role="tablist">
+  {#each sections as section, index (section.id)}
+    <div class="menu-section" class:mt-3.5={index > 0}>
       {#each section.items as item (item.id)}
         <div
-          class="tab-item box-border flex h-[26px] cursor-default items-center gap-2 rounded-md px-2 py-0 text-[12.5px] transition-colors duration-75"
+          class="tab-item box-border flex h-[28px] cursor-default items-center gap-2 rounded-md py-0 pl-[2px] pr-2 text-[12.5px] transition-colors duration-75"
           class:active={activeTab === item.id}
           onclick={() => onTabClick(item.id)}
           onkeydown={(e) => {

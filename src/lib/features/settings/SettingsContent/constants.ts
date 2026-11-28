@@ -3,6 +3,7 @@ import type { Component } from 'svelte';
 import {
   BatteryFull,
   Gamepad2,
+  Headphones,
   Keyboard,
   Mouse,
   Printer,
@@ -34,6 +35,8 @@ import Wallpapers_Icon from '$lib/assets/icons/Settings_menuSections/Personaliza
 import ScreenSaver_Icon from '$lib/assets/icons/Settings_menuSections/Personalization/ScreenSaver.svg';
 import EnergySaver_Icon from '$lib/assets/icons/Settings_menuSections/Personalization/Energy_Saver.svg';
 import Users_Icon from '$lib/assets/icons/Settings_menuSections/Security/Users.png';
+import LockScreen_Icon from '$lib/assets/icons/Settings_menuSections/Security/lockScreen.svg';
+import LoginPass_Icon from '$lib/assets/icons/Settings_menuSections/Security/LoginPass.svg';
 import Pass_Icon from '$lib/assets/icons/Settings_menuSections/OtherPart/Passwords_dark.png';
 import Mail_Icon from '$lib/assets/icons/Settings_menuSections/OtherPart/mail.png';
 import GameCenter_Icon from '$lib/assets/icons/Settings_menuSections/OtherPart/Game_Center.png';
@@ -74,6 +77,7 @@ import ScreenTimePanel from './panels/ScreenTimePanel.svelte';
 import LoginItemsPanel from './panels/LoginItemsPanel.svelte';
 import SpotlightPanel from './panels/SpotlightPanel.svelte';
 import TrackpadPanel from './panels/TrackpadPanel.svelte';
+import AirPodsPanel from './panels/AirPodsPanel.svelte';
 
 type IconComponent = Component<{ size?: number; strokeWidth?: number }>;
 
@@ -126,6 +130,7 @@ export const PANELS: Record<string, Component> = {
   gamecenter: GameCenterSettings,
   wallet: WalletSettings,
 
+  airpods: AirPodsPanel,
   keyboard: KeyboardSettings,
   mouse: MouseSettings,
   trackpad: TrackpadPanel,
@@ -175,10 +180,17 @@ export const MENU_SECTIONS: MenuSection[] = [
     ]
   },
   {
+    id: 'security',
+    items: [
+      { id: 'lockscreen', label: 'Lock Screen', icon: LockScreen_Icon, iconType: 'image', accent: '#0a84ff' },
+      { id: 'loginpassword', label: 'Login Password', icon: LoginPass_Icon, iconType: 'image', accent: '#0a84ff' },
+      { id: 'usersgroups', label: 'Users & Groups', icon: Users_Icon, iconType: 'image', accent: '#0a84ff' },
+      { id: 'loginitems', label: 'Login Items & Extensions', icon: Folder, iconType: 'lucide', accent: '#0a84ff' }
+    ]
+  },
+  {
     id: 'accounts',
     items: [
-      { id: 'usersgroups', label: 'Users & Groups', icon: Users_Icon, iconType: 'image', accent: '#0a84ff' },
-      { id: 'loginitems', label: 'Login Items & Extensions', icon: Folder, iconType: 'lucide', accent: '#0a84ff' },
       { id: 'passwords', label: 'Passwords', icon: Pass_Icon, iconType: 'image', accent: '#ff9f0a' },
       { id: 'internetaccounts', label: 'Internet Accounts', icon: Mail_Icon, iconType: 'image', accent: '#0a84ff' },
       { id: 'gamecenter', label: 'Game Center', icon: GameCenter_Icon, iconType: 'image', accent: '#ff2d55' },
@@ -188,6 +200,7 @@ export const MENU_SECTIONS: MenuSection[] = [
   {
     id: 'hardware',
     items: [
+      { id: 'airpods', label: 'AirPods Pro', icon: Headphones, iconType: 'lucide', accent: '#0a84ff' },
       { id: 'keyboard', label: 'Keyboard', icon: Keyboard, iconType: 'lucide', accent: '#8e8e93' },
       { id: 'mouse', label: 'Mouse', icon: Mouse, iconType: 'lucide', accent: '#8e8e93' },
       { id: 'trackpad', label: 'Trackpad', icon: Mouse, iconType: 'lucide', accent: '#8e8e93' },
