@@ -2,7 +2,7 @@ import React, { useState, useCallback, useEffect, memo, useMemo } from "react";
 import { useMobileCheck, useContextMenu } from "@/core/hooks";
 import { WindowManagerProvider, useWindowManager, ThemeProvider, useTheme  } from "@/core/providers";
 // UI компоненты
-import { BootScreen, MobileNotSupported, ContextMenu } from "@/ui";
+import { BootScreen, MobileNotSupported, ContextMenu, VersionSwitcher } from "@/ui";
 // Layout компоненты
 import { Desktop, Dock, WindowList } from "@/windows";
 import { MenuBar } from "@/features/menubar/MenuBar";
@@ -95,18 +95,29 @@ function AppContent() {
 function AppInner() {
   const isMobile = useMobileCheck();
   const [bootComplete, setBootComplete] = useState(false);
-  
-  if (!bootComplete) return <BootScreen onComplete={() => setBootComplete(true)} />;
-  if (isMobile) return <MobileNotSupported />;
+
+  let content;
+  if (!bootComplete) {
+    content = <BootScreen onComplete={() => setBootComplete(true)} />;
+  } else if (isMobile) {
+    content = <MobileNotSupported />;
+  } else {
+    content = (
+      <ThemeProvider>
+        <WindowManagerProvider>
+          <main role="main" aria-label="macOS Desktop Environment">
+            <AppContent />
+          </main>
+        </WindowManagerProvider>
+      </ThemeProvider>
+    );
+  }
 
   return (
-    <ThemeProvider>
-      <WindowManagerProvider>
-        <main role="main" aria-label="macOS Desktop Environment">
-          <AppContent />
-        </main>
-      </WindowManagerProvider>
-    </ThemeProvider>
+    <>
+      {content}
+      <VersionSwitcher />
+    </>
   );
 }
 
