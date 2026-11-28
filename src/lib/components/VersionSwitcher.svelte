@@ -13,7 +13,7 @@
   let open = $state(false);
 </script>
 
-<div class="version-switcher">
+<div class="version-switcher s-Xbn4ryc_2lrz">
   {#if open}
     <div class="version-switcher__menu" role="menu">
       <a href={reactHref} role="menuitem">
