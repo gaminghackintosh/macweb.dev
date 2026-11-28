@@ -1,6 +1,5 @@
-image: node:20
-
 # На GitLab зеркалятся все ветки GitHub, но Pages собираем только из active-ветки svelte.
+# Сборка идёт на собственном project runner (shell executor), поэтому image не нужен.
 workflow:
   rules:
     - if: '$CI_COMMIT_BRANCH == "svelte"'
