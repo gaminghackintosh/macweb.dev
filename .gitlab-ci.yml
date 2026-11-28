@@ -23,6 +23,8 @@ pages:
   stage: deploy
   script:
     - git fetch origin '+refs/heads/*:refs/remotes/origin/*'
+    # Runner очищает каталоги worktree между джобами, но registration остаётся.
+    - git worktree prune
     - git worktree add --detach svelte-src origin/svelte
     - git worktree add --detach react-src origin/code-root
 
