@@ -40,7 +40,7 @@ jobs:
         run: |
           cd react-src
           npm ci
-          npx vite build --base /macweb.dev/react/
+          npx vite build --base /macweb.dev/
 
       - name: Build Svelte version
         run: |
@@ -50,12 +50,10 @@ jobs:
 
       - name: Assemble site with version switcher
         run: |
-          mkdir -p site/react site/svelte site/favicons
-          cp -R react-src/dist/. site/react/
+          mkdir -p site/svelte
+          cp -R react-src/dist/. site/
           cp -R svelte-src/build/. site/svelte/
-          cp -R svelte-src/static/favicons/. site/favicons/
-          cp svelte-src/scripts/switcher.html site/index.html
-          node svelte-src/scripts/inject-switcher.mjs site/react/index.html
+          node svelte-src/scripts/inject-switcher.mjs site/index.html
           touch site/.nojekyll
 
       - name: Deploy to gh-pages

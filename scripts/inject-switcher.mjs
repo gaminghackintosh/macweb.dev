@@ -6,7 +6,7 @@ if (!target) {
   process.exit(1);
 }
 
-const reactHref = '/macweb.dev/react/';
+const reactHref = '/macweb.dev/';
 const svelteHref = '/macweb.dev/svelte/';
 
 const style = `
