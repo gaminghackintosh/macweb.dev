@@ -7,8 +7,8 @@ const config = {
   kit: {
     adapter: adapter({ fallback: '200.html' }),
     paths: {
-      // React version lives at the site root, Svelte version in /svelte/.
-      base: process.env.NODE_ENV === 'production' ? '/macweb.dev/svelte' : ''
+      // Обе версии имеют свой путь и в dev, и в production.
+      base: '/macweb.dev/svelte'
     },
     alias: {
       $styles: 'src/styles',

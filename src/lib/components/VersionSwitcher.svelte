@@ -2,10 +2,10 @@
   import { base } from '$app/paths';
   import { dev } from '$app/environment';
 
-  // В dev-режиме React поднимается отдельным сервером (npm run dev:react).
-  // На GitHub Pages React живёт в корне /macweb.dev/.
+  // Локально обе версии живут на одном порту и различаются путями.
+  // В production React остаётся в корне /macweb.dev/.
   const reactHref = dev
-    ? import.meta.env.VITE_REACT_DEV_URL || 'http://localhost:5174/'
+    ? '/macweb.dev/react/'
     : base
       ? `${base.replace(/\/svelte\/?$/, '')}/`
       : '/';

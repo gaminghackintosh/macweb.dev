@@ -1,8 +1,9 @@
 name: Deploy to GitHub Pages (React + Svelte)
 
 on:
+  # Любой push в обе версии пересобирает оба сайта из канонических веток.
   push:
-    branches: [svelte]
+    branches: [svelte, code-root]
   workflow_dispatch:
 
 permissions:
@@ -19,6 +20,7 @@ jobs:
       - name: Checkout Svelte branch
         uses: actions/checkout@v4
         with:
+          ref: svelte
           path: svelte-src
 
       - name: Checkout React branch

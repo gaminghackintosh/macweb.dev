@@ -12,9 +12,19 @@
     id: 'github',
     name: 'View Source by GitHub',
     isLink: true,
-    url: 'https://github.com/marivessence/macweb.dev',
+    url: 'https://github.com/gaminghackintosh/macweb.dev',
     icon: 'https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png'
   };
+
+  const GITLAB_APP = {
+    id: 'gitlab',
+    name: 'View Source by GitLab',
+    isLink: true,
+    url: 'https://gitlab.com/marivessence/macweb.dev',
+    icon: 'https://cdn.simpleicons.org/gitlab/FC6D26'
+  };
+
+  const LINK_APPS = [GITHUB_APP, GITLAB_APP];
 
   const baseIconSize = 58;
   const maxScale = 1.1;
@@ -28,16 +38,16 @@
   const appEntries = dockApps.filter((app): app is AppDescriptor => !('type' in app));
 
   let mainDock: HTMLDivElement | null = $state(null);
-  let githubDock: HTMLDivElement | null = $state(null);
+  let linksDock: HTMLDivElement | null = $state(null);
   let itemEls: Record<string, HTMLDivElement | null> = $state({});
-  let githubEl: HTMLDivElement | null = $state(null);
+  let linkEls: (HTMLDivElement | null)[] = $state([]);
   let raf: number | null = null;
 
   let mainCenters: number[] = [];
-  let githubCenters: number[] = [];
+  let linkCenters: number[] = [];
   let mainLeft = 0;
-  let githubLeft = 0;
-  let activeDock: 'main' | 'github' | null = null;
+  let linksLeft = 0;
+  let activeDock: 'main' | 'links' | null = null;
   let mouseX: number | null = null;
 
   function centersFor(container: HTMLDivElement, elements: (HTMLDivElement | null)[]) {
@@ -71,7 +81,7 @@
     };
 
     applyTo(appEntries.map((app) => itemEls[app.id]), mainCenters);
-    applyTo([githubEl], githubCenters);
+    applyTo(linkEls, linkCenters);
   }
 
   function schedule() {
@@ -85,13 +95,13 @@
       mainLeft = rect.left;
       mainCenters = centersFor(container, appEntries.map((app) => itemEls[app.id]));
     } else {
-      githubLeft = rect.left;
-      githubCenters = centersFor(container, [githubEl]);
+      linksLeft = rect.left;
+      linkCenters = centersFor(container, linkEls);
     }
   }
 
   function enter(container: HTMLDivElement | null, isMain: boolean) {
-    activeDock = isMain ? 'main' : 'github';
+    activeDock = isMain ? 'main' : 'links';
     measure(container, isMain);
     container?.classList.add('dock--interacting');
   }
@@ -100,7 +110,7 @@
     if (!container) return;
     // Геометрия контейнера кэшируется на enter/resize — без getBoundingClientRect
     // на каждом mousemove.
-    mouseX = event.clientX - (isMain ? mainLeft : githubLeft);
+    mouseX = event.clientX - (isMain ? mainLeft : linksLeft);
     schedule();
   }
 
@@ -118,7 +128,7 @@
 
   function handleResize() {
     if (activeDock === 'main') measure(mainDock, true);
-    else if (activeDock === 'github') measure(githubDock, false);
+    else if (activeDock === 'links') measure(linksDock, false);
   }
 
   onMount(() => {
@@ -188,42 +198,44 @@
 
   <div
     class="dock dock--github"
-    bind:this={githubDock}
-    onmouseenter={() => enter(githubDock, false)}
-    onmousemove={(event) => move(githubDock, false, event)}
-    onmouseleave={() => leave(githubDock)}
+    bind:this={linksDock}
+    onmouseenter={() => enter(linksDock, false)}
+    onmousemove={(event) => move(linksDock, false, event)}
+    onmouseleave={() => leave(linksDock)}
     role="toolbar"
     tabindex="0"
-    aria-label="GitHub"
+    aria-label="Source repositories"
   >
-    <div class="dock__item-wrapper">
-      <div class="dock__tooltip" role="tooltip">{GITHUB_APP.name}</div>
-      <div
-        class="dock__item"
-        bind:this={githubEl}
-        onclick={() => launch(GITHUB_APP)}
-        onkeydown={(event) => {
-          if (event.key === 'Enter' || event.key === ' ') {
-            event.preventDefault();
-            launch(GITHUB_APP);
-          }
-        }}
-        role="button"
-        tabindex="0"
-        aria-label={GITHUB_APP.name}
-      >
-        <div class="dock__icon-wrapper dock__icon-wrapper--white-bg">
-          <img
-            src={GITHUB_APP.icon}
-            alt={GITHUB_APP.name}
-            draggable="false"
-            loading="lazy"
-            decoding="async"
-            style="width:{baseIconSize}px;height:{baseIconSize}px"
-          />
+    {#each LINK_APPS as app, index (app.id)}
+      <div class="dock__item-wrapper">
+        <div class="dock__tooltip" role="tooltip">{app.name}</div>
+        <div
+          class="dock__item"
+          bind:this={linkEls[index]}
+          onclick={() => launch(app)}
+          onkeydown={(event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault();
+              launch(app);
+            }
+          }}
+          role="button"
+          tabindex="0"
+          aria-label={app.name}
+        >
+          <div class="dock__icon-wrapper dock__icon-wrapper--white-bg">
+            <img
+              src={app.icon}
+              alt={app.name}
+              draggable="false"
+              loading="lazy"
+              decoding="async"
+              style="width:{baseIconSize}px;height:{baseIconSize}px"
+            />
+          </div>
+          <div class="dock__indicator"></div>
         </div>
-        <div class="dock__indicator"></div>
       </div>
-    </div>
+    {/each}
   </div>
 </div>

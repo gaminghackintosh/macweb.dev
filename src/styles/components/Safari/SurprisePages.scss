@@ -65,6 +65,12 @@
 }
 
 /* ─── BUTTONS ───────────────────────────────────────────────────────────── */
+.sf-source-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
 .sf-btn {
   display: inline-flex;
   align-items: center;

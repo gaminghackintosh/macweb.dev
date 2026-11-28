@@ -1,8 +1,9 @@
-# На GitLab зеркалятся все ветки GitHub, но Pages собираем только из active-ветки svelte.
+# GitLab — зеркало GitHub. Обе версии собираются из канонических веток,
+# поэтому push в svelte или code-root обновляет оба сайта сразу.
 # Сборка идёт на собственном project runner (shell executor), поэтому image не нужен.
 workflow:
   rules:
-    - if: '$CI_COMMIT_BRANCH == "svelte"'
+    - if: '$CI_COMMIT_BRANCH == "svelte" || $CI_COMMIT_BRANCH == "code-root"'
     - if: '$CI_PIPELINE_SOURCE == "web"'
     - when: never
 
@@ -15,29 +16,28 @@ variables:
 cache:
   key: "$CI_COMMIT_REF_SLUG"
   paths:
-    - node_modules/
+    - svelte-src/node_modules/
     - react-src/node_modules/
 
 pages:
   stage: deploy
   script:
-    # В GitLab-зеркале должна быть ветка code-root с React-исходниками.
     - git fetch origin '+refs/heads/*:refs/remotes/origin/*'
+    - git worktree add --detach svelte-src origin/svelte
     - git worktree add --detach react-src origin/code-root
 
-    # Svelte-версия собирается из текущей ветки (svelte).
+    - cd svelte-src
     - npm ci
     - npm run build
+    - cd "$CI_PROJECT_DIR"
 
-    # React-версия собирается с тем же base, что и на GitHub Pages.
     - cd react-src
     - npm ci
     - npx vite build --base /macweb.dev/
     - cd "$CI_PROJECT_DIR"
 
-    # GitLab Pages публикует содержимое public/.
     - mkdir -p public/svelte
-    - cp -R build/. public/svelte/
+    - cp -R svelte-src/build/. public/svelte/
     - cp -R react-src/dist/. public/
     - touch public/.nojekyll
   artifacts:
