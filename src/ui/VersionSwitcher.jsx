@@ -47,7 +47,7 @@ export default function VersionSwitcher() {
         onClick={() => setOpen((value) => !value)}
       >
         <span className="version-switcher__badge">R19</span>
-        <span>Версия</span>
+        <span>Version</span>
       </button>
     </div>
   );
