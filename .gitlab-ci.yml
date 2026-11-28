@@ -30,7 +30,7 @@ pages:
 
     - cd react-src
     - npm ci
-    - npx vite build --base /macweb.dev/
+    - npx vite build --base /macweb.dev/react/
     - cd "$CI_PROJECT_DIR"
 
     - mkdir -p public/react
