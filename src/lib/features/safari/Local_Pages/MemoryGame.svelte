@@ -1,9 +1,12 @@
 <script lang="ts">
+  import { onDestroy } from 'svelte';
+
   const EMOJIS = ['🍎', '🚀', '🐱', '🍕', '💻', '🎨', '🔒', '✨'];
 
   let cards = $state<string[]>([]);
   let flipped = $state<number[]>([]);
   let solved = $state<number[]>([]);
+  let flipTimer: ReturnType<typeof setTimeout> | null = null;
 
   const isWon = $derived(solved.length === cards.length && cards.length > 0);
 
@@ -20,9 +23,17 @@
       if (cards[newFlipped[0]] === cards[newFlipped[1]]) {
         solved = [...solved, ...newFlipped];
       }
-      setTimeout(() => (flipped = []), 1000);
+      if (flipTimer) clearTimeout(flipTimer);
+      flipTimer = setTimeout(() => {
+        flipped = [];
+        flipTimer = null;
+      }, 1000);
     }
   }
+
+  onDestroy(() => {
+    if (flipTimer) clearTimeout(flipTimer);
+  });
 </script>
 
 <div class="memory-game">

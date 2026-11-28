@@ -1,7 +1,6 @@
 <script lang="ts">
   import { onDestroy, onMount } from 'svelte';
   import { useWindowContext } from '$lib/context/window';
-  import ContextMenu from '$components/ContextMenu.svelte';
   import { contextMenu } from '$lib/stores/contextMenu.svelte';
   import { theme } from '$lib/stores/theme.svelte';
   import { windowManager } from '$lib/stores/windowManager.svelte';
@@ -767,14 +766,5 @@
         {currentFiles.length} item{currentFiles.length !== 1 ? 's' : ''}{selectedFiles.length > 0 ? ` • ${selectedFiles.length} selected` : ''}
       </div>
     </div>
-
-    {#if contextMenu.state}
-      <ContextMenu
-        x={contextMenu.state.x}
-        y={contextMenu.state.y}
-        items={contextMenu.state.items}
-        onClose={contextMenu.close}
-      />
-    {/if}
   </div>
 </div>

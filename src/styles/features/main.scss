@@ -76,12 +76,11 @@ body.light-theme {
   will-change: auto;
 }
 
-.window {
+// Окна, ушедшие за пределы экрана, не должны рендериться.
+// Раньше правило висело на несуществующем классе `.window`.
+.app-window {
   contain: layout style paint;
   content-visibility: auto;
-  
-  // Firefox optimization
-  transform: translateZ(0);
 }
 
 // ═══════════════════════════════════════════════════════════════════

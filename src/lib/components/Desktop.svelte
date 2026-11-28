@@ -21,6 +21,8 @@
     return () => {
       img.onload = null;
       img.onerror = null;
+      // Освобождаем декодированную копию: тот же URL уже держит CSS background.
+      img.src = '';
     };
   });
 </script>

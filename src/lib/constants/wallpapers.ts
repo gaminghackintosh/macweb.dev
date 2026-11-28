@@ -30,10 +30,10 @@ import Sequoia_11_thumb from "$lib/assets/images/wallpapers/Sequoia/thumbs/wallp
 import Tahoe_1 from "$lib/assets/images/wallpapers/Tahoe/Tahoe Light.webp";
 import Tahoe_2 from "$lib/assets/images/wallpapers/Tahoe/Tahoe Dark.webp";
 
-import Tahoe_Beach_Dawn from "$lib/assets/images/wallpapers/Tahoe/26-Tahoe-Beach-Dawn.png";
-import Tahoe_Beach_Day from "$lib/assets/images/wallpapers/Tahoe/26-Tahoe-Beach-Day.png";
-import Tahoe_Beach_Dusk from "$lib/assets/images/wallpapers/Tahoe/26-Tahoe-Beach-Dusk.png";
-import Tahoe_Beach_Night from "$lib/assets/images/wallpapers/Tahoe/26-Tahoe-Beach-Night.png";
+import Tahoe_Beach_Dawn from "$lib/assets/images/wallpapers/Tahoe/26-Tahoe-Beach-Dawn.webp";
+import Tahoe_Beach_Day from "$lib/assets/images/wallpapers/Tahoe/26-Tahoe-Beach-Day.webp";
+import Tahoe_Beach_Dusk from "$lib/assets/images/wallpapers/Tahoe/26-Tahoe-Beach-Dusk.webp";
+import Tahoe_Beach_Night from "$lib/assets/images/wallpapers/Tahoe/26-Tahoe-Beach-Night.webp";
 
 import Tahoe_1_thumb from "$lib/assets/images/wallpapers/Tahoe/thumbs/Tahoe Light_thumb.webp";
 import Tahoe_2_thumb from "$lib/assets/images/wallpapers/Tahoe/thumbs/Tahoe Dark_thumb.webp";

@@ -20,24 +20,38 @@
     const audio = audioEl;
     if (!audio) return;
 
+    const stop = () => {
+      if (raf) cancelAnimationFrame(raf);
+      raf = 0;
+    };
+
     const tick = () => {
+      raf = 0;
+      if (audio.paused) return;
       progress = audio.currentTime / (audio.duration || 1);
       raf = requestAnimationFrame(tick);
     };
 
-    const onPlay = () => { raf = requestAnimationFrame(tick); };
-    const onPause = () => { cancelAnimationFrame(raf); };
-    const onEnded = () => { cancelAnimationFrame(raf); progress = 0; };
+    // Один цикл на плеер: повторные play не должны плодить rAF-петли.
+    const onPlay = () => {
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    const onPause = stop;
+    const onEnded = () => { stop(); progress = 0; };
+    const onSeeked = () => { progress = audio.currentTime / (audio.duration || 1); };
 
     audio.addEventListener('play', onPlay);
     audio.addEventListener('pause', onPause);
     audio.addEventListener('ended', onEnded);
+    audio.addEventListener('seeked', onSeeked);
+    if (!audio.paused && !raf) raf = requestAnimationFrame(tick);
 
     return () => {
       audio.removeEventListener('play', onPlay);
       audio.removeEventListener('pause', onPause);
       audio.removeEventListener('ended', onEnded);
-      cancelAnimationFrame(raf);
+      audio.removeEventListener('seeked', onSeeked);
+      stop();
     };
   });
 

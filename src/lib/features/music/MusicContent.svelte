@@ -19,6 +19,7 @@
     VolumeX,
     type LucideIcon,
   } from '@lucide/svelte';
+  import { onDestroy } from 'svelte';
   import { useWindowContext } from '$lib/context/window';
   import ProgressBar from './ProgressBar.svelte';
 
@@ -178,6 +179,14 @@
     else void audio.play().catch(() => {});
   }
 
+  function revokeSongUrls(list: Song[]) {
+    for (const song of list) {
+      if (song._isLocal && song.src?.startsWith('blob:')) {
+        URL.revokeObjectURL(song.src);
+      }
+    }
+  }
+
   function handleImport(event: Event) {
     const input = event.currentTarget as HTMLInputElement;
     const files = Array.from(input.files ?? []);
@@ -197,6 +206,16 @@
     songs = [...songs, ...newSongs];
     input.value = '';
   }
+
+  // Blob-URL'ы удерживают файл в памяти до перезагрузки страницы.
+  onDestroy(() => {
+    if (audioEl) {
+      audioEl.pause();
+      audioEl.removeAttribute('src');
+      audioEl.load();
+    }
+    revokeSongUrls(songs);
+  });
 
   function cycleRepeat() {
     repeat = repeat === 'none' ? 'all' : repeat === 'all' ? 'one' : 'none';

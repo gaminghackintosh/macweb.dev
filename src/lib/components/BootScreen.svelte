@@ -16,6 +16,17 @@
     const progressTimer = setTimeout(() => (showProgress = true), 500);
     const startTime = performance.now();
     let elapsed = 0;
+    let completed = false;
+    let completeTimer: ReturnType<typeof setTimeout> | null = null;
+
+    const finish = () => {
+      if (completed) return;
+      completed = true;
+      clearInterval(interval);
+      clearTimeout(safetyTimer);
+      progress = 100;
+      completeTimer = setTimeout(onComplete, 300);
+    };
 
     const interval = setInterval(() => {
       elapsed = performance.now() - startTime;
@@ -33,25 +44,20 @@
       next = Math.min(100, Math.floor(next * 10) / 10);
 
       if (next >= 100) {
-        clearInterval(interval);
-        progress = 100;
-        setTimeout(onComplete, 300);
+        finish();
       } else {
         progress = next;
       }
     }, 50);
 
-    const safetyTimer = setTimeout(() => {
-      clearInterval(interval);
-      progress = 100;
-      setTimeout(onComplete, 300);
-    }, 5000);
+    const safetyTimer = setTimeout(finish, 5000);
 
     return () => {
       clearTimeout(logoTimer);
       clearTimeout(progressTimer);
       clearTimeout(safetyTimer);
       clearInterval(interval);
+      if (completeTimer) clearTimeout(completeTimer);
     };
   });
 </script>

@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { onDestroy } from 'svelte';
+
   interface Surprise {
     emoji: string;
     title: string;
@@ -20,14 +22,21 @@
 
   let surprise = $state<Surprise>(getRandomSurprise());
   let isAnimating = $state(false);
+  let timer: ReturnType<typeof setTimeout> | null = null;
 
   function handleNewSurprise() {
     isAnimating = true;
-    setTimeout(() => {
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(() => {
       surprise = getRandomSurprise();
       isAnimating = false;
+      timer = null;
     }, 250);
   }
+
+  onDestroy(() => {
+    if (timer) clearTimeout(timer);
+  });
 </script>
 
 <div class="sf-local-page sf-surprise-bg">

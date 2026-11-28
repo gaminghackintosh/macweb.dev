@@ -57,6 +57,11 @@
     { type: 'output', text: '' }
   ]);
 
+  const MAX_HISTORY = 200;
+  const appendHistory = (entries: TerminalEntry[]) => {
+    history = [...history, ...entries].slice(-MAX_HISTORY);
+  };
+
   let input = $state('');
   let cmdHistory = $state<string[]>([]);
   let cmdIdx = $state(-1);
@@ -70,9 +75,12 @@
   let bottomEl = $state<HTMLDivElement | null>(null);
   let inputEl = $state<HTMLInputElement | null>(null);
 
-  // Авто-скролл
+  // Авто-скролл без smooth: при частых выводах (matrix) он перезапускал
+  // анимацию каждый тик и заставлял браузер пересчитывать layout.
   $effect(() => {
-    if (history.length >= 0) bottomEl?.scrollIntoView({ behavior: 'smooth' });
+    if (history.length === 0) return;
+    const area = bottomEl?.parentElement;
+    if (area) area.scrollTop = area.scrollHeight;
   });
 
   // Fetch Git log + initial focus
@@ -83,7 +91,7 @@
     async function fetchGitLog() {
       try {
         const response = await fetch(
-          'https://api.github.com/repos/marivessence/macweb.dev/commits?sha=svelte-new&per_page=10',
+          'https://api.github.com/repos/gaminghackintosh/macweb.dev/commits?sha=svelte-new&per_page=10',
           { signal: controller.signal }
         );
         if (!response.ok) throw new Error(`GitHub API returned ${response.status}`);
@@ -344,7 +352,7 @@
         return { clear: false, lines: ['\x1b[31mMatrix effect stopped.\x1b[0m'] };
       }
       const id = setInterval(() => {
-        history = [...history, { type: 'output', text: `\x1b[32m${randomMatrixString()}\x1b[0m` }];
+        appendHistory([{ type: 'output', text: `\x1b[32m${randomMatrixString()}\x1b[0m` }]);
       }, 150);
       matrixInterval = id;
       return { clear: false, lines: ['\x1b[32mMatrix rain started. (Type \'matrix\' again to stop)\x1b[0m'] };
@@ -551,14 +559,13 @@
     if (result.clear) {
       history = [{ type: 'output', text: '' }];
     } else {
-      history = [
-        ...history,
+      appendHistory([
         { type: 'prompt', text: cmd },
         ...result.lines.map((t) => ({ type: 'output' as const, text: t }))
-      ];
+      ]);
     }
 
-    cmdHistory = [cmd, ...cmdHistory];
+    cmdHistory = [cmd, ...cmdHistory].slice(0, 100);
     cmdIdx = -1;
     input = '';
   };

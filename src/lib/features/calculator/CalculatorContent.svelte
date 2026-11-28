@@ -10,6 +10,8 @@
 
   let { onClose = ctx.onClose, onMinimize = ctx.onMinimize }: Props = $props();
 
+  let rootEl: HTMLDivElement | null = null;
+
   let display = $state('0');
   let previousValue = $state<number | null>(null);
   let operation = $state<string | null>(null);
@@ -109,6 +111,14 @@
 
   $effect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
+      // Калькулятор не должен перехватывать ввод в других окнах/полях.
+      const target = event.target as HTMLElement | null;
+      if (target?.closest('input, textarea, [contenteditable="true"]')) return;
+      if (rootEl) {
+        const win = rootEl.closest('.app-window');
+        if (win && !win.classList.contains('app-window--active')) return;
+      }
+
       const { key } = event;
       if (/\d/.test(key)) {
         event.preventDefault();
@@ -155,7 +165,7 @@
   );
 </script>
 
-<div class="calculator">
+<div class="calculator" bind:this={rootEl}>
   <div class="calculator__header" onmousedown={handleTitleMouseDown}>
     <button class="traffic-light traffic-light--close" onclick={onClose} type="button"></button>
     <button class="traffic-light traffic-light--minimize" onclick={onMinimize} type="button"></button>

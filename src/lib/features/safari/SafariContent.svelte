@@ -11,6 +11,7 @@
     PanelLeftOpen,
     SlidersHorizontal
   } from '@lucide/svelte';
+  import { onDestroy } from 'svelte';
   import safariBg from '$lib/assets/images/Safari_Wallpapers/Safari_Background.webp';
   import { useWindowContext } from '$lib/context/window';
   import LocalPages from './Local_Pages/LocalPages.svelte';
@@ -130,10 +131,20 @@
     if (event.key === 'Enter') navigate(activeTab.url || '');
   }
 
+  let refreshTimer: ReturnType<typeof setTimeout> | null = null;
+
   function handleRefresh() {
     isLoading = true;
-    setTimeout(() => (isLoading = false), 500);
+    if (refreshTimer) clearTimeout(refreshTimer);
+    refreshTimer = setTimeout(() => {
+      isLoading = false;
+      refreshTimer = null;
+    }, 500);
   }
+
+  onDestroy(() => {
+    if (refreshTimer) clearTimeout(refreshTimer);
+  });
 
   function addBookmark() {
     if (!activeTab.url || activeTab.isStart) return;

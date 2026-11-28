@@ -4,6 +4,7 @@
 </script>
 
 <script lang="ts">
+  import { onDestroy } from 'svelte';
   import SurprisePage from './SurprisePage.svelte';
 
   interface Props {
@@ -14,23 +15,30 @@
 
   let catImg = $state<string | null>(null);
   let loading = $state(true);
+  let controller: AbortController | null = null;
 
   async function fetchCat() {
     loading = true;
+    controller?.abort();
+    controller = new AbortController();
     try {
-      const res = await fetch('https://api.thecatapi.com/v1/images/search?limit=1');
+      const res = await fetch('https://api.thecatapi.com/v1/images/search?limit=1', {
+        signal: controller.signal
+      });
       const data = await res.json();
       if (data?.[0]?.url) catImg = data[0].url;
     } catch (e) {
-      console.error(e);
+      if ((e as Error).name !== 'AbortError') console.error(e);
     } finally {
-      loading = false;
+      if (controller && !controller.signal.aborted) loading = false;
     }
   }
 
   $effect(() => {
     if (page === 'cats') void fetchCat();
   });
+
+  onDestroy(() => controller?.abort());
 </script>
 
 {#if page === 'about'}
