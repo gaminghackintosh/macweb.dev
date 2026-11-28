@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <title>macweb.dev — Svelte 5</title>
+    <meta name="description" content="macOS-like desktop environment in your browser, rebuilt with Svelte 5 and SvelteKit." />
+    <meta name="theme-color" content="#0d0718" />
+    <meta name="color-scheme" content="dark light" />
+
+    <link rel="icon" href="/macweb.dev/svelte/favicons/favicon.ico" />
+    <link rel="icon" type="image/svg+xml" href="/macweb.dev/svelte/favicons/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/macweb.dev/svelte/favicons/favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/macweb.dev/svelte/favicons/web-app-manifest-192x192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/macweb.dev/svelte/favicons/web-app-manifest-512x512.png" />
+    <link rel="manifest" href="/macweb.dev/svelte/manifest.json" />
+    <link rel="apple-touch-icon" href="/macweb.dev/svelte/favicons/apple-touch-icon.png" />
+
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-title" content="macOS.web · Svelte" />
+    <meta name="mobile-web-app-status-bar-style" content="black-translucent" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://macweb.dev/svelte/" />
+    <meta property="og:title" content="macOS.web — Svelte 5 edition" />
+    <meta property="og:description" content="macOS-like desktop environment in your browser, rebuilt with Svelte 5 and SvelteKit." />
+    <meta property="og:image" content="https://macweb.dev/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link href="/macweb.dev/svelte/_app/immutable/entry/start.37AUPmwz.js" rel="modulepreload">
+		<link href="/macweb.dev/svelte/_app/immutable/chunks/D--o9-C4.js" rel="modulepreload">
+		<link href="/macweb.dev/svelte/_app/immutable/chunks/BvIHd2rT.js" rel="modulepreload">
+		<link href="/macweb.dev/svelte/_app/immutable/entry/app.ByXU3Je0.js" rel="modulepreload">
+		<link href="/macweb.dev/svelte/_app/immutable/chunks/CWcRSrRZ.js" rel="modulepreload">
+		<link href="/macweb.dev/svelte/_app/immutable/chunks/CkAekz4g.js" rel="modulepreload">
+		<link href="/macweb.dev/svelte/_app/immutable/chunks/DbJZYZlC.js" rel="modulepreload">
+		<link href="/macweb.dev/svelte/_app/immutable/chunks/C97WNEaS.js" rel="modulepreload">
+		<link href="/macweb.dev/svelte/_app/immutable/nodes/0.D_0GVf4b.js" rel="modulepreload">
+		<link href="/macweb.dev/svelte/_app/immutable/chunks/Bt3Zy-Am.js" rel="modulepreload">
+		
+		<link href="/macweb.dev/svelte/_app/immutable/assets/0.UfusI-Fn.css" rel="stylesheet">
+  </head>
+  <body data-sveltekit-preload-data="hover">
+    <div style="display: contents">
+			<script>
+				{
+					__sveltekit_gy99bl = {
+						base: "/macweb.dev/svelte",
+						assets: "/macweb.dev/svelte"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("/macweb.dev/svelte/_app/immutable/entry/start.37AUPmwz.js"),
+						import("/macweb.dev/svelte/_app/immutable/entry/app.ByXU3Je0.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element);
+					});
+				}
+			</script>
+		</div>
+    <noscript>
+      <style>
+        .mac-ns-screen {
+          position: fixed;
+          inset: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background: radial-gradient(ellipse at 50% 0%, #2a4a7a 0%, #1a2a4a 40%, #0a0f1a 100%);
+          font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+          color: #fff;
+          z-index: 9999;
+        }
+        .mac-ns-window {
+          width: min(420px, calc(100% - 32px));
+          background: rgba(30, 30, 32, 0.75);
+          border-radius: 12px;
+          border: 0.5px solid rgba(255,255,255,0.15);
+          box-shadow: 0 25px 50px -12px rgba(0,0,0,0.6);
+          backdrop-filter: blur(50px) saturate(150%);
+          overflow: hidden;
+        }
+        .mac-ns-titlebar { height: 38px; padding: 0 16px; display: flex; align-items: center; border-bottom: 0.5px solid rgba(255,255,255,0.1); }
+        .mac-ns-traffic { display: flex; gap: 8px; }
+        .mac-ns-traffic span { width: 12px; height: 12px; border-radius: 50%; }
+        .mac-ns-traffic span:nth-child(1) { background: #ff5f57; }
+        .mac-ns-traffic span:nth-child(2) { background: #febc2e; }
+        .mac-ns-traffic span:nth-child(3) { background: #28c840; }
+        .mac-ns-body { padding: 20px 24px 24px; display: flex; gap: 20px; }
+        .mac-ns-icon { width: 56px; height: 56px; border-radius: 12px; display: grid; place-items: center; background: linear-gradient(135deg,#F7DF1E,#D4B800); color: #000; font-weight: 800; font-size: 28px; }
+        .mac-ns-title { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+        .mac-ns-desc { font-size: 13px; line-height: 1.4; color: rgba(255,255,255,0.7); }
+      </style>
+      <div class="mac-ns-screen">
+        <div class="mac-ns-window">
+          <div class="mac-ns-titlebar"><div class="mac-ns-traffic"><span></span><span></span><span></span></div></div>
+          <div class="mac-ns-body">
+            <div class="mac-ns-icon">S</div>
+            <div>
+              <div class="mac-ns-title">JavaScript is required to boot macOS.web (Svelte edition)</div>
+              <div class="mac-ns-desc">Enable JavaScript to initialize the desktop environment.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </noscript>
+  </body>
+</html>
