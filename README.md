@@ -2,7 +2,7 @@
 
 Порт [macweb.dev](https://github.com/marivessence/macweb.dev) на **Svelte 5 + SvelteKit + TypeScript** со статической сборкой через `@sveltejs/adapter-static`.
 
-Оригинальная React-версия остаётся в ветке `code-root` и больше не переписывается. Svelte-версия живёт в отдельной ветке `svelte5` (отдельный git worktree), поэтому обе реализации существуют параллельно.
+Svelte-версия — активная, она живёт в ветке `svelte`. Оригинальная React-версия уходит в архив: исходники остаются в ветке `code-root`, а снимок последнего задеплоенного React-сайта — в ветке `react` (создана из `gh-pages`). Обе реализации существуют параллельно, но развивается только `svelte`.
 
 ## GitHub Pages
 
@@ -13,14 +13,14 @@
 | `/macweb.dev/` | оригинальная React 19-версия (как и раньше) |
 | `/macweb.dev/svelte/` | порт на Svelte 5 |
 
-Оба workflow (`.github/workflows/deploy.yml` в ветках `code-root` и `svelte5`) собирают обе версии, собирают общий каталог `site/` и публикуют его в `gh-pages`. React остаётся по исходному адресу `/macweb.dev/`; Svelte лежит в подкаталоге `/svelte/`. Переключатель версий встроен как компонент в обеих версиях (`class="version-switcher s-Xbn4ryc_2lrz"`), отдельная инъекция в React-сборку больше не нужна.
+Workflow в ветке `svelte` собирает обе версии, собирает общий каталог `site/` и публикует его в `gh-pages`. React остаётся по исходному адресу `/macweb.dev/`; Svelte лежит в подкаталоге `/svelte/`. Переключатель версий встроен как компонент в обеих версиях (`class="version-switcher s-Xbn4ryc_2lrz"`). Workflow в `code-root` отключён от автоматического деплоя — React-версия архивная.
 
 ## Локальная разработка
 
 ```bash
 npm install
 npm run dev      # http://localhost:5173 (Svelte 5)
-npm run dev:react # http://localhost:5174 (React, ветка code-root)
+npm run dev:react # http://localhost:5174 (React, архивная ветка code-root)
 npm run check    # svelte-check + TypeScript
 npm run build    # статическая сборка в build/
 npm run preview
