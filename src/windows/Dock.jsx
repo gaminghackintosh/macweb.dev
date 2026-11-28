@@ -6,7 +6,7 @@ const GITHUB_APP = {
   id: "github",
   name: "View Source by GitHub",
   isLink: true,
-  url: "https://github.com/gaminghackintosh/macweb.dev",
+  url: "https://github.com/marivessence/macweb.dev",
   icon: "https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png",
 };
 

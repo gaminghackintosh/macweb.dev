@@ -57,7 +57,7 @@ export function TerminalContent({ openApp }) {
     async function fetchGitLog() {
       try {
         const response = await fetch(
-          "https://api.github.com/repos/gaminghackintosh/macweb.dev/commits?sha=code-root&per_page=10",
+          "https://api.github.com/repos/marivessence/macweb.dev/commits?sha=code-root&per_page=10",
           { signal: controller.signal }
         );
         if (!response.ok) throw new Error(`GitHub API returned ${response.status}`);
@@ -167,8 +167,8 @@ export function TerminalContent({ openApp }) {
       };
     }
 
-    if (cmd === "pwd") return { clear: false, lines: ["/Users/gaminghackintosh"] };
-    if (cmd === "whoami") return { clear: false, lines: ["gaminghackintosh"] };
+    if (cmd === "pwd") return { clear: false, lines: ["/Users/marivessence"] };
+    if (cmd === "whoami") return { clear: false, lines: ["marivessence"] };
 
     if (cmd === "uname") {
       if (args[0] === "-a") {
@@ -207,7 +207,7 @@ export function TerminalContent({ openApp }) {
           "  bare = false",
           "  logallrefupdates = true",
           "[remote \"origin\"]",
-          "  url = https://github.com/gaminghackintosh/macweb.dev.git",
+          "  url = https://github.com/marivessence/macweb.dev.git",
           "  fetch = +refs/heads/*:refs/remotes/origin/*",
         ],
       };
@@ -236,7 +236,7 @@ export function TerminalContent({ openApp }) {
         clear: false,
         lines: [
           "",
-          " \x1b[38;5;39m                                     ,\x1b[0m                          \x1b[32mgaminghackintosh\x1b[0m@\x1b[36mmacweb.dev\x1b[0m",
+          " \x1b[38;5;39m                                     ,\x1b[0m                          \x1b[32mmarivessence\x1b[0m@\x1b[36mmacweb.dev\x1b[0m",
           " \x1b[38;5;39m                                    ;o\\\\\x1b[0m                         ─────────────────────────────",
           " \x1b[38;5;45m                                    ;Ob`.\x1b[0m                       OS:          \x1b[37mmacweb.dev 1.0.0\x1b[0m",
           " \x1b[38;5;45m                                   ;OOOOb`.\x1b[0m                     Kernel:      \x1b[37mmacweb-core\x1b[0m",
@@ -449,9 +449,9 @@ export function TerminalContent({ openApp }) {
           `Networks: 5 packets in, 3 packets out`,
           ``,
           `PID  COMMAND      %CPU  TIME     MEM  USER`,
-          `1234 hacksh      0.0   0:00.01  12M  gaminghackintosh`,
-          `5678 node        0.8   0:12.34  256M gaminghackintosh`,
-          `9012 react       0.2   0:04.56  128M gaminghackintosh`,
+          `1234 hacksh      0.0   0:00.01  12M  marivessence`,
+          `5678 node        0.8   0:12.34  256M marivessence`,
+          `9012 react       0.2   0:04.56  128M marivessence`,
         ],
       };
     }
@@ -487,8 +487,8 @@ export function TerminalContent({ openApp }) {
       return {
         clear: false,
         lines: [
-          `gaminghackintosh   tty1         2025-01-01 12:00`,
-          `gaminghackintosh   tty2         2025-01-01 13:30`,
+          `marivessence   tty1         2025-01-01 12:00`,
+          `marivessence   tty2         2025-01-01 13:30`,
         ],
       };
     }
@@ -597,7 +597,7 @@ export function TerminalContent({ openApp }) {
         </div>
         <div className="terminal-window-title">
           <VscTerminalBash className="terminal-header-icon" />
-          <span>gaminghackintosh — hacksh — 80×24</span>
+          <span>marivessence — hacksh — 80×24</span>
         </div>
       </div>
 
@@ -608,7 +608,7 @@ export function TerminalContent({ openApp }) {
             <div key={i} className="terminal-output-line">
               {entry.type === "prompt" ? (
                 <span>
-                  <span className="prompt-user">gaminghackintosh</span>
+                  <span className="prompt-user">marivessence</span>
                   <span className="prompt-divider">@</span>
                   <span className="prompt-host">macweb.dev</span>
                   <span className="prompt-sign">:~$ </span>
@@ -624,7 +624,7 @@ export function TerminalContent({ openApp }) {
 
         {/* Зона ввода */}
         <div className="terminal-input-wrapper">
-          <span className="prompt-user">gaminghackintosh</span>
+          <span className="prompt-user">marivessence</span>
           <span className="prompt-divider">@</span>
           <span className="prompt-host">macweb.dev</span>
           <span className="prompt-sign">:~$ </span>

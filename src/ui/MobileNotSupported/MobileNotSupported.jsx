@@ -98,7 +98,7 @@ export default function MobileNotSupported() {
             </button>
           </div>
 
-          <p className="mns-footer">© 2026 gaminghackintosh</p>
+          <p className="mns-footer">© 2026 marivessence</p>
         </div>
       </div>
     </div>

@@ -40,7 +40,7 @@ export const HackintoshPage = () => (
         Welcome to the project! Experience a web-native macOS environment running directly in your browser. No hardware required.
       </p>
       <a 
-        href="https://github.com/gaminghackintosh/macweb.dev" 
+        href="https://github.com/marivessence/macweb.dev" 
         target="_blank" 
         rel="noreferrer" 
         className="sf-btn sf-btn-primary"
