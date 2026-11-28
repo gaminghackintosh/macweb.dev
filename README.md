@@ -16,17 +16,18 @@ Svelte-версия — активная, она живёт в ветке `svelt
 Обе площадки публикуют одну и ту же структуру:
 
 - GitHub: https://gaminghackintosh.github.io/macweb.dev/
-- GitLab: https://gaminghackintosh.gitlab.io/macweb.dev/
+- GitLab: https://marivessence.gitlab.io/macweb.dev/
 
 Workflow в ветке `svelte` собирает обе версии, собирает общий каталог `site/` и публикует его в `gh-pages`. `.gitlab-ci.yml` делает то же самое в `public/` и отдаёт его в GitLab Pages. React остаётся по исходному адресу `/macweb.dev/`; Svelte лежит в подкаталоге `/svelte/`. Переключатель версий встроен как компонент в обеих версиях (`class="version-switcher s-Xbn4ryc_2lrz"`). Workflow/Job в `code-root` отключены от автоматического деплоя — React-версия архивная.
 
 ## Зеркало на GitLab
 
-Все ветки GitHub (`svelte`, `react`, `code-root`, `gh-pages`, `main`) зеркалируются в https://gitlab.com/gaminghackintosh/macweb.dev. Для одного `git push` сразу в оба репозитория используйте второй pushurl:
+Все ветки GitHub (`svelte`, `react`, `code-root`, `gh-pages`, `main`) зеркалируются в https://gitlab.com/marivessence/macweb.dev. Для одного `git push` сразу в оба репозитория используйте второй pushurl:
 
 ```bash
-git remote set-url --add --push origin https://gitlab.com/gaminghackintosh/macweb.dev.git
-git push origin --all      # GitHub + GitLab одновременно
+git remote set-url --add --push origin https://github.com/gaminghackintosh/macweb.dev.git
+git remote set-url --add --push origin git@gitlab.com:marivessence/macweb.dev.git
+git push origin svelte     # GitHub + GitLab одновременно
 git push origin --tags
 ```
 
