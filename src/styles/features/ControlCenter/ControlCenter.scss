@@ -55,8 +55,8 @@ $shadow-dark: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 0 0.5px rgba(255, 255, 255, 0.
   overflow: hidden;
 
   background: $glass-bg;
-  backdrop-filter: blur(60px) saturate(190%);
-  -webkit-backdrop-filter: blur(60px) saturate(190%);
+  backdrop-filter: blur(12px) saturate(190%);
+  -webkit-backdrop-filter: blur(12px) saturate(190%);
   border: 0.5px solid $glass-border;
   box-shadow: $shadow;
 

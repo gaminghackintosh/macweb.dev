@@ -5,31 +5,25 @@
   position: fixed;
   display: flex;
   flex-direction: column;
-  @include glass-dark(rgba(25, 25, 28, 0.88), 40px, 0.1, true);
+  background: rgb(28 28 32 / 92%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 20px;
   overflow: hidden;
-  backface-visibility: hidden;
-  
-  // GPU acceleration
-  transform: translateZ(0);
-  will-change: transform;
-
-  // ✅ Плавный transition для transform — как на macweb.app
-  transition: transform 0.08s cubic-bezier(0.16, 1, 0.3, 1);
 
   &--active {
     border-color: rgba(255, 255, 255, 0.1);
-    box-shadow: 0 32px 100px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.05);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.05);
 
     &.app-window--resizing {
       border-color: rgba(255, 255, 255, 0.18);
-      box-shadow: 0 32px 100px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.25);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.25);
     }
   }
 
   &--inactive {
-    @include glass-dark(rgba(25, 25, 28, 0.75), 30px, 0.05, false);
-    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+    background: rgb(28 28 32 / 86%);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
   }
 
   &__content {
@@ -67,14 +61,18 @@
 // ═══════════════════════════════════════════════════════════════════
 // Drag & Resize — оптимизация производительности
 // ═══════════════════════════════════════════════════════════════════
-.app-window--dragging {
-  box-shadow: none !important;
-  
-  // GPU acceleration
-  will-change: transform;
-  
-  .app-window__content {
-    opacity: 0.92;
+.app-window--dragging,
+.app-window--resizing {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: rgb(28 28 32 / 96%) !important;
+  box-shadow: 0 18px 48px rgb(0 0 0 / 45%) !important;
+  opacity: 1 !important;
+
+  .app-window__content,
+  .app-window__content * {
+    animation: none !important;
+    transition: none !important;
   }
 }
 
@@ -97,7 +95,6 @@
   padding: 0 14px;
   cursor: move;
   background: rgba(0, 0, 0, 0.25);
-  backdrop-filter: blur(15px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.07);
   user-select: none;
   transition: background 0.2s;
