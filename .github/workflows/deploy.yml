@@ -42,7 +42,7 @@ jobs:
         run: |
           cd react-src
           npm ci
-          npx vite build --base /macweb.dev/
+          npx vite build --base /macweb.dev/react/
 
       - name: Build Svelte version
         run: |
