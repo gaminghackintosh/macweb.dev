@@ -2,7 +2,7 @@
   "name": "macOS Web",
   "short_name": "macOS",
   "description": "macOS-like desktop environment in your browser",
-  "start_url": "/",
+  "start_url": "/macweb.dev/svelte/",
   "display": "standalone",
   "background_color": "#0d0718",
   "theme_color": "#0d0718",
