@@ -1,1 +1,0 @@
-import"./C97WNEaS.js";import{s as t,r as a}from"./CWcRSrRZ.js";import{I as c}from"./DKmcLjKJ.js";const e={name:"search",size:24,node:[["path",{d:"m21 21-4.34-4.34"}],["circle",{cx:"11",cy:"11",r:"8"}]]};e.node;var n=new Set(["$$slots","$$events","$$legacy"]);function $(r,s){let o=a(s,n);c(r,t(()=>o,{get icon(){return e}}))}export{$ as S};
