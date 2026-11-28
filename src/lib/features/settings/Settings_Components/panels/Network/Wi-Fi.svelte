@@ -2,11 +2,9 @@
   import SettingsPanel from '../../SettingsPanel.svelte';
   import SettingsGroup from '../../SettingsGroup.svelte';
   import ToggleSwitch from '../../ToggleSwitch.svelte';
-  import LockIcon from '../../SettingsIcons/LockIcon.svelte';
-  import WifiSignalIcon from '../../SettingsIcons/WifiSignalIcon.svelte';
+  import { LockKeyhole, Wifi } from '@lucide/svelte';
   import NetworkRow from './NetworkRow.svelte';
   import ToggleRow from './ToggleRow.svelte';
-  import wifiIcon from '$lib/assets/icons/Settings_menuSections/Network/Wi-Fi.png';
 
   interface Network {
     id: number;
@@ -16,44 +14,37 @@
     connected: boolean;
   }
 
-  const NAME_PREFIXES = ['Nova', 'Aurora', 'Orbit', 'Lumen', 'Zephyr', 'Nimbus', 'Vega', 'Quasar', 'Cobalt', 'Krypton'];
-  const NAME_SUFFIXES = ['Link', 'Wave', 'Net', 'Hub', 'Node', 'Sphere'];
-  const NAME_BANDS = ['2.4G', '5G'];
-
-  const pick = <T,>(items: T[]): T => items[Math.floor(Math.random() * items.length)];
-
-  const randomNetworkName = () => `${pick(NAME_PREFIXES)}${pick(NAME_SUFFIXES)}_${pick(NAME_BANDS)}`;
-
-  // Каждое имя генерируется случайно, но без дублей внутри списка
-  function createNetworks(): Network[] {
-    const used = new Set<string>();
-
-    const nextName = () => {
-      let name = randomNetworkName();
-      while (used.has(name)) name = randomNetworkName();
-      used.add(name);
-      return name;
-    };
-
-    // Как в macOS: подключённая сеть стоит в середине списка
-    return [0, 1, 2].map((index) => ({
-      id: index + 1,
-      name: nextName(),
-      secured: true,
-      signal: index === 1 ? 3 : pick([1, 2, 3]),
-      connected: index === 1
-    }));
-  }
-
   let wifiEnabled = $state(true);
   let askToJoin = $state(false);
   let askToJoinHotspots = $state(false);
-  let networks = $state<Network[]>(createNetworks());
+  let networks = $state<Network[]>([
+    { id: 1, name: 'Keenetic-3620', secured: true, signal: 3, connected: false },
+    { id: 2, name: 'MERCUSYS_5G', secured: true, signal: 3, connected: true },
+    { id: 3, name: 'MERCUSYS_B939', secured: true, signal: 2, connected: false }
+  ]);
+  let dialog = $state<'details' | 'other' | 'advanced' | null>(null);
+  let customNetwork = $state('');
+  let message = $state('');
 
   const connectedNetwork = $derived(networks.find((net) => net.connected) ?? networks[0]);
 
   function connectTo(id: number) {
     networks = networks.map((net) => ({ ...net, connected: net.id === id }));
+    message = `Connected to ${networks.find((net) => net.id === id)?.name ?? 'network'}`;
+  }
+
+  function addNetwork() {
+    const name = customNetwork.trim();
+    if (!name) return;
+    const existing = networks.find((net) => net.name.toLowerCase() === name.toLowerCase());
+    if (existing) connectTo(existing.id);
+    else {
+      networks = [...networks, { id: Date.now(), name, secured: true, signal: 3, connected: true }]
+        .map((net) => ({ ...net, connected: net.name === name }));
+      message = `Connected to ${name}`;
+    }
+    customNetwork = '';
+    dialog = null;
   }
 </script>
 
@@ -63,13 +54,17 @@
   icon="wifi"
 >
   <div class="wifi-settings-wrapper">
+    <div class="wifi-page-heading">
+      <div class="wifi-page-navigation" aria-hidden="true"><span>‹</span><span>›</span></div>
+      <h1>Wi-Fi</h1>
+    </div>
     <!-- БЛОК ТЕКУЩЕГО СТАТУСА И ВКЛЮЧЕНИЯ -->
     <div class="apple-settings-block">
       <SettingsGroup>
         <div class="apple-wifi-header-row">
           <div class="wifi-title-wrapper">
             <div class="wifi-status-icon-blue{!wifiEnabled ? ' disabled' : ''}">
-              <img src={wifiIcon} alt="Wi-Fi" />
+              <Wifi size={21} strokeWidth={2.4} aria-label="Wi-Fi" />
             </div>
             <span class="apple-label-main">Wi-Fi</span>
           </div>
@@ -90,9 +85,9 @@
               </div>
             </div>
             <div class="connected-card-right">
-              <LockIcon />
-              <WifiSignalIcon level={connectedNetwork.signal} />
-              <button class="apple-btn-secondary">Details…</button>
+              <LockKeyhole size={13} strokeWidth={2} />
+              <Wifi size={15} strokeWidth={2} />
+              <button class="apple-btn-secondary" onclick={() => (dialog = 'details')}>Details…</button>
             </div>
           </div>
         {/if}
@@ -117,7 +112,7 @@
               signal={net.signal}
               connected={net.connected}
               onConnect={net.connected ? undefined : () => connectTo(net.id)}
-              onMore={() => console.log('Options for:', net.name)}
+              onMore={() => (dialog = 'advanced')}
             />
           {/each}
         </SettingsGroup>
@@ -128,7 +123,7 @@
         <SettingsGroup>
           <div class="apple-other-networks-box">
             <span class="searching-text">No Networks</span>
-            <button class="apple-btn-secondary">Other…</button>
+            <button class="apple-btn-secondary" onclick={() => (dialog = 'other')}>Other…</button>
           </div>
         </SettingsGroup>
       </div>
@@ -151,7 +146,7 @@
       </div>
 
       <div class="apple-footer-controls">
-        <button class="apple-btn-action-panel">Advanced…</button>
+        <button class="apple-btn-action-panel" onclick={() => (dialog = 'advanced')}>Advanced…</button>
         <button class="apple-btn-help-circle" aria-label="Help">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="12" r="10" />
@@ -160,5 +155,32 @@
         </button>
       </div>
     {/if}
+    {#if message}<p class="wifi-feedback" role="status">{message}</p>{/if}
   </div>
 </SettingsPanel>
+
+{#if dialog}
+  <div class="wifi-dialog-backdrop" role="presentation" onclick={(event) => { if (event.target === event.currentTarget) dialog = null; }}>
+    <div class="wifi-dialog" role="dialog" aria-modal="true" aria-labelledby="wifi-dialog-title" tabindex="-1">
+      <button class="wifi-dialog-close" aria-label="Close" onclick={() => (dialog = null)}>×</button>
+      {#if dialog === 'details'}
+        <h2 id="wifi-dialog-title">{connectedNetwork.name}</h2>
+        <p>Connected</p>
+        <dl><dt>IP Address</dt><dd>192.168.1.42</dd><dt>Router</dt><dd>192.168.1.1</dd><dt>Security</dt><dd>WPA2 Personal</dd></dl>
+        <button class="apple-btn-secondary" onclick={() => (dialog = null)}>Done</button>
+      {:else if dialog === 'other'}
+        <h2 id="wifi-dialog-title">Join Other Network</h2>
+        <label for="network-name">Network Name</label>
+        <input id="network-name" bind:value={customNetwork} onkeydown={(event) => event.key === 'Enter' && addNetwork()} />
+        <label for="network-security">Security</label>
+        <select id="network-security"><option>WPA2 Personal</option><option>WPA3 Personal</option><option>None</option></select>
+        <div class="wifi-dialog-actions"><button class="apple-btn-secondary" onclick={() => (dialog = null)}>Cancel</button><button class="apple-btn-secondary" onclick={addNetwork} disabled={!customNetwork.trim()}>Join</button></div>
+      {:else}
+        <h2 id="wifi-dialog-title">Advanced Wi-Fi Settings</h2>
+        <p>Known networks connect automatically when they are available.</p>
+        <div class="wifi-advanced-list">{#each networks as net (net.id)}<div><span>{net.name}</span><button class="apple-btn-secondary" onclick={() => { networks = networks.filter((item) => item.id !== net.id); if (net.connected && networks.length) networks[0].connected = true; }}>Forget</button></div>{/each}</div>
+        <button class="apple-btn-secondary" onclick={() => (dialog = null)}>Done</button>
+      {/if}
+    </div>
+  </div>
+{/if}
