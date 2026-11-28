@@ -52,9 +52,9 @@ jobs:
 
       - name: Assemble site
         run: |
-          mkdir -p site/svelte
-          cp -R react-src/dist/. site/
-          cp -R svelte-src/build/. site/svelte/
+          mkdir -p site/react
+          cp -R svelte-src/build/. site/
+          cp -R react-src/dist/. site/react/
           touch site/.nojekyll
 
       - name: Deploy to gh-pages

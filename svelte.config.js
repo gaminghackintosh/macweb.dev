@@ -7,8 +7,11 @@ const config = {
   kit: {
     adapter: adapter({ fallback: '200.html' }),
     paths: {
-      // Обе версии имеют свой путь и в dev, и в production.
-      base: '/macweb.dev/svelte'
+      // В production Svelte — основная версия в корне сайта,
+      // локально остаётся отдельный путь для одного порта.
+      base: process.env.NODE_ENV === 'production'
+        ? '/macweb.dev'
+        : '/macweb.dev/svelte'
     },
     alias: {
       $styles: 'src/styles',
