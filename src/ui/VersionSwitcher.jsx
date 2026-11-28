@@ -2,10 +2,9 @@ import React, { useState } from 'react';
 import './VersionSwitcher.css';
 
 const isDev = import.meta.env.DEV;
-const reactHref = isDev ? `${window.location.origin}/` : '/macweb.dev/';
-const svelteHref = isDev
-  ? import.meta.env.VITE_SVELTE_DEV_URL || 'http://localhost:5173/'
-  : '/macweb.dev/svelte/';
+// Локально версии различаются путями на одном порту, а не портами.
+const reactHref = isDev ? '/macweb.dev/react/' : '/macweb.dev/';
+const svelteHref = '/macweb.dev/svelte/';
 
 /**
  * Переключатель версий сайта. Класс s-Xbn4ryc_2lrz сохраняется таким же,

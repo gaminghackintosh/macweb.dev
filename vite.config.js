@@ -5,7 +5,8 @@ export default defineConfig(({ mode }) => {
   const isProd = mode === "production";
 
   return {
-    base: isProd ? "/macweb.dev/" : "/",
+    // В dev версия живёт по своему пути, в production — в корне сайта.
+    base: isProd ? "/macweb.dev/" : "/macweb.dev/react/",
 
     plugins: [
       react({
@@ -56,6 +57,8 @@ export default defineConfig(({ mode }) => {
     },
 
     server: {
+      port: 5174,
+      strictPort: true,
       open: false,
       hmr: { overlay: false },
       watch: { usePolling: false },

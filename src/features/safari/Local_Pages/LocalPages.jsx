@@ -39,14 +39,24 @@ export const HackintoshPage = () => (
       <p className="sf-description">
         Welcome to the project! Experience a web-native macOS environment running directly in your browser. No hardware required.
       </p>
-      <a 
-        href="https://github.com/marivessence/macweb.dev" 
-        target="_blank" 
-        rel="noreferrer" 
-        className="sf-btn sf-btn-primary"
-      >
-        View Source on GitHub
-      </a>
+      <div className="sf-source-links">
+        <a
+          href="https://github.com/gaminghackintosh/macweb.dev"
+          target="_blank"
+          rel="noreferrer"
+          className="sf-btn sf-btn-primary"
+        >
+          View Source on GitHub
+        </a>
+        <a
+          href="https://gitlab.com/marivessence/macweb.dev"
+          target="_blank"
+          rel="noreferrer"
+          className="sf-btn sf-btn-secondary"
+        >
+          View Source on GitLab
+        </a>
+      </div>
     </div>
   </div>
 );

@@ -6,9 +6,19 @@ const GITHUB_APP = {
   id: "github",
   name: "View Source by GitHub",
   isLink: true,
-  url: "https://github.com/marivessence/macweb.dev",
+  url: 'https://github.com/gaminghackintosh/macweb.dev',
   icon: "https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png",
 };
+
+const GITLAB_APP = {
+  id: "gitlab",
+  name: "View Source by GitLab",
+  isLink: true,
+  url: "https://gitlab.com/marivessence/macweb.dev",
+  icon: "https://cdn.simpleicons.org/gitlab/FC6D26",
+};
+
+const LINK_APPS = [GITHUB_APP, GITLAB_APP];
 
 const BASE_ICON_SIZE = 58;
 
@@ -117,7 +127,7 @@ const DockItem = memo(forwardRef(function DockItem({
   isMinimized,
   isLightTheme
 }, ref) {
-  const isGitHub = app.id === "github";
+  const isLinkIcon = Boolean(app.isLink);
 
   const handleClick = useCallback(() => {
     if (app.isLink) {
@@ -152,7 +162,7 @@ const DockItem = memo(forwardRef(function DockItem({
           {app.name}
         </div>
 
-        {isGitHub ? (
+        {isLinkIcon ? (
           <div className="dock__icon-wrapper dock__icon-wrapper--white-bg">
             <img
               src={app.icon}
@@ -193,10 +203,10 @@ const DockSeparator = memo(() => <div className="dock__separator" aria-hidden="t
 // ─── ОСНОВНОЙ КОМПОНЕНТ DOCK ──────────────────────────────────────────────
 export default function Dock({ onOpen, openApps, minimizedApps = new Set(), isLightTheme = false }) {
   const mainDockRef = useRef(null);
-  const githubDockRef = useRef(null);
+  const linksDockRef = useRef(null);
 
   const mainMag = useDockMagnification(mainDockRef);
-  const githubMag = useDockMagnification(githubDockRef);
+  const linksMag = useDockMagnification(linksDockRef);
 
   // Мемоизация списка элементов (с привязкой к индексу для refs магнификации)
   // ✅ Убрали mainMag из зависимостей — функции в mainMag стабильны
@@ -243,22 +253,27 @@ export default function Dock({ onOpen, openApps, minimizedApps = new Set(), isLi
         {dockItems}
       </div>
 
-      {/* Отдельный Dock для GitHub */}
+      {/* Отдельный Dock со ссылками на репозитории */}
       <div
         className="dock dock--github"
-        ref={githubDockRef}
-        onMouseEnter={githubMag.onMouseEnter}
-        onMouseMove={githubMag.onMouseMove}
-        onMouseLeave={githubMag.onMouseLeave}
+        ref={linksDockRef}
+        onMouseEnter={linksMag.onMouseEnter}
+        onMouseMove={linksMag.onMouseMove}
+        onMouseLeave={linksMag.onMouseLeave}
+        role="toolbar"
+        aria-label="Source repositories"
       >
-        <DockItem
-          ref={githubMag.registerItem(0)}
-          app={GITHUB_APP}
-          onOpen={onOpen}
-          isOpen={false}
-          isMinimized={false}
-          isLightTheme={isLightTheme}
-        />
+        {LINK_APPS.map((app, index) => (
+          <DockItem
+            key={app.id}
+            ref={linksMag.registerItem(index)}
+            app={app}
+            onOpen={onOpen}
+            isOpen={false}
+            isMinimized={false}
+            isLightTheme={isLightTheme}
+          />
+        ))}
       </div>
     </div>
   );

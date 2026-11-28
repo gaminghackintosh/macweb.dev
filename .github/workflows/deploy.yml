@@ -1,7 +1,9 @@
 name: Deploy to GitHub Pages (React + Svelte)
 
 on:
-  # React ушёл в архив: автоматический деплой выполняет только ветка svelte.
+  # Любой push в обе версии пересобирает оба сайта из канонических веток.
+  push:
+    branches: [svelte, code-root]
   workflow_dispatch:
 
 permissions:
@@ -15,16 +17,17 @@ jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout React branch
-        uses: actions/checkout@v4
-        with:
-          path: react-src
-
       - name: Checkout Svelte branch
         uses: actions/checkout@v4
         with:
-          ref: svelte5
+          ref: svelte
           path: svelte-src
+
+      - name: Checkout React branch
+        uses: actions/checkout@v4
+        with:
+          ref: code-root
+          path: react-src
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -32,8 +35,8 @@ jobs:
           node-version: '20'
           cache: npm
           cache-dependency-path: |
-            react-src/package-lock.json
             svelte-src/package-lock.json
+            react-src/package-lock.json
 
       - name: Build React version
         run: |
