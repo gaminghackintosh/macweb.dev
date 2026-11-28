@@ -1,7 +1,14 @@
 <script lang="ts">
   import { base } from '$app/paths';
+  import { dev } from '$app/environment';
 
-  const reactHref = base ? `${base.replace(/\/svelte\/?$/, '')}/` : '/';
+  // В dev-режиме React поднимается отдельным сервером (npm run dev:react).
+  // На GitHub Pages React живёт в корне /macweb.dev/.
+  const reactHref = dev
+    ? import.meta.env.VITE_REACT_DEV_URL || 'http://localhost:5174/'
+    : base
+      ? `${base.replace(/\/svelte\/?$/, '')}/`
+      : '/';
   const svelteHref = base ? `${base}/` : '/';
   let open = $state(false);
 </script>

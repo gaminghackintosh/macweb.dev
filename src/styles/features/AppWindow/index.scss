@@ -7,4 +7,5 @@
 
 @use "ContextMenu/ContextMenu";
 
-@use "AppWindow";
+// AppWindow.scss больше не подключаем: его правила конфликтовали с
+// AppWindows.scss (transition, contain, pointer-events, fit-content).

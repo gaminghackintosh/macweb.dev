@@ -49,6 +49,14 @@ $magnification-timing: cubic-bezier(0.2, 0, 0, 1);
     }
   }
 
+  // Магнификация меняет трансформы каждый кадр — blur фона в этот момент
+  // заставляет браузер перерисовывать весь док. В покое стекло остаётся.
+  &--interacting {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(52, 52, 58, 0.86);
+  }
+
   &--interacting .dock__item {
     will-change: transform;
   }
@@ -63,33 +71,11 @@ $magnification-timing: cubic-bezier(0.2, 0, 0, 1);
 
   &__item-wrapper {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-
-    // Плавное появление tooltip при наведении
-    &--hovered .dock__tooltip {
-      opacity: 1;
-      visibility: visible;
-      transform: translateX(-50%) translateY(0) scale(1);
-      transition: 
-        opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-        visibility 0s linear;
-    }
-  }
-
-  &__item-wrapper {
-    display: flex;
     flex-direction: column;
     align-items: center;
     position: relative;
-    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-
-  // Hover wrapper для эффекта поднятия без конфликта с magnification
-  &__item-wrapper:hover {
-    transform: translateY(-8px);
+    // Раскрытие/подъём делает только иконка через magnification;
+    // wrapper не трансформируем, иначе тултип едет вместе с ним.
   }
 
   &__item-wrapper:hover &__icon-wrapper {
@@ -106,15 +92,25 @@ $magnification-timing: cubic-bezier(0.2, 0, 0, 1);
     cursor: pointer;
     transform-origin: bottom center;
     backface-visibility: hidden;
-    contain: layout style paint;
+    // Без paint: индикатор выходит за нижнюю границу элемента
+    contain: layout style;
   }
 
   &__tooltip {
     position: absolute;
-    top: -70%;
+    bottom: calc(100% + 12px);
+    left: 50%;
     white-space: nowrap;
     pointer-events: none;
     z-index: var(--system-z-index-dock-tooltip, 10000);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-50%) translateY(6px);
+    transition:
+      opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+      visibility 0s linear 0.2s;
 
     background-color: hsla(240, 24%, 100%, 0.5);
     backdrop-filter: blur(5px);
@@ -127,12 +123,16 @@ $magnification-timing: cubic-bezier(0.2, 0, 0, 1);
     padding: 0.5rem 0.75rem;
     font-size: 0.9rem;
     font-weight: 400;
-    display: none;
   }
 
-  // Show tooltip on hover
   &__item-wrapper:hover &__tooltip {
-    display: block;
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+    transition:
+      opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+      visibility 0s linear;
   }
 
   &__icon-wrapper {

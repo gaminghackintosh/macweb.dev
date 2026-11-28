@@ -83,7 +83,7 @@
     async function fetchGitLog() {
       try {
         const response = await fetch(
-          'https://api.github.com/repos/gaminghackintosh/macweb.dev/commits?sha=code-root&per_page=10',
+          'https://api.github.com/repos/marivessence/macweb.dev/commits?sha=code-root&per_page=10',
           { signal: controller.signal }
         );
         if (!response.ok) throw new Error(`GitHub API returned ${response.status}`);
@@ -199,8 +199,8 @@
       };
     }
 
-    if (cmd === 'pwd') return { clear: false, lines: ['/Users/gaminghackintosh'] };
-    if (cmd === 'whoami') return { clear: false, lines: ['gaminghackintosh'] };
+    if (cmd === 'pwd') return { clear: false, lines: ['/Users/marivessence'] };
+    if (cmd === 'whoami') return { clear: false, lines: ['marivessence'] };
 
     if (cmd === 'uname') {
       if (args[0] === '-a') {
@@ -239,7 +239,7 @@
           '  bare = false',
           '  logallrefupdates = true',
           '[remote "origin"]',
-          '  url = https://github.com/gaminghackintosh/macweb.dev.git',
+          '  url = https://github.com/marivessence/macweb.dev.git',
           '  fetch = +refs/heads/*:refs/remotes/origin/*'
         ]
       };
@@ -269,7 +269,7 @@
         clear: false,
         lines: [
           "",
-          " \x1b[38;5;39m                                     ,\x1b[0m                          \x1b[32mgaminghackintosh\x1b[0m@\x1b[36mmacweb.dev\x1b[0m",
+          " \x1b[38;5;39m                                     ,\x1b[0m                          \x1b[32mmarivessence\x1b[0m@\x1b[36mmacweb.dev\x1b[0m",
           " \x1b[38;5;39m                                    ;o\\\\\x1b[0m                         ─────────────────────────────",
           " \x1b[38;5;45m                                    ;Ob`.\x1b[0m                       OS:          \x1b[37mmacweb.dev 1.0.0\x1b[0m",
           " \x1b[38;5;45m                                   ;OOOOb`.\x1b[0m                     Kernel:      \x1b[37mmacweb-core\x1b[0m",
@@ -482,9 +482,9 @@
           'Networks: 5 packets in, 3 packets out',
           '',
           'PID  COMMAND      %CPU  TIME     MEM  USER',
-          '1234 hacksh      0.0   0:00.01  12M  gaminghackintosh',
-          '5678 node        0.8   0:12.34  256M gaminghackintosh',
-          '9012 react       0.2   0:04.56  128M gaminghackintosh'
+          '1234 hacksh      0.0   0:00.01  12M  marivessence',
+          '5678 node        0.8   0:12.34  256M marivessence',
+          '9012 react       0.2   0:04.56  128M marivessence'
         ]
       };
     }
@@ -520,8 +520,8 @@
       return {
         clear: false,
         lines: [
-          'gaminghackintosh   tty1         2025-01-01 12:00',
-          'gaminghackintosh   tty2         2025-01-01 13:30'
+          'marivessence   tty1         2025-01-01 12:00',
+          'marivessence   tty2         2025-01-01 13:30'
         ]
       };
     }
@@ -642,7 +642,7 @@
     </div>
     <div class="terminal-window-title">
       <TerminalSquare class="terminal-header-icon" size={14} />
-      <span>gaminghackintosh — hacksh — 80×24</span>
+      <span>marivessence — hacksh — 80×24</span>
     </div>
   </div>
 
@@ -652,7 +652,7 @@
       {#each history as entry, i (i)}
         <div class="terminal-output-line">
           {#if entry.type === 'prompt'}
-            <span><span class="prompt-user">gaminghackintosh</span><span class="prompt-divider">@</span><span class="prompt-host">macweb.dev</span><span class="prompt-sign">:~$ </span><span class="prompt-text">{entry.text}</span></span>
+            <span><span class="prompt-user">marivessence</span><span class="prompt-divider">@</span><span class="prompt-host">macweb.dev</span><span class="prompt-sign">:~$ </span><span class="prompt-text">{entry.text}</span></span>
           {:else}
             <span style="white-space: pre">{#each parseAnsi(entry.text) as seg, idx (idx)}<span style={seg.color ? `color: ${seg.color}` : undefined}>{seg.text}</span>{/each}</span>
           {/if}
@@ -663,7 +663,7 @@
 
     <!-- Зона ввода -->
     <div class="terminal-input-wrapper">
-      <span class="prompt-user">gaminghackintosh</span><span class="prompt-divider">@</span><span class="prompt-host">macweb.dev</span><span class="prompt-sign">:~$ </span>
+      <span class="prompt-user">marivessence</span><span class="prompt-divider">@</span><span class="prompt-host">macweb.dev</span><span class="prompt-sign">:~$ </span>
       <input
         bind:this={inputEl}
         value={input}

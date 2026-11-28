@@ -64,7 +64,7 @@
         </button>
       </div>
 
-      <p class="mns-footer">© 2026 gaminghackintosh</p>
+      <p class="mns-footer">© 2026 marivessence</p>
     </div>
   </div>
 </div>

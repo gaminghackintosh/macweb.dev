@@ -2,6 +2,7 @@
   import { onDestroy, untrack, type Snippet } from 'svelte';
   import type { WindowState } from '$lib/types';
   import { provideWindowContext } from '$lib/context/window';
+  import { windowManager } from '$lib/stores/windowManager.svelte';
 
   interface Props {
     win: WindowState;
@@ -28,14 +29,20 @@
   }: Props = $props();
 
   let windowEl: HTMLDivElement | null = $state(null);
-  const initial = untrack(() => ({ x: win.x, y: win.y, width: win.width, height: win.height }));
+  const initial = untrack(() => ({
+    x: win.x,
+    y: win.y,
+    width: win.width ?? 600,
+    height: win.height ?? 420
+  }));
   let pos = $state({ x: initial.x, y: initial.y });
-  let size = $state({
-    width: initial.width ?? 600,
-    height: initial.height ?? 420
-  });
-  let isMaximized = $state(false);
-  let prevRect: { x: number; y: number; width: number; height: number } | null = null;
+  let size = $state({ width: initial.width, height: initial.height });
+  let interacting = $state(false);
+
+  // Геометрия, которую мы последний раз получили из стора. Позволяет не
+  // откатывать локальные изменения после drag/resize: effect реагирует только
+  // на реальное внешнее изменение (например, maximize из меню).
+  let lastSynced = { ...initial };
 
   let dragging = false;
   let resizing = false;
@@ -43,31 +50,35 @@
   let startSize = { width: 0, height: 0 };
   let cleanup: (() => void) | null = null;
 
+  const isMaximized = $derived(
+    win.x === 0 &&
+      win.y === 28 &&
+      typeof window !== 'undefined' &&
+      win.width >= window.innerWidth - 2
+  );
+
   $effect(() => {
-    if ((win.x !== pos.x || win.y !== pos.y) && !dragging) {
-      pos = { x: win.x, y: win.y };
-      isMaximized = win.x === 0 && win.y === 28;
+    const geometry = {
+      x: win.x,
+      y: win.y,
+      width: win.width ?? 600,
+      height: win.height ?? 420
+    };
+    const changed =
+      geometry.x !== lastSynced.x ||
+      geometry.y !== lastSynced.y ||
+      geometry.width !== lastSynced.width ||
+      geometry.height !== lastSynced.height;
+
+    lastSynced = geometry;
+
+    if (changed && !dragging && !resizing) {
+      pos = { x: geometry.x, y: geometry.y };
+      size = { width: geometry.width, height: geometry.height };
     }
-    if (!dragging && win.width !== size.width) {
-      size = { ...size, width: win.width };
-      isMaximized = win.width >= window.innerWidth - 2;
-    }
-    if (!dragging && win.height !== size.height) size = { ...size, height: win.height };
   });
 
   function handleZoom() {
-    if (isMaximized) {
-      if (prevRect) {
-        pos = { x: prevRect.x, y: prevRect.y };
-        size = { width: prevRect.width, height: prevRect.height };
-      }
-      isMaximized = false;
-    } else {
-      prevRect = { x: pos.x, y: pos.y, width: size.width, height: size.height };
-      pos = { x: 0, y: 28 };
-      size = { width: window.innerWidth, height: window.innerHeight - 28 - 80 };
-      isMaximized = true;
-    }
     onZoom();
   }
 
@@ -77,13 +88,13 @@
 
     onFocus();
     dragging = true;
+    interacting = true;
     const rect = windowEl.getBoundingClientRect();
     offset = { x: event.clientX - rect.left, y: event.clientY - rect.top };
 
     windowEl.classList.add('app-window--dragging');
     windowEl.style.willChange = 'transform';
     windowEl.style.transition = 'none';
-    windowEl.style.pointerEvents = 'none';
 
     const width = rect.width;
     const onMove = (ev: MouseEvent) => {
@@ -95,16 +106,16 @@
     const onUp = (ev: MouseEvent) => {
       if (!dragging) return;
       dragging = false;
+      interacting = false;
       if (windowEl) {
         windowEl.classList.remove('app-window--dragging');
         windowEl.style.willChange = '';
         windowEl.style.transition = '';
-        windowEl.style.pointerEvents = '';
       }
-      pos = {
-        x: Math.max(0, Math.min(window.innerWidth - width, ev.clientX - offset.x)),
-        y: Math.max(28, ev.clientY - offset.y)
-      };
+      const finalX = Math.max(0, Math.min(window.innerWidth - width, ev.clientX - offset.x));
+      const finalY = Math.max(28, ev.clientY - offset.y);
+      pos = { x: finalX, y: finalY };
+      windowManager.updatePosition(win.id, finalX, finalY);
       detach();
     };
 
@@ -120,12 +131,13 @@
   }
 
   function onResizeMouseDown(event: MouseEvent) {
-    if (!windowEl) return;
+    if (!windowEl || isMaximized) return;
     event.preventDefault();
     event.stopPropagation();
     onFocus();
 
     resizing = true;
+    interacting = true;
     startSize = { width: size.width, height: size.height };
     const startX = event.clientX;
     const startY = event.clientY;
@@ -133,7 +145,6 @@
     windowEl.classList.add('app-window--resizing');
     windowEl.style.willChange = 'width, height';
     windowEl.style.transition = 'none';
-    windowEl.style.pointerEvents = 'none';
 
     const onMove = (ev: MouseEvent) => {
       if (!resizing || !windowEl) return;
@@ -145,18 +156,21 @@
     const onUp = () => {
       if (!resizing) return;
       resizing = false;
+      interacting = false;
+      let finalWidth = startSize.width;
+      let finalHeight = startSize.height;
       if (windowEl) {
+        finalWidth = parseFloat(windowEl.style.width) || startSize.width;
+        finalHeight = parseFloat(windowEl.style.height) || startSize.height;
         windowEl.classList.remove('app-window--resizing');
         windowEl.style.willChange = '';
         windowEl.style.transition = '';
-        windowEl.style.pointerEvents = '';
-        size = {
-          width: parseFloat(windowEl.style.width) || startSize.width,
-          height: parseFloat(windowEl.style.height) || startSize.height
-        };
       }
+      size = { width: finalWidth, height: finalHeight };
+      windowManager.updateSize(win.id, finalWidth, finalHeight);
       detach();
     };
+
     const detach = () => {
       document.removeEventListener('mousemove', onMove);
       document.removeEventListener('mouseup', onUp);
@@ -185,12 +199,13 @@
   class:app-window--inactive={!isActive}
   class:app-window--minimized={isMinimized}
   class:app-window--fixed-size={!allowResize}
+  class:app-window--interacting={interacting}
   oncontextmenu={(event) => event.stopPropagation()}
   onmousedown={onFocus}
   role="presentation"
-  style="position:fixed;transform:translate3d({pos.x}px,{pos.y}px,0);width:{size.width}px;height:{size.height}px;z-index:{win.zIndex};will-change:{isActive ? 'transform' : 'auto'};contain:layout style paint;touch-action:none;content-visibility:auto"
+  style="position:fixed;transform:translate3d({pos.x}px,{pos.y}px,0);width:{size.width}px;height:{size.height}px;z-index:{win.zIndex};will-change:{interacting ? 'transform, width, height' : 'auto'};contain:layout paint;touch-action:none"
 >
-  <div class="app-window__content" style="contain:content">
+  <div class="app-window__content">
     {@render children()}
   </div>
 

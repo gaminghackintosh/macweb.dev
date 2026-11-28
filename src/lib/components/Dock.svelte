@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { onDestroy } from 'svelte';
+  import { onDestroy, onMount } from 'svelte';
   import { APPS } from '$lib/constants/apps';
   import { theme } from '$lib/stores/theme.svelte';
   import { windowManager } from '$lib/stores/windowManager.svelte';
@@ -12,7 +12,7 @@
     id: 'github',
     name: 'View Source by GitHub',
     isLink: true,
-    url: 'https://github.com/gaminghackintosh/macweb.dev',
+    url: 'https://github.com/marivessence/macweb.dev',
     icon: 'https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png'
   };
 
@@ -33,8 +33,14 @@
   let githubEl: HTMLDivElement | null = $state(null);
   let raf: number | null = null;
 
-  function centersFor(container: HTMLDivElement | null, elements: (HTMLDivElement | null)[]) {
-    if (!container) return [];
+  let mainCenters: number[] = [];
+  let githubCenters: number[] = [];
+  let mainLeft = 0;
+  let githubLeft = 0;
+  let activeDock: 'main' | 'github' | null = null;
+  let mouseX: number | null = null;
+
+  function centersFor(container: HTMLDivElement, elements: (HTMLDivElement | null)[]) {
     const containerRect = container.getBoundingClientRect();
     return elements.map((el) => {
       if (!el) return 0;
@@ -42,10 +48,6 @@
       return (rect.left + rect.right) / 2 - containerRect.left;
     });
   }
-
-  let mainCenters: number[] = [];
-  let githubCenters: number[] = [];
-  let mouseX: number | null = null;
 
   function applyMagnification() {
     raf = null;
@@ -73,23 +75,35 @@
     if (raf == null) raf = requestAnimationFrame(applyMagnification);
   }
 
-  function enter(container: HTMLDivElement | null, isMain: boolean) {
+  function measure(container: HTMLDivElement | null, isMain: boolean) {
+    if (!container) return;
+    const rect = container.getBoundingClientRect();
     if (isMain) {
+      mainLeft = rect.left;
       mainCenters = centersFor(container, appEntries.map((app) => itemEls[app.id]));
     } else {
+      githubLeft = rect.left;
       githubCenters = centersFor(container, [githubEl]);
     }
+  }
+
+  function enter(container: HTMLDivElement | null, isMain: boolean) {
+    activeDock = isMain ? 'main' : 'github';
+    measure(container, isMain);
     container?.classList.add('dock--interacting');
   }
 
-  function move(container: HTMLDivElement | null, event: MouseEvent) {
+  function move(container: HTMLDivElement | null, isMain: boolean, event: MouseEvent) {
     if (!container) return;
-    mouseX = event.clientX - container.getBoundingClientRect().left;
+    // Геометрия контейнера кэшируется на enter/resize — без getBoundingClientRect
+    // на каждом mousemove.
+    mouseX = event.clientX - (isMain ? mainLeft : githubLeft);
     schedule();
   }
 
   function leave(container: HTMLDivElement | null) {
     mouseX = null;
+    activeDock = null;
     schedule();
     container?.classList.remove('dock--interacting');
   }
@@ -98,6 +112,16 @@
     if (app.isLink) window.open(app.url, '_blank');
     else windowManager.openApp(app.id);
   }
+
+  function handleResize() {
+    if (activeDock === 'main') measure(mainDock, true);
+    else if (activeDock === 'github') measure(githubDock, false);
+  }
+
+  onMount(() => {
+    window.addEventListener('resize', handleResize, { passive: true });
+    return () => window.removeEventListener('resize', handleResize);
+  });
 
   onDestroy(() => {
     if (raf != null) cancelAnimationFrame(raf);
@@ -109,7 +133,7 @@
     class="dock"
     bind:this={mainDock}
     onmouseenter={() => enter(mainDock, true)}
-    onmousemove={(event) => move(mainDock, event)}
+    onmousemove={(event) => move(mainDock, true, event)}
     onmouseleave={() => leave(mainDock)}
     role="toolbar"
     tabindex="0"
@@ -120,6 +144,8 @@
         <div class="dock__separator" aria-hidden="true"></div>
       {:else}
         <div class="dock__item-wrapper">
+          <!-- Тултип лежит вне трансформируемого dock__item, поэтому не масштабируется и не поднимается вместе с иконкой -->
+          <div class="dock__tooltip" role="tooltip">{app.name}</div>
           <div
             class="dock__item"
             bind:this={itemEls[app.id]}
@@ -133,9 +159,7 @@
             role="button"
             tabindex="0"
             aria-label={`Launch ${app.name} app`}
-            style="contain:layout style"
           >
-            <div class="dock__tooltip" role="tooltip">{app.name}</div>
             <AssetIcon
               path={app.iconPath}
               pathLight={app.iconPathLight}
@@ -163,13 +187,14 @@
     class="dock dock--github"
     bind:this={githubDock}
     onmouseenter={() => enter(githubDock, false)}
-    onmousemove={(event) => move(githubDock, event)}
+    onmousemove={(event) => move(githubDock, false, event)}
     onmouseleave={() => leave(githubDock)}
     role="toolbar"
     tabindex="0"
     aria-label="GitHub"
   >
     <div class="dock__item-wrapper">
+      <div class="dock__tooltip" role="tooltip">{GITHUB_APP.name}</div>
       <div
         class="dock__item"
         bind:this={githubEl}
@@ -183,9 +208,7 @@
         role="button"
         tabindex="0"
         aria-label={GITHUB_APP.name}
-        style="contain:layout style"
       >
-        <div class="dock__tooltip" role="tooltip">{GITHUB_APP.name}</div>
         <div class="dock__icon-wrapper dock__icon-wrapper--white-bg">
           <img
             src={GITHUB_APP.icon}
