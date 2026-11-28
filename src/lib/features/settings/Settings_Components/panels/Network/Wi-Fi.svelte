@@ -12,9 +12,10 @@
   let askToJoin = $state(false);
   let askToJoinHotspots = $state(false);
 
+  const connectedNetwork = { name: 'AuroraNet_5G', secured: true, signal: 3 };
   const knownNetworks = [
-    { id: 1, name: 'Kernel Panic Network', secured: true, signal: 3, connected: true },
-    { id: 2, name: 'MERCUSYS_B939', secured: true, signal: 2, connected: false }
+    { id: 1, ...connectedNetwork, connected: true },
+    { id: 2, name: 'OrbitLink_2.4G', secured: true, signal: 2, connected: false }
   ];
 </script>
 
@@ -46,13 +47,13 @@
             <div class="connected-card-left">
               <span class="apple-status-dot-green"></span>
               <div class="connected-meta">
-                <span class="network-title-bold">Kernel Panic Network</span>
+                <span class="network-title-bold">{connectedNetwork.name}</span>
                 <span class="network-subtitle-status">Connected</span>
               </div>
             </div>
             <div class="connected-card-right">
               <LockIcon />
-              <WifiSignalIcon level={3} />
+              <WifiSignalIcon level={connectedNetwork.signal} />
               <button class="apple-btn-secondary">Details…</button>
             </div>
           </div>
