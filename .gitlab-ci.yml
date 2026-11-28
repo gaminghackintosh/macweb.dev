@@ -1,9 +1,9 @@
 # GitLab — зеркало GitHub. Обе версии собираются из канонических веток,
-# поэтому push в svelte или code-root обновляет оба сайта сразу.
+# поэтому push в svelte-new или react-source обновляет оба сайта сразу.
 # Сборка идёт на собственном project runner (shell executor), поэтому image не нужен.
 workflow:
   rules:
-    - if: '$CI_COMMIT_BRANCH == "svelte" || $CI_COMMIT_BRANCH == "code-root"'
+    - if: '$CI_COMMIT_BRANCH == "svelte-new" || $CI_COMMIT_BRANCH == "react-source"'
     - if: '$CI_PIPELINE_SOURCE == "web"'
     - when: never
 
@@ -20,8 +20,8 @@ pages:
     # Runner может оставлять registration и каталоги worktree между джобами.
     - git worktree prune
     - rm -rf svelte-src react-src
-    - git worktree add --detach svelte-src origin/svelte
-    - git worktree add --detach react-src origin/code-root
+    - git worktree add --detach svelte-src origin/svelte-new
+    - git worktree add --detach react-src origin/react-source
 
     - cd svelte-src
     - npm ci
