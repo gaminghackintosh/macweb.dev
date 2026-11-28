@@ -5,7 +5,7 @@
   flex-direction: column;
   height: 100%;
   background: $color-finder-bg;
-  backdrop-filter: blur(20px);
+  backdrop-filter: blur(8px);
   font-family: var(--system-font-family);
   color: $color-text-primary;
   user-select: none;
@@ -699,7 +699,7 @@
 .light-theme {
   .finder {
     background: rgba(255, 255, 255, 0.92);
-    backdrop-filter: blur(20px);
+    backdrop-filter: blur(8px);
     color: rgba(0, 0, 0, 0.85);
   }
 

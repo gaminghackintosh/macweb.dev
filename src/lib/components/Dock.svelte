@@ -51,6 +51,9 @@
 
   function applyMagnification() {
     raf = null;
+    // Во время перетаскивания окна магнификация дока только нагружает
+    // композитор и визуально не нужна (как в macos-web.app).
+    if (document.querySelector('.app-window--dragging, .app-window--resizing')) return;
     const applyTo = (elements: (HTMLDivElement | null)[], centers: number[]) => {
       elements.forEach((el, i) => {
         if (!el) return;

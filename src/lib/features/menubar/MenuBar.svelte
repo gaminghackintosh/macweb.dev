@@ -172,7 +172,7 @@
                   onclick={() => handleAppleMenuSelect(opt)}
                 >
                   <span class="menuBar__dropdownLabel">
-                    {opt.dynamicApp ? `${opt.label} ${appName}…` : opt.label}{#if opt.dynamicUser} ghost…{/if}
+                    {opt.dynamicApp ? `${opt.label} ${appName}…` : opt.label}{opt.dynamicUser ? ' Mari Vessence…' : ''}
                   </span>
                   {#if opt.shortcut}
                     <span class="menuBar__dropdownShortcut">{opt.shortcut}</span>

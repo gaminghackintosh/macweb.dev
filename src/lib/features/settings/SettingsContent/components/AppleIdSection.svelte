@@ -23,7 +23,7 @@
 >
   <AppleIdAvatar />
   <div class="apple-id-info">
-    <div class="apple-id-name">ghost</div>
+    <div class="apple-id-name">Mari Vessence</div>
     <div class="apple-id-email">Apple ID</div>
   </div>
 </div>

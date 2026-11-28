@@ -34,7 +34,7 @@ $font-ui    : -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display"
 .mns-desktop-bg {
   position       : absolute;
   inset          : 0;
-  backdrop-filter: blur(20px) saturate(1.4);
+  backdrop-filter: blur(12px) saturate(1.4);
   pointer-events : none;
   opacity        : 0.5;
 }
