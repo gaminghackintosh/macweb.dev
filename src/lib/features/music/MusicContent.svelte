@@ -1,6 +1,8 @@
 <script lang="ts">
   import {
-    Clock,
+    ChevronLeft,
+    ChevronRight,
+    Compass,
     Disc3,
     EighthNote,
     List,
@@ -14,6 +16,7 @@
     Shuffle,
     SkipBack,
     SkipForward,
+    Sparkles,
     UsersRound,
     Volume2,
     VolumeX,
@@ -45,13 +48,6 @@
 
   const DEFAULT_SONGS: Song[] = [];
 
-  function formatTime(sec: number) {
-    if (!sec || isNaN(sec)) return '0:00';
-    const m = Math.floor(sec / 60);
-    const s = Math.floor(sec % 60);
-    return `${m}:${s.toString().padStart(2, '0')}`;
-  }
-
   let songs = $state<Song[]>([...DEFAULT_SONGS]);
   let activeId = $state<number | null>(null);
   let isPlaying = $state(false);
@@ -61,7 +57,9 @@
   let repeat = $state<RepeatMode>('none');
   let searchQuery = $state('');
   let duration = $state(0);
-  let activeSection = $state('songs');
+  let activeSection = $state('listen-now');
+  let sectionHistory = $state<string[]>(['listen-now']);
+  let historyIndex = $state(0);
 
   let audioEl: HTMLAudioElement | null = $state(null);
 
@@ -80,6 +78,21 @@
   });
 
   const activeSong = $derived<Song | null>(songs.find((s) => s.id === activeId) ?? null);
+  const canGoBack = $derived(historyIndex > 0);
+  const canGoForward = $derived(historyIndex < sectionHistory.length - 1);
+  const playerHue = $derived(activeSong ? (activeSong.id * 47) % 360 : 345);
+  const sectionTitle = $derived.by(() => {
+    const labels: Record<string, string> = {
+      'listen-now': 'Listen Now',
+      browse: 'Browse',
+      radio: 'Radio',
+      songs: 'Songs',
+      albums: 'Albums',
+      artists: 'Artists',
+      playlists: 'Playlists'
+    };
+    return labels[activeSection] ?? 'Music';
+  });
 
   $effect(() => {
     const audio = audioEl;
@@ -180,14 +193,6 @@
     else void audio.play().catch(() => {});
   }
 
-  function revokeSongUrls(list: Song[]) {
-    for (const song of list) {
-      if (song._isLocal && song.src?.startsWith('blob:')) {
-        URL.revokeObjectURL(song.src);
-      }
-    }
-  }
-
   function handleImport(event: Event) {
     const input = event.currentTarget as HTMLInputElement;
     const files = Array.from(input.files ?? []);
@@ -214,26 +219,74 @@
       audioEl.removeAttribute('src');
       audioEl.load();
     }
-    revokeSongUrls(songs);
+    for (const song of songs) {
+      if (song._isLocal && song.src?.startsWith('blob:')) {
+        URL.revokeObjectURL(song.src);
+      }
+    }
   });
 
   function cycleRepeat() {
     repeat = repeat === 'none' ? 'all' : repeat === 'all' ? 'one' : 'none';
   }
 
+  function setSection(id: string) {
+    if (id === activeSection) return;
+    sectionHistory = [...sectionHistory.slice(0, historyIndex + 1), id];
+    historyIndex = sectionHistory.length - 1;
+    activeSection = id;
+  }
+
+  function goBack() {
+    if (!canGoBack) return;
+    historyIndex -= 1;
+    activeSection = sectionHistory[historyIndex] ?? 'listen-now';
+  }
+
+  function goForward() {
+    if (!canGoForward) return;
+    historyIndex += 1;
+    activeSection = sectionHistory[historyIndex] ?? 'listen-now';
+  }
+
+  function handleSearch(event: Event) {
+    searchQuery = (event.currentTarget as HTMLInputElement).value;
+    if (searchQuery && activeSection !== 'songs') {
+      setSection('songs');
+    }
+  }
+
   function handleHeaderMouseDown(event: MouseEvent) {
     const target = event.target as HTMLElement;
-    if (!target.closest('.music-tl, .music-ctrl-btn')) {
+    if (!target.closest('.music-tl, .music-nav-btn, .music-header-search, button, input')) {
       ctx.onTitleMouseDown(event);
     }
   }
+
+  const featuredItems: { id: string; icon: LucideIcon; label: string }[] = [
+    { id: 'listen-now', icon: Sparkles, label: 'Listen Now' },
+    { id: 'browse', icon: Compass, label: 'Browse' },
+    { id: 'radio', icon: Radio, label: 'Radio' }
+  ];
 
   const libraryItems: { id: string; icon: LucideIcon; label: string }[] = [
     { id: 'songs', icon: EighthNote, label: 'Songs' },
     { id: 'albums', icon: Disc3, label: 'Albums' },
     { id: 'artists', icon: UsersRound, label: 'Artists' },
-    { id: 'recent', icon: Clock, label: 'Recently Added' },
     { id: 'playlists', icon: List, label: 'Playlists' }
+  ];
+
+  const recentCards = [
+    { title: 'Night Drive', artist: 'Various Artists', variant: 1 },
+    { title: 'Soft Focus', artist: 'Aurora', variant: 2 },
+    { title: 'Golden Hour', artist: 'The Loop', variant: 3 },
+    { title: 'After Rain', artist: 'Noise Lab', variant: 4 }
+  ];
+
+  const mixCards = [
+    { title: 'Daily Mix', artist: 'Made for you', variant: 2 },
+    { title: 'Chill Hits', artist: 'Unwind', variant: 3 },
+    { title: 'Focus Flow', artist: 'Stay in zone', variant: 1 }
   ];
 </script>
 
@@ -241,76 +294,53 @@
   <audio bind:this={audioEl} style="display: none"></audio>
 
   <div class="music-header" onmousedown={handleHeaderMouseDown}>
-    <div class="music-traffic-lights">
-      <button class="music-tl music-tl--close" onclick={ctx.onClose}></button>
-      <button class="music-tl music-tl--minimize" onclick={ctx.onMinimize}></button>
-      <button class="music-tl music-tl--zoom" onclick={ctx.onZoom}></button>
+    <div class="music-header-left">
+      <div class="music-traffic-lights">
+        <button class="music-tl music-tl--close" onclick={ctx.onClose} title="Close"></button>
+        <button class="music-tl music-tl--minimize" onclick={ctx.onMinimize} title="Minimize"></button>
+        <button class="music-tl music-tl--zoom" onclick={ctx.onZoom} title="Zoom"></button>
+      </div>
+      <div class="music-nav-buttons">
+        <button
+          class="music-nav-btn"
+          onclick={goBack}
+          disabled={!canGoBack}
+          title="Back"
+        >
+          <ChevronLeft size={15} />
+        </button>
+        <button
+          class="music-nav-btn"
+          onclick={goForward}
+          disabled={!canGoForward}
+          title="Forward"
+        >
+          <ChevronRight size={15} />
+        </button>
+      </div>
     </div>
 
-    <div class="music-toolbar-center">
-      <button
-        class="music-ctrl-btn {shuffle ? 'music-ctrl-btn--active' : ''}"
-        onclick={() => (shuffle = !shuffle)}
-        title="Shuffle"
-      >
-        <Shuffle size={14} />
-      </button>
-      <button class="music-ctrl-btn" onclick={playPrev} title="Previous">
-        <SkipBack size={14} />
-      </button>
-      <button class="music-ctrl-btn music-ctrl-btn--play" onclick={handlePlayPause}>
-        {#if isPlaying}<Pause size={18} />{:else}<Play size={18} />{/if}
-      </button>
-      <button class="music-ctrl-btn" onclick={playNext} title="Next">
-        <SkipForward size={14} />
-      </button>
-      <button
-        class="music-ctrl-btn {repeat !== 'none' ? 'music-ctrl-btn--active' : ''}"
-        onclick={cycleRepeat}
-        title="Repeat"
-      >
-        {#if repeat === 'one'}<Repeat1 size={14} />{:else}<Repeat2 size={14} />{/if}
-      </button>
-    </div>
+    <div class="music-header-title">{sectionTitle}</div>
 
-    <div class="music-toolbar-right">
-      <button class="music-ctrl-btn" onclick={() => (isMuted = !isMuted)}>
-        {#if isMuted}<VolumeX size={16} />{:else}<Volume2 size={16} />{/if}
-      </button>
+    <div class="music-header-search">
+      <Search size={12} />
       <input
-        type="range"
-        min="0"
-        max="1"
-        step="0.01"
-        value={isMuted ? 0 : volume}
-        oninput={(e) => {
-          volume = +e.currentTarget.value;
-          isMuted = false;
-        }}
-        class="music-volume-slider"
+        type="text"
+        placeholder="Search"
+        value={searchQuery}
+        oninput={handleSearch}
       />
     </div>
   </div>
 
   <div class="music-layout">
     <aside class="music-sidebar">
-      <div class="music-sidebar-search">
-        <Search class="music-sidebar-search-icon" size={11} />
-        <input
-          type="text"
-          placeholder="Search"
-          value={searchQuery}
-          oninput={(e) => (searchQuery = e.currentTarget.value)}
-        />
-      </div>
-
       <div class="music-sidebar-section">
-        <div class="music-sidebar-section-title">Library</div>
-        {#each libraryItems as item (item.id)}
+        {#each featuredItems as item (item.id)}
           {@const Icon = item.icon}
           <div
             class="music-sidebar-item{activeSection === item.id ? ' active' : ''}"
-            onclick={() => (activeSection = item.id)}
+            onclick={() => setSection(item.id)}
           >
             <span class="music-sidebar-icon"><Icon size={13} /></span>
             {item.label}
@@ -318,35 +348,99 @@
         {/each}
       </div>
 
+      <div class="music-sidebar-divider"></div>
+
       <div class="music-sidebar-section">
-        <div class="music-sidebar-section-title">Radio</div>
-        <div
-          class="music-sidebar-item{activeSection === 'radio' ? ' active' : ''}"
-          onclick={() => (activeSection = 'radio')}
-        >
-          <span class="music-sidebar-icon"><Radio size={13} /></span>
-          Radio
-        </div>
+        <div class="music-sidebar-section-title">Library</div>
+        {#each libraryItems as item (item.id)}
+          {@const Icon = item.icon}
+          <div
+            class="music-sidebar-item{activeSection === item.id ? ' active' : ''}"
+            onclick={() => setSection(item.id)}
+          >
+            <span class="music-sidebar-icon"><Icon size={13} /></span>
+            {item.label}
+          </div>
+        {/each}
       </div>
+
+      <label class="music-sidebar-add" title="Add music files">
+        <Plus size={13} />
+        <span>Add Music</span>
+        <input type="file" accept="audio/*" multiple onchange={handleImport} />
+      </label>
     </aside>
 
     <main class="music-main">
-      {#if activeSection === 'songs'}
-        <div class="music-table-header">
-          <span class="music-col-num">#</span>
-          <span class="music-col-title">Title</span>
-          <span class="music-col-album">Album</span>
-          <span class="music-col-genre">Genre</span>
-          <span class="music-col-time">Time</span>
-        </div>
-        <div class="music-table-body">
-          {#if filteredSongs.length === 0}
-            <div class="music-empty">
-              <EighthNote class="music-empty-icon" size={40} />
-              <p>Your library is empty</p>
-              <p class="music-empty-sub">Click the + button to add music files</p>
+      {#if activeSection === 'listen-now' || activeSection === 'browse'}
+        <div class="music-content-scroll">
+          <div class="music-welcome">
+            <div class="music-welcome-art"><Disc3 size={34} /></div>
+            <div class="music-welcome-copy">
+              <span class="music-welcome-eyebrow">Apple Music</span>
+              <h1>Your music, beautifully organized.</h1>
+              <p>Import tracks to start building your library.</p>
             </div>
-          {:else}
+            <label class="music-welcome-action">
+              <Plus size={13} />
+              <span>Add Music</span>
+              <input type="file" accept="audio/*" multiple onchange={handleImport} />
+            </label>
+          </div>
+
+          <div class="music-shelf">
+            <div class="music-shelf-title">Recently Played</div>
+            <div class="music-album-grid">
+              {#each recentCards as card (card.title)}
+                <div class="music-album-card music-album-card--{card.variant}">
+                  <div class="music-album-art"><Disc3 size={21} /></div>
+                  <div class="music-album-title">{card.title}</div>
+                  <div class="music-album-artist">{card.artist}</div>
+                </div>
+              {/each}
+            </div>
+          </div>
+
+          <div class="music-shelf">
+            <div class="music-shelf-title">Made for You</div>
+            <div class="music-album-grid">
+              {#each mixCards as card (card.title)}
+                <div class="music-album-card music-album-card--{card.variant}">
+                  <div class="music-album-art"><Sparkles size={21} /></div>
+                  <div class="music-album-title">{card.title}</div>
+                  <div class="music-album-artist">{card.artist}</div>
+                </div>
+              {/each}
+            </div>
+          </div>
+        </div>
+      {:else if activeSection === 'songs'}
+        {#if songs.length === 0}
+          <div class="music-empty">
+            <div class="music-empty-icon"><Disc3 size={30} /></div>
+            <p>Your library is empty</p>
+            <p class="music-empty-sub">Add local tracks to see them here.</p>
+            <label class="music-empty-action">
+              <Plus size={13} />
+              <span>Add Music</span>
+              <input type="file" accept="audio/*" multiple onchange={handleImport} />
+            </label>
+          </div>
+        {:else if filteredSongs.length === 0}
+          <div class="music-empty">
+            <div class="music-empty-icon"><Search size={30} /></div>
+            <p>No results found</p>
+            <p class="music-empty-sub">Try a different title, artist, or album.</p>
+          </div>
+        {:else}
+          <div class="music-table-header">
+            <span class="music-col-num">#</span>
+            <span class="music-col-title">Title</span>
+            <span class="music-col-album">Album</span>
+            <span class="music-col-genre">Genre</span>
+            <span class="music-col-time">Time</span>
+          </div>
+          <div class="music-table-body">
             {#each filteredSongs as song (song.id)}
               <div
                 class="music-row{song.id === activeId ? ' music-row--active' : ''}"
@@ -366,49 +460,115 @@
                   {/if}
                 </span>
                 <span class="music-col-title">
-                  <span class="music-col-title-text">{song.title}</span>
+                  <span class="music-col-title-main">
+                    <span
+                      class="music-row-art"
+                      style="--art-a: hsl({(song._index * 47) % 360} 82% 60%); --art-b: hsl({((song._index * 47) + 55) % 360} 86% 56%)"
+                    >
+                      <Disc3 size={12} />
+                    </span>
+                    <span class="music-col-title-text">{song.title}</span>
+                  </span>
                   <span class="music-col-title-artist">{song.artist}</span>
                 </span>
-                <span class="music-col-album">{song.album}</span>
-                <span class="music-col-genre">{song.genre}</span>
+                <span class="music-col-album">{song.album || '—'}</span>
+                <span class="music-col-genre">{song.genre || '—'}</span>
                 <span class="music-col-time">{song.duration || '—'}</span>
               </div>
             {/each}
-          {/if}
-        </div>
-        <label class="music-import-btn" title="Add music files">
-          <Plus size={14} />
-          <input
-            type="file"
-            accept="audio/*"
-            multiple
-            style="display: none"
-            onchange={handleImport}
-          />
-        </label>
-      {:else if ['albums', 'artists', 'recent', 'playlists', 'radio'].includes(activeSection)}
+          </div>
+        {/if}
+      {:else}
         <div class="music-empty">
-          <Disc3 class="music-empty-icon" size={40} />
-          <p style="text-transform: capitalize">{activeSection}</p>
+          <div class="music-empty-icon"><Disc3 size={30} /></div>
+          <p>{sectionTitle}</p>
           <p class="music-empty-sub">This section will be available in future updates.</p>
         </div>
       {/if}
     </main>
   </div>
 
-  {#if activeSong}
-    <div class="music-now-playing">
-      <div class="music-now-playing-art">
+  <div
+    class="music-player"
+    style="--player-a: hsl({playerHue} 88% 62%); --player-b: hsl({(playerHue + 55) % 360} 90% 56%)"
+  >
+    <div class="music-player-track">
+      <div class="music-player-art" class:music-player-art--empty={!activeSong}>
         <Disc3
-          class="music-now-playing-disc{isPlaying ? ' music-now-playing-disc--spin' : ''}"
-          size={20}
+          class="music-player-disc{isPlaying ? ' music-player-disc--spin' : ''}"
+          size={22}
         />
       </div>
-      <div class="music-now-playing-info">
-        <span class="music-now-playing-title">{activeSong.title}</span>
-        <span class="music-now-playing-artist">{activeSong.artist}</span>
+      <div class="music-player-meta">
+        <span class="music-player-title">{activeSong?.title || 'Nothing Playing'}</span>
+        <span class="music-player-artist">
+          {activeSong?.artist || 'Choose a song'}
+        </span>
+      </div>
+    </div>
+
+    <div class="music-player-center">
+      <div class="music-transport">
+        <button
+          class="music-ctrl-btn {shuffle ? 'music-ctrl-btn--active' : ''}"
+          onclick={() => (shuffle = !shuffle)}
+          title="Shuffle"
+        >
+          <Shuffle size={14} />
+        </button>
+        <button
+          class="music-ctrl-btn"
+          onclick={playPrev}
+          disabled={!activeSong}
+          title="Previous"
+        >
+          <SkipBack size={14} />
+        </button>
+        <button
+          class="music-ctrl-btn music-ctrl-btn--play"
+          onclick={handlePlayPause}
+          disabled={songs.length === 0}
+          title="Play"
+        >
+          {#if isPlaying}<Pause size={18} />{:else}<Play size={18} />{/if}
+        </button>
+        <button
+          class="music-ctrl-btn"
+          onclick={playNext}
+          disabled={!activeSong}
+          title="Next"
+        >
+          <SkipForward size={14} />
+        </button>
+        <button
+          class="music-ctrl-btn {repeat !== 'none' ? 'music-ctrl-btn--active' : ''}"
+          onclick={cycleRepeat}
+          title="Repeat"
+        >
+          {#if repeat === 'one'}<Repeat1 size={14} />{:else}<Repeat2 size={14} />{/if}
+        </button>
       </div>
       <ProgressBar {audioEl} {duration} />
     </div>
-  {/if}
+
+    <div class="music-player-right">
+      <button class="music-ctrl-btn" title="Queue"><List size={15} /></button>
+      <button class="music-ctrl-btn" onclick={() => (isMuted = !isMuted)} title="Mute">
+        {#if isMuted}<VolumeX size={16} />{:else}<Volume2 size={16} />{/if}
+      </button>
+      <input
+        type="range"
+        min="0"
+        max="1"
+        step="0.01"
+        value={isMuted ? 0 : volume}
+        oninput={(e) => {
+          volume = +e.currentTarget.value;
+          isMuted = false;
+        }}
+        style="--music-volume: {isMuted ? 0 : volume}"
+        class="music-volume-slider"
+      />
+    </div>
+  </div>
 </div>

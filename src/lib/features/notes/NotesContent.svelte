@@ -67,6 +67,10 @@
     note.modified = 'Just now';
   }
 
+  function notePreview(content: string) {
+    return content.split('\n').find((line) => line.trim()) || 'Empty note';
+  }
+
   function handleTitleMouseDown(event: MouseEvent) {
     const target = event.target as HTMLElement | null;
     if (target?.closest('.notes-traffic-light')) return;
@@ -109,15 +113,25 @@
           >
             <div class="notes-item-title">{note.title}</div>
             <div class="notes-item-modified">{note.modified}</div>
+            <div class="notes-item-preview">{notePreview(note.content)}</div>
           </div>
         {/each}
       </div>
     </div>
 
-    <textarea
-      class="notes-editor"
-      value={activeNote?.content || ''}
-      oninput={(event) => updateContent((event.currentTarget as HTMLTextAreaElement).value)}
-      placeholder="Start writing..."></textarea>
+    <div class="notes-editor-panel">
+      <div class="notes-editor-header">
+        <div class="notes-editor-heading">
+          <div class="notes-editor-kicker">Editing note</div>
+          <div class="notes-editor-title">{activeNote?.title || 'Untitled Note'}</div>
+        </div>
+        <div class="notes-editor-date">{activeNote?.modified || ''}</div>
+      </div>
+      <textarea
+        class="notes-editor"
+        value={activeNote?.content || ''}
+        oninput={(event) => updateContent((event.currentTarget as HTMLTextAreaElement).value)}
+        placeholder="Start writing..."></textarea>
+    </div>
   </div>
 </div>
