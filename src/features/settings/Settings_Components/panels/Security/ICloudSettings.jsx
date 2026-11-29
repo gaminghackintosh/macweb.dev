@@ -25,8 +25,8 @@ export const iCloudSettings = () => {
             </svg>
           </div>
           <div className="apple-id-info-card">
-            <span className="apple-id-name">ghost</span>
-            <span className="apple-id-email">ghost@icloud.com</span>
+            <span className="apple-id-name">Mari Vessence</span>
+            <span className="apple-id-email">marivessence@icloud.com</span>
           </div>
         </div>
       </SettingsGroup>
