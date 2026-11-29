@@ -5,6 +5,7 @@
   import { Check, LockKeyhole, Wifi } from '@lucide/svelte';
   import NetworkRow from './NetworkRow.svelte';
   import ToggleRow from './ToggleRow.svelte';
+  import { wifiState } from '$lib/stores/wifi.svelte';
 
   type PrivateAddressMode = 'Off' | 'Fixed' | 'Rotating';
   type SecurityType = 'WPA2 Personal' | 'WPA3 Personal' | 'None';
@@ -25,7 +26,7 @@
     isHotspot?: boolean;
   }
 
-  let wifiEnabled = $state(true);
+  let wifiEnabled = $derived(wifiState.enabled);
   let askToJoin = $state(false);
   let askToJoinHotspots = $state(false);
 
@@ -111,6 +112,10 @@
       null
   );
 
+  $effect(() => {
+    wifiState.setConnected(connectedNetwork?.name ?? null);
+  });
+
   const inspectedNetwork = $derived.by(() => {
     if (inspectedNetworkId !== null) {
       return (
@@ -158,7 +163,7 @@
   }
 
   function toggleWifi() {
-    wifiEnabled = !wifiEnabled;
+    wifiState.toggle();
     activeMenuId = null;
     connectingId = null;
     if (!wifiEnabled) {

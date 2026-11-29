@@ -2,8 +2,6 @@
 //  CONSTANTS
 // ═══════════════════════════════════════════════════════════════════
 
-export const WIFI_NAME = 'Kernel Panic Network';
-
 export interface AppleMenuOption {
   id: string;
   label?: string;

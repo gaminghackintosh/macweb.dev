@@ -13,11 +13,10 @@
   } from '@lucide/svelte';
 
   import { theme } from '$lib/stores/theme.svelte';
-  import { WIFI_NAME } from './constants';
+  import { wifiState } from '$lib/stores/wifi.svelte';
   import VerticalSlider from './VerticalSlider.svelte';
 
   interface Props {
-    wifi?: boolean;
     bluetooth?: boolean;
     airdrop?: boolean;
     focus?: boolean;
@@ -29,7 +28,6 @@
   }
 
   let {
-    wifi = $bindable(true),
     bluetooth = $bindable(true),
     airdrop = $bindable(false),
     focus = $bindable(false),
@@ -94,13 +92,13 @@
   <!-- ── CONNECTIVITY + FOCUS / STAGE MANAGER / SCREEN MIRRORING ── -->
   <div class="cc-grid-main">
     <div class="cc-card cc-card--connectivity">
-      <div class="cc-conn-item" onclick={() => (wifi = !wifi)} role="presentation">
-        <div class="cc-icon-circle" class:active-blue={wifi}>
+      <div class="cc-conn-item" onclick={wifiState.toggle} role="presentation">
+        <div class="cc-icon-circle" class:active-blue={wifiState.enabled}>
           <Wifi size={14} />
         </div>
         <div class="cc-conn-text">
           <span class="cc-label-main">Wi-Fi</span>
-          <span class="cc-label-sub">{wifi ? WIFI_NAME : 'Off'}</span>
+          <span class="cc-label-sub">{wifiState.enabled ? wifiState.connectedName ?? 'Not Connected' : 'Off'}</span>
         </div>
       </div>
 

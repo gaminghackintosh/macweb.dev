@@ -32,7 +32,6 @@
   let showAbout = $state(false);
 
   // ─── Connectivity states ──────────────────────────────────────────
-  let wifi = $state(true);
   let bluetooth = $state(true);
   let airdrop = $state(false);
 
@@ -216,7 +215,6 @@
 
 {#if showCC}
   <ControlCenter
-    bind:wifi
     bind:bluetooth
     bind:airdrop
     bind:focus
