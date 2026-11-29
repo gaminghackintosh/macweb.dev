@@ -102,10 +102,10 @@ $magnification-timing: cubic-bezier(0.2, 0, 0, 1);
 
     opacity: 0;
     visibility: hidden;
-    transform: translateX(-50%) translateY(6px);
+    transform: translateX(-50%) translateY(calc(6px - var(--dock-tooltip-rise, 0px)));
     transition:
       opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-      transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 110ms cubic-bezier(0.2, 0, 0, 1),
       visibility 0s linear 0.2s;
 
     background-color: hsla(240, 24%, 100%, 0.5);
@@ -124,10 +124,10 @@ $magnification-timing: cubic-bezier(0.2, 0, 0, 1);
   &__item-wrapper:hover &__tooltip {
     opacity: 1;
     visibility: visible;
-    transform: translateX(-50%) translateY(0);
+    transform: translateX(-50%) translateY(calc(0px - var(--dock-tooltip-rise, 0px)));
     transition:
       opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-      transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 110ms cubic-bezier(0.2, 0, 0, 1),
       visibility 0s linear;
   }
 

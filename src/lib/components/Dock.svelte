@@ -69,16 +69,20 @@
     ) => {
       elements.forEach((el, i) => {
         if (!el) return;
+        const wrapper = el.parentElement as HTMLElement | null;
         if (mouseX == null || dragging) {
           el.style.transform = '';
           el.style.zIndex = '';
+          wrapper?.style.removeProperty('--dock-tooltip-rise');
           return;
         }
         const distance = mouseX - (centers[i] ?? 0);
         const scale = 1 + (maxScale - 1) * Math.exp(-(distance * distance) / (2 * sigma * sigma));
         const raise = (lift * (scale - 1)) / (maxScale - 1);
+        const tooltipRise = (scale - 1) * baseIconSize + scale * raise;
         el.style.transform = `translateZ(0) scale(${scale.toFixed(3)}) translateY(${-raise.toFixed(2)}px)`;
         el.style.zIndex = scale > 1.015 ? '50' : '';
+        wrapper?.style.setProperty('--dock-tooltip-rise', `${tooltipRise.toFixed(2)}px`);
       });
     };
 
