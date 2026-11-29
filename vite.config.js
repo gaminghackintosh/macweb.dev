@@ -5,7 +5,6 @@ export default defineConfig(({ mode }) => {
   const isProd = mode === "production";
 
   return {
-    // Svelte — корень сайта, React — архив по отдельному пути.
     base: "/macweb.dev/react/",
 
     plugins: [
