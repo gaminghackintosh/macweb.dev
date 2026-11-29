@@ -192,13 +192,34 @@
 
     // === FILESYSTEM COMMANDS ===
     if (cmd === 'ls') {
+      const light = document.documentElement.classList.contains('light-theme');
+      const cyan = light ? '\x1b[38;2;0;135;176m' : '\x1b[38;2;154;237;255m';
+      const white = light ? '\x1b[38;2;40;42;54m' : '\x1b[38;2;239;240;235m';
+      const reset = '\x1b[0m';
+      const entries: [string, boolean][] = [
+        ['.vscode', true],
+        ['.zcompdump-macweb.dev-5.8', false],
+        ['.zprofile', false],
+        ['.zsh', false],
+        ['.zsh_history', false],
+        ['.zsh_sessions', false],
+        ['.zshrc', false],
+        ['Desktop', true],
+        ['Documents', true],
+        ['Downloads', true],
+        ['Library', true],
+        ['Movies', true],
+        ['Music', true],
+        ['Pictures', true],
+        ['Public', true],
+        ['flutter', true],
+        ['git', true],
+        ['jandedobbeleer.omp.json', false],
+        ['stelbent.minimal.omp-json', false]
+      ];
       return {
         clear: false,
-        lines: [
-          'Desktop    Documents  Downloads  Movies',
-          'Music      Pictures   Projects   Public',
-          'readme.md  .git       .config    .local'
-        ]
+        lines: entries.map(([name, isDir]) => `${isDir ? cyan : white}${name}${reset}`)
       };
     }
 
@@ -207,7 +228,12 @@
 
     if (cmd === 'uname') {
       if (args[0] === '-a') {
-        return { clear: false, lines: ['Darwin macweb.dev 24.0.0 Darwin Kernel Version 24.0.0; root:xnu/RELEASE_ARM64 macweb.dev'] };
+        return {
+          clear: false,
+          lines: [
+            'Darwin macweb.dev 24.0.0 Darwin Kernel Version 24.0.0; root:xnu/RELEASE_ARM64 macweb.dev'
+          ]
+        };
       }
       return { clear: false, lines: ['Darwin'] };
     }
@@ -221,7 +247,7 @@
         lines: [
           '# macweb.dev',
           '',
-          'A web-native macOS experience built with React.',
+          'A web-native macOS experience built with Svelte (early React).',
           '',
           '## Features',
           '- Draggable windows with glassmorphism',
@@ -242,21 +268,28 @@
           '  bare = false',
           '  logallrefupdates = true',
           '[remote "origin"]',
-          '  url = https://github.com/marivessence/macweb.dev.git',
+          '  url = https://github.com/gaminghackintosh/macweb.dev.git',
           '  fetch = +refs/heads/*:refs/remotes/origin/*'
         ]
       };
     }
 
     if (cmd === 'cat') {
-      return { clear: false, lines: [`\x1b[31mcat: ${joinArgs}: No such file or directory\x1b[0m`] };
+      return {
+        clear: false,
+        lines: [`\x1b[31mcat: ${joinArgs}: No such file or directory\x1b[0m`]
+      };
     }
 
     // === GIT ===
     if (cmd === 'git' && args[0] === 'log') {
-      if (gitLogLoading) return { clear: false, lines: ['\x1b[33mFetching commit history from GitHub...\x1b[0m'] };
+      if (gitLogLoading)
+        return { clear: false, lines: ['\x1b[33mFetching commit history from GitHub...\x1b[0m'] };
       if (gitLogError) return { clear: false, lines: [`\x1b[31merror:\x1b[0m ${gitLogError}`] };
-      return { clear: false, lines: gitLogLines.length ? gitLogLines : ['No commit history available.'] };
+      return {
+        clear: false,
+        lines: gitLogLines.length ? gitLogLines : ['No commit history available.']
+      };
     }
 
     // === NEOFETCH (FULL) ===
@@ -264,48 +297,57 @@
       const resolution = `${window.innerWidth}x${window.innerHeight}`;
       const uptime = Math.floor(performance.now() / 1000);
       const memoryApi = performance as Performance & { memory?: { usedJSHeapSize: number } };
-      const memory = (memoryApi.memory?.usedJSHeapSize
-        ? Math.round(memoryApi.memory.usedJSHeapSize / 1048576)
-        : 128) + ' MB';
+      const memory =
+        (memoryApi.memory?.usedJSHeapSize
+          ? Math.round(memoryApi.memory.usedJSHeapSize / 1048576)
+          : 128) + ' MB';
 
       return {
         clear: false,
         lines: [
-          "",
-          " \x1b[38;5;39m                                     ,\x1b[0m                          \x1b[32mmarivessence\x1b[0m@\x1b[36mmacweb.dev\x1b[0m",
-          " \x1b[38;5;39m                                    ;o\\\x1b[0m                         ─────────────────────────────",
-          " \x1b[38;5;45m                                    ;Ob`.\x1b[0m                       OS:          \x1b[37mmacweb.dev 1.0.0\x1b[0m",
-          " \x1b[38;5;45m                                   ;OOOOb`.\x1b[0m                     Kernel:      \x1b[37mmacweb-core\x1b[0m",
-          " \x1b[38;5;51m                                  ;OOOOOY\" )\x1b[0m                    Host:        \x1b[37mMac Studio (Simulated)\x1b[0m",
+          '',
+          ' \x1b[38;5;39m                                     ,\x1b[0m                          \x1b[32mmarivessence\x1b[0m@\x1b[36mmacweb.dev\x1b[0m',
+          ' \x1b[38;5;39m                                    ;o\\\x1b[0m                         ─────────────────────────────',
+          ' \x1b[38;5;45m                                    ;Ob`.\x1b[0m                       OS:          \x1b[37mmacweb.dev 1.0.0\x1b[0m',
+          ' \x1b[38;5;45m                                   ;OOOOb`.\x1b[0m                     Kernel:      \x1b[37mmacweb-core\x1b[0m',
+          ' \x1b[38;5;51m                                  ;OOOOOY" )\x1b[0m                    Host:        \x1b[37mMac Studio (Simulated)\x1b[0m',
           " \x1b[38;5;51m                                 ;OOOO' ,%%)\x1b[0m                    Shell:       \x1b[37mhacksh 1.0.0\x1b[0m",
-          " \x1b[38;5;87m                             \\  /OOO ,%%%%,%\\\x1b[0m                 Runtime:     \x1b[37mSvelte 5 / V8\x1b[0m",
-          " \x1b[38;5;87m                              |:  ,%%%%%%;%%/\x1b[0m                  Resolution:  \x1b[37m" + resolution + "\x1b[0m",
-          " \x1b[38;5;123m                              ||,%%%%%%%%%%/\x1b[0m                   Theme:       \x1b[35mmacweb Dark\x1b[0m",
-          " \x1b[38;5;123m                              ;|%%%%%%%%%'/`-\"\"`.\x1b[0m             Engine:      \x1b[37mChromium Terminal\x1b[0m",
-          " \x1b[38;5;159m                             /: %%%%%%%%'/ c$$$$.`.\x1b[0m            Memory:      \x1b[37m" + memory + "\x1b[0m",
-          " \x1b[38;5;159m                `.______     \\ \\%%%%%%%'/.$$YF\"Y$: )\x1b[0m          Uptime:      \x1b[37m" + uptime + "s\x1b[0m",
-          " \x1b[38;5;195m              _________ \"`..\\`o \\`%%' ,',$F,.   $F )\x1b[0m         Packages:    \x1b[37m1337 (npm)\x1b[0m",
-          " \x1b[38;5;195m     ___,--\"\"'dOOO;,:%%`-._ o_,O_   ,'\"',d88)  '  )\x1b[0m",
+          ' \x1b[38;5;87m                             \\  /OOO ,%%%%,%\\\x1b[0m                 Runtime:     \x1b[37mSvelte 5 / V8\x1b[0m',
+          ' \x1b[38;5;87m                              |:  ,%%%%%%;%%/\x1b[0m                  Resolution:  \x1b[37m' +
+            resolution +
+            '\x1b[0m',
+          ' \x1b[38;5;123m                              ||,%%%%%%%%%%/\x1b[0m                   Theme:       \x1b[35mmacweb Dark\x1b[0m',
+          " \x1b[38;5;123m                              ;|%%%%%%%%%'/`-'\"`.\x1b[0m             Engine:      \x1b[37mChromium Terminal\x1b[0m",
+          " \x1b[38;5;159m                             /: %%%%%%%%'/ c$$$$.`.\x1b[0m            Memory:      \x1b[37m" +
+            memory +
+            '\x1b[0m',
+          ' \x1b[38;5;159m                `.______     \\ \\%%%%%%%\'/.$$YF"Y$: )\x1b[0m          Uptime:      \x1b[37m' +
+            uptime +
+            's\x1b[0m',
+          " \x1b[38;5;195m              _________ \"`.\\`\\o \\`%%' ,',$F,.   $F )\x1b[0m         Packages:    \x1b[37m1337 (npm)\x1b[0m",
+          " \x1b[38;5;195m     ___,--\"\"'dOOO;,:%%`-._ o_,O_   ,',\"',d88)  '  )\x1b[0m",
           " \x1b[38;5;45m  -\"'. YOOOOOOO';%%%%%%%%%;`-O   )_     ,X888F   _/\x1b[0m",
-          " \x1b[38;5;45m      \\ YOOOO',%%%%%%%%%%Y    \\__;`),-.  `\"\"F  ,'\x1b[0m",
+          ' \x1b[38;5;45m      \\ YOOOO\',%%%%%%%%%%Y    \\__;`),-.  `""F  ,\'\x1b[0m',
           " \x1b[38;5;51m       \\ `\" ,%%%%%%%%%%,' _,-   \\-' \\_ `------'\x1b[0m",
           " \x1b[38;5;51m        \\_ %%%%',%%%%%_,-' ,;    ( _,-\\\x1b[0m",
           " \x1b[38;5;87m          `-.__`%%',-' .c$$'     |\\-_,-\\\x1b[0m",
-          " \x1b[38;5;87m               `\"\"; ,$$$',md8oY  : `\\_,')\x1b[0m",
+          ' \x1b[38;5;87m               `""; ,$$$\',md8oY  : `\\_,\')\x1b[0m',
           " \x1b[38;5;123m                 ( ,$$$F `88888  ;   `--'\x1b[0m",
-          " \x1b[38;5;123m                  \\`$$(    `\"\"' /\x1b[0m",
+          ' \x1b[38;5;123m                  \\`$$(    `""\' /\x1b[0m',
           " \x1b[38;5;159m                   \\`\"$$c'   _,'\x1b[0m",
           " \x1b[38;5;159m                    `.____,-'\x1b[0m",
-          "",
-          " \x1b[40m   \x1b[0m\x1b[41m   \x1b[0m\x1b[42m   \x1b[0m\x1b[43m   \x1b[0m\x1b[44m   \x1b[0m\x1b[45m   \x1b[0m\x1b[46m   \x1b[0m\x1b[47m   \x1b[0m",
-          "",
+          '',
+          '',
+          ' \x1b[40m   \x1b[0m\x1b[41m   \x1b[0m\x1b[42m   \x1b[0m\x1b[43m   \x1b[0m\x1b[44m   \x1b[0m\x1b[45m   \x1b[0m\x1b[46m   \x1b[0m\x1b[47m   \x1b[0m',
+          ''
         ]
       };
     }
 
     // === NEW INTERACTIVE COMMANDS ===
     if (cmd === 'open') {
-      if (!args[0]) return { clear: false, lines: ['\x1b[31mError:\x1b[0m Usage: open <app_name>'] };
+      if (!args[0])
+        return { clear: false, lines: ['\x1b[31mError:\x1b[0m Usage: open <app_name>'] };
       return { clear: false, lines: [openAppHelper(args[0])] };
     }
 
@@ -318,7 +360,10 @@
     }
 
     if (cmd === 'fortune') {
-      return { clear: false, lines: [`\x1b[35m${FORTUNES[Math.floor(Math.random() * FORTUNES.length)]}\x1b[0m`] };
+      return {
+        clear: false,
+        lines: [`\x1b[35m${FORTUNES[Math.floor(Math.random() * FORTUNES.length)]}\x1b[0m`]
+      };
     }
 
     if (cmd === 'cowsay') {
@@ -331,11 +376,11 @@
           ` ${'_'.repeat(formatted.length + 2)}`,
           `< ${formatted} >`,
           ` ${'-'.repeat(formatted.length + 2)}`,
-          "        \\   ^__^",
-          "         \\  (oo)\\_______",
-          "            (__)\\       )\\/\\",
-          "                ||----w |",
-          "                ||     ||",
+          '        \\   ^__^',
+          '         \\  (oo)\\_______',
+          '            (__)\\       )\\/\\',
+          '                ||----w |',
+          '                ||     ||'
         ]
       };
     }
@@ -350,20 +395,29 @@
         appendHistory([{ type: 'output', text: `\x1b[32m${randomMatrixString()}\x1b[0m` }]);
       }, 150);
       matrixInterval = id;
-      return { clear: false, lines: ['\x1b[32mMatrix rain started. (Type \'matrix\' again to stop)\x1b[0m'] };
+      return {
+        clear: false,
+        lines: ["\x1b[32mMatrix rain started. (Type 'matrix' again to stop)\x1b[0m"]
+      };
     }
 
     if (cmd === 'weather') {
-      return { clear: false, lines: [
-        '\x1b[36mWeather for macweb.dev:\x1b[0m',
-        '  ☀️  Temperature: 24°C',
-        '  🌬️  Wind: 12 km/h',
-        '  💧  Humidity: 45%'
-      ]};
+      return {
+        clear: false,
+        lines: [
+          '\x1b[36mWeather for macweb.dev:\x1b[0m',
+          '  ☀️  Temperature: 24°C',
+          '  🌬️  Wind: 12 km/h',
+          '  💧  Humidity: 45%'
+        ]
+      };
     }
 
     if (cmd === 'hi') {
-      return { clear: false, lines: ['\x1b[33mHello! Welcome to the macweb.dev terminal! 🍏\x1b[0m'] };
+      return {
+        clear: false,
+        lines: ['\x1b[33mHello! Welcome to the macweb.dev terminal! 🍏\x1b[0m']
+      };
     }
 
     // === FUN ASCII ART ===
@@ -378,22 +432,22 @@
         "'    |       |(|  '--. |  |\\\\`-' | |  |\\\\`-' |\\\\_) |  |\\\\|  |      |  |.'.|  |_)\\\\_) |  |\\\\|  ||  |_.' | |  |\\\\`-' ||  |   ' | ",
         "'    |  .-.  | |  .--'(|  '---.'(|  '---.'  \\\\ |  | |  |      |         |    \\\\ |  | |  ||  .  '.'(|  '---.'|  |   / : ",
         "'    |  | |  | |  \\\\`---.|      |  |      |    \\\\`'  '-'  '      |   ,'.   |     \\\\`'  '-'  '|  |\\\\  \\\\  |      | |  '--'  / ",
-        "'    \\\\`--' \\\\`--' \\\\`------'\\\\`------'  \\\\`------'      \\\\`-----'       '--'   '--'       \\\\`-----' \\\\`--' '--' \\\\`------' \\\\`-------'  ",
+        "'    \\\\`--' \\\\`--' \\\\`------'\\\\`------'  \\\\`------'      \\\\`-----'       '--'   '--'       \\\\`-----' \\\\`--' '--' \\\\`------' \\\\`-------'  "
       ];
       return { clear: false, lines: frames };
     }
 
     if (cmd === 'sl') {
       const frames = [
-        "    ___________       ",
-        "   /   |   |   \\      ",
-        "  /    |   |    \\     ",
-        " /     |   |     \\    ",
-        "/______|___|______\\   ",
-        "|      |   |      |   ",
-        "|      |   |      |   ",
-        "|______|___|______|   ",
-        "   \\______________/   ",
+        '    ___________       ',
+        '   /   |   |   \\      ',
+        '  /    |   |    \\     ',
+        ' /     |   |     \\    ',
+        '/______|___|______\\   ',
+        '|      |   |      |   ',
+        '|      |   |      |   ',
+        '|______|___|______|   ',
+        '   \\______________/   '
       ];
       return { clear: false, lines: frames };
     }
@@ -568,6 +622,8 @@
   // ─── ANSI PARSER ────────────────────────────────────────────────────
 
   const parseAnsi = (text: string): AnsiSegment[] => {
+    const isLight =
+      typeof document !== 'undefined' && document.documentElement.classList.contains('light-theme');
     const ansiColorMap: Record<string, string | undefined> = {
       '30': '#1d1d1f',
       '31': '#ff5f56',
@@ -576,7 +632,7 @@
       '34': '#0a84ff',
       '35': '#bf5af2',
       '36': '#5ac8fa',
-      '37': '#f2f2f7'
+      '37': isLight ? '#282a36' : '#f2f2f7'
     };
 
     const ansiBackgroundMap: Record<string, string | undefined> = {
@@ -603,6 +659,14 @@
       const g = levels[Math.floor((cube % 36) / 6)] ?? 0;
       const b = levels[cube % 6] ?? 0;
       return `rgb(${r}, ${g}, ${b})`;
+    };
+
+    const ansiTrueColor = (code: string): string | undefined => {
+      const parts = code.split(';').map(Number);
+      if (parts.length !== 3 || parts.some((v) => !Number.isInteger(v) || v < 0 || v > 255)) {
+        return undefined;
+      }
+      return `rgb(${parts[0]}, ${parts[1]}, ${parts[2]})`;
     };
 
     const ansiEscape = '\x1b';
@@ -639,6 +703,10 @@
           currentColor = ansi256(code.slice(5));
         } else if (code.startsWith('48;5;')) {
           currentBackground = ansi256(code.slice(5));
+        } else if (code.startsWith('38;2;')) {
+          currentColor = ansiTrueColor(code.slice(5));
+        } else if (code.startsWith('48;2;')) {
+          currentBackground = ansiTrueColor(code.slice(5));
         } else if (ansiColorMap[code] !== undefined) {
           currentColor = ansiColorMap[code];
         } else if (ansiBackgroundMap[code] !== undefined) {
@@ -687,13 +755,19 @@
 <div class="terminal-container">
   <div class="terminal-window-header" role="presentation" onmousedown={handleHeaderMouseDown}>
     <div class="terminal-traffic-lights">
-      <button class="terminal-btn terminal-btn--close" onclick={ctx.onClose} aria-label="Close"></button>
-      <button class="terminal-btn terminal-btn--minimize" onclick={ctx.onMinimize} aria-label="Minimize"></button>
-      <button class="terminal-btn terminal-btn--zoom" onclick={ctx.onZoom} aria-label="Zoom"></button>
+      <button class="terminal-btn terminal-btn--close" onclick={ctx.onClose} aria-label="Close"
+      ></button>
+      <button
+        class="terminal-btn terminal-btn--minimize"
+        onclick={ctx.onMinimize}
+        aria-label="Minimize"
+      ></button>
+      <button class="terminal-btn terminal-btn--zoom" onclick={ctx.onZoom} aria-label="Zoom"
+      ></button>
     </div>
     <div class="terminal-window-title">
       <TerminalSquare class="terminal-header-icon" size={14} />
-      <span>marivessence — hacksh — 80×24</span>
+      <span>marivessence — -hacksh - 80x24</span>
     </div>
   </div>
 
@@ -702,29 +776,35 @@
       {#each history as entry, i (i)}
         <div class="terminal-output-line">
           {#if entry.type === 'prompt'}
-            <span><span class="prompt-user">marivessence</span><span class="prompt-divider">@</span><span class="prompt-host">macweb.dev</span><span class="prompt-sign">:~$ </span><span class="prompt-text">{entry.text}</span></span>
+            <span><span class="prompt-user">marivessence</span><span class="prompt-divider">@</span><span class="prompt-host">macweb.dev</span><span class="prompt-sign">{' ~ % '}</span><span class="prompt-text">{entry.text}</span></span>
           {:else}
-            <span style="white-space: pre">{#each parseAnsi(entry.text) as seg, idx (idx)}<span style={segmentStyle(seg) || undefined}>{seg.text}</span>{/each}</span>
+            <span style="white-space: pre">
+              {#each parseAnsi(entry.text) as seg, idx (idx)}<span
+                  style={segmentStyle(seg) || undefined}
+                >
+                  {seg.text}
+                </span>{/each}
+            </span>
           {/if}
         </div>
       {/each}
       <div bind:this={bottomEl}></div>
-    </div>
 
-    <div class="terminal-input-wrapper">
-      <span class="prompt-user">marivessence</span><span class="prompt-divider">@</span><span class="prompt-host">macweb.dev</span><span class="prompt-sign">:~$ </span>
-      <input
-        bind:this={inputEl}
-        value={input}
-        maxlength={2000}
-        oninput={(e) => (input = e.currentTarget.value)}
-        onkeydown={handleKeyDown}
-        class="terminal-interactive-input"
-        autocomplete="off"
-        autocorrect="off"
-        autocapitalize="off"
-        spellcheck="false"
-      />
+      <div class="terminal-input-wrapper">
+        <span class="prompt-user">marivessence</span><span class="prompt-divider">@</span><span class="prompt-host">macweb.dev</span><span class="prompt-sign">{' ~ % '}</span>
+        <input
+          bind:this={inputEl}
+          value={input}
+          maxlength={2000}
+          oninput={(e) => (input = e.currentTarget.value)}
+          onkeydown={handleKeyDown}
+          class="terminal-interactive-input"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+        />
+      </div>
     </div>
   </div>
 </div>
