@@ -19,12 +19,6 @@ const AppleFavicon = memo(() => (
   </svg>
 ));
 
-const YandexFavicon = memo(() => (
-  <svg viewBox="0 0 60 60" width="28" height="28" fill="white">
-    <text x="12" y="44" fontFamily="Georgia,serif" fontSize="44" fontWeight="700">Y</text>
-  </svg>
-));
-
 const BingFavicon = memo(() => (
   <svg viewBox="0 0 60 60" width="28" height="28" fill="white">
     <text x="10" y="46" fontFamily="Segoe UI,sans-serif" fontSize="46" fontWeight="700">B</text>
@@ -42,7 +36,6 @@ const GoogleFavicon = memo(() => (
 
 const FAVORITES = [
   { title: "Apple",  icon: AppleFavicon,  bg: "#fff",    url: "https://apple.com" },
-  { title: "Yandex", icon: YandexFavicon, bg: "#FC3F1D", url: "https://ya.ru" },
   { title: "Bing",   icon: BingFavicon,   bg: "#008373", url: "https://bing.com" },
   { title: "Google", icon: GoogleFavicon, bg: "#fff",    url: "https://google.com" },
   { title: "Apple",  icon: AppleFavicon,  bg: "#fff",    url: "https://apple.com" },
