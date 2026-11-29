@@ -74,11 +74,13 @@
   let debouncedSearchQuery = $state('');
 
   let isSelecting = $state(false);
-  let selectionStart = $state<Point | null>(null);
-  let selectionEnd = $state<Point | null>(null);
   let selectionBox = $state<SelectionBox | null>(null);
   let fileArea: HTMLDivElement | null = $state(null);
   let rafId: number | null = null;
+  let dragStart: Point | null = null;
+  let dragEnd: Point | null = null;
+  let selectionOrigin = { left: 0, top: 0 };
+  let selectionItems: { name: string; rect: DOMRect }[] = [];
 
   const columnWidths = { name: 300, size: 100, modified: 150 };
 
@@ -396,10 +398,9 @@
   }
 
   function computeSelectionBox(start: Point, end: Point): SelectionBox {
-    const rect = fileArea?.getBoundingClientRect();
     return {
-      left: Math.min(start.x, end.x) - (rect?.left ?? 0),
-      top: Math.min(start.y, end.y) - (rect?.top ?? 0),
+      left: Math.min(start.x, end.x) - selectionOrigin.left,
+      top: Math.min(start.y, end.y) - selectionOrigin.top,
       width: Math.abs(end.x - start.x),
       height: Math.abs(end.y - start.y)
     };
@@ -417,23 +418,33 @@
     }
 
     isSelecting = true;
-    selectionStart = { x: event.clientX, y: event.clientY };
-    selectionEnd = { x: event.clientX, y: event.clientY };
-    selectionBox = computeSelectionBox(selectionStart, selectionEnd);
+    dragStart = { x: event.clientX, y: event.clientY };
+    dragEnd = dragStart;
+
+    const areaRect = fileArea?.getBoundingClientRect();
+    selectionOrigin = { left: areaRect?.left ?? 0, top: areaRect?.top ?? 0 };
+    selectionItems = fileArea
+      ? Array.from(fileArea.querySelectorAll<HTMLElement>('[data-filename]')).map((item) => ({
+          name: item.dataset.filename ?? '',
+          rect: item.getBoundingClientRect()
+        }))
+      : [];
+
+    selectionBox = computeSelectionBox(dragStart, dragEnd);
   }
 
   function handleFileAreaMouseMove(event: MouseEvent) {
     if (!isSelecting) return;
 
-    selectionEnd = { x: event.clientX, y: event.clientY };
+    dragEnd = { x: event.clientX, y: event.clientY };
 
     if (rafId !== null) return;
 
     rafId = requestAnimationFrame(() => {
       rafId = null;
 
-      const start = selectionStart;
-      const end = selectionEnd;
+      const start = dragStart;
+      const end = dragEnd;
       if (!start || !end) return;
 
       selectionBox = computeSelectionBox(start, end);
@@ -446,18 +457,17 @@
       };
 
       const names: string[] = [];
-      fileArea?.querySelectorAll<HTMLElement>('[data-filename]').forEach((item) => {
-        const rect = item.getBoundingClientRect();
+      selectionItems.forEach(({ name, rect }) => {
         const intersects = !(
           rect.right < box.left ||
           rect.left > box.right ||
           rect.bottom < box.top ||
           rect.top > box.bottom
         );
-        if (intersects && item.dataset.filename) names.push(item.dataset.filename);
+        if (intersects && name) names.push(name);
       });
 
-      selectedFiles = names;
+      if (names.join('\u0000') !== selectedFiles.join('\u0000')) selectedFiles = names;
     });
   }
 
@@ -465,8 +475,9 @@
     if (!isSelecting) return;
 
     isSelecting = false;
-    selectionStart = null;
-    selectionEnd = null;
+    dragStart = null;
+    dragEnd = null;
+    selectionItems = [];
     selectionBox = null;
 
     if (selectedFiles.length === 1) {
@@ -479,8 +490,9 @@
   function handleGlobalMouseUp() {
     if (!isSelecting) return;
     isSelecting = false;
-    selectionStart = null;
-    selectionEnd = null;
+    dragStart = null;
+    dragEnd = null;
+    selectionItems = [];
     selectionBox = null;
   }
 
@@ -852,7 +864,7 @@
         onmouseup={handleFileAreaMouseUp}
         role="presentation"
       >
-        {#if isSelecting && selectionStart && selectionBox}
+        {#if isSelecting && selectionBox}
           <div
             class="finder-selection-box"
             style="left:{selectionBox.left}px;top:{selectionBox.top}px;width:{selectionBox.width}px;height:{selectionBox.height}px"

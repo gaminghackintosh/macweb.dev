@@ -12,13 +12,21 @@
 
   $effect(() => {
     if (!wallpaper) return;
+    let cancelled = false;
     const img = new Image();
-    const done = () => (isLoaded = true);
-    img.onload = done;
-    img.onerror = done;
+    const done = () => {
+      if (!cancelled) isLoaded = true;
+    };
+
     img.src = wallpaper;
-    if (img.complete) done();
+    if (img.decode) img.decode().then(done, done);
+    else {
+      img.onload = done;
+      img.onerror = done;
+    }
+
     return () => {
+      cancelled = true;
       img.onload = null;
       img.onerror = null;
       img.src = '';

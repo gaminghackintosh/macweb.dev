@@ -13,7 +13,6 @@
     url: 'https://github.com/gaminghackintosh/macweb.dev',
     icon: 'https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png'
   };
-
   const GITLAB_APP = {
     id: 'gitlab',
     name: 'View Source by GitLab',
@@ -29,20 +28,15 @@
   const sigma = 52;
   const lift = 20;
 
-  const ids = [
-    'finder',
-    'safari',
-    'calendar',
-    'music',
-    'notes',
-    'calculator',
-    'terminal',
-    'settings'
+  const groupIds = [
+    ['finder', 'safari'],
+    ['calendar', 'notes', 'calculator', 'music'],
+    ['terminal', 'settings']
   ];
-  const dockApps: AppDescriptor[] = ids.map(
-    (id) => APPS.find((app) => app.id === id)! as AppDescriptor
+  const dockGroups: AppDescriptor[][] = groupIds.map((group) =>
+    group.map((id) => APPS.find((app) => app.id === id)! as AppDescriptor)
   );
-  const appEntries = dockApps;
+  const appEntries = dockGroups.flat();
 
   let mainDock: HTMLDivElement | null = $state(null);
   let linksDock: HTMLDivElement | null = $state(null);
@@ -52,6 +46,10 @@
 
   let mainCenters: number[] = [];
   let linkCenters: number[] = [];
+  let mainEls: (HTMLDivElement | null)[] = [];
+  let linkElsSnapshot: (HTMLDivElement | null)[] = [];
+  let hoveredMain = -1;
+  let hoveredLinks = -1;
   let mainLeft = 0;
   let linksLeft = 0;
   let mainMouseX: number | null = null;
@@ -70,14 +68,27 @@
   function applyMagnification() {
     raf = null;
 
-    const dragging = Boolean(
-      document.querySelector('.app-window--dragging, .app-window--resizing')
-    );
+    const dragging = windowManager.isWindowInteracting;
     const applyTo = (
       elements: (HTMLDivElement | null)[],
       centers: number[],
-      mouseX: number | null
+      mouseX: number | null,
+      key: 'main' | 'links'
     ) => {
+      const previousHover = key === 'main' ? hoveredMain : hoveredLinks;
+      let nearest = -1;
+      let nearestDistance = Infinity;
+
+      if (mouseX != null && !dragging) {
+        centers.forEach((center, i) => {
+          const distance = Math.abs(mouseX - center);
+          if (distance < nearestDistance) {
+            nearestDistance = distance;
+            nearest = i;
+          }
+        });
+      }
+
       elements.forEach((el, i) => {
         if (!el) return;
         const wrapper = el.parentElement as HTMLElement | null;
@@ -90,19 +101,22 @@
         const distance = mouseX - (centers[i] ?? 0);
         const scale = 1 + (maxScale - 1) * Math.exp(-(distance * distance) / (2 * sigma * sigma));
         const raise = (lift * (scale - 1)) / (maxScale - 1);
-        const tooltipRise = (scale - 1) * baseIconSize + scale * raise;
         el.style.transform = `translateZ(0) scale(${scale.toFixed(3)}) translateY(${-raise.toFixed(2)}px)`;
         el.style.zIndex = scale > 1.015 ? '50' : '';
-        wrapper?.style.setProperty('--dock-tooltip-rise', `${tooltipRise.toFixed(2)}px`);
+        if (i === nearest) {
+          const tooltipRise = (scale - 1) * baseIconSize + scale * raise;
+          wrapper?.style.setProperty('--dock-tooltip-rise', `${tooltipRise.toFixed(2)}px`);
+        } else if (i === previousHover) {
+          wrapper?.style.removeProperty('--dock-tooltip-rise');
+        }
       });
+
+      if (key === 'main') hoveredMain = nearest;
+      else hoveredLinks = nearest;
     };
 
-    applyTo(
-      appEntries.map((app) => itemEls[app.id]),
-      mainCenters,
-      mainMouseX
-    );
-    applyTo(linkEls, linkCenters, linksMouseX);
+    applyTo(mainEls, mainCenters, mainMouseX, 'main');
+    applyTo(linkElsSnapshot, linkCenters, linksMouseX, 'links');
   }
 
   function schedule() {
@@ -114,13 +128,12 @@
     const rect = container.getBoundingClientRect();
     if (isMain) {
       mainLeft = rect.left;
-      mainCenters = centersFor(
-        container,
-        appEntries.map((app) => itemEls[app.id])
-      );
+      mainEls = appEntries.map((app) => itemEls[app.id]);
+      mainCenters = centersFor(container, mainEls);
     } else {
       linksLeft = rect.left;
-      linkCenters = centersFor(container, linkEls);
+      linkElsSnapshot = [...linkEls];
+      linkCenters = centersFor(container, linkElsSnapshot);
     }
   }
 
@@ -177,42 +190,47 @@
     tabindex="0"
     aria-label="Dock"
   >
-    {#each dockApps as app (app.id)}
-      <div class="dock__item-wrapper">
-        <div class="dock__tooltip" role="tooltip">{app.name}</div>
-        <div
-          class="dock__item"
-          bind:this={itemEls[app.id]}
-          onclick={() => launch(app)}
-          onkeydown={(event) => {
-            if (event.key === 'Enter' || event.key === ' ') {
-              event.preventDefault();
-              launch(app);
-            }
-          }}
-          role="button"
-          tabindex="0"
-          aria-label={`Launch ${app.name} app`}
-        >
-          <AssetIcon
-            path={app.iconPath}
-            pathLight={app.iconPathLight}
-            fallback={app.icon}
-            size={baseIconSize}
-            alt={app.name}
-            isLightTheme={theme.isLightTheme}
-            imgStyle="width:{baseIconSize}px;height:{baseIconSize}px"
-          />
-          <div class="dock__indicator">
-            {#if windowManager.openApps.includes(app.id)}
-              <div
-                class="dock__indicator-dot"
-                class:dock__indicator-dot--minimized={windowManager.minimizedApps.includes(app.id)}
-              ></div>
-            {/if}
+    {#each dockGroups as group, groupIndex (groupIndex)}
+      {#if groupIndex > 0}
+        <div class="dock__separator" aria-hidden="true"></div>
+      {/if}
+      {#each group as app (app.id)}
+        <div class="dock__item-wrapper">
+          <div class="dock__tooltip" role="tooltip">{app.name}</div>
+          <div
+            class="dock__item"
+            bind:this={itemEls[app.id]}
+            onclick={() => launch(app)}
+            onkeydown={(event) => {
+              if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                launch(app);
+              }
+            }}
+            role="button"
+            tabindex="0"
+            aria-label={`Launch ${app.name} app`}
+          >
+            <AssetIcon
+              path={app.iconPath}
+              pathLight={app.iconPathLight}
+              fallback={app.icon}
+              size={baseIconSize}
+              alt={app.name}
+              isLightTheme={theme.isLightTheme}
+              imgStyle="width:{baseIconSize}px;height:{baseIconSize}px"
+            />
+            <div class="dock__indicator">
+              {#if windowManager.openApps.includes(app.id)}
+                <div
+                  class="dock__indicator-dot"
+                  class:dock__indicator-dot--minimized={windowManager.minimizedApps.includes(app.id)}
+                ></div>
+              {/if}
+            </div>
           </div>
         </div>
-      </div>
+      {/each}
     {/each}
   </div>
 

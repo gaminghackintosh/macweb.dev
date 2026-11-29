@@ -61,9 +61,10 @@
   const activeNote = $derived(notes.find((note) => note.id === activeId));
 
   function updateContent(content: string) {
-    notes = notes.map((note) =>
-      note.id === activeId ? { ...note, content, modified: 'Just now' } : note
-    );
+    const note = notes.find((item) => item.id === activeId);
+    if (!note) return;
+    note.content = content;
+    note.modified = 'Just now';
   }
 
   function handleTitleMouseDown(event: MouseEvent) {

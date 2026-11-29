@@ -99,7 +99,8 @@
   }
 
   function updateTab(id: number, updates: Partial<Tab>) {
-    tabs = tabs.map((tab) => (tab.id === id ? { ...tab, ...updates } : tab));
+    const tab = tabs.find((item) => item.id === id);
+    if (tab) Object.assign(tab, updates);
   }
 
   function navigate(target: string) {

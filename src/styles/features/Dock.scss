@@ -59,6 +59,13 @@ $magnification-timing: cubic-bezier(0.2, 0, 0, 1);
 
   &--interacting .dock__item {
     will-change: transform;
+    transition: none;
+  }
+
+  &--interacting .dock__tooltip {
+    transition:
+      opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+      visibility 0s linear 0.2s;
   }
 
   &--github {
@@ -69,6 +76,21 @@ $magnification-timing: cubic-bezier(0.2, 0, 0, 1);
       0 12px 30px rgba(0, 0, 0, 0.3),
       0 0 0 1px rgba(255, 255, 255, 0.1) inset;
     animation: dock-appear 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+  }
+
+  &__separator {
+    width: 1px;
+    height: 34px;
+    flex: none;
+    margin: 0 3px;
+    border-radius: 1px;
+    background: linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.03),
+      rgba(255, 255, 255, 0.32) 50%,
+      rgba(255, 255, 255, 0.03)
+    );
+    box-shadow: 1px 0 0 rgba(0, 0, 0, 0.14);
   }
 
   &__item-wrapper {
@@ -204,6 +226,16 @@ $magnification-timing: cubic-bezier(0.2, 0, 0, 1);
       }
     }
   }
+}
+
+body.light-theme .dock__separator {
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.03),
+    rgba(0, 0, 0, 0.22) 50%,
+    rgba(0, 0, 0, 0.03)
+  );
+  box-shadow: 1px 0 0 rgba(255, 255, 255, 0.5);
 }
 
 @media (max-width: 768px) {

@@ -19,11 +19,12 @@
   let isDragging = false;
   let rafId: number | null = null;
   // svelte-ignore state_referenced_locally
-  let pendingValue: number = $state.snapshot(value);
+  let pendingValue = value;
+  let cachedRect: DOMRect | null = null;
 
   // ── Cursor coordinate → value ────────────────────────────────────
   function clientXToValue(clientX: number) {
-    const rect = barEl?.getBoundingClientRect();
+    const rect = cachedRect ?? barEl?.getBoundingClientRect();
     if (!rect || rect.width === 0) return value;
     let percent = (clientX - rect.left) / rect.width;
     percent = percent < 0 ? 0 : percent > 1 ? 1 : percent;
@@ -58,6 +59,8 @@
   function onPointerDown(event: PointerEvent) {
     event.preventDefault();
     barEl?.setPointerCapture?.(event.pointerId);
+    cachedRect = barEl?.getBoundingClientRect() ?? null;
+    pendingValue = value;
     isDragging = true;
     dragging = true;
     handlePointerMove(event.clientX);
@@ -72,6 +75,7 @@
     if (!isDragging) return;
     isDragging = false;
     dragging = false;
+    cachedRect = null;
     barEl?.releasePointerCapture?.(event.pointerId);
 
     if (rafId != null) {

@@ -9,9 +9,12 @@
   }
 
   interface TerminalEntry {
+    id: number;
     type: 'output' | 'prompt';
     text: string;
   }
+
+  type TerminalEntryInput = Omit<TerminalEntry, 'id'>;
 
   interface AnsiSegment {
     text: string;
@@ -47,17 +50,25 @@
     return result;
   };
 
-  let history = $state<TerminalEntry[]>([
-    { type: 'output', text: `\x1b[33mLast login:\x1b[0m ${new Date().toDateString()} on ttys001` },
-    { type: 'output', text: '' },
-    { type: 'output', text: '\x1b[32mWelcome to macweb.dev terminal!\x1b[0m' },
-    { type: 'output', text: 'Type "help" for available commands.' },
-    { type: 'output', text: '' }
-  ]);
+  let nextEntryId = 0;
+  const createEntry = (entry: TerminalEntryInput): TerminalEntry => ({
+    ...entry,
+    id: nextEntryId++
+  });
+
+  let history = $state<TerminalEntry[]>(
+    ([
+      { type: 'output', text: `\x1b[33mLast login:\x1b[0m ${new Date().toDateString()} on ttys001` },
+      { type: 'output', text: '' },
+      { type: 'output', text: '\x1b[32mWelcome to macweb.dev terminal!\x1b[0m' },
+      { type: 'output', text: 'Type "help" for available commands.' },
+      { type: 'output', text: '' }
+    ] as TerminalEntryInput[]).map(createEntry)
+  );
 
   const MAX_HISTORY = 200;
-  const appendHistory = (entries: TerminalEntry[]) => {
-    history = [...history, ...entries].slice(-MAX_HISTORY);
+  const appendHistory = (entries: TerminalEntryInput[]) => {
+    history = [...history, ...entries.map(createEntry)].slice(-MAX_HISTORY);
   };
 
   let input = $state('');
@@ -73,10 +84,15 @@
   let bottomEl = $state<HTMLDivElement | null>(null);
   let inputEl = $state<HTMLInputElement | null>(null);
 
+  let scrollFrame = 0;
   $effect(() => {
     if (history.length === 0) return;
-    const area = bottomEl?.parentElement;
-    if (area) area.scrollTop = area.scrollHeight;
+    cancelAnimationFrame(scrollFrame);
+    scrollFrame = requestAnimationFrame(() => {
+      const body = bottomEl?.closest('.terminal-window-body') as HTMLElement | null;
+      if (body) body.scrollTop = body.scrollHeight;
+    });
+    return () => cancelAnimationFrame(scrollFrame);
   });
 
   onMount(() => {
@@ -393,7 +409,7 @@
       }
       const id = setInterval(() => {
         appendHistory([{ type: 'output', text: `\x1b[32m${randomMatrixString()}\x1b[0m` }]);
-      }, 150);
+      }, 280);
       matrixInterval = id;
       return {
         clear: false,
@@ -606,7 +622,7 @@
     const result = runCommand(cmd);
 
     if (result.clear) {
-      history = [{ type: 'output', text: '' }];
+      history = [createEntry({ type: 'output', text: '' })];
     } else {
       appendHistory([
         { type: 'prompt', text: cmd },
@@ -621,30 +637,40 @@
 
   // ─── ANSI PARSER ────────────────────────────────────────────────────
 
+  const ANSI_COLOR_DARK: Record<string, string | undefined> = {
+    '30': '#1d1d1f',
+    '31': '#ff5f56',
+    '32': '#27c93f',
+    '33': '#ffbd2e',
+    '34': '#0a84ff',
+    '35': '#bf5af2',
+    '36': '#5ac8fa',
+    '37': '#f2f2f7'
+  };
+
+  const ANSI_COLOR_LIGHT: Record<string, string | undefined> = {
+    ...ANSI_COLOR_DARK,
+    '37': '#282a36'
+  };
+
+  const ANSI_BACKGROUND_MAP: Record<string, string | undefined> = {
+    '40': '#000000',
+    '41': '#ff5f56',
+    '42': '#27c93f',
+    '43': '#ffbd2e',
+    '44': '#0a84ff',
+    '45': '#bf5af2',
+    '46': '#5ac8fa',
+    '47': '#f2f2f7'
+  };
+
+  const ANSI_LEVELS = [0, 95, 135, 175, 215, 255];
+
   const parseAnsi = (text: string): AnsiSegment[] => {
     const isLight =
       typeof document !== 'undefined' && document.documentElement.classList.contains('light-theme');
-    const ansiColorMap: Record<string, string | undefined> = {
-      '30': '#1d1d1f',
-      '31': '#ff5f56',
-      '32': '#27c93f',
-      '33': '#ffbd2e',
-      '34': '#0a84ff',
-      '35': '#bf5af2',
-      '36': '#5ac8fa',
-      '37': isLight ? '#282a36' : '#f2f2f7'
-    };
-
-    const ansiBackgroundMap: Record<string, string | undefined> = {
-      '40': '#000000',
-      '41': '#ff5f56',
-      '42': '#27c93f',
-      '43': '#ffbd2e',
-      '44': '#0a84ff',
-      '45': '#bf5af2',
-      '46': '#5ac8fa',
-      '47': '#f2f2f7'
-    };
+    const ansiColorMap = isLight ? ANSI_COLOR_LIGHT : ANSI_COLOR_DARK;
+    const ansiBackgroundMap = ANSI_BACKGROUND_MAP;
 
     const ansi256 = (code: string): string | undefined => {
       const value = Number(code);
@@ -654,10 +680,9 @@
         return `rgb(${gray}, ${gray}, ${gray})`;
       }
       const cube = value - 16;
-      const levels = [0, 95, 135, 175, 215, 255];
-      const r = levels[Math.floor(cube / 36)] ?? 0;
-      const g = levels[Math.floor((cube % 36) / 6)] ?? 0;
-      const b = levels[cube % 6] ?? 0;
+      const r = ANSI_LEVELS[Math.floor(cube / 36)] ?? 0;
+      const g = ANSI_LEVELS[Math.floor((cube % 36) / 6)] ?? 0;
+      const b = ANSI_LEVELS[cube % 6] ?? 0;
       return `rgb(${r}, ${g}, ${b})`;
     };
 
@@ -773,7 +798,7 @@
 
   <div class="terminal-window-body" role="presentation" onclick={() => inputEl?.focus()}>
     <div class="terminal-history-area">
-      {#each history as entry, i (i)}
+      {#each history as entry (entry.id)}
         <div class="terminal-output-line">
           {#if entry.type === 'prompt'}
             <span><span class="prompt-user">marivessence</span><span class="prompt-divider">@</span><span class="prompt-host">macweb.dev</span><span class="prompt-sign">{' ~ % '}</span><span class="prompt-text">{entry.text}</span></span>

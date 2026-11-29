@@ -1,0 +1,155 @@
+@mixin glass-surface($fill, $angle: 180deg) {
+  background:
+    linear-gradient($angle, var(--sys-sheen) 0%, transparent 46%),
+    $fill;
+  backdrop-filter: blur(var(--sys-blur)) saturate(var(--sys-saturate));
+  -webkit-backdrop-filter: blur(var(--sys-blur)) saturate(var(--sys-saturate));
+  border: 1px solid var(--sys-border);
+  box-shadow:
+    inset 0 1px 0 var(--sys-highlight),
+    var(--sys-shadow);
+}
+
+body.light-theme,
+body.dark-theme {
+  :is(.app-window, .about-mac-window, .calendar-widget, .mns-window) {
+    @include glass-surface(var(--sys-window));
+  }
+
+  .menuBar {
+    @include glass-surface(var(--sys-menubar), 358deg);
+    border-width: 0 0 1px;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  :is(.menuBar__dropdown, .context-menu, .cc-panel) {
+    @include glass-surface(var(--sys-sidebar));
+  }
+
+  .dock {
+    @include glass-surface(var(--sys-dock));
+  }
+
+  .app-window--inactive {
+    border-color: var(--sys-border);
+    box-shadow: var(--sys-shadow);
+  }
+
+  :is(.app-window--interacting, .app-window--dragging, .app-window--resizing) {
+    background: var(--sys-window) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .dock--interacting {
+    background: var(--sys-dock) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  :is(
+      .title-bar,
+      .notes-titlebar,
+      .music-header,
+      .calendar-titlebar,
+      .about-mac-titlebar,
+      .mns-titlebar,
+      .sf__toolbar,
+      .sf__tabs-bar
+    ) {
+    background:
+      linear-gradient(180deg, var(--sys-sheen) 0%, transparent 50%),
+      var(--sys-toolbar);
+    border-bottom: 1px solid var(--sys-border);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  :is(.settings-sidebar, .music-sidebar, .notes-sidebar, .calendar-sidebar) {
+    background: var(--sys-sidebar);
+    border-right: 1px solid var(--sys-border);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  :is(.settings-content, .notes-editor, .music-main, .calendar-main, .sf__body) {
+    background: var(--sys-window);
+  }
+
+  :is(
+      .sg-card,
+      .sf__address,
+      .about-mac-specs,
+      .calendar-event-popup,
+      .wifi-dialog,
+      .sf__privacy-card,
+      .sf__iphone-tab,
+      .sf-local-card,
+      .sf-glass-card,
+      .cc-card,
+      .cc-conn-item,
+      .cc-utility-square,
+      .cc-focus-row,
+      .cc-music-widget,
+      .cc-slider-bar,
+      .cc-shazam-row,
+      .cc-quick-action
+    ) {
+    background: var(--sys-card);
+    border: 1px solid var(--sys-border);
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .settings-sidebar .tab-item:hover:not(.active) {
+    background: var(--sys-hover);
+  }
+
+  .settings-sidebar .tab-item.active {
+    background: var(--sys-accent);
+    color: #ffffff;
+  }
+
+  .sidebar-search input {
+    background: var(--sys-card);
+    border: 1px solid var(--sys-border);
+    color: var(--sys-text);
+  }
+
+  .about-mac-btn,
+  .ctrl-button {
+    background: var(--sys-card);
+    border: 1px solid var(--sys-border);
+    color: var(--sys-text);
+  }
+}
+
+body.light-theme {
+  .menuBar,
+  .menuBar__item,
+  .menuBar__date,
+  .menuBar__time {
+    color: #ffffff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  }
+}
+
+html.is-window-interacting
+  :is(
+    .app-window,
+    .about-mac-window,
+    .calendar-widget,
+    .mns-window,
+    .menuBar,
+    .menuBar__dropdown,
+    .context-menu,
+    .cc-panel,
+    .dock,
+    .version-switcher__trigger,
+    .version-switcher__menu
+  ) {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}

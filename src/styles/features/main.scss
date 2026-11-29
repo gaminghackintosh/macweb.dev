@@ -32,6 +32,7 @@
 @use '../components/Calendar/index' as calendar-index;
 @use '../components/CalendarWidget/calendar_widget';
 @use '../components/Calculator/Calculator';
+@use './SystemTheme';
 
 // ═══════════════════════════════════════════════════════════════════
 //  BASE STYLES
@@ -69,9 +70,6 @@ body.light-theme {
   background-position: center;
   background-repeat: no-repeat;
   contain: layout style paint;
-
-  transform: translateZ(0);
-  will-change: auto;
 }
 
 // ═══════════════════════════════════════════════════════════════════

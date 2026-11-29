@@ -2,12 +2,12 @@ import { WALLPAPER_GROUPS, DEFAULT_WALLPAPER } from '$lib/constants/wallpapers';
 import type { Wallpaper } from '$lib/types';
 
 const tahoe = WALLPAPER_GROUPS.find((group) => group.id === 'Tahoe')?.wallpapers ?? [];
-const defaultDark = DEFAULT_WALLPAPER.image;
-const defaultLight = tahoe.find((item) => item.id === 'Tahoe_1')?.image ?? defaultDark;
+const defaultDarkWallpaper = DEFAULT_WALLPAPER;
+const defaultLightWallpaper = tahoe.find((item) => item.id === 'Tahoe_1') ?? defaultDarkWallpaper;
 
 class WallpaperStore {
-  id = $state('tahoe_default');
-  value = $state(defaultDark);
+  id = $state(defaultDarkWallpaper.id);
+  value = $state(defaultDarkWallpaper.image);
   private custom = false;
 
   set(wallpaper: Wallpaper) {
@@ -18,7 +18,9 @@ class WallpaperStore {
 
   syncTheme(isLightTheme: boolean) {
     if (this.custom) return;
-    this.value = isLightTheme ? defaultLight : defaultDark;
+    const next = isLightTheme ? defaultLightWallpaper : defaultDarkWallpaper;
+    this.id = next.id;
+    this.value = next.image;
   }
 }
 

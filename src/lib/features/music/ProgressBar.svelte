@@ -7,7 +7,7 @@
   let { audioEl, duration }: Props = $props();
 
   let progress = $state(0);
-  let raf = 0;
+  let timer: ReturnType<typeof setInterval> | null = null;
 
   function formatTime(sec: number) {
     if (!sec || isNaN(sec)) return '0:00';
@@ -20,35 +20,32 @@
     const audio = audioEl;
     if (!audio) return;
 
-    const stop = () => {
-      if (raf) cancelAnimationFrame(raf);
-      raf = 0;
-    };
-
-    const tick = () => {
-      raf = 0;
-      if (audio.paused) return;
+    const update = () => {
       progress = audio.currentTime / (audio.duration || 1);
-      raf = requestAnimationFrame(tick);
+    };
+    const stop = () => {
+      if (timer != null) clearInterval(timer);
+      timer = null;
+    };
+    const start = () => {
+      if (timer != null) return;
+      update();
+      timer = setInterval(update, 100);
     };
 
-    const onPlay = () => {
-      if (!raf) raf = requestAnimationFrame(tick);
-    };
+    const onPlay = start;
     const onPause = stop;
     const onEnded = () => {
       stop();
       progress = 0;
     };
-    const onSeeked = () => {
-      progress = audio.currentTime / (audio.duration || 1);
-    };
+    const onSeeked = update;
 
     audio.addEventListener('play', onPlay);
     audio.addEventListener('pause', onPause);
     audio.addEventListener('ended', onEnded);
     audio.addEventListener('seeked', onSeeked);
-    if (!audio.paused && !raf) raf = requestAnimationFrame(tick);
+    if (!audio.paused) start();
 
     return () => {
       audio.removeEventListener('play', onPlay);

@@ -1,10 +1,10 @@
 @use '../base/variables' as *;
 
 .finder {
-  --finder-bg: #222626;
-  --finder-toolbar-bg: #383a3a;
-  --finder-sidebar-bg: linear-gradient(180deg, #262828 0%, #2b2c2d 100%);
-  --finder-content-bg: #222626;
+  --finder-bg: rgba(22, 30, 42, 0.46);
+  --finder-toolbar-bg: rgba(255, 255, 255, 0.09);
+  --finder-sidebar-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.08));
+  --finder-content-bg: rgba(20, 26, 36, 0.55);
   --finder-text: #fffffff2;
   --finder-text-secondary: #ffffff99;
   --finder-text-tertiary: #ffffff66;
@@ -699,10 +699,10 @@
 
 /* ===== LIGHT THEME ===== */
 .light-theme .finder {
-  --finder-bg: #ffffff;
-  --finder-toolbar-bg: #f7f8f9;
-  --finder-sidebar-bg: #e4e5e6;
-  --finder-content-bg: #ffffff;
+  --finder-bg: rgba(255, 255, 255, 0.22);
+  --finder-toolbar-bg: rgba(255, 255, 255, 0.3);
+  --finder-sidebar-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.2));
+  --finder-content-bg: rgba(255, 255, 255, 0.62);
   --finder-text: #1d1d1f;
   --finder-text-secondary: #6e6e73;
   --finder-text-tertiary: #8e8e93;

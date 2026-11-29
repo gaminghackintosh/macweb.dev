@@ -95,11 +95,15 @@
   let eventForDate = $state<Date | null>(null);
 
   $effect(() => {
-    writeStorage('calendar-events', events);
+    JSON.stringify(events);
+    const timer = setTimeout(() => writeStorage('calendar-events', events), 250);
+    return () => clearTimeout(timer);
   });
 
   $effect(() => {
-    writeStorage('calendar-lists', calendars);
+    JSON.stringify(calendars);
+    const timer = setTimeout(() => writeStorage('calendar-lists', calendars), 250);
+    return () => clearTimeout(timer);
   });
 
   const currentYear = $derived(currentDate.getFullYear());

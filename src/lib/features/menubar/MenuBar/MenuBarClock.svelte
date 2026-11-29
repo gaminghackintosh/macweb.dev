@@ -1,4 +1,15 @@
 <script lang="ts">
+  const dateFormatter = new Intl.DateTimeFormat('en-US', {
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric'
+  });
+  const timeFormatter = new Intl.DateTimeFormat('en-US', {
+    hour: 'numeric',
+    minute: '2-digit',
+    hour12: true
+  });
+
   let time = $state(new Date());
 
   $effect(() => {
@@ -11,7 +22,7 @@
       time = new Date();
       intervalId = setInterval(() => {
         time = new Date();
-      }, 1000);
+      }, 60_000);
     }, msUntilNextMinute);
 
     return () => {
@@ -20,12 +31,8 @@
     };
   });
 
-  const dateString = $derived(
-    time.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })
-  );
-  const timeString = $derived(
-    time.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true })
-  );
+  const dateString = $derived(dateFormatter.format(time));
+  const timeString = $derived(timeFormatter.format(time));
 </script>
 
 <span class="menuBar__date">{dateString}</span>

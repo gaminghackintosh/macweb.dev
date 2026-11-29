@@ -3,6 +3,7 @@
   import type { WindowState } from '$lib/types';
   import { provideWindowContext } from '$lib/context/window';
   import { windowManager } from '$lib/stores/windowManager.svelte';
+  import { MENU_BAR_HEIGHT } from '$lib/constants/positions';
 
   interface Props {
     win: WindowState;
@@ -49,7 +50,7 @@
 
   const isMaximized = $derived(
     win.x === 0 &&
-      win.y === 28 &&
+      win.y === MENU_BAR_HEIGHT &&
       typeof window !== 'undefined' &&
       win.width >= window.innerWidth - 2
   );
@@ -85,6 +86,8 @@
 
     onFocus();
     dragging = true;
+    windowManager.isWindowInteracting = true;
+    document.documentElement.classList.add('is-window-interacting');
     const rect = windowEl.getBoundingClientRect();
     offset = { x: event.clientX - rect.left, y: event.clientY - rect.top };
 
@@ -104,7 +107,7 @@
       if (!dragging) return;
       pending = {
         x: Math.max(0, Math.min(window.innerWidth - width, ev.clientX - offset.x)),
-        y: Math.max(28, ev.clientY - offset.y)
+        y: Math.max(MENU_BAR_HEIGHT, ev.clientY - offset.y)
       };
       if (frame == null) frame = requestAnimationFrame(applyMove);
     };
@@ -113,6 +116,8 @@
       if (frame != null) cancelAnimationFrame(frame);
       frame = null;
       dragging = false;
+      windowManager.isWindowInteracting = false;
+      document.documentElement.classList.remove('is-window-interacting');
       if (windowEl) {
         windowEl.classList.remove('app-window--dragging', 'app-window--interacting');
         windowEl.dataset.dragState = 'idle';
@@ -120,7 +125,7 @@
         windowEl.style.transition = '';
       }
       const finalX = Math.max(0, Math.min(window.innerWidth - width, ev.clientX - offset.x));
-      const finalY = Math.max(28, ev.clientY - offset.y);
+      const finalY = Math.max(MENU_BAR_HEIGHT, ev.clientY - offset.y);
       pos = { x: finalX, y: finalY };
       windowManager.updatePosition(win.id, finalX, finalY);
       detach();
@@ -146,6 +151,8 @@
     onFocus();
 
     resizing = true;
+    windowManager.isWindowInteracting = true;
+    document.documentElement.classList.add('is-window-interacting');
     startSize = { width: size.width, height: size.height };
     const startX = event.clientX;
     const startY = event.clientY;
@@ -175,6 +182,8 @@
       if (frame != null) cancelAnimationFrame(frame);
       frame = null;
       resizing = false;
+      windowManager.isWindowInteracting = false;
+      document.documentElement.classList.remove('is-window-interacting');
       const finalWidth = pendingSize.width;
       const finalHeight = pendingSize.height;
       if (windowEl) {
@@ -213,6 +222,10 @@
   onDestroy(() => {
     if (frame != null) cancelAnimationFrame(frame);
     cleanup?.();
+    if (dragging || resizing) {
+      windowManager.isWindowInteracting = false;
+      document.documentElement.classList.remove('is-window-interacting');
+    }
   });
 </script>
 

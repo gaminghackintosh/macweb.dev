@@ -25,6 +25,8 @@
   let activeMenu = $state<string | null>(null);
   let showCC = $state(false);
   let showAbout = $state(false);
+  const closeCC = () => (showCC = false);
+  const closeAbout = () => (showAbout = false);
 
   // ─── Connectivity states ──────────────────────────────────────────
   let bluetooth = $state(true);
@@ -221,10 +223,10 @@
     bind:screenMirror
     bind:brightness
     bind:volume
-    onClose={() => (showCC = false)}
+    onClose={closeCC}
   />
 {/if}
 
 {#if showAbout}
-  <AboutThisMac onClose={() => (showAbout = false)} />
+  <AboutThisMac onClose={closeAbout} />
 {/if}

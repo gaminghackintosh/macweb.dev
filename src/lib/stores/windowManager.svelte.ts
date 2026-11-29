@@ -1,6 +1,6 @@
 import { browser } from '$app/environment';
 import { APPS } from '$lib/constants/apps';
-import { INITIAL_POSITIONS } from '$lib/constants/positions';
+import { INITIAL_POSITIONS, MENU_BAR_HEIGHT } from '$lib/constants/positions';
 import type { WindowState } from '$lib/types';
 
 class WindowManager {
@@ -9,6 +9,7 @@ class WindowManager {
   activeWin = $state<string | null>(null);
   minimizedApps = $state<string[]>([]);
   windowStates = $state<Record<string, { x: number; y: number; w: number; h: number }>>({});
+  isWindowInteracting = $state(false);
   private zCounter = 100;
 
   openApp = (appId: string, appName?: string) => {
@@ -34,7 +35,7 @@ class WindowManager {
         appId === 'settings' && browser ? Math.round((window.innerWidth - width) / 2) : position.x;
       const y =
         appId === 'settings' && browser
-          ? Math.max(28, Math.round((window.innerHeight - height) / 2))
+          ? Math.max(MENU_BAR_HEIGHT + 4, Math.round((window.innerHeight - height) / 2))
           : position.y;
       this.windows.push({
         id: appId,
@@ -76,7 +77,7 @@ class WindowManager {
     if (!win || !browser) return;
 
     const dockHeight = 80;
-    const menuBarHeight = 28;
+    const menuBarHeight = MENU_BAR_HEIGHT;
     const isMaximized = win.x === 0 && win.y === menuBarHeight;
 
     if (isMaximized) {

@@ -4,7 +4,6 @@
   // --- Base App Icons ---
   import settingsIcon from '$lib/assets/icons/apps/Light_Themes/settings_1.png';
   import notesIcon from '$lib/assets/icons/apps/Light_Themes/Notes.png';
-  import launchpadIcon from '$lib/assets/icons/apps/Light_Themes/Launchpad.png';
   import calculatorIcon from '$lib/assets/icons/apps/Light_Themes/Calculator.png';
   import calendarIcon from '$lib/assets/icons/apps/Light_Themes/Calendrier.png';
   import safariIcon from '$lib/assets/icons/apps/Light_Themes/Safari.png';
@@ -103,7 +102,6 @@
     storage: calculatorIcon,
 
     notes: notesIcon,
-    launchpad: launchpadIcon,
     calculator: calculatorIcon,
     calendar: calendarIcon,
     safari: safariIcon,

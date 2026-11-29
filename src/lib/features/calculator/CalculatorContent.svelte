@@ -45,7 +45,7 @@
   }
 
   function toggleSign() {
-    display = String(-parseFloat(display));
+    display = display.startsWith('-') ? display.slice(1) : `-${display}`;
   }
 
   function inputPercent() {
@@ -177,9 +177,14 @@
     ctx.onTitleMouseDown(event);
   }
 
-  const formattedDisplay = $derived(
-    parseFloat(display).toLocaleString('en-US', { maximumFractionDigits: 10 }) || display
-  );
+  const formattedDisplay = $derived.by(() => {
+    const negative = display.startsWith('-');
+    const raw = negative ? display.slice(1) : display;
+    const [integer, fraction] = raw.split('.');
+    const grouped = integer.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    const withFraction = raw.includes('.') ? `.${fraction ?? ''}` : '';
+    return `${negative ? '−' : ''}${grouped}${withFraction}`;
+  });
 </script>
 
 <div class="calculator" bind:this={rootEl}>
