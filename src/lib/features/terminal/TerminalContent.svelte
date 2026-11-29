@@ -16,6 +16,7 @@
   interface AnsiSegment {
     text: string;
     color?: string;
+    background?: string;
   }
 
   interface CommandResult {
@@ -272,28 +273,28 @@
         lines: [
           "",
           " \x1b[38;5;39m                                     ,\x1b[0m                          \x1b[32mmarivessence\x1b[0m@\x1b[36mmacweb.dev\x1b[0m",
-          " \x1b[38;5;39m                                    ;o\\\\\x1b[0m                         ─────────────────────────────",
+          " \x1b[38;5;39m                                    ;o\\\x1b[0m                         ─────────────────────────────",
           " \x1b[38;5;45m                                    ;Ob`.\x1b[0m                       OS:          \x1b[37mmacweb.dev 1.0.0\x1b[0m",
           " \x1b[38;5;45m                                   ;OOOOb`.\x1b[0m                     Kernel:      \x1b[37mmacweb-core\x1b[0m",
-          " \x1b[38;5;51m                                  ;OOOOOY\" )\x1b[0m                    Host:        \x1b[37mMacBook Pro (Simulated)\x1b[0m",
+          " \x1b[38;5;51m                                  ;OOOOOY\" )\x1b[0m                    Host:        \x1b[37mMac Studio (Simulated)\x1b[0m",
           " \x1b[38;5;51m                                 ;OOOO' ,%%)\x1b[0m                    Shell:       \x1b[37mhacksh 1.0.0\x1b[0m",
-          " \x1b[38;5;87m                             \\\\  /OOO ,%%%%,%\\\\\x1b[0m                 Runtime:     \x1b[37mSvelte 5 / V8\x1b[0m",
+          " \x1b[38;5;87m                             \\  /OOO ,%%%%,%\\\x1b[0m                 Runtime:     \x1b[37mSvelte 5 / V8\x1b[0m",
           " \x1b[38;5;87m                              |:  ,%%%%%%;%%/\x1b[0m                  Resolution:  \x1b[37m" + resolution + "\x1b[0m",
-          " \x1b[38;5;123m                              ||,%%%%%%%%%%/\x1b[0m                   Theme:       \x1b[35mhackintosh Dark\x1b[0m",
+          " \x1b[38;5;123m                              ||,%%%%%%%%%%/\x1b[0m                   Theme:       \x1b[35mmacweb Dark\x1b[0m",
           " \x1b[38;5;123m                              ;|%%%%%%%%%'/`-\"\"`.\x1b[0m             Engine:      \x1b[37mChromium Terminal\x1b[0m",
           " \x1b[38;5;159m                             /: %%%%%%%%'/ c$$$$.`.\x1b[0m            Memory:      \x1b[37m" + memory + "\x1b[0m",
-          " \x1b[38;5;159m                `.______     \\\\ \\\\%%%%%%%'/.$$YF\"Y$: )\x1b[0m          Uptime:      \x1b[37m" + uptime + "s\x1b[0m",
-          " \x1b[38;5;195m              _________ \"`..\\\\`o \\\\`%%' ,',$F,.   $F )\x1b[0m         Packages:    \x1b[37m1337 (npm)\x1b[0m",
+          " \x1b[38;5;159m                `.______     \\ \\%%%%%%%'/.$$YF\"Y$: )\x1b[0m          Uptime:      \x1b[37m" + uptime + "s\x1b[0m",
+          " \x1b[38;5;195m              _________ \"`..\\`o \\`%%' ,',$F,.   $F )\x1b[0m         Packages:    \x1b[37m1337 (npm)\x1b[0m",
           " \x1b[38;5;195m     ___,--\"\"'dOOO;,:%%`-._ o_,O_   ,'\"',d88)  '  )\x1b[0m",
           " \x1b[38;5;45m  -\"'. YOOOOOOO';%%%%%%%%%;`-O   )_     ,X888F   _/\x1b[0m",
-          " \x1b[38;5;45m      \\\\ YOOOO',%%%%%%%%%%Y    \\\\__;`),-.  `\"\"F  ,'\x1b[0m",
-          " \x1b[38;5;51m       \\\\ `\" ,%%%%%%%%%%,' _,-   \\\\-' \\\\_ `------'\x1b[0m",
-          " \x1b[38;5;51m        \\\\_ %%%%',%%%%%_,-' ,;    ( _,-\\\\\x1b[0m",
-          " \x1b[38;5;87m          `-.__`%%',-' .c$$'     |\\\\-_,-\\\\\x1b[0m",
-          " \x1b[38;5;87m               `\"\"; ,$$$',md8oY  : `\\\\_,')\x1b[0m",
+          " \x1b[38;5;45m      \\ YOOOO',%%%%%%%%%%Y    \\__;`),-.  `\"\"F  ,'\x1b[0m",
+          " \x1b[38;5;51m       \\ `\" ,%%%%%%%%%%,' _,-   \\-' \\_ `------'\x1b[0m",
+          " \x1b[38;5;51m        \\_ %%%%',%%%%%_,-' ,;    ( _,-\\\x1b[0m",
+          " \x1b[38;5;87m          `-.__`%%',-' .c$$'     |\\-_,-\\\x1b[0m",
+          " \x1b[38;5;87m               `\"\"; ,$$$',md8oY  : `\\_,')\x1b[0m",
           " \x1b[38;5;123m                 ( ,$$$F `88888  ;   `--'\x1b[0m",
-          " \x1b[38;5;123m                  \\\\`$$(    `\"\"' /\x1b[0m",
-          " \x1b[38;5;159m                   \\\\`\"$$c'   _,'\x1b[0m",
+          " \x1b[38;5;123m                  \\`$$(    `\"\"' /\x1b[0m",
+          " \x1b[38;5;159m                   \\`\"$$c'   _,'\x1b[0m",
           " \x1b[38;5;159m                    `.____,-'\x1b[0m",
           "",
           " \x1b[40m   \x1b[0m\x1b[41m   \x1b[0m\x1b[42m   \x1b[0m\x1b[43m   \x1b[0m\x1b[44m   \x1b[0m\x1b[45m   \x1b[0m\x1b[46m   \x1b[0m\x1b[47m   \x1b[0m",
@@ -568,20 +569,53 @@
 
   const parseAnsi = (text: string): AnsiSegment[] => {
     const ansiColorMap: Record<string, string | undefined> = {
+      '30': '#1d1d1f',
       '31': '#ff5f56',
       '32': '#27c93f',
       '33': '#ffbd2e',
       '34': '#0a84ff',
       '35': '#bf5af2',
       '36': '#5ac8fa',
-      '37': '#f2f2f7',
-      '0': undefined
+      '37': '#f2f2f7'
+    };
+
+    const ansiBackgroundMap: Record<string, string | undefined> = {
+      '40': '#000000',
+      '41': '#ff5f56',
+      '42': '#27c93f',
+      '43': '#ffbd2e',
+      '44': '#0a84ff',
+      '45': '#bf5af2',
+      '46': '#5ac8fa',
+      '47': '#f2f2f7'
+    };
+
+    const ansi256 = (code: string): string | undefined => {
+      const value = Number(code);
+      if (!Number.isInteger(value) || value < 16 || value > 255) return undefined;
+      if (value >= 232) {
+        const gray = 8 + (value - 232) * 10;
+        return `rgb(${gray}, ${gray}, ${gray})`;
+      }
+      const cube = value - 16;
+      const levels = [0, 95, 135, 175, 215, 255];
+      const r = levels[Math.floor(cube / 36)] ?? 0;
+      const g = levels[Math.floor((cube % 36) / 6)] ?? 0;
+      const b = levels[cube % 6] ?? 0;
+      return `rgb(${r}, ${g}, ${b})`;
     };
 
     const ansiEscape = '\x1b';
     const segments: AnsiSegment[] = [];
     let currentColor: string | undefined;
+    let currentBackground: string | undefined;
     let buffer = '';
+
+    const flush = () => {
+      if (buffer.length === 0) return;
+      segments.push({ text: buffer, color: currentColor, background: currentBackground });
+      buffer = '';
+    };
 
     for (let i = 0; i < text.length; i++) {
       if (text[i] === ansiEscape && text[i + 1] === '[') {
@@ -591,13 +625,25 @@
           continue;
         }
 
-        if (buffer.length > 0) {
-          segments.push({ text: buffer, color: currentColor });
-          buffer = '';
-        }
+        flush();
 
         const code = text.slice(i + 2, endIdx);
-        currentColor = ansiColorMap[code] !== undefined ? ansiColorMap[code] : currentColor;
+        if (code === '0') {
+          currentColor = undefined;
+          currentBackground = undefined;
+        } else if (code === '39') {
+          currentColor = undefined;
+        } else if (code === '49') {
+          currentBackground = undefined;
+        } else if (code.startsWith('38;5;')) {
+          currentColor = ansi256(code.slice(5));
+        } else if (code.startsWith('48;5;')) {
+          currentBackground = ansi256(code.slice(5));
+        } else if (ansiColorMap[code] !== undefined) {
+          currentColor = ansiColorMap[code];
+        } else if (ansiBackgroundMap[code] !== undefined) {
+          currentBackground = ansiBackgroundMap[code];
+        }
 
         i = endIdx;
         continue;
@@ -605,12 +651,17 @@
       buffer += text[i];
     }
 
-    if (buffer.length > 0) {
-      segments.push({ text: buffer, color: currentColor });
-    }
-
+    flush();
     return segments;
   };
+
+  const segmentStyle = (segment: AnsiSegment): string =>
+    [
+      segment.color ? `color: ${segment.color}` : '',
+      segment.background ? `background-color: ${segment.background}` : ''
+    ]
+      .filter(Boolean)
+      .join('; ');
 
   function handleKeyDown(event: KeyboardEvent) {
     if (event.key === 'Enter') handleSubmit();
@@ -653,7 +704,7 @@
           {#if entry.type === 'prompt'}
             <span><span class="prompt-user">marivessence</span><span class="prompt-divider">@</span><span class="prompt-host">macweb.dev</span><span class="prompt-sign">:~$ </span><span class="prompt-text">{entry.text}</span></span>
           {:else}
-            <span style="white-space: pre">{#each parseAnsi(entry.text) as seg, idx (idx)}<span style={seg.color ? `color: ${seg.color}` : undefined}>{seg.text}</span>{/each}</span>
+            <span style="white-space: pre">{#each parseAnsi(entry.text) as seg, idx (idx)}<span style={segmentStyle(seg) || undefined}>{seg.text}</span>{/each}</span>
           {/if}
         </div>
       {/each}
