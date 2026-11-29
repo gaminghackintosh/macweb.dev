@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    
+    <linearGradient id="bgGrad" x1="64" y1="32" x2="448" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E293B" />
+      <stop offset="48%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#090D16" />
+    </linearGradient>
+
+    
+    <radialGradient id="auroraTop" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(150 96) rotate(42) scale(360)">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.48" />
+      <stop offset="55%" stop-color="#2563EB" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#0F172A" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="auroraBottom" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(390 420) rotate(-135) scale(310)">
+      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#0F172A" stop-opacity="0" />
+    </radialGradient>
+
+    
+    <linearGradient id="glassCard" x1="112" y1="118" x2="400" y2="394" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.06" />
+    </linearGradient>
+
+    <linearGradient id="glassStroke" x1="112" y1="118" x2="400" y2="394" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.55" />
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.4" />
+    </linearGradient>
+
+    
+    <linearGradient id="rimStroke" x1="256" y1="24" x2="256" y2="488" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.36" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.06" />
+    </linearGradient>
+
+    
+    <linearGradient id="peakGrad" x1="256" y1="226" x2="256" y2="366" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#1D4ED8" stop-opacity="0.95" />
+    </linearGradient>
+
+    <linearGradient id="peakLight" x1="190" y1="226" x2="275" y2="366" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#BAE6FD" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#3B82F6" stop-opacity="0.4" />
+    </linearGradient>
+
+    <filter id="cardShadow" x="76" y="96" width="360" height="340" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#020617" flood-opacity="0.55" />
+    </filter>
+  </defs>
+
+  
+  <rect x="24" y="24" width="464" height="464" rx="108" fill="url(#bgGrad)" />
+  <rect x="24" y="24" width="464" height="464" rx="108" fill="url(#auroraTop)" />
+  <rect x="24" y="24" width="464" height="464" rx="108" fill="url(#auroraBottom)" />
+  <rect x="25.5" y="25.5" width="461" height="461" rx="106.5" stroke="url(#rimStroke)" stroke-width="3" />
+
+  
+  <g filter="url(#cardShadow)">
+    <rect x="104" y="116" width="304" height="260" rx="28" fill="url(#glassCard)" />
+    <rect x="105" y="117" width="302" height="258" rx="27" stroke="url(#glassStroke)" stroke-width="2" />
+
+    
+    <line x1="106" y1="162" x2="406" y2="162" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.5" />
+
+    
+    <circle cx="136" cy="139" r="6.5" fill="#FF5F57" />
+    <circle cx="158" cy="139" r="6.5" fill="#FEBC2E" />
+    <circle cx="180" cy="139" r="6.5" fill="#28C840" />
+
+    
+    <rect x="218" y="131" width="96" height="16" rx="8" fill="#FFFFFF" fill-opacity="0.12" />
+
+    
+    <g clip-path="url(#windowClip)">
+      <path d="M126 364L214 238C219 231 229 231 234 238L282 306L310 268C315 261 325 261 330 268L392 364H126Z" fill="url(#peakGrad)" />
+      <path d="M224 233L168 364H252L224 233Z" fill="url(#peakLight)" />
+    </g>
+
+    
+    <circle cx="328" cy="232" r="34" stroke="#E0F2FE" stroke-opacity="0.75" stroke-width="2.5" />
+    <ellipse cx="328" cy="232" rx="15" ry="34" stroke="#E0F2FE" stroke-opacity="0.65" stroke-width="2" />
+    <line x1="295" y1="232" x2="361" y2="232" stroke="#E0F2FE" stroke-opacity="0.65" stroke-width="2" />
+  </g>
+
+  
+  <rect x="148" y="398" width="216" height="44" rx="16" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1.5" />
+  <rect x="168" y="408" width="24" height="24" rx="7" fill="#38BDF8" />
+  <rect x="204" y="408" width="24" height="24" rx="7" fill="#FBBF24" />
+  <rect x="240" y="408" width="24" height="24" rx="7" fill="#1E293B" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="1" />
+  <rect x="276" y="408" width="24" height="24" rx="7" fill="#FB7185" />
+  <rect x="312" y="408" width="24" height="24" rx="7" fill="#94A3B8" />
+  <circle cx="180" cy="437" r="2" fill="#FFFFFF" fill-opacity="0.85" />
+
+  <clipPath id="windowClip">
+    <rect x="106" y="163" width="300" height="211" rx="26" />
+  </clipPath>
+</svg>
