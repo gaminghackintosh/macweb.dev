@@ -37,7 +37,7 @@
 
 {#if variant === 'empty'}
   <svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M4 6C4 4.89543 4.89543 4 6 4H10L12 6H18C19.1046 6 20 6.89543 20 8V18C20 19.1046 19.1046 20 18 20H6C4.89543 20 4 19.1046 4 18V6Z" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" stroke-dasharray="3 3" />
+    <path d="M4 6C4 4.89543 4.89543 4 6 4H10L12 6H18C19.1046 6 20 6.89543 20 8V18C20 19.1046 19.1046 20 18 20H6C4.89543 20 4 19.1046 4 18V6Z" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.4" />
   </svg>
 {:else if file?.isImageIcon && file.icon?.type === 'image'}
   <AssetIcon
@@ -69,7 +69,7 @@
       <svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
         <rect x="3" y="14" width="18" height="6" rx="1.5" fill="#a2a2a7" />
         <circle cx="17.5" cy="17" r="1" fill="#34c759" />
-        <path d="M5 14L7.5 5.5C7.75 4.5 8.5 4 9.5 4H14.5C15.5 4 16.25 4.5 16.5 5.5L19 14H5Z" fill="rgba(255,255,255,0.15)" stroke="#a2a2a7" stroke-width="1" />
+        <path d="M5 14L7.5 5.5C7.75 4.5 8.5 4 9.5 4H14.5C15.5 4 16.25 4.5 16.5 5.5L19 14H5Z" fill="currentColor" opacity="0.25" stroke="#a2a2a7" stroke-width="1" />
       </svg>
     {:else if file?.iconType === 'archive'}
       <svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -87,25 +87,25 @@
       </svg>
     {:else if file?.iconType === 'code'}
       <svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M6 3.5C6 2.67157 6.67157 2 7.5 2H13.5L18 6.5V20.5C18 21.3284 17.3284 22 16.5 22H7.5C6.67157 22 6 21.3284 6 20.5V3.5Z" fill="#3a3a3c" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" />
-        <path d="M13.5 2V5.5C13.5 6.05228 13.9477 6.5 14.5 6.5H18" fill="rgba(255,255,255,0.3)" />
+        <path d="M6 3.5C6 2.67157 6.67157 2 7.5 2H13.5L18 6.5V20.5C18 21.3284 17.3284 22 16.5 22H7.5C6.67157 22 6 21.3284 6 20.5V3.5Z" fill="#3a3a3c" stroke="currentColor" stroke-width="1.5" opacity="0.4" />
+        <path d="M13.5 2V5.5C13.5 6.05228 13.9477 6.5 14.5 6.5H18" fill="currentColor" opacity="0.35" />
         <path d="M8.5 12L7 13.5L8.5 15" stroke="#0a84ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
         <path d="M13.5 12L15 13.5L13.5 15" stroke="#0a84ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
         <line x1="11.832" y1="11.5" x2="10.168" y2="15.5" stroke="#0a84ff" stroke-width="1.5" stroke-linecap="round" />
       </svg>
     {:else if file?.iconType === 'computer'}
       <svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="3" y="4" width="18" height="11" rx="1.5" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="1.5" />
-        <path d="M9 19H15L14 15H10L9 19Z" fill="rgba(255,255,255,0.4)" />
-        <line x1="7" y1="21" x2="17" y2="21" stroke="rgba(255,255,255,0.6)" stroke-width="1.5" stroke-linecap="round" />
+        <rect x="3" y="4" width="18" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5" />
+        <path d="M9 19H15L14 15H10L9 19Z" fill="currentColor" opacity="0.5" />
+        <line x1="7" y1="21" x2="17" y2="21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
       </svg>
     {:else}
       <svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M6 3.5C6 2.67157 6.67157 2 7.5 2H13.5L18 6.5V20.5C18 21.3284 17.3284 22 16.5 22H7.5C6.67157 22 6 21.3284 6 20.5V3.5Z" fill="#ffffff" fill-opacity="0.15" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" />
-        <path d="M13.5 2V5.5C13.5 6.05228 13.9477 6.5 14.5 6.5H18" fill="rgba(255,255,255,0.3)" />
-        <line x1="9" y1="11" x2="15" y2="11" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" stroke-linecap="round" />
-        <line x1="9" y1="14" x2="15" y2="14" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" stroke-linecap="round" />
-        <line x1="9" y1="17" x2="13" y2="17" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" stroke-linecap="round" />
+        <path d="M6 3.5C6 2.67157 6.67157 2 7.5 2H13.5L18 6.5V20.5C18 21.3284 17.3284 22 16.5 22H7.5C6.67157 22 6 21.3284 6 20.5V3.5Z" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="1.5" opacity="0.6" />
+        <path d="M13.5 2V5.5C13.5 6.05228 13.9477 6.5 14.5 6.5H18" fill="currentColor" opacity="0.35" />
+        <line x1="9" y1="11" x2="15" y2="11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.6" />
+        <line x1="9" y1="14" x2="15" y2="14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.6" />
+        <line x1="9" y1="17" x2="13" y2="17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.6" />
       </svg>
     {/if}
   </div>

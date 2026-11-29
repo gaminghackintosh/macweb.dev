@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onDestroy, onMount } from 'svelte';
+  import { ChevronLeft, ChevronRight, Columns3, Ellipsis, LayoutGrid, List, Search, Share2, Tag } from '@lucide/svelte';
   import { useWindowContext } from '$lib/context/window';
   import { contextMenu } from '$lib/stores/contextMenu.svelte';
   import { theme } from '$lib/stores/theme.svelte';
@@ -58,13 +59,9 @@
   let selectedFile = $state<string | null>(null);
   let selectedFiles = $state<string[]>([]);
   let currentFolder = $state('macos');
-  let viewMode = $state<'list' | 'grid' | 'columns'>('list');
+  let viewMode = $state<'list' | 'grid' | 'columns'>('grid');
   let searchQuery = $state('');
   let debouncedSearchQuery = $state('');
-  let activeTab = $state<number>(0);
-  let tabs = $state<{ id: number; label: string; folder: string }[]>([
-    { id: 0, label: 'Macintosh HD', folder: 'macos' }
-  ]);
 
   let isSelecting = $state(false);
   let selectionStart = $state<Point | null>(null);
@@ -76,7 +73,7 @@
   const columnWidths = { name: 300, size: 100, modified: 150 };
 
   const sidebar = {
-    favourites: [
+    favorites: [
       { name: 'AirDrop', action: 'airdrop' },
       { name: 'Recents', action: 'recents' },
       { name: 'Desktop', action: 'desktop' },
@@ -89,10 +86,12 @@
       { name: 'Shared', action: 'shared' }
     ],
     locations: [
-      { name: 'macOS', action: 'macos' },
+      { name: 'Macintosh HD', action: 'macos' },
+      { name: 'iPhone', action: 'iphone' },
       { name: 'Network', action: 'network' }
     ],
     tags: [
+      { name: 'Gray', color: '#8e8e93', action: 'gray' },
       { name: 'Red', color: '#ff5a5a', action: 'red' },
       { name: 'Orange', color: '#ff9f4a', action: 'orange' },
       { name: 'Yellow', color: '#ffd64a', action: 'yellow' },
@@ -406,33 +405,6 @@
     return dateStr;
   }
 
-  function addTab() {
-    const newId = Date.now();
-    tabs = [...tabs, { id: newId, label: getFolderDisplayName(), folder: currentFolder }];
-    activeTab = newId;
-  }
-
-  function closeTab(id: number, event: MouseEvent) {
-    event.stopPropagation();
-    if (tabs.length === 1) return;
-
-    const index = tabs.findIndex((tab) => tab.id === id);
-    const newTabs = tabs.filter((tab) => tab.id !== id);
-    tabs = newTabs;
-
-    if (activeTab === id) {
-      const newActive = newTabs[Math.max(0, index - 1)];
-      activeTab = newActive.id;
-      currentFolder = newActive.folder;
-    }
-  }
-
-  function switchTab(tab: { id: number; folder: string }) {
-    activeTab = tab.id;
-    currentFolder = tab.folder;
-    selectedFile = null;
-  }
-
   function handleContextMenu(event: MouseEvent, file: FileEntry) {
     event.stopPropagation();
     const items: ContextMenuItem[] = [
@@ -515,8 +487,8 @@
 
       <div class="finder-sidebar-inner">
         <div class="finder-sidebar-section">
-          <div class="finder-sidebar-title">Favourites</div>
-          {#each sidebar.favourites as item (item.name)}
+          <div class="finder-sidebar-title">Favorites</div>
+          {#each sidebar.favorites as item (item.name)}
             <div
               class="finder-sidebar-item {currentFolder === item.action ? 'active' : ''}"
               onclick={() => navigateToFolder(item.name)}
@@ -579,64 +551,67 @@
       <!-- svelte-ignore a11y_no_static_element_interactions -->
       <div
         class="finder-toolbar"
-        onmousedown={(event) =>
-          !isClosest(event.target, 'button, input, .finder-tab, .finder-tab-add') && ctx.onTitleMouseDown(event)}
+        onmousedown={(event) => !isClosest(event.target, 'button, input') && ctx.onTitleMouseDown(event)}
       >
         <div class="finder-toolbar-nav">
-          <!-- svelte-ignore a11y_consider_explicit_label -->
-          <button class="finder-toolbar-button" onclick={() => navigateToFolder('macos')}>
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 19l-7-7 7-7" /></svg>
+          <button class="finder-toolbar-button" title="Back" aria-label="Back" onclick={() => navigateToFolder('macos')}>
+            <ChevronLeft size={16} strokeWidth={2.2} />
           </button>
-          <!-- svelte-ignore a11y_consider_explicit_label -->
-          <button class="finder-toolbar-button" disabled>
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 5l7 7-7 7" /></svg>
+          <button class="finder-toolbar-button" title="Forward" aria-label="Forward" disabled>
+            <ChevronRight size={16} strokeWidth={2.2} />
           </button>
         </div>
 
         <div class="finder-toolbar-title">{folderDisplayName}</div>
 
         <div class="finder-toolbar-actions">
-          <div class="finder-view-controls">
-            <!-- svelte-ignore a11y_consider_explicit_label -->
-            <button class="finder-view-button {viewMode === 'list' ? 'active' : ''}" onclick={() => (viewMode = 'list')}>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z" /></svg>
+          <div class="finder-view-controls" role="group" aria-label="View mode">
+            <button
+              class="finder-view-button {viewMode === 'list' ? 'active' : ''}"
+              title="List View"
+              aria-label="List View"
+              onclick={() => (viewMode = 'list')}
+            >
+              <List size={15} strokeWidth={2} />
             </button>
-            <!-- svelte-ignore a11y_consider_explicit_label -->
-            <button class="finder-view-button {viewMode === 'grid' ? 'active' : ''}" onclick={() => (viewMode = 'grid')}>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h7v7H4zm9 0h7v7h-7zm0 9h7v7h-7zm-9 0h7v7H4z" /></svg>
+            <button
+              class="finder-view-button {viewMode === 'grid' ? 'active' : ''}"
+              title="Icon View"
+              aria-label="Icon View"
+              onclick={() => (viewMode = 'grid')}
+            >
+              <LayoutGrid size={15} strokeWidth={2} />
             </button>
-            <!-- svelte-ignore a11y_consider_explicit_label -->
-            <button class="finder-view-button {viewMode === 'columns' ? 'active' : ''}" onclick={() => (viewMode = 'columns')}>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h4v16H4zm6 0h4v16h-4zm6 0h4v16h-4z" /></svg>
+            <button
+              class="finder-view-button {viewMode === 'columns' ? 'active' : ''}"
+              title="Column View"
+              aria-label="Column View"
+              onclick={() => (viewMode = 'columns')}
+            >
+              <Columns3 size={15} strokeWidth={2} />
             </button>
           </div>
+          <button class="finder-toolbar-action" title="Share" aria-label="Share">
+            <Share2 size={15} strokeWidth={1.9} />
+          </button>
+          <button class="finder-toolbar-action" title="Tags" aria-label="Tags">
+            <Tag size={15} strokeWidth={1.9} />
+          </button>
+          <button class="finder-toolbar-action" title="More" aria-label="More">
+            <Ellipsis size={15} strokeWidth={2} />
+          </button>
           <div class="finder-search-container">
+            <Search size={13} strokeWidth={2} class="finder-search-icon" />
             <input
               type="text"
               placeholder="Search"
+              aria-label="Search"
               class="finder-search-input"
               value={searchQuery}
               oninput={(event) => (searchQuery = (event.currentTarget as HTMLInputElement).value)}
             />
           </div>
         </div>
-      </div>
-
-      <div class="finder-tabs">
-        {#each tabs as tab (tab.id)}
-          <div class="finder-tab {activeTab === tab.id ? 'active' : ''}" onclick={() => switchTab(tab)} role="tab" tabindex="0" onkeydown={(event) => event.key === 'Enter' && switchTab(tab)}>
-            <span class="finder-tab-label">{tab.label}</span>
-            {#if tabs.length > 1}
-              <!-- svelte-ignore a11y_consider_explicit_label -->
-              <button class="finder-tab-close" onclick={(event) => closeTab(tab.id, event)}>
-                <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M18 6L6 18M6 6l12 12" /></svg>
-              </button>
-            {/if}
-          </div>
-        {/each}
-        <button class="finder-tab-add" onclick={addTab} title="New Tab">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14" /></svg>
-        </button>
       </div>
 
       <div
@@ -653,10 +628,6 @@
             style="left:{selectionBox.left}px;top:{selectionBox.top}px;width:{selectionBox.width}px;height:{selectionBox.height}px"
           ></div>
         {/if}
-
-        <div class="finder-path-bar">
-          <span class="finder-path-item">{folderDisplayName}</span>
-        </div>
 
         {#if !isGridView && !isColumnView}
           <div class="finder-column-headers">
@@ -686,6 +657,9 @@
                     <FinderIcon {file} {isGridView} isLightTheme={theme.isLightTheme} />
                   </div>
                   <span class="finder-grid-name">{file.name}</span>
+                  {#if file.type !== 'folder'}
+                    <span class="finder-grid-info">{formatDate(file.modified)}</span>
+                  {/if}
                 </div>
               {/each}
             {/if}
@@ -754,10 +728,6 @@
             {/if}
           </div>
         {/if}
-      </div>
-
-      <div class="finder-status-bar">
-        {currentFiles.length} item{currentFiles.length !== 1 ? 's' : ''}{selectedFiles.length > 0 ? ` • ${selectedFiles.length} selected` : ''}
       </div>
     </div>
   </div>
