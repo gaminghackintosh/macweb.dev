@@ -1,76 +1,68 @@
-# macweb.dev — Svelte 5 edition
+# macweb.dev
 
-Порт [macweb.dev](https://github.com/marivessence/macweb.dev) на **Svelte 5 + SvelteKit + TypeScript** со статической сборкой через `@sveltejs/adapter-static`.
+macOS desktop in the browser. Svelte 5 is the active implementation; React 19 is archived.
 
-Svelte-версия — активная, она живёт в ветке `svelte`. Оригинальная React-версия уходит в архив: исходники остаются в ветке `code-root`, а снимок последнего задеплоенного React-сайта — в ветке `react` (создана из `gh-pages`). Обе реализации существуют параллельно, но развивается только `svelte`.
+## Versions
 
-## GitHub Pages и GitLab Pages
+| Version | Branch | Public path |
+| --- | --- | --- |
+| Svelte 5 | `svelte-new` | `/macweb.dev/` |
+| React 19 | `react-source` | `/macweb.dev/react/` |
 
-Сайт собирается как единый ресурс с переключателем версий:
+Live: [GitHub Pages](https://gaminghackintosh.github.io/macweb.dev/) · [GitLab Pages](https://marivessence.gitlab.io/macweb.dev/)
 
-| URL | Версия |
-| --- | --- |
-| `/macweb.dev/` | оригинальная React 19-версия (как и раньше) |
-| `/macweb.dev/svelte/` | порт на Svelte 5 |
+## Repository layout
 
-Обе площадки публикуют одну и ту же структуру:
+Two Vite apps share one Git repository.
 
-- GitHub: https://gaminghackintosh.github.io/macweb.dev/
-- GitLab: https://marivessence.gitlab.io/macweb.dev/
-
-Workflow в ветке `svelte` собирает обе версии, собирает общий каталог `site/` и публикует его в `gh-pages`. `.gitlab-ci.yml` делает то же самое в `public/` и отдаёт его в GitLab Pages. React остаётся по исходному адресу `/macweb.dev/`; Svelte лежит в подкаталоге `/svelte/`. Переключатель версий встроен как компонент в обеих версиях (`class="version-switcher s-Xbn4ryc_2lrz"`). Workflow/Job в `code-root` отключены от автоматического деплоя — React-версия архивная.
-
-## Зеркало на GitLab
-
-Все ветки GitHub (`svelte`, `react`, `code-root`, `gh-pages`, `main`) зеркалируются в https://gitlab.com/marivessence/macweb.dev. Для одного `git push` сразу в оба репозитория используйте второй pushurl:
-
-```bash
-git remote set-url --add --push origin https://github.com/gaminghackintosh/macweb.dev.git
-git remote set-url --add --push origin git@gitlab.com:marivessence/macweb.dev.git
-git push origin svelte     # GitHub + GitLab одновременно
-git push origin --tags
+```text
+macweb.dev-react/    main worktree, react-source
+macweb.dev-svelte/   linked worktree, svelte-new
 ```
 
-GitLab CI/Pages запускается только при push в ветку `svelte` и собирает сайт из `svelte` + `code-root`.
+`react-archive` keeps the last deployed React snapshot, `gh-pages` keeps the built site, `main` is the default branch.
 
-## Локальная разработка
+```text
+macweb.dev-svelte/src/
+├── app.html
+├── routes/         # +layout.ts, +layout.svelte, +page.svelte
+├── lib/
+│   ├── components/ # desktop shell, windows, Dock, Menu Bar, version switcher
+│   ├── constants/
+│   ├── context/
+│   ├── features/   # Finder, Safari, Terminal, Notes, Music, Calendar, Calculator, Settings
+│   ├── stores/
+│   └── types.ts
+├── styles/
+└── assets/
+```
+
+## Development
+
+Run from `macweb.dev-svelte`:
 
 ```bash
 npm install
-npm run dev      # http://localhost:5173 (Svelte 5)
-npm run dev:react # http://localhost:5174 (React, архивная ветка code-root)
+npm run dev:all
+```
+
+Single gateway: <http://localhost:5173/>. It redirects to Svelte and proxies React through the same origin.
+
+| URL | App |
+| --- | --- |
+| `http://localhost:5173/macweb.dev/svelte/` | Svelte 5 |
+| `http://localhost:5173/macweb.dev/react/` | React 19 |
+
+React listens on `127.0.0.1:5174`; do not open it directly — the version switcher relies on the gateway. Both versions keep the switcher class `version-switcher s-Xbn4ryc_2lrz`.
+
+```bash
 npm run check    # svelte-check + TypeScript
-npm run build    # статическая сборка в build/
+npm run build    # static build in build/
 npm run preview
 ```
 
-В dev-режиме переключатель версий ведёт на `http://localhost:5174/` (можно переопределить через `VITE_REACT_DEV_URL`), на GitHub Pages — на `/macweb.dev/`. `base` в dev пустой, в production — `/macweb.dev/svelte`.
+## Deploy
 
-## Структура
+A push to `svelte-new` or `react-source` triggers the GitHub Actions workflow and GitLab CI. Both build Svelte and React into one site (`site/` and `public/`) and publish it to `gh-pages` and GitLab Pages.
 
-```
-src/
-├── app.html                 # SEO/PWA/noscript, %sveltekit.assets%
-├── routes/
-│   ├── +layout.ts           # ssr = false, prerender = true
-│   ├── +layout.svelte       # глобальные SCSS + подавление системного контекстного меню
-│   └── +page.svelte         # boot screen → mobile guard → desktop
-├── lib/
-│   ├── components/          # оболочка: Desktop, AppWindow, Dock, MenuBar-хелперы
-│   ├── constants/           # APPS, позиции, обои, иконки
-│   ├── context/window.ts    # замена React WindowContext (setContext/getContext)
-│   ├── features/            # Finder, Safari, Terminal, Notes, Music, Calendar, Calculator, Settings, MenuBar
-│   ├── stores/              # rune-сторы: theme, windowManager, wallpaper, contextMenu
-│   └── types.ts
-├── styles/                  # оригинальные SCSS-файлы, подключаются глобально
-└── assets/                  # иконки и обои (импортируются Vite)
-static/                      # favicons, manifest.json, robots.txt
-```
-
-## Ключевые отличия от React-версии
-
-- Состояние — Svelte 5 runes (`$state`, `$derived`, `$effect`) в `.svelte.ts` сторах, без React Context/reducer.
-- Окна: `WindowManager` — один глобальный стор с открытием/закрытием/сворачиванием/разворачиванием и Z-порядком.
-- Контекст окна (`onClose`, `onMinimize`, `onZoom`, `onFocus`, `onTitleMouseDown`) передаётся через `setContext`/`getContext`.
-- react-icons заменены на `@lucide/svelte`.
-- SCSS остались без изменений: компоненты сохраняют исходные CSS-классы, поэтому визуал совпадает с React-версией.
+Both GitHub and GitLab are configured as push targets on `origin`; `git push origin <branch>` updates both.
