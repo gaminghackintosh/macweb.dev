@@ -3,18 +3,18 @@ import React, { useState } from "react";
 const FEATURES = [
   {
     icon: "🌄",
-    title: "Для большого экрана",
-    desc: "Интерфейс macOS воссоздан для разрешения от 1024 px",
+    title: "For large screens",
+    desc: "macOS interface recreated for screens from 1024 px",
   },
   {
     icon: "✨",
-    title: "Живая атмосфера",
-    desc: "Матовое стекло, мягкие тени и плавные анимации",
+    title: "Living atmosphere",
+    desc: "Frosted glass, soft shadows and smooth animations",
   },
   {
     icon: "🖥️",
-    title: "Настоящие приложения",
-    desc: "Finder, Терминал, Notes, Dock — всё как на Mac",
+    title: "Real apps",
+    desc: "Finder, Terminal, Notes, Dock — just like on a Mac",
   },
 ];
 
@@ -33,10 +33,9 @@ export default function MobileNotSupported() {
       <div className="mns-desktop-bg" />
 
       <div className="mns-window" role="dialog" aria-modal="true">
-        {/* ── Заголовок окна ── */}
         <div className="mns-titlebar">
           <div className="mns-traffic">
-            <div className="tl tl-close" title="Доступно только на ПК" />
+            <div className="tl tl-close" title="Desktop only" />
             <div className="tl tl-min" />
             <div className="tl tl-max" />
           </div>
@@ -44,19 +43,18 @@ export default function MobileNotSupported() {
           <div className="mns-titlebar-spacer" />
         </div>
 
-        {/* ── Контент ── */}
         <div className="mns-body">
           <div className="mns-hero">
             <div className="mns-app-icon" aria-hidden="true">
               <span className="mns-app-icon-inner">🏔️</span>
             </div>
             <div className="mns-hero-text">
-              <h1 className="mns-title">Откройте на большом экране</h1>
+              <h1 className="mns-title">Open on a larger screen</h1>
               <p className="mns-subtitle">macOS Experience</p>
               <p className="mns-description">
-                macweb.dev — это полноценная среда macOS прямо в браузере.
-                На телефоне ей тесно. Возьмите ноутбук или компьютер, чтобы
-                погрузиться в атмосферу настоящего Mac.
+                macweb.dev is a full macOS environment right in your browser, but it needs
+                space. Use a laptop or desktop computer to enjoy the real Mac
+                experience.
               </p>
             </div>
           </div>
@@ -87,12 +85,12 @@ export default function MobileNotSupported() {
               {copied ? (
                 <>
                   <span className="mns-btn-icon">✅</span>
-                  <span>Ссылка скопирована!</span>
+                  <span>Link copied!</span>
                 </>
               ) : (
                 <>
                   <span className="mns-btn-icon">📋</span>
-                  <span>Скопировать ссылку</span>
+                  <span>Copy link</span>
                 </>
               )}
             </button>

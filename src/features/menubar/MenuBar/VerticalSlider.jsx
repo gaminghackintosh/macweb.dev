@@ -16,7 +16,7 @@ export const VerticalSlider = memo(function VerticalSlider({
 
   const [dragging, setDragging] = useState(false);
 
-  // ── Преобразование координаты курсора → значение ──────────────────
+  // ── Cursor to Value ──────────────────
   const clientXToValue = useCallback((clientX) => {
     const rect = barRef.current?.getBoundingClientRect();
     if (!rect || rect.width === 0) return value;
@@ -25,14 +25,14 @@ export const VerticalSlider = memo(function VerticalSlider({
     return min + percent * (max - min);
   }, [min, max, value]);
 
-  // ── Мгновенное визуальное обновление через DOM (без re-render) ────
+  // ── Instant DOM Update ────
   const paintFill = useCallback((val) => {
     if (!fillRef.current) return;
     const percent = ((val - min) / (max - min)) * 100;
     fillRef.current.style.width = `${percent}%`;
   }, [min, max]);
 
-  // ── Троттлинг onChange через requestAnimationFrame ─────────────────
+  // ── Throttle onChange ─────────────────
   const scheduleCommit = useCallback((val) => {
     pendingValue.current = val;
     if (rafId.current != null) return;
@@ -49,7 +49,7 @@ export const VerticalSlider = memo(function VerticalSlider({
     scheduleCommit(newVal);
   }, [clientXToValue, paintFill, scheduleCommit]);
 
-  // ── Pointer events: работают и для мыши, и для touch/pen ──────────
+  // ── Pointer Events ──────────
   const onPointerDown = useCallback((e) => {
     e.preventDefault();
     barRef.current?.setPointerCapture?.(e.pointerId);
@@ -69,7 +69,6 @@ export const VerticalSlider = memo(function VerticalSlider({
     setDragging(false);
     barRef.current?.releasePointerCapture?.(e.pointerId);
 
-    // Гарантируем финальный коммит точного значения
     if (rafId.current != null) {
       cancelAnimationFrame(rafId.current);
       rafId.current = null;
@@ -77,7 +76,7 @@ export const VerticalSlider = memo(function VerticalSlider({
     onChange?.(pendingValue.current);
   }, [onChange]);
 
-  // ── Клавиатура: стрелки / Home / End ───────────────────────────────
+  // ── Keyboard: Arrows / Home / End ───────────────────────────────
   const onKeyDown = useCallback((e) => {
     let next = value;
     switch (e.key) {
@@ -103,12 +102,12 @@ export const VerticalSlider = memo(function VerticalSlider({
     onChange?.(next);
   }, [value, min, max, step, onChange, paintFill]);
 
-  // ── Синхронизация DOM с внешним value, когда не тащим ──────────────
+  // ── DOM Sync ──────────────
   useEffect(() => {
     if (!isDragging.current) paintFill(value);
   }, [value, paintFill]);
 
-  // ── Очистка rAF при размонтировании ─────────────────────────────────
+  // ── Cleanup rAF on Unmount ─────────────────────────────────
   useEffect(() => () => {
     if (rafId.current != null) cancelAnimationFrame(rafId.current);
   }, []);

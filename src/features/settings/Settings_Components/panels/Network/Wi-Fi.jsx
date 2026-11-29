@@ -70,7 +70,6 @@ export const WiFiSettings = () => {
     >
       <div className="wifi-settings-wrapper">
         
-        {/* ── БЛОК ТЕКУЩЕГО СТАТУСА И ВКЛЮЧЕНИЯ ── */}
         <div className="apple-settings-block">
           <SettingsGroup>
             <div className="apple-wifi-header-row">
@@ -102,7 +101,6 @@ export const WiFiSettings = () => {
           </SettingsGroup>
         </div>
 
-        {/* ── ДОПОЛНИТЕЛЬНЫЕ РАЗДЕЛЫ ── */}
         {wifiEnabled && (
           <>
             <div className="apple-section-container">
@@ -137,7 +135,6 @@ export const WiFiSettings = () => {
               </SettingsGroup>
             </div>
 
-            {/* Блок системных тумблеров */}
             <div className="apple-section-container">
               <SettingsGroup>
                 <ToggleRow
@@ -155,7 +152,6 @@ export const WiFiSettings = () => {
               </SettingsGroup>
             </div>
 
-            {/* Нативный подвал macOS */}
             <div className="apple-footer-controls">
               <button className="apple-btn-help-circle">
                 <HelpIcon />

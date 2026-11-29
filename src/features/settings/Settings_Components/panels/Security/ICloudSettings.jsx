@@ -16,7 +16,6 @@ export const iCloudSettings = () => {
 
   return (
     <SettingsPanel title="iCloud">
-      {/* Apple ID */}
       <SettingsGroup>
         <div className="apple-id-card">
           <div className="apple-id-avatar-large">
@@ -31,7 +30,6 @@ export const iCloudSettings = () => {
         </div>
       </SettingsGroup>
 
-      {/* Storage */}
       <SettingsGroup label="Storage">
         <div className="storage-card">
           <div className="storage-bar-container">
@@ -44,7 +42,6 @@ export const iCloudSettings = () => {
         </div>
       </SettingsGroup>
 
-      {/* iCloud Services */}
       <SettingsGroup label="Apps Using iCloud">
         <ToggleSwitch 
           label="iCloud Drive" 
@@ -72,7 +69,6 @@ export const iCloudSettings = () => {
         />
       </SettingsGroup>
 
-      {/* More Options */}
       <SettingsGroup>
         <SettingsRow label="iCloud Keychain" chevron onClick={() => {}} />
         <SettingsRow label="Mail" chevron onClick={() => {}} />

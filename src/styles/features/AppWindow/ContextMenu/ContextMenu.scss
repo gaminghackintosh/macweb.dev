@@ -7,7 +7,7 @@
   --context-border: rgba(255, 255, 255, 0.18);
   --context-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 1px rgba(0, 0, 0, 0.6);
   --context-text: #ffffff;
-  --context-hover-bg: #0060df; // Синий акцент macOS
+  --context-hover-bg: #0060df;
   --context-hover-text: #ffffff;
   --context-shortcut: rgba(255, 255, 255, 0.5);
   --context-divider: rgba(255, 255, 255, 0.12);
@@ -115,8 +115,6 @@
   --context-shadow: 0 8px 24px rgba(0, 0, 0, 0.12), 0 0 1px rgba(0, 0, 0, 0.15);
   --context-text: rgba(0, 0, 0, 0.85);
   
-  // При наведении в светлой теме macOS используется тот же синий цвет, 
-  // а текст становится белым
   --context-hover-bg: #0060df; 
   --context-hover-text: #ffffff; 
   

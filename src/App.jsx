@@ -1,12 +1,9 @@
 import React, { useState, useCallback, useEffect, memo, useMemo } from "react";
 import { useMobileCheck, useContextMenu } from "@/core/hooks";
 import { WindowManagerProvider, useWindowManager, ThemeProvider, useTheme  } from "@/core/providers";
-// UI компоненты
 import { BootScreen, MobileNotSupported, ContextMenu, VersionSwitcher } from "@/ui";
-// Layout компоненты
 import { Desktop, Dock, WindowList } from "@/windows";
 import { MenuBar } from "@/features/menubar/MenuBar";
-// Ленивая загрузка обоев
 import defaultWallpaperDark from "@/assets/images/wallpapers/Tahoe/Tahoe Dark.webp";
 import defaultWallpaperLight from "@/assets/images/wallpapers/Tahoe/Tahoe Light.webp";
 
@@ -15,17 +12,13 @@ function AppContent() {
   const { isLightTheme } = useTheme();
   const { contextMenu, openContextMenu, closeContextMenu } = useContextMenu();
 
-  // Состояние обоев — используется Settings для смены обоев
   const [wallpaper, setWallpaper] = useState(() => ({
     id: "tahoe_default",
     type: "image",
     value: defaultWallpaperDark,
   }));
 
-  // ✅ Синхронизация обоев с темой только при первой загрузке
-  // (если пользователь не выбрал свои обои)
   useEffect(() => {
-    // Проверяем если обои были изменены через Settings (id !== "tahoe_default")
     if (wallpaper.id !== "tahoe_default") return;
     
     setWallpaper({
@@ -89,9 +82,6 @@ function AppContent() {
   );
 }
 
-/**
- * AppInner — управление boot screen
- */
 function AppInner() {
   const isMobile = useMobileCheck();
   const [bootComplete, setBootComplete] = useState(false);

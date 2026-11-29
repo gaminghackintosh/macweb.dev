@@ -4,7 +4,7 @@
   gap: 16px;
 }
 
-// ─── Icon badge (квадратная цветная иконка слева от строки) ─────────
+// ─── Icon Badge ─────────
 .sr-icon-badge {
   width: 26px;
   height: 26px;
@@ -21,13 +21,12 @@
   }
 }
 
-// Выравнивание при наличии иконки
 .sr-row:has(.sr-icon-badge) {
   align-items: center;
   padding-left: 12px;
 }
 
-// ─── Icon badge (квадратная цветная иконка слева от строки) ─────────
+// ─── Icon Badge ─────────
 .sr-icon-badge {
   width: 26px;
   height: 26px;

@@ -3,7 +3,6 @@ import { AssetIcon } from "@/ui";
 import { APP_ICONS } from "@/assets/paths";
 
 export default function AboutThisMac({ onClose }) {
-  // Закрытие по клику вне окна
   const handleBackdropClick = useCallback((e) => {
     if (e.target === e.currentTarget) {
       onClose(); 

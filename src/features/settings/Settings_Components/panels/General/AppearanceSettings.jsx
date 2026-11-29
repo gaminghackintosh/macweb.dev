@@ -28,7 +28,6 @@ export const AppearanceSettings = () => {
       description="Customize your Mac's visual style and accent color"
       icon="appearance"
     >
-      {/* Appearance mode */}
       <SettingsGroup label="Appearance">
         <SettingsRow label="Mode">
           <div className="appearance-mode-picker">
@@ -52,7 +51,6 @@ export const AppearanceSettings = () => {
         />
       </SettingsGroup>
 
-      {/* Accent color */}
       <SettingsGroup label="Accent Color">
         <SettingsRow label="Highlight Color">
           <div className="accent-palette">
@@ -69,7 +67,6 @@ export const AppearanceSettings = () => {
         </SettingsRow>
       </SettingsGroup>
 
-      {/* Accessibility */}
       <SettingsGroup label="Accessibility">
         <ToggleSwitch
           label="Reduce Motion"

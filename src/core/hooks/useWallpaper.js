@@ -1,9 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
 
-/**
- * Оптимизированный хук для предзагрузки изображений
- * Кэширует загруженные изображения в памяти
- */
 const imageCache = new Map();
 
 export function useImagePreloader(sources) {
@@ -61,9 +57,6 @@ export function useImagePreloader(sources) {
   return loadedImages;
 }
 
-/**
- * Хук для оптимизированной смены обоев с плавным переходом
- */
 export function useWallpaper(initialWallpaper) {
   const [wallpaper, setWallpaperState] = useState(initialWallpaper);
   const [isTransitioning, setIsTransitioning] = useState(false);
@@ -73,7 +66,6 @@ export function useWallpaper(initialWallpaper) {
       if (prev.value === newWallpaper.value) return prev;
       
       setIsTransitioning(true);
-      // Предзагрузка нового изображения
       const img = new Image();
       img.src = newWallpaper.value;
       img.onload = () => {
@@ -87,9 +79,6 @@ export function useWallpaper(initialWallpaper) {
   return { wallpaper, setWallpaper, isTransitioning };
 }
 
-/**
- * Фабрика обоев для разных тем
- */
 export const WallpaperFactory = {
   getForTheme: (theme = 'dark') => {
     const isLight = theme === 'light';
@@ -98,7 +87,6 @@ export const WallpaperFactory = {
       : require('../assets/images/wallpapers/Tahoe/Tahoe Dark.webp');
   },
   
-  // Кэш для часто используемых обоев
   cache: new Map(),
   
   preload: (wallpapers) => {

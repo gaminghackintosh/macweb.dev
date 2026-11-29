@@ -40,7 +40,6 @@ const GoogleFavicon = memo(() => (
   </svg>
 ));
 
-// Static data (never recreated)
 const FAVORITES = [
   { title: "Apple",  icon: AppleFavicon,  bg: "#fff",    url: "https://apple.com" },
   { title: "Yandex", icon: YandexFavicon, bg: "#FC3F1D", url: "https://ya.ru" },
@@ -179,7 +178,6 @@ function PageRenderer({ command, onNavigate }) {
 }
 
 export function SafariContent({ onClose, onMinimize, onZoom }) {
-  // Получаем функцию для перетаскивания окна из контекста
   const { onTitleMouseDown } = useContext(WindowContext);
 
   const [tabs, setTabs] = useState(() => [
@@ -285,7 +283,6 @@ export function SafariContent({ onClose, onMinimize, onZoom }) {
       <div className="sf__bg-overlay" />
 
       <div className="sf__toolbar">
-        {/* Весь верхний блок тулбара становится перетаскиваемой областью */}
         <div 
           className="sf__toolbar-top"
           onMouseDown={(e) => !e.target.closest('.sf__tl, .sf__icon-btn, .sf__nav-btn, .sf__address-input, .sf__refresh-btn') && onTitleMouseDown(e)}

@@ -23,7 +23,6 @@ export const PrivacySettings = () => {
       description="Location services, analytics, and security settings"
       icon="privacy"
     >
-      {/* Location Services */}
       <SettingsGroup label="Location Services">
         <ToggleSwitch 
           label="Location Services" 
@@ -45,7 +44,6 @@ export const PrivacySettings = () => {
         )}
       </SettingsGroup>
 
-      {/* Analytics */}
       <SettingsGroup label="Analytics & Improvements">
         <ToggleSwitch 
           label="Share Mac Analytics" 
@@ -61,7 +59,6 @@ export const PrivacySettings = () => {
         />
       </SettingsGroup>
 
-      {/* Personalization */}
       <SettingsGroup label="Personalization">
         <ToggleSwitch 
           label="Personalized Recommendations" 
@@ -71,7 +68,6 @@ export const PrivacySettings = () => {
         />
       </SettingsGroup>
 
-      {/* Security */}
       <SettingsGroup label="Security">
         <SettingsRow label="Firewall" chevron onClick={() => {}} />
         <SettingsRow label="FileVault" value="On" chevron onClick={() => {}} />

@@ -45,7 +45,6 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   
-  // Firefox optimization
   text-rendering: optimizeLegibility;
   -webkit-tap-highlight-color: transparent;
   
@@ -71,7 +70,6 @@ body.light-theme {
   background-repeat: no-repeat;
   contain: layout style paint;
   
-  // Firefox GPU acceleration
   transform: translateZ(0);
   will-change: auto;
 }
@@ -80,7 +78,6 @@ body.light-theme {
   contain: layout style paint;
   content-visibility: auto;
   
-  // Firefox optimization
   transform: translateZ(0);
 }
 

@@ -1,7 +1,6 @@
 @use "../../base/variables" as *;
 @use "../../base/mixins" as *;
 
-/* ——— СТЕКЛЯННАЯ ТЕМА macOS ——— */
 .terminal-container {
   display: flex;
   flex-direction: column;
@@ -13,7 +12,6 @@
   font-family: "SF Mono", "Fira Code", "Cascadia Code", "Consolas", monospace;
 }
 
-/* ——— ЗАГОЛОВОК (TRAFFIC LIGHTS) ——— */
 .terminal-window-header {
   height: 38px;
   display: flex;
@@ -70,7 +68,6 @@
   opacity: 0.4;
 }
 
-/* ——— ТЕЛО ТЕРМИНАЛА ——— */
 .terminal-window-body {
   flex: 1;
   overflow-y: auto;
@@ -89,14 +86,12 @@
   word-break: break-all;
 }
 
-/* ——— ПРОМПТ ——— */
 .prompt-user { color: #32d74b; font-weight: 600; }
 .prompt-divider { color: #48484a; }
 .prompt-host { color: #0a84ff; }
 .prompt-sign { color: #636366; }
 .prompt-text { color: #ffffff; }
 
-/* ——— ЗОНА ВВОДА ——— */
 .terminal-input-wrapper {
   display: flex;
   align-items: center;
@@ -154,7 +149,6 @@
     color: rgba(0, 0, 0, 0.85);
   }
 
-  /* Prompt colors for light theme */
   .prompt-user { color: #0a84ff; font-weight: 600; }
   .prompt-divider { color: #8e8e93; }
   .prompt-host { color: #34c759; }

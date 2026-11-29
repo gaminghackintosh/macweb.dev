@@ -57,7 +57,6 @@ const QuickAction = memo(({ icon: Icon, label, active, onClick }) => (
   </button>
 ));
 
-// Мемоизированные компоненты для быстрых действий
 const ConnectivityItem = memo(({ icon: Icon, label, subLabel, active, activeColor, onClick }) => (
   <div className="cc-conn-item" onClick={onClick}>
     <div className={`cc-icon-circle ${active ? activeColor : ""}`}>
@@ -104,7 +103,6 @@ export const ControlCenter = memo(function ControlCenter({
   const ccRef = useRef(null);
   const [isPlaying, setIsPlaying] = useState(true);
 
-  // Мемоизация обработчиков
   const handleOutsideClick = useCallback((e) => {
     if (ccRef.current && !ccRef.current.contains(e.target)) onClose();
   }, [onClose]);

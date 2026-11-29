@@ -61,7 +61,6 @@ export function SidebarIcon({ name, className = "" }) {
   return (
     <span className={`finder-sidebar-svg-wrapper ${className}`} style={{ width: 16, height: 16, display: 'flex' }}>
       {icons[name] || (
-        // Дефолтная иконка на случай, если ключ не найден
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="12" r="10"/></svg>
       )}
     </span>

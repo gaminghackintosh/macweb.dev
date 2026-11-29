@@ -1,4 +1,4 @@
-/*=== Основной экран загрузки ===*/
+/*=== Boot Screen ===*/
 .boot-screen {
   position: fixed;
   inset: 0;
@@ -25,7 +25,7 @@
   gap: 24px;
 }
 
-/*=== Логотип ===*/
+/*=== Logo ===*/
 .boot-logo {
   opacity: 0;
   transition: opacity 0.5s ease-out;
@@ -51,7 +51,7 @@
 }
 
 
-/*=== Прогресс-бар ===*/
+/*=== Progress Bar ===*/
 .boot-progress {
   width: 280px;
   max-width: 70vw;
@@ -83,7 +83,7 @@
   transition: width 0.1s linear;
 }
 
-/*=== Финальное исчезновение ===*/
+/*=== Final Fade Out ===*/
 @keyframes boot-fade-out {
   from {
     opacity: 1;

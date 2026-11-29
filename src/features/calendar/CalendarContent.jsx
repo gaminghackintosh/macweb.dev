@@ -1,7 +1,6 @@
 import React, { useState, useContext, useMemo, useCallback } from "react";
 import { WindowContext } from "@/windows";
 
-// Списки календарей
 const ICLOUD_CALENDARS = [
   { id: "home", name: "Home", color: "#a855f7", checked: true },
   { id: "calendar", name: "Calendar", color: "#f97316", checked: true },
@@ -22,7 +21,6 @@ export function CalendarContent() {
   const [view, setView] = useState("Month");
   const [searchQuery, setSearchQuery] = useState("");
 
-  // Календари (состояние чекбоксов)
   const [calendars, setCalendars] = useState(() => {
     const saved = localStorage.getItem("calendar-lists");
     if (saved) {
@@ -34,13 +32,11 @@ export function CalendarContent() {
     };
   });
 
-  // События (хранятся в localStorage)
   const [events, setEvents] = useState(() => {
     const saved = localStorage.getItem("calendar-events");
     return saved ? JSON.parse(saved) : {};
   });
 
-  // Сохранение при изменении
   React.useEffect(() => {
     localStorage.setItem("calendar-events", JSON.stringify(events));
   }, [events]);
@@ -60,7 +56,6 @@ export function CalendarContent() {
   const dayNamesShort = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
   const dayNamesFull = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
-  // Получаем дни месяца для основной сетки
   const daysInMonth = useMemo(() => {
     const firstDay = new Date(currentYear, currentMonth, 1);
     const lastDay = new Date(currentYear, currentMonth + 1, 0);
@@ -95,7 +90,6 @@ export function CalendarContent() {
     return days;
   }, [currentYear, currentMonth]);
 
-  // Мини-календарь
   const miniCalendarDays = useMemo(() => {
     const firstDay = new Date(currentYear, currentMonth, 1);
     const lastDay = new Date(currentYear, currentMonth + 1, 0);
@@ -147,7 +141,6 @@ export function CalendarContent() {
     return date.toLocaleDateString("en-US", { month: 'long', year: 'numeric' });
   }, []);
 
-  // Навигация
   const prevMonth = useCallback(() => {
     setCurrentDate(new Date(currentYear, currentMonth - 1, 1));
   }, [currentYear, currentMonth]);
@@ -161,7 +154,6 @@ export function CalendarContent() {
     setSelectedDate(today);
   }, [today]);
 
-  // Переключение календарей
   const toggleCalendar = useCallback((calendarId) => {
     setCalendars(prev => {
       const newCalendars = { ...prev };
@@ -174,7 +166,6 @@ export function CalendarContent() {
     });
   }, []);
 
-  // Управление событиями
   const [showEventInput, setShowEventInput] = useState(false);
   const [newEventText, setNewEventText] = useState("");
   const [eventForDate, setEventForDate] = useState(null);
@@ -211,14 +202,12 @@ export function CalendarContent() {
     }));
   }, [formatDateKey]);
 
-  // Подсчёт событий для даты
   const getEventCount = useCallback((date) => {
     if (!date) return 0;
     const key = formatDateKey(date);
     return (events[key] || []).length;
   }, [events, formatDateKey]);
 
-  // Поиск событий
   const filteredEvents = useMemo(() => {
     if (!searchQuery.trim()) return [];
     const query = searchQuery.toLowerCase();
@@ -272,9 +261,7 @@ export function CalendarContent() {
 
       {/* ── Main Content ── */}
       <div className="calendar-body">
-        {/* Sidebar */}
         <div className="calendar-sidebar">
-          {/* Create Event Button */}
           <button className="calendar-create-btn" onClick={() => {
             setEventForDate(selectedDate);
             setShowEventInput(true);
@@ -284,7 +271,6 @@ export function CalendarContent() {
             </svg>
           </button>
 
-          {/* Calendars List */}
           <div className="calendar-section">
             <span className="calendar-section-title">iCloud</span>
             {calendars.icloud.map(cal => (
@@ -317,7 +303,6 @@ export function CalendarContent() {
             ))}
           </div>
 
-          {/* Mini Calendar */}
           <div className="calendar-mini-wrapper">
             <div className="calendar-mini-header">
               <button className="calendar-mini-nav" onClick={prevMonth}>‹</button>
@@ -345,9 +330,7 @@ export function CalendarContent() {
           </div>
         </div>
 
-        {/* Main Calendar Grid */}
         <div className="calendar-main">
-          {/* Header */}
           <div className="calendar-main-header">
             <h1 className="calendar-main-title">{formatMonthYear(currentDate)}</h1>
             <div className="calendar-main-nav">
@@ -357,7 +340,6 @@ export function CalendarContent() {
             </div>
           </div>
 
-          {/* Day Names */}
           <div className="calendar-weekdays">
             {dayNamesFull.map((day, index) => (
               <div key={day} className="calendar-weekday">
@@ -367,7 +349,6 @@ export function CalendarContent() {
             ))}
           </div>
 
-          {/* Calendar Grid */}
           <div className="calendar-grid">
             {daysInMonth.map((item, index) => {
               const date = item.date;
@@ -400,7 +381,6 @@ export function CalendarContent() {
             })}
           </div>
 
-          {/* Event Input Popup */}
           {showEventInput && eventForDate && (
             <div className="calendar-event-popup">
               <div className="calendar-event-popup-header">

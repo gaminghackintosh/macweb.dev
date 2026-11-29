@@ -167,7 +167,6 @@ export function CalculatorContent({ onClose, onMinimize }) {
       >
         <button className="traffic-light traffic-light--close" onClick={onClose} type="button" />
         <button className="traffic-light traffic-light--minimize" onClick={onMinimize} type="button" />
-        {/* Кнопка Maximize отключена, как в настоящей macOS */}
         <button className="traffic-light traffic-light--disabled" disabled type="button" />
       </div>
 

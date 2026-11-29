@@ -7,7 +7,6 @@ import { useContextMenu } from "@/core/hooks/useContextMenu";
 import { ContextMenu } from "@/ui";
 import folderIconPng from "@/assets/icons/desktop/folder_icon.png";
 
-// Оптимизированный рендер SVG иконок
 const FinderSVGFolder = memo(({ size = "100%" }) => (
   <img 
     src={folderIconPng} 
@@ -93,7 +92,6 @@ const FinderSVGEmptyFolder = memo(() => (
   </svg>
 ));
 
-// Объект-обёртка для иконок
 const FinderSVG = {
   Folder: FinderSVGFolder,
   File: FinderSVGFile,
@@ -120,7 +118,6 @@ const FinderContent = memo(function FinderContent({ openApp, onClose, onMinimize
     { id: 0, label: "Macintosh HD", folder: "macos" }
   ]);
   
-  // Selection box state - оптимизировано
   const [isSelecting, setIsSelecting] = useState(false);
   const [selectionStart, setSelectionStart] = useState(null);
   const selectionEndRef = useRef(null);
@@ -134,7 +131,7 @@ const FinderContent = memo(function FinderContent({ openApp, onClose, onMinimize
     modified: 150
   }), []);
 
-  // ─── Selection Box Handlers (оптимизировано с requestAnimationFrame) ───────────────────────────────────────────────
+  // ─── Selection Box Handlers ───────────────────────────────────────────────
   const handleFileAreaMouseDown = useCallback((e) => {
     if (e.button !== 0) return;
     if (e.target !== fileAreaRef.current && !e.target.closest('.finder-grid-container, .finder-list-container')) {
@@ -210,7 +207,6 @@ const FinderContent = memo(function FinderContent({ openApp, onClose, onMinimize
     }
   }, [isSelecting, selectedFiles]);
 
-  // Register file item refs
   const registerFileItem = useCallback((filename, element) => {
     if (element) {
       fileItemsRef.current[filename] = element;
@@ -219,7 +215,6 @@ const FinderContent = memo(function FinderContent({ openApp, onClose, onMinimize
     }
   }, []);
 
-  // Global mouse up to catch selection end outside the area
   useEffect(() => {
     const handleGlobalMouseUp = () => {
       if (isSelecting) {
@@ -265,7 +260,6 @@ const FinderContent = memo(function FinderContent({ openApp, onClose, onMinimize
     ],
   }), []);
 
-  // Оптимизированные данные файловой системы (memoized)
   const filesystem = useMemo(() => ({
     macos: [
       { name: "Applications", type: "folder", iconType: "folder", size: "--", modified: "Today", path: "/Applications" },
@@ -320,7 +314,6 @@ const FinderContent = memo(function FinderContent({ openApp, onClose, onMinimize
     shared: [],
   }), []);
 
-  // Debounced search для оптимизации
   const [debouncedSearchQuery, setDebouncedSearchQuery] = useState("");
   
   useEffect(() => {
@@ -521,7 +514,6 @@ const FinderContent = memo(function FinderContent({ openApp, onClose, onMinimize
     if (file.type === "folder") {
       navigateToFolder(file.name, file.path);
     } else if (file.type === "app") {
-      // Оптимизированный запуск приложений
       requestAnimationFrame(() => {
         if (openApp) openApp(file.exec);
       });
@@ -615,7 +607,6 @@ const FinderContent = memo(function FinderContent({ openApp, onClose, onMinimize
             </div>
           </div>
 
-          {/* Нативные вкладки */}
           <div className="finder-tabs">
             {tabs.map(tab => (
               <div key={tab.id} className={`finder-tab ${activeTab === tab.id ? "active" : ""}`} onClick={() => switchTab(tab)}>
@@ -638,7 +629,6 @@ const FinderContent = memo(function FinderContent({ openApp, onClose, onMinimize
                onMouseMove={handleFileAreaMouseMove}
                onMouseUp={handleFileAreaMouseUp}>
             
-            {/* Selection Box Overlay (оптимизировано) */}
             {isSelecting && selectionStart && (
               <div 
                 className="finder-selection-box"
@@ -662,7 +652,6 @@ const FinderContent = memo(function FinderContent({ openApp, onClose, onMinimize
               </div>
             )}
 
-            {/* Сетка */}
             {isGridView && (
               <div className="finder-grid-container" onMouseDown={(e) => e.stopPropagation()}>
                 {currentFiles.length === 0 ? (
@@ -688,7 +677,6 @@ const FinderContent = memo(function FinderContent({ openApp, onClose, onMinimize
               </div>
             )}
 
-            {/* Колонки */}
             {isColumnView && (
               <div className="finder-column-container">
                 <div className="finder-column-list">
@@ -726,7 +714,6 @@ const FinderContent = memo(function FinderContent({ openApp, onClose, onMinimize
               </div>
             )}
 
-            {/* Список */}
             {!isGridView && !isColumnView && (
               <div className="finder-list-wrapper">
                 <div className="finder-list-container">

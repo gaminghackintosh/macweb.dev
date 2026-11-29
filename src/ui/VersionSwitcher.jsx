@@ -1,15 +1,9 @@
 import React, { useState } from 'react';
 import './VersionSwitcher.css';
 
-// Svelte — актуальная версия в корне, React — архив по отдельному пути.
-// Локально версии различаются путями на одном порту, а не портами.
 const reactHref = '/macweb.dev/react/';
 const svelteHref = import.meta.env.DEV ? '/macweb.dev/svelte/' : '/macweb.dev/';
 
-/**
- * Переключатель версий сайта. Класс s-Xbn4ryc_2lrz сохраняется таким же,
- * как у Svelte-компонента, чтобы виджет выглядел одинаково в обеих версиях.
- */
 export default function VersionSwitcher() {
   const [open, setOpen] = useState(false);
 
@@ -18,7 +12,7 @@ export default function VersionSwitcher() {
       className="version-switcher s-Xbn4ryc_2lrz"
       data-version-switcher="widget"
       role="group"
-      aria-label="Переключить версию сайта"
+      aria-label="Switch site version"
     >
       {open && (
         <div className="version-switcher__menu" role="menu">
@@ -26,14 +20,14 @@ export default function VersionSwitcher() {
             <span className="version-switcher__dot version-switcher__dot--react" />
             <span>
               <strong>React 19</strong>
-              <small>Архивная версия</small>
+              <small>Archive version</small>
             </span>
           </a>
           <a href={svelteHref} role="menuitem">
             <span className="version-switcher__dot version-switcher__dot--svelte" />
             <span>
               <strong>Svelte 5</strong>
-              <small>Актуальная версия</small>
+              <small>Current version</small>
             </span>
           </a>
         </div>
@@ -42,7 +36,7 @@ export default function VersionSwitcher() {
       <button
         className="version-switcher__trigger"
         type="button"
-        aria-label="Переключить версию сайта"
+        aria-label="Switch site version"
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
       >

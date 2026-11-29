@@ -4,7 +4,6 @@ import { INITIAL_POSITIONS } from "@/core/constants/positions";
 
 const WindowManagerContext = createContext(null);
 
-// Акции для reducer
 const WINDOW_ACTIONS = {
   OPEN: 'OPEN',
   CLOSE: 'CLOSE',
@@ -15,7 +14,6 @@ const WINDOW_ACTIONS = {
   UPDATE_SIZE: 'UPDATE_SIZE',
 };
 
-// Reducer для управления состоянием окон
 function windowReducer(state, action) {
   switch (action.type) {
     case WINDOW_ACTIONS.OPEN: {
@@ -175,8 +173,6 @@ function windowReducer(state, action) {
   }
 }
 
-// Ленивая инициализация initialState для производительности
-// ✅ Стабильный Set через функцию для избежания лишних ререндеров
 function getInitialState() {
   return {
     windows: [],
@@ -193,11 +189,8 @@ export function WindowManagerProvider({ children }) {
   const focusTimeoutRef = useRef(null);
   const activeWinRef = useRef(state.activeWin);
 
-  // ✅ Обновляем ref при каждом изменении state.activeWin
   activeWinRef.current = state.activeWin;
 
-  // Мемоизированный фокус без лишних обновлений
-  // ✅ Используем ref вместо зависимостей для избежания пересоздания функции
   const focusWindow = useCallback((appId) => {
     if (activeWinRef.current === appId) return;
     
@@ -213,7 +206,6 @@ export function WindowManagerProvider({ children }) {
   const openApp = useCallback((appId, appName) => {
     if (state.minimizedApps.has(appId)) {
       dispatch({ type: WINDOW_ACTIONS.MINIMIZE, payload: { appId } });
-      // Удаляем из minimizedApps
       dispatch({ 
         type: WINDOW_ACTIONS.OPEN, 
         payload: { appId, appName } 
@@ -228,8 +220,6 @@ export function WindowManagerProvider({ children }) {
     });
     
     if (!state.openApps.includes(appId)) {
-      // Только добавляем в openApps если еще нет
-      // Это обрабатывается внутри reducer
     }
     
     focusWindow(appId);
@@ -243,7 +233,6 @@ export function WindowManagerProvider({ children }) {
     dispatch({ type: WINDOW_ACTIONS.MINIMIZE, payload: { appId } });
   }, []);
 
-  // ✅ Убрали state.windowStates из зависимостей — используем ref
   const windowStatesRef = useRef(state.windowStates);
   useLayoutEffect(() => {
     windowStatesRef.current = state.windowStates;
@@ -256,7 +245,6 @@ export function WindowManagerProvider({ children }) {
     });
   }, []);
 
-  // Стабильный value объект для контекста
   const value = useMemo(() => ({
     windows: state.windows,
     openApps: state.openApps,
@@ -270,7 +258,6 @@ export function WindowManagerProvider({ children }) {
     focusWindow,
     setActiveWin: (id) => dispatch({ type: WINDOW_ACTIONS.FOCUS, payload: { appId: id } }),
     setWindows: (updater) => {
-      // Поддержка для обратной совместимости
       if (typeof updater === 'function') {
         const newWindows = updater(state.windows);
         dispatch({ 

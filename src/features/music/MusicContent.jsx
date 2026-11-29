@@ -104,7 +104,6 @@ export function MusicContent() {
   const [duration, setDuration]       = useState(0);
   const [activeSection, setActiveSection] = useState("songs");
 
-  // ИСПОЛЬЗУЕМ NULL И ПРИВЯЗЫВАЕМ К ТЕГУ НИЖЕ
   const audioRef = useRef(null);
 
   const indexedSongs = useMemo(() => songs.map((s, i) => ({ ...s, _index: i + 1 })), [songs]);
@@ -152,7 +151,6 @@ export function MusicContent() {
     };
   }, [repeat, activeId]);
 
-  // НАДЕЖНАЯ СИНХРОНИЗАЦИЯ ГРОМКОСТИ С DOM
   useEffect(() => {
     if (audioRef.current) {
       audioRef.current.volume = isMuted ? 0 : volume;
@@ -233,7 +231,6 @@ export function MusicContent() {
 
   const RepeatIcon = repeat === "one" ? MdOutlineRepeatOne : MdOutlineRepeat;
 
-  // Функция для рендера контента на основе активной вкладки
   const renderMainContent = () => {
     switch (activeSection) {
       case "songs":
@@ -290,7 +287,6 @@ export function MusicContent() {
 
   return (
     <div className="music">
-      {/* СКРЫТЫЙ AUDIO ТЕГ ДЛЯ ПРАВИЛЬНОЙ РАБОТЫ REACT */}
       <audio ref={audioRef} style={{ display: "none" }} />
 
       <div className="music-header" onMouseDown={(e) => !e.target.closest('.music-tl, .music-ctrl-btn') && onTitleMouseDown(e)}>

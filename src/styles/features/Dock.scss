@@ -67,7 +67,6 @@ $magnification-timing: cubic-bezier(0.2, 0, 0, 1);
     justify-content: center;
     position: relative;
 
-    // Плавное появление tooltip при наведении
     &--hovered .dock__tooltip {
       opacity: 1;
       visibility: visible;
@@ -87,7 +86,6 @@ $magnification-timing: cubic-bezier(0.2, 0, 0, 1);
     transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
-  // Hover wrapper для эффекта поднятия без конфликта с magnification
   &__item-wrapper:hover {
     transform: translateY(-8px);
   }
@@ -130,7 +128,6 @@ $magnification-timing: cubic-bezier(0.2, 0, 0, 1);
     display: none;
   }
 
-  // Show tooltip on hover
   &__item-wrapper:hover &__tooltip {
     display: block;
   }

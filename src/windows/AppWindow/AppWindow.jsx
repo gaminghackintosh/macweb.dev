@@ -22,7 +22,6 @@ function appWindowShouldMemo(prevProps, nextProps) {
     );
   }
   
-  // Для активных окон - обычное сравнение
   return (
     prevProps.win.id === nextProps.win.id &&
     prevProps.isActive === nextProps.isActive &&
@@ -89,7 +88,6 @@ export const AppWindow = memo(function AppWindow({
       setIsMaximized(win.x === 0 && win.y === 28);
     }
     
-    // Обновляем размеры только если они явно указаны
     if (hasCustomSize && !resizing.current) {
       const winWidth = win.width ?? win.w ?? 600;
       const winHeight = win.height ?? win.h ?? 420;
@@ -105,7 +103,6 @@ export const AppWindow = memo(function AppWindow({
     const wasMaximized = isMaximizedRef.current;
     
     if (wasMaximized) {
-      // Восстанавливаем старый размер
       const rect = prevRectRef.current;
       if (rect) {
         setPos({ x: rect.x, y: rect.y });
@@ -113,7 +110,6 @@ export const AppWindow = memo(function AppWindow({
       }
       setIsMaximized(false);
     } else {
-      // Сохраняем текущий размер и разворачиваем
       setPrevRect({ 
         x: posRef.current.x, 
         y: posRef.current.y, 
@@ -230,7 +226,6 @@ export const AppWindow = memo(function AppWindow({
       if (windowRef.current) {
         windowRef.current.classList.remove('app-window--resizing');
         windowRef.current.style.willChange = '';
-        // ✅ Восстанавливаем transition после resize
         windowRef.current.style.transition = '';
         windowRef.current.style.pointerEvents = '';
         setSize({ 

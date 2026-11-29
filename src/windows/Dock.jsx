@@ -22,7 +22,7 @@ const LINK_APPS = [GITHUB_APP, GITLAB_APP];
 
 const BASE_ICON_SIZE = 58;
 
-// ─── MAGNIFICATION TUNING (как у настоящего Dock) ─────────────────────────
+// ─── MAGNIFICATION TUNING ─────────────────────────
 const MAX_SCALE = 1.1;
 const SIGMA = 62;  
 const LIFT = 22;        
@@ -106,12 +106,10 @@ function useDockMagnification(containerRef) {
     containerRef.current?.classList.remove("dock--interacting");
   }, [containerRef, scheduleApply]);
 
-  // Регистрация ref конкретной иконки по индексу
   const registerItem = useCallback((index) => (el) => {
     itemsRef.current[index] = el;
   }, []);
 
-  // Очистка rAF при размонтировании
   useEffect(() => () => {
     if (rafRef.current != null) cancelAnimationFrame(rafRef.current);
   }, []);
@@ -119,7 +117,7 @@ function useDockMagnification(containerRef) {
   return { onMouseEnter, onMouseMove, onMouseLeave, registerItem };
 }
 
-// ─── КОМПОНЕНТ ОТДЕЛЬНОГО ЭЛЕМЕНТА С ТУЛТИПОМ ──────────────────────────────
+// ─── DOCK ITEM COMPONENT ──────────────────────────────
 const DockItem = memo(forwardRef(function DockItem({
   app,
   onOpen,
@@ -146,7 +144,6 @@ const DockItem = memo(forwardRef(function DockItem({
 
   return (
     <div className="dock__item-wrapper">
-      {/* Иконка — transform во время магнификации пишется напрямую в DOM */}
       <div
         ref={ref}
         className="dock__item"
@@ -157,7 +154,6 @@ const DockItem = memo(forwardRef(function DockItem({
         tabIndex={0}
         style={{ contain: "layout style" }}
       >
-        {/* Тултип внутри dock__item для hover эффекта */}
         <div className="dock__tooltip" role="tooltip">
           {app.name}
         </div>
@@ -185,7 +181,6 @@ const DockItem = memo(forwardRef(function DockItem({
           />
         )}
 
-        {/* Индикатор (открыто / свернуто) */}
         <div className="dock__indicator">
           {isOpen && !app.isLink && (
             <div
@@ -200,7 +195,7 @@ const DockItem = memo(forwardRef(function DockItem({
 
 const DockSeparator = memo(() => <div className="dock__separator" aria-hidden="true" />);
 
-// ─── ОСНОВНОЙ КОМПОНЕНТ DOCK ──────────────────────────────────────────────
+// ─── MAIN DOCK COMPONENT ──────────────────────────────────────────────
 export default function Dock({ onOpen, openApps, minimizedApps = new Set(), isLightTheme = false }) {
   const mainDockRef = useRef(null);
   const linksDockRef = useRef(null);
@@ -208,8 +203,6 @@ export default function Dock({ onOpen, openApps, minimizedApps = new Set(), isLi
   const mainMag = useDockMagnification(mainDockRef);
   const linksMag = useDockMagnification(linksDockRef);
 
-  // Мемоизация списка элементов (с привязкой к индексу для refs магнификации)
-  // ✅ Убрали mainMag из зависимостей — функции в mainMag стабильны
   const dockItems = useMemo(() => {
     let items = [];
     let itemIndex = 0;
@@ -253,7 +246,6 @@ export default function Dock({ onOpen, openApps, minimizedApps = new Set(), isLi
         {dockItems}
       </div>
 
-      {/* Отдельный Dock со ссылками на репозитории */}
       <div
         className="dock dock--github"
         ref={linksDockRef}

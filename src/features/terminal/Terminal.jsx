@@ -2,7 +2,6 @@ import React, { useState, useEffect, useRef, useContext } from "react";
 import { WindowContext } from "@/windows";
 import { VscTerminalBash } from "react-icons/vsc";
 
-// Массив для команды fortune
 const FORTUNES = [
   "The best way to predict the future is to invent it.",
   "When in doubt, use brute force.",
@@ -13,7 +12,6 @@ const FORTUNES = [
   "The only thing constant in life is change... and bugs.",
 ];
 
-// Генерация случайной строки для "matrix"
 const randomMatrixString = (length = 20) => {
   const chars = "01アイウエオカキクケコサシスセソタチツテト";
   let result = "";
@@ -46,12 +44,10 @@ export function TerminalContent({ openApp }) {
   const bottomRef = useRef(null);
   const inputRef = useRef(null);
 
-  // Авто-скролл
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [history]);
 
-  // Fetch Git log
   useEffect(() => {
     const controller = new AbortController();
     async function fetchGitLog() {
@@ -89,7 +85,7 @@ export function TerminalContent({ openApp }) {
     return () => controller.abort();
   }, []);
 
-  // ─── ХЕЛПЕРЫ ДЛЯ КОМАНД ──────────────────────────────────────────
+  // ─── COMMAND HELPERS ──────────────────────────────────────────
 
   const openAppHelper = (appName) => {
     const appMap = {
@@ -109,7 +105,7 @@ export function TerminalContent({ openApp }) {
     }
   };
 
-  // ─── ОСНОВНАЯ ФУНКЦИЯ ОБРАБОТКИ КОМАНД ──────────────────────────
+  // ─── COMMAND HANDLER ──────────────────────────
 
   const runCommand = (raw) => {
     const parts = raw.trim().split(/\s+/);
@@ -224,7 +220,7 @@ export function TerminalContent({ openApp }) {
       return { clear: false, lines: gitLogLines.length ? gitLogLines : ["No commit history available."] };
     }
 
-    // === NEOFETCH (ПОЛНЫЙ) ===
+    // === NEOFETCH (FULL) ===
     if (cmd === "neofetch") {
       const resolution = `${window.innerWidth}x${window.innerHeight}`;
       const uptime = Math.floor(performance.now() / 1000);
@@ -507,7 +503,7 @@ export function TerminalContent({ openApp }) {
     };
   };
 
-  // ─── ОТПРАВКА КОМАНДЫ ──────────────────────────────────────────────
+  // ─── COMMAND SUBMIT ──────────────────────────────────────────────
 
   const handleSubmit = () => {
     const cmd = input.trim();
@@ -530,17 +526,17 @@ export function TerminalContent({ openApp }) {
     setInput("");
   };
 
-  // ─── ANSI ПАРСЕР ────────────────────────────────────────────────────
+  // ─── ANSI PARSER ────────────────────────────────────────────────────
 
   const renderLine = (text) => {
     const ansiColorMap = {
-      '31': '#ff5f56', // red
-      '32': '#27c93f', // green
-      '33': '#ffbd2e', // yellow
-      '34': '#0a84ff', // blue
-      '35': '#bf5af2', // purple
-      '36': '#5ac8fa', // cyan
-      '37': '#f2f2f7', // white
+      '31': '#ff5f56',
+      '32': '#27c93f',
+      '33': '#ffbd2e',
+      '34': '#0a84ff',
+      '35': '#bf5af2',
+      '36': '#5ac8fa',
+      '37': '#f2f2f7',
       '0': undefined,
     };
 
@@ -588,7 +584,6 @@ export function TerminalContent({ openApp }) {
 
   return (
     <div className="terminal-container">
-      {/* Шапка окна macOS */}
       <div className="terminal-window-header" onMouseDown={(e) => !e.target.closest('.terminal-btn') && onTitleMouseDown(e)}>
         <div className="terminal-traffic-lights">
           <button className="terminal-btn terminal-btn--close" onClick={onClose} />
@@ -601,7 +596,6 @@ export function TerminalContent({ openApp }) {
         </div>
       </div>
 
-      {/* Тело терминала */}
       <div className="terminal-window-body" onClick={() => inputRef.current?.focus()}>
         <div className="terminal-history-area">
           {history.map((entry, i) => (
@@ -622,7 +616,6 @@ export function TerminalContent({ openApp }) {
           <div ref={bottomRef} />
         </div>
 
-        {/* Зона ввода */}
         <div className="terminal-input-wrapper">
           <span className="prompt-user">marivessence</span>
           <span className="prompt-divider">@</span>

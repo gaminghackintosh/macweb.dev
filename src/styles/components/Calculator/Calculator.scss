@@ -23,7 +23,7 @@
   user-select: none;
 }
 
-/* === СВЕТОФОРЫ === */
+/* === TRAFFIC LIGHTS === */
 .traffic-light {
   width: 12px;
   height: 12px;
@@ -52,7 +52,7 @@
   box-shadow: none;
 }
 
-/* === ЭКРАН И КНОПКИ === */
+/* === SCREEN AND BUTTONS === */
 .calculator__display {
   flex: 1;
   display: flex;
@@ -82,7 +82,7 @@
 .calculator__buttons {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  grid-gap: 8px; /* Расстояние между кнопками */
+  grid-gap: 8px;
   padding: 0 12px 12px;
 }
 
@@ -104,13 +104,11 @@
   filter: brightness(1.4);
 }
 
-/* Числовые кнопки */
 .calc__btn:not(.calc__btn--function):not(.calc__btn--operator) {
   background: #333333;
   color: #ffffff;
 }
 
-/* Функции (AC, +/-, %) */
 .calc__btn--function {
   background: #a5a5a5;
   color: #000000;
@@ -120,7 +118,6 @@
   filter: brightness(0.8);
 }
 
-/* Операторы (÷, ×, -, +, =) */
 .calc__btn--operator {
   background: #ff9f0a;
   color: #ffffff;
@@ -132,16 +129,14 @@
   color: #ff9f0a;
 }
 
-/* Большая кнопка 0 */
 .calc__btn--large {
   grid-column: span 2;
   aspect-ratio: auto;
   border-radius: 40px;
   justify-content: flex-start;
-  padding-left: 18px; /* Сдвиг нуля, чтобы он визуально был под кнопкой 1 */
+  padding-left: 18px;
 }
 
-/* Светлая тема */
 .light-theme .calculator {
   background: #f3f3f3;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);

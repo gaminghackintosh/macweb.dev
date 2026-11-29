@@ -1,4 +1,3 @@
-// UI компоненты — общие переиспользуемые компоненты
 export { default as BootScreen } from './BootScreen/BootScreen';
 export { ContextMenu } from './ContextMenu/ContextMenu';
 export { WindowLoading } from './Loaders/WindowLoading';

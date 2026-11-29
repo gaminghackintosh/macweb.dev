@@ -84,7 +84,6 @@ export function NotesContent() {
 
       {/* ── Main Content ── */}
       <div className="notes-body">
-        {/* Sidebar */}
         <div className="notes-sidebar">
           <div className="notes-sidebar-header">
             ALL NOTES — {notes.length}
@@ -103,7 +102,6 @@ export function NotesContent() {
           </div>
         </div>
 
-        {/* Editor */}
         <textarea
           className="notes-editor"
           value={activeNote?.content || ""}

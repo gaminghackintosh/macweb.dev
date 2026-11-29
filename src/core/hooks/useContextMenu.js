@@ -16,7 +16,6 @@ export const useContextMenu = () => {
     setContextMenu(null);
   }, []);
 
-  // ✅ Мемоизация объекта возвращаемого значения
   return useMemo(() => ({
     contextMenu,
     openContextMenu,

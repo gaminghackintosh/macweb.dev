@@ -6,16 +6,12 @@ export const MenuBarClock = memo(function MenuBarClock() {
   const nextMinuteRef = useRef(0);
   
   useEffect(() => {
-    // Вычисляем время до начала следующей минуты
     const now = new Date();
     const msUntilNextMinute = (60 - now.getSeconds()) * 1000 - now.getMilliseconds();
     
-    // Устанавливаем таймер на начало следующей минуты
     const timeoutId = setTimeout(() => {
-      // Обновляем время
       setTime(new Date());
       
-      // Запускаем интервал на 1 секунду для точного обновления
       intervalRef.current = setInterval(() => {
         setTime(new Date());
       }, 1000);
@@ -31,7 +27,6 @@ export const MenuBarClock = memo(function MenuBarClock() {
     };
   }, []);
   
-  // Кэшируем форматированные значения
   const dateString = time.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
   const timeString = time.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", hour12: true });
   

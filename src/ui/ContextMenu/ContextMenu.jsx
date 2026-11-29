@@ -54,7 +54,7 @@ export const ContextMenu = memo(function ContextMenu({ x, y, items, onClose }) {
           <div
             key={index}
             className={`context-menu__item ${item.disabled ? 'context-menu__item--disabled' : ''}`}
-            onMouseUp={() => handleItemClick(item)} // В macOS триггер часто на mouseup
+            onMouseUp={() => handleItemClick(item)}
           >
             <span className="context-menu__label">{item.label}</span>
             {item.shortcut && <span className="context-menu__shortcut">{item.shortcut}</span>}

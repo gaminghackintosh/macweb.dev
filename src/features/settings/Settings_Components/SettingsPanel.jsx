@@ -1,10 +1,8 @@
 import React from "react";
 
-// ============================================================================
-// ИМПОРТЫ ИКОНОК
-// ============================================================================
+// ICON IMPORTS
 
-// --- Базовые иконки приложений ---
+// --- Base App Icons ---
 import settingsIcon from "@/assets/icons/apps/Light_Themes/settings_1.png";
 import notesIcon from "@/assets/icons/apps/Light_Themes/Notes.png";
 import launchpadIcon from "@/assets/icons/apps/Light_Themes/Launchpad.png";
@@ -14,33 +12,33 @@ import safariIcon from "@/assets/icons/apps/Light_Themes/Safari.png";
 import finderIcon from "@/assets/icons/apps/Light_Themes/Finder.png";
 import musicIcon from "@/assets/icons/apps/Light_Themes/Apple_Music.png";
 
-// --- Сеть (Network) ---
+// --- Network ---
 import WifiIcon from "@/assets/icons/Settings_menuSections/Network/Wi-Fi.png";
 import BluetoothIcon from "@/assets/icons/Settings_menuSections/Network/Bluetooth.png";
 import NetworkIcon from "@/assets/icons/Settings_menuSections/Network/Network.ico";
 import VPNIcon from "@/assets/icons/Settings_menuSections/Network/VPN.png";
 
-// --- Система (System) ---
+// --- System ---
 import NotificationsIcon from "@/assets/icons/Settings_menuSections/Second_Part/notifications.png";
 import SoundIcon from "@/assets/icons/Settings_menuSections/Second_Part/Sounds.webp";
 import FocusIcon from "@/assets/icons/Settings_menuSections/Second_Part/Focus.webp";
 import ScreentimeIcon from "@/assets/icons/Settings_menuSections/Second_Part/Screen_Time.webp";
 
-// --- Общие настройки (General) ---
+// --- General Settings ---
 import AppearanceIcon from "@/assets/icons/Settings_menuSections/General/Appearance.png";
 import AccessibilityIcon from "@/assets/icons/Settings_menuSections/General/Accessibility.png";
 import ControlCenterIcon from "@/assets/icons/Settings_menuSections/General/Control_Center.svg";
 import SiriIcon from "@/assets/icons/Settings_menuSections/General/Siri.webp";
 import SecurityIcon from "@/assets/icons/Settings_menuSections/General/security_privacy.png";
 
-// --- Персонализация (Personalization) ---
+// --- Personalization ---
 import WallpaperIcon from "@/assets/icons/Settings_menuSections/Personalization/Wallpapers.png";
 import DisplaysIcon from "@/assets/icons/Settings_menuSections/Personalization/Displays.png";
 import DesktopDockIcon from "@/assets/icons/Settings_menuSections/Personalization/DesktopAndDock.png";
 import ScreenSaverIcon from "@/assets/icons/Settings_menuSections/Personalization/ScreenSaver.svg";
 import EnergySaverIcon from "@/assets/icons/Settings_menuSections/Personalization/Energy_Saver.svg";
 
-// --- Безопасность и пользователи (Security & Users) ---
+// --- Security & Users ---
 import UsersIcon from "@/assets/icons/Settings_menuSections/Security/Users.png";
 import LockScreenIcon from "@/assets/icons/Settings_menuSections/Security/lockScreen.svg";
 import LoginPassIcon from "@/assets/icons/Settings_menuSections/Security/LoginPass.svg";
@@ -49,9 +47,7 @@ import MailIcon from "@/assets/icons/Settings_menuSections/OtherPart/mail.png";
 import WalletIcon from "@/assets/icons/Settings_menuSections/OtherPart/Wallet.png";
 import GameCenterIcon from "@/assets/icons/Settings_menuSections/OtherPart/Game_Center.png";
 
-// ============================================================================
-// SVG ИКОНКИ ДЛЯ РАЗДЕЛОВ НАСТРОЕК
-// ============================================================================
+// SVG ICONS FOR SETTINGS SECTIONS
 const SettingsIcons = {
   wifi: <img src={WifiIcon} alt="Wi-Fi" />,
   bluetooth: <img src={BluetoothIcon} alt="Bluetooth" />,
@@ -75,29 +71,21 @@ const SettingsIcons = {
 };
 
 export const SettingsPanel = ({ title, description, icon, hideHeader = false, children }) => {
-  // ==========================================================================
-  // ИКОНКИ ПО КАТЕГОРИЯМ (как в macOS Settings)
-  // ==========================================================================
+  // ICONS BY CATEGORY
   const iconPaths = {
-    // ----------------------------------------------------------------------
-    // СЕТЬ (Network)
-    // ----------------------------------------------------------------------
+    // NETWORK
     wifi: WifiIcon,
     bluetooth: BluetoothIcon,
     network: NetworkIcon,
     vpn: VPNIcon,
 
-    // ----------------------------------------------------------------------
-    // СИСТЕМНЫЕ (System)
-    // ----------------------------------------------------------------------
+    // SYSTEM
     notifications: NotificationsIcon,
     sound: SoundIcon,
     focus: FocusIcon,
     screentime: ScreentimeIcon,
 
-    // ----------------------------------------------------------------------
-    // ОБЩИЕ (General)
-    // ----------------------------------------------------------------------
+    // GENERAL
     settings: settingsIcon,
     general: settingsIcon,
     appearance: AppearanceIcon,
@@ -107,9 +95,7 @@ export const SettingsPanel = ({ title, description, icon, hideHeader = false, ch
     privacy: SecurityIcon,
     security: SecurityIcon,
 
-    // ----------------------------------------------------------------------
-    // ПЕРСОНАЛИЗАЦИЯ (Personalization)
-    // ----------------------------------------------------------------------
+    // PERSONALIZATION
     desktopdock: DesktopDockIcon,
     display: DisplaysIcon,
     displays: DisplaysIcon,
@@ -117,9 +103,7 @@ export const SettingsPanel = ({ title, description, icon, hideHeader = false, ch
     screensaver: ScreenSaverIcon,
     energysaver: EnergySaverIcon,
 
-    // ----------------------------------------------------------------------
-    // БЕЗОПАСНОСТЬ И ПОЛЬЗОВАТЕЛИ (Security & Users)
-    // ----------------------------------------------------------------------
+    // SECURITY & USERS
     lockscreen: LockScreenIcon,
     loginpassword: LoginPassIcon,
     users: UsersIcon,
@@ -128,18 +112,14 @@ export const SettingsPanel = ({ title, description, icon, hideHeader = false, ch
     gamecenter: GameCenterIcon,
     wallet: WalletIcon,
 
-    // ----------------------------------------------------------------------
-    // УСТРОЙСТВА (Hardware)
-    // ----------------------------------------------------------------------
+    // HARDWARE
     keyboard: notesIcon,
     mouse: finderIcon,
     trackpad: finderIcon,
     printer: finderIcon,
     storage: calculatorIcon,
 
-    // ----------------------------------------------------------------------
-    // ДОПОЛНИТЕЛЬНЫЕ (прочие)
-    // ----------------------------------------------------------------------
+    // OTHER
     notes: notesIcon,
     launchpad: launchpadIcon,
     calculator: calculatorIcon,

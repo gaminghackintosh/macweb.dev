@@ -1,4 +1,3 @@
-// Feature modules - приложения
 import { lazy } from 'react';
 
 export const Finder = lazy(() => import('../features/finder/FinderContent'));
@@ -10,6 +9,5 @@ export const Settings = lazy(() => import('../features/settings/SettingsContent'
 export const Calendar = lazy(() => import('../features/calendar/Calendar/CalendarContent'));
 export const MenuBar = lazy(() => import('../features/menubar/MenuBar'));
 
-// Константы приложений для импорта
 export { APPS } from '../constants/apps';
 export { APP_ICONS_LIGHT } from '../assets/paths';

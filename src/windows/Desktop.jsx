@@ -8,14 +8,12 @@ export const Desktop = memo(function Desktop({
 }) {
   const [isLoaded, setIsLoaded] = useState(false);
   
-  // Предзагрузка обоев с оптимизацией
   useEffect(() => {
     if (!wallpaper) return;
     
     const img = new Image();
     img.src = wallpaper;
     
-    // Используем load для успешной загрузки
     const handleLoad = () => {
       setIsLoaded(true);
       img.onload = null;
@@ -31,7 +29,6 @@ export const Desktop = memo(function Desktop({
     img.onload = handleLoad;
     img.onerror = handleError;
     
-    // Проверка если изображение уже в кэше
     if (img.complete) {
       handleLoad();
     }
@@ -42,7 +39,6 @@ export const Desktop = memo(function Desktop({
     };
   }, [wallpaper]);
 
-  // Мемоизация стилей
   const desktopStyle = useMemo(() => ({
     backgroundImage: `url(${wallpaper})`,
     opacity: isLoaded ? 1 : 0,
@@ -66,7 +62,6 @@ export const Desktop = memo(function Desktop({
   );
 }, (prevProps, nextProps) => {
   
-  // Кастомная проверка для минимизации ререндеров
   return (
     prevProps.wallpaper === nextProps.wallpaper &&
     prevProps.children === nextProps.children

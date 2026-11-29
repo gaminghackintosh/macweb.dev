@@ -1,10 +1,8 @@
-// Network Icons
 import WiFi_Icon from "@/assets/icons/Settings_menuSections/Network/Wi-Fi.png";
 import Bluetooth_Icon from "@/assets/icons/Settings_menuSections/Network/Bluetooth.png";
 import Network_Icon from "@/assets/icons/Settings_menuSections/Network/Network.ico";
 import Vpn_Icon from "@/assets/icons/Settings_menuSections/Network/VPN.png";
 
-// Other Icons
 import Notification_Icon from "@/assets/icons/Settings_menuSections/Second_Part/notifications.png";
 import Sounds_Icon from "@/assets/icons/Settings_menuSections/Second_Part/Sounds.webp";
 import Focus_Icon from "@/assets/icons/Settings_menuSections/Second_Part/Focus.webp";
@@ -42,7 +40,6 @@ import {
   InternetAccountsSettings, WalletSettings,
 } from "@/features/settings/Settings_Components/panels";
 
-// ✅ UnimplementedPanel для заглушек
 const UnimplementedPanel = memo(({ title, icon }) => (
   <SettingsPanel title={title} icon={icon}>
     <div className="unimplemented-placeholder">

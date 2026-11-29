@@ -215,7 +215,7 @@ export const MathGame = () => {
   const [equation, setEquation] = useState({ a: 0, b: 0, op: "+", answer: 0 });
   const [options, setOptions] = useState([]);
   const [score, setScore] = useState(0);
-  const [status, setStatus] = useState("playing"); // playing, correct, wrong
+  const [status, setStatus] = useState("playing");
 
   const generateEquation = useCallback(() => {
     const ops = ["+", "-", "×"];
@@ -226,7 +226,7 @@ export const MathGame = () => {
 
     if (op === "+") ans = a + b;
     else if (op === "-") {
-      if (a < b) [a, b] = [b, a]; // Prevent negative answers for simplicity
+      if (a < b) [a, b] = [b, a];
       ans = a - b;
     } else if (op === "×") {
       a = Math.floor(Math.random() * 9) + 2;
@@ -234,7 +234,6 @@ export const MathGame = () => {
       ans = a * b;
     }
 
-    // Generate wrong options close to the real answer
     let opts = new Set([ans]);
     while (opts.size < 4) {
       const offset = Math.floor(Math.random() * 10) - 5;

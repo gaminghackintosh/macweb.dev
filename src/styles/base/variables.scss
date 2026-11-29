@@ -1,42 +1,36 @@
-// ===== Основные цвета =====
+// ===== Core Colors =====
 $color-white: #ffffff;
-$color-text-primary: #fffffff2;   // 95%
-$color-text-secondary: #ffffffbf; // ~75%
-$color-text-tertiary: #ffffff8c;  // ~55%
-$color-text-muted: #ffffff59;     // ~35%
+$color-text-primary: #fffffff2;
+$color-text-secondary: #ffffffbf;
+$color-text-tertiary: #ffffff8c;
+$color-text-muted: #ffffff59;
 
-// ===== Семантические цвета интерфейса =====
+// ===== Semantic UI Colors =====
 $color-bg-body: rgb(5, 7, 15);        
 $color-bg-settings-container: rgba(0, 0, 0, 0.7);
 $color-settings-text: #f5f5f7;
 
-// Боковая панель
 $color-bg-sidebar: rgba(30, 30, 34, 0.85);
 $color-bg-sidebar-hover: rgba(255, 255, 255, 0.08);
 $color-bg-sidebar-active: rgba(255, 255, 255, 0.15);
 
-// Поля ввода и плэйсхолдеры
 $color-bg-input: rgba(255, 255, 255, 0.12);
 $color-bg-input-focus: rgba(255, 255, 255, 0.18);
 $color-placeholder: rgba(255, 255, 255, 0.45);
 
-// Акценты и бейджи
 $color-accent: #0a84ff;
 $color-wifi-success: #34c759;
 $color-accent-shadow: rgba(10, 132, 255, 0.3);
 $color-badge: #ff3b30;
 
-// Границы и разделители
 $color-border-light: rgba(255, 255, 255, 0.08);
 $color-border-lighter: rgba(255, 255, 255, 0.1);
 $color-divider: rgba(255, 255, 255, 0.1);
 
-// Обои и контент
 $color-bg-content: rgba(10, 10, 12, 0.4);
 $color-bg-thumbnail: #1c1c1e;
 $color-text-wallpaper: rgba(255, 255, 255, 0.8);
 
-// Скроллбар
 $color-scrollbar-thumb: rgba(255, 255, 255, 0.2);
 $color-scrollbar-thumb-hover: rgba(255, 255, 255, 0.3);
 
@@ -67,7 +61,7 @@ $color-finder-statusbar-bg: rgba(36, 36, 40, 0.95);
 $color-finder-input-bg: rgba(255, 255, 255, 0.1);
 $color-finder-input-focus: rgba(255, 255, 255, 0.15);
 
-// ===== Общие тени и переходы =====
+// ===== Shadows & Transitions =====
 $gradient-main: linear-gradient(135deg, #0f172a, #1e293b);
 $radius-md: 12px;
 $transition-slow: 0.4s;

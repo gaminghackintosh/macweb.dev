@@ -30,7 +30,6 @@
     overflow: hidden;
   }
 
-  /* Traffic lights */
   &-traffic-lights {
     display: flex;
     align-items: center;
@@ -357,7 +356,6 @@
     flex-direction: column;
     overflow: hidden;
     position: relative;
-    // Оптимизация рендеринга
     contain: layout style paint;
   }
 
@@ -369,7 +367,6 @@
     pointer-events: none;
     z-index: 100;
     border-radius: 4px;
-    // GPU acceleration
     transform: translateZ(0);
     will-change: left, top, width, height;
   }
@@ -383,7 +380,6 @@
     gap: 12px;
     padding: 20px;
     align-content: flex-start;
-    // Оптимизация
     contain: layout style;
     transform: translateZ(0);
   }
@@ -398,7 +394,6 @@
     cursor: pointer;
     transition: background 0.08s;
     text-align: center;
-    // Оптимизация
     contain: layout style paint;
 
     &:hover { background: rgba(255, 255, 255, 0.04); }
@@ -456,7 +451,6 @@
     flex: 1;
     overflow-y: auto;
     padding: 4px 0;
-    // Оптимизация скролла
     transform: translateZ(0);
   }
 
@@ -468,7 +462,6 @@
     transition: background 0.08s;
     font-size: 13px;
     min-height: 28px;
-    // Оптимизация
     contain: layout style paint;
 
     &:hover { background: rgba(255, 255, 255, 0.04); }
@@ -535,13 +528,11 @@
   &-grid-icon {
     font-size: 44px;
     margin-bottom: 4px;
-    // Оптимизация изображений
     img {
       width: 48px;
       height: 48px;
       border-radius: 12px;
       object-fit: contain;
-      // GPU acceleration
       transform: translateZ(0);
     }
   }
@@ -552,7 +543,6 @@
     word-break: break-word;
     max-width: 100%;
     line-height: 1.2;
-    // Оптимизация текста
     contain: layout style;
   }
 
@@ -569,7 +559,6 @@
     overflow-y: auto;
     border-right: 1px solid rgba(255, 255, 255, 0.06);
     padding: 4px 0;
-    // Оптимизация
     transform: translateZ(0);
   }
 
@@ -582,7 +571,6 @@
     font-size: 13px;
     transition: background 0.08s;
     min-height: 28px;
-    // Оптимизация
     contain: layout style paint;
 
     &:hover { background: rgba(255, 255, 255, 0.04); }
@@ -596,7 +584,6 @@
     overflow-y: auto;
     padding: 24px;
     background: rgba(255, 255, 255, 0.02);
-    // Оптимизация
     contain: layout style;
   }
 
@@ -676,7 +663,6 @@
     justify-content: flex-start;
     min-height: 22px;
     align-items: center;
-    // Оптимизация
     contain: content;
   }
 

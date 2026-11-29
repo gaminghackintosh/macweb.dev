@@ -8,7 +8,6 @@ export function ThemeProvider({ children }) {
     return saved === 'light';
   });
 
-  // Применяем тему к документу при изменении
   useEffect(() => {
     const root = document.documentElement;
     if (isLightTheme) {

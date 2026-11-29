@@ -1,11 +1,7 @@
-/**
- * Инструмент для профилирования производительности React приложения
- */
 
 export function profileReact() {
   console.group('⚡ React Performance Profile');
   
-  // 1. Подсчёт ре-рендеров
   const renderCounts = new Map();
   
   const originalCreateElement = React.createElement;
@@ -15,7 +11,6 @@ export function profileReact() {
     return originalCreateElement.apply(this, args);
   };
   
-  // 2. Мониторинг FPS
   let frameCount = 0;
   let lastTime = performance.now();
   let fps = 0;
@@ -36,7 +31,6 @@ export function profileReact() {
   
   requestAnimationFrame(measureFPS);
   
-  // 3. Long Tasks Observer
   if ('PerformanceObserver' in window) {
     const observer = new PerformanceObserver((list) => {
       for (const entry of list.getEntries()) {
@@ -48,7 +42,6 @@ export function profileReact() {
     observer.observe({ entryTypes: ['longtask'] });
   }
   
-  // 4. Вывод статистики по клику
   document.addEventListener('keydown', (e) => {
     if (e.key === 'p' && e.ctrlKey) {
       console.groupCollapsed('📈 Render Statistics');
@@ -69,18 +62,12 @@ export function profileReact() {
   };
 }
 
-/**
- * Хук для отслеживания ре-рендеров компонента
- */
 export function useRenderCount(label) {
   const count = React.useRef(0);
   count.current++;
   console.log(`🔄 ${label} rendered ${count.current} times`);
 }
 
-/**
- * Компонент для измерения времени рендера
- */
 export function RenderTimer({ children, label }) {
   const start = performance.now();
   const result = children;

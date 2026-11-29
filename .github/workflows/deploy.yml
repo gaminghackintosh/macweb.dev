@@ -1,7 +1,6 @@
 name: Deploy to GitHub Pages (React + Svelte)
 
 on:
-  # Любой push в исходники версий пересобирает оба сайта из канонических веток.
   push:
     branches: [svelte-new, react-source]
   workflow_dispatch:

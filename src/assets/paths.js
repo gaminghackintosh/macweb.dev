@@ -1,4 +1,4 @@
-/**===== Иконки приложений (Dock, окна) =====**/
+/**===== App Icons (Dock, Windows) =====**/
 export const APP_ICONS = {
   finder: "icons/apps/Dark_Themes/Finder_Dark.png",
 
@@ -13,7 +13,7 @@ export const APP_ICONS = {
   logotype: "images/logo/MacOS_Tahoe_Logo.png"
 };
 
-/**===== Светлые иконки приложений для светлой темы =====**/
+/**===== Light App Icons =====**/
 export const APP_ICONS_LIGHT = {
   finder: "icons/apps/Light_Themes/Finder.png",
 
@@ -26,7 +26,7 @@ export const APP_ICONS_LIGHT = {
   calculator: "icons/apps/Light_Themes/Calculator.png"
 };
 
-/**===== Emoji-fallback для иконок приложений =====**/
+/**===== Emoji Fallback for App Icons =====**/
 export const APP_ICON_FALLBACK = {
   finder: "🗂",
   safari: "🧭",
