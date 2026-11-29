@@ -52,7 +52,6 @@ body.dark-theme {
       .title-bar,
       .notes-titlebar,
       .music-header,
-      .calendar-titlebar,
       .about-mac-titlebar,
       .mns-titlebar,
       .sf__toolbar,
@@ -109,7 +108,7 @@ body.dark-theme {
 
   .settings-sidebar .tab-item.active {
     background: var(--sys-accent);
-    color: #ffffff;
+    color: var(--sys-on-accent);
   }
 
   .sidebar-search input {

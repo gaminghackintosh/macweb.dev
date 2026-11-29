@@ -199,7 +199,7 @@
 }
 
 .about-mac-btn:hover {
-  background: #007aff;
+  background: var(--sys-accent);
   color: white;
-  border-color: #007aff;
+  border-color: var(--sys-accent);
 }

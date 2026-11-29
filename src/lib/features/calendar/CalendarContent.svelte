@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { Check, ChevronLeft, ChevronRight, Plus, Search, Trash2, X } from '@lucide/svelte';
   import { useWindowContext } from '$lib/context/window';
 
   const ctx = useWindowContext();
@@ -18,47 +19,33 @@
   interface CalendarEvent {
     id: number;
     text: string;
-    createdAt: string;
-    allDay: boolean;
+    time: string;
+    calendarId: string;
   }
 
   type CalendarEvents = Record<string, CalendarEvent[]>;
+  type ViewMode = 'Day' | 'Week' | 'Month' | 'Year';
 
   const ICLOUD_CALENDARS: CalendarItem[] = [
-    { id: 'home', name: 'Home', color: '#a855f7', checked: true },
-    { id: 'calendar', name: 'Calendar', color: '#f97316', checked: true },
-    { id: 'work', name: 'Work', color: '#a855f7', checked: true }
+    { id: 'home', name: 'Home', color: '#bf5af2', checked: true },
+    { id: 'calendar', name: 'Calendar', color: '#ff9f0a', checked: true },
+    { id: 'work', name: 'Work', color: '#0a84ff', checked: true }
   ];
 
   const OTHER_CALENDARS: CalendarItem[] = [
-    { id: 'birthdays', name: 'Birthdays', color: '#6b7280', checked: true },
-    { id: 'siri', name: 'Siri Suggestions', color: '#eab308', checked: true }
+    { id: 'birthdays', name: 'Birthdays', color: '#8e8e93', checked: true },
+    { id: 'siri', name: 'Siri Suggestions', color: '#ffd60a', checked: true }
   ];
 
   const monthNames = [
-    'January',
-    'February',
-    'March',
-    'April',
-    'May',
-    'June',
-    'July',
-    'August',
-    'September',
-    'October',
-    'November',
-    'December'
+    'January', 'February', 'March', 'April', 'May', 'June',
+    'July', 'August', 'September', 'October', 'November', 'December'
   ];
-  const dayNamesShort = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
-  const dayNamesFull = [
-    'Sunday',
-    'Monday',
-    'Tuesday',
-    'Wednesday',
-    'Thursday',
-    'Friday',
-    'Saturday'
+  const weekDays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  const fullDays = [
+    'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'
   ];
+  const HOURS = Array.from({ length: 24 }, (_, i) => i);
 
   function readStorage<T>(key: string, fallback: T): T {
     if (typeof localStorage === 'undefined') return fallback;
@@ -72,27 +59,49 @@
 
   function writeStorage(key: string, value: unknown) {
     if (typeof localStorage === 'undefined') return;
-    localStorage.setItem(key, JSON.stringify(value));
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch {}
+  }
+
+  function normalizeEvents(raw: CalendarEvents): CalendarEvents {
+    const result: CalendarEvents = {};
+    for (const [key, list] of Object.entries(raw ?? {})) {
+      result[key] = list.map((event) => ({
+        id: event.id,
+        text: event.text,
+        time: event.time ?? '09:00',
+        calendarId: event.calendarId ?? 'calendar'
+      }));
+    }
+    return result;
   }
 
   const today = new Date();
+  let now = $state(new Date());
 
   let currentDate = $state<Date>(today);
   let selectedDate = $state<Date>(today);
-  let view = $state('Month');
+  let view = $state<ViewMode>('Month');
   let searchQuery = $state('');
 
   let calendars = $state<CalendarLists>(
-    readStorage('calendar-lists', {
-      icloud: ICLOUD_CALENDARS,
-      other: OTHER_CALENDARS
-    })
+    readStorage('calendar-lists', { icloud: ICLOUD_CALENDARS, other: OTHER_CALENDARS })
   );
-  let events = $state<CalendarEvents>(readStorage('calendar-events', {}));
+  let events = $state<CalendarEvents>(normalizeEvents(readStorage('calendar-events', {})));
 
   let showEventInput = $state(false);
   let newEventText = $state('');
+  let newEventTime = $state('09:00');
+  let newEventCalendar = $state('calendar');
   let eventForDate = $state<Date | null>(null);
+  let selectedEvent = $state<{ dateKey: string; event: CalendarEvent } | null>(null);
+  let searchFocused = $state(false);
+
+  $effect(() => {
+    const timer = setInterval(() => (now = new Date()), 60000);
+    return () => clearInterval(timer);
+  });
 
   $effect(() => {
     JSON.stringify(events);
@@ -106,143 +115,170 @@
     return () => clearTimeout(timer);
   });
 
+  const allCalendars = $derived([...calendars.icloud, ...calendars.other]);
   const currentYear = $derived(currentDate.getFullYear());
   const currentMonth = $derived(currentDate.getMonth());
 
-  const daysInMonth = $derived.by(() => {
-    const firstDay = new Date(currentYear, currentMonth, 1);
-    const lastDay = new Date(currentYear, currentMonth + 1, 0);
-    const days: { date: Date; isCurrentMonth: boolean }[] = [];
-
-    let startDay = firstDay.getDay() - 1;
-    if (startDay < 0) startDay = 6;
-
-    const prevMonthLastDay = new Date(currentYear, currentMonth, 0).getDate();
-    for (let i = startDay - 1; i >= 0; i--) {
-      days.push({
-        date: new Date(currentYear, currentMonth - 1, prevMonthLastDay - i),
-        isCurrentMonth: false
-      });
-    }
-
-    for (let day = 1; day <= lastDay.getDate(); day++) {
-      days.push({
-        date: new Date(currentYear, currentMonth, day),
-        isCurrentMonth: true
-      });
-    }
-
-    const remaining = 42 - days.length;
-    for (let i = 1; i <= remaining; i++) {
-      days.push({
-        date: new Date(currentYear, currentMonth + 1, i),
-        isCurrentMonth: false
-      });
-    }
-
-    return days;
-  });
-
-  const miniCalendarDays = $derived.by(() => {
-    const firstDay = new Date(currentYear, currentMonth, 1);
-    const lastDay = new Date(currentYear, currentMonth + 1, 0);
-    const days: (Date | null)[] = [];
-
-    let startDay = firstDay.getDay() - 1;
-    if (startDay < 0) startDay = 6;
-
-    for (let i = 0; i < startDay; i++) {
-      days.push(null);
-    }
-
-    for (let day = 1; day <= lastDay.getDate(); day++) {
-      days.push(new Date(currentYear, currentMonth, day));
-    }
-
-    return days;
-  });
-
-  function formatDateKey(date: Date): string {
+  function dateKey(date: Date) {
     return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
   }
 
-  function formatMonthYear(date: Date): string {
-    return date.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+  function sameDay(a: Date | null, b: Date | null) {
+    return !!a && !!b && dateKey(a) === dateKey(b);
   }
 
-  function isToday(date: Date | null): boolean {
-    if (!date) return false;
-    return (
-      date.getDate() === today.getDate() &&
-      date.getMonth() === today.getMonth() &&
-      date.getFullYear() === today.getFullYear()
-    );
+  function startOfWeek(date: Date) {
+    const result = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+    const shift = (result.getDay() + 6) % 7;
+    result.setDate(result.getDate() - shift);
+    return result;
   }
 
-  function isSelected(date: Date | null): boolean {
-    if (!date) return false;
-    return (
-      date.getDate() === selectedDate.getDate() &&
-      date.getMonth() === selectedDate.getMonth() &&
-      date.getFullYear() === selectedDate.getFullYear()
-    );
+  function addDays(date: Date, days: number) {
+    return new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
   }
 
-  function getEventsForDate(date: Date | null): CalendarEvent[] {
+  const daysInMonth = $derived.by(() => {
+    const first = new Date(currentYear, currentMonth, 1);
+    const offset = (first.getDay() + 6) % 7;
+    const days: { date: Date; current: boolean }[] = [];
+    for (let i = offset; i > 0; i--) {
+      days.push({ date: new Date(currentYear, currentMonth, 1 - i), current: false });
+    }
+    const total = new Date(currentYear, currentMonth + 1, 0).getDate();
+    for (let day = 1; day <= total; day++) {
+      days.push({ date: new Date(currentYear, currentMonth, day), current: true });
+    }
+    while (days.length % 7 !== 0) {
+      days.push({ date: new Date(currentYear, currentMonth + 1, days.length - total - offset + 1), current: false });
+    }
+    return days;
+  });
+
+  const weekDates = $derived.by(() => {
+    const start = startOfWeek(currentDate);
+    return Array.from({ length: 7 }, (_, i) => addDays(start, i));
+  });
+
+  const timelineDates = $derived(view === 'Day' ? [currentDate] : weekDates);
+
+  const miniDays = $derived.by(() => {
+    const first = new Date(currentYear, currentMonth, 1);
+    const offset = (first.getDay() + 6) % 7;
+    const total = new Date(currentYear, currentMonth + 1, 0).getDate();
+    const days: (Date | null)[] = Array.from({ length: offset }, () => null);
+    for (let day = 1; day <= total; day++) days.push(new Date(currentYear, currentMonth, day));
+    while (days.length % 7 !== 0) days.push(null);
+    return days;
+  });
+
+  const yearMonths = $derived(
+    Array.from({ length: 12 }, (_, month) => {
+      const first = new Date(currentYear, month, 1);
+      const offset = (first.getDay() + 6) % 7;
+      const total = new Date(currentYear, month + 1, 0).getDate();
+      const days: (number | null)[] = Array.from({ length: offset }, () => null);
+      for (let day = 1; day <= total; day++) days.push(day);
+      return { month, days };
+    })
+  );
+
+  const title = $derived.by(() => {
+    if (view === 'Year') return String(currentYear);
+    if (view === 'Day') {
+      return `${fullDays[(currentDate.getDay() + 6) % 7]}, ${monthNames[currentDate.getMonth()]} ${currentDate.getDate()}, ${currentDate.getFullYear()}`;
+    }
+    if (view === 'Week') {
+      const start = weekDates[0];
+      const end = weekDates[6];
+      const startLabel = `${monthNames[start.getMonth()].slice(0, 3)} ${start.getDate()}`;
+      const endLabel =
+        start.getMonth() === end.getMonth()
+          ? String(end.getDate())
+          : `${monthNames[end.getMonth()].slice(0, 3)} ${end.getDate()}`;
+      return `${startLabel} – ${endLabel}, ${end.getFullYear()}`;
+    }
+    return `${monthNames[currentMonth]} ${currentYear}`;
+  });
+
+  const searchResults = $derived.by(() => {
+    const term = searchQuery.trim().toLowerCase();
+    if (!term) return [];
+    const found: { key: string; date: Date; event: CalendarEvent }[] = [];
+    for (const [key, list] of Object.entries(events)) {
+      const [y, m, d] = key.split('-').map(Number);
+      const date = new Date(y, m - 1, d);
+      for (const event of list) {
+        if (event.text.toLowerCase().includes(term)) found.push({ key, date, event });
+      }
+    }
+    return found.sort((a, b) => a.date.getTime() - b.date.getTime()).slice(0, 8);
+  });
+
+  function eventsOn(date: Date | null) {
     if (!date) return [];
-    return events[formatDateKey(date)] || [];
+    return [...(events[dateKey(date)] ?? [])].sort((a, b) => a.time.localeCompare(b.time));
   }
 
-  function getEventCount(date: Date | null): number {
-    if (!date) return 0;
-    return (events[formatDateKey(date)] || []).length;
+  function colorOf(id: string) {
+    return allCalendars.find((cal) => cal.id === id)?.color ?? '#0a84ff';
   }
 
-  function prevMonth() {
-    currentDate = new Date(currentYear, currentMonth - 1, 1);
-  }
-
-  function nextMonth() {
-    currentDate = new Date(currentYear, currentMonth + 1, 1);
+  function navigate(direction: number) {
+    if (view === 'Day') currentDate = addDays(currentDate, direction);
+    else if (view === 'Week') currentDate = addDays(currentDate, direction * 7);
+    else if (view === 'Year') currentDate = new Date(currentYear + direction, currentMonth, 1);
+    else currentDate = new Date(currentYear, currentMonth + direction, 1);
   }
 
   function goToToday() {
     currentDate = new Date(today);
     selectedDate = new Date(today);
+    showEventInput = false;
+    selectedEvent = null;
   }
 
-  function toggleCalendar(calendarId: string) {
-    const toggle = (list: CalendarItem[]) =>
-      list.map((cal) => (cal.id === calendarId ? { ...cal, checked: !cal.checked } : cal));
-
-    calendars = {
-      icloud: toggle(calendars.icloud),
-      other: toggle(calendars.other)
-    };
-  }
-
-  function handleDateClick(date: Date) {
+  function chooseDate(date: Date) {
     selectedDate = date;
+    currentDate = date;
+    selectedEvent = null;
+  }
+
+  function openEventEditor(date: Date) {
+    chooseDate(date);
     eventForDate = date;
-    showEventInput = true;
     newEventText = '';
+    newEventTime = '09:00';
+    newEventCalendar = calendars.icloud.some((cal) => cal.id === 'calendar') ? 'calendar' : allCalendars[0]?.id ?? 'home';
+    selectedEvent = null;
+    showEventInput = true;
   }
 
   function addEvent() {
     if (!newEventText.trim() || !eventForDate) return;
-    const key = formatDateKey(eventForDate);
-    const newEvent: CalendarEvent = {
+    const key = dateKey(eventForDate);
+    const event: CalendarEvent = {
       id: Date.now(),
       text: newEventText.trim(),
-      createdAt: new Date().toISOString(),
-      allDay: true
+      time: newEventTime,
+      calendarId: newEventCalendar
     };
-    events = {
-      ...events,
-      [key]: [...(events[key] || []), newEvent]
-    };
+    events = { ...events, [key]: [...(events[key] ?? []), event] };
     newEventText = '';
     showEventInput = false;
+  }
+
+  function deleteEvent() {
+    if (!selectedEvent) return;
+    const { dateKey: key, event } = selectedEvent;
+    events = { ...events, [key]: (events[key] ?? []).filter((item) => item.id !== event.id) };
+    selectedEvent = null;
+  }
+
+  function toggleCalendar(id: string) {
+    const toggle = (list: CalendarItem[]) =>
+      list.map((cal) => (cal.id === id ? { ...cal, checked: !cal.checked } : cal));
+    calendars = { icloud: toggle(calendars.icloud), other: toggle(calendars.other) };
   }
 
   function focusOnMount(node: HTMLInputElement) {
@@ -251,13 +287,19 @@
 
   function onTitleBarMouseDown(event: MouseEvent) {
     const target = event.target;
-    if (target instanceof Element && target.closest('.calendar-traffic-light')) return;
+    if (target instanceof Element && target.closest('button, input, .cal-view-switcher, .cal-search')) return;
     ctx.onTitleMouseDown(event);
   }
+
+  function hourOf(event: CalendarEvent) {
+    return Number(event.time.split(':')[0]) || 9;
+  }
+
+  const nowTop = $derived(((now.getHours() * 60 + now.getMinutes()) / 1440) * 100);
 </script>
 
 <div class="calendar">
-  <!-- ── Title Bar ── -->
+  <!-- ── Toolbar ── -->
   <div
     class="calendar-titlebar"
     role="toolbar"
@@ -266,220 +308,342 @@
     onmousedown={onTitleBarMouseDown}
   >
     <div class="calendar-traffic-lights">
-      <button
-        class="calendar-traffic-light calendar-traffic-light--close"
-        aria-label="Close"
-        onclick={ctx.onClose}
-      ></button>
-      <button
-        class="calendar-traffic-light calendar-traffic-light--minimize"
-        aria-label="Minimize"
-        onclick={ctx.onMinimize}
-      ></button>
-      <button
-        class="calendar-traffic-light calendar-traffic-light--zoom"
-        aria-label="Zoom"
-        onclick={ctx.onZoom}
-      ></button>
+      <button class="calendar-traffic-light calendar-traffic-light--close" aria-label="Close" onclick={ctx.onClose}></button>
+      <button class="calendar-traffic-light calendar-traffic-light--minimize" aria-label="Minimize" onclick={ctx.onMinimize}></button>
+      <button class="calendar-traffic-light calendar-traffic-light--zoom" aria-label="Zoom" onclick={ctx.onZoom}></button>
     </div>
-    <div class="calendar-toolbar">
-      <button class="calendar-toolbar-btn" onclick={goToToday}>Today</button>
-      <div class="calendar-view-switcher">
-        {#each ['Day', 'Week', 'Month', 'Year'] as v (v)}
-          <button class="calendar-view-btn {view === v ? 'active' : ''}" onclick={() => (view = v)}>
-            {v}
+
+    <div class="cal-toolbar-center">
+      <button class="cal-tool-btn" aria-label="New Event" title="New Event" onclick={() => openEventEditor(selectedDate)}>
+        <Plus size={16} />
+      </button>
+      <div class="cal-view-switcher" role="tablist" aria-label="Calendar view">
+        {#each ['Day', 'Week', 'Month', 'Year'] as mode (mode)}
+          <button
+            class="cal-view-btn"
+            class:active={view === mode}
+            role="tab"
+            aria-selected={view === mode}
+            onclick={() => {
+              view = mode as ViewMode;
+              selectedEvent = null;
+              showEventInput = false;
+            }}
+          >
+            {mode}
           </button>
         {/each}
       </div>
-      <div class="calendar-search">
-        <svg class="calendar-search-icon" viewBox="0 0 16 16" fill="currentColor">
-          <path
-            d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"
-          />
-        </svg>
-        <input
-          type="text"
-          class="calendar-search-input"
-          placeholder="Search"
-          value={searchQuery}
-          oninput={(e) => (searchQuery = e.currentTarget.value)}
-        />
-      </div>
+    </div>
+
+    <div class="cal-search">
+      <Search size={13} />
+      <input
+        type="text"
+        placeholder="Search"
+        aria-label="Search events"
+        bind:value={searchQuery}
+        onfocus={() => (searchFocused = true)}
+        onblur={() => setTimeout(() => (searchFocused = false), 120)}
+      />
+      {#if searchQuery}
+        <button class="cal-search-clear" aria-label="Clear search" onclick={() => (searchQuery = '')}>
+          <X size={11} />
+        </button>
+      {/if}
+
+      {#if searchFocused && searchQuery.trim()}
+        <div class="cal-search-results">
+          <div class="cal-search-results-title">Events</div>
+          {#if searchResults.length}
+            {#each searchResults as result (result.key + result.event.id)}
+              <button
+                class="cal-search-result"
+                onclick={() => {
+                  chooseDate(result.date);
+                  view = 'Month';
+                  searchQuery = '';
+                  searchFocused = false;
+                }}
+              >
+                <span class="cal-result-dot" style={`background:${colorOf(result.event.calendarId)}`}></span>
+                <span class="cal-result-text">
+                  <strong>{result.event.text}</strong>
+                  <small>{monthNames[result.date.getMonth()]} {result.date.getDate()}{result.event.time ? ` · ${result.event.time}` : ''}</small>
+                </span>
+              </button>
+            {/each}
+          {:else}
+            <p class="cal-search-empty">No events found</p>
+          {/if}
+        </div>
+      {/if}
     </div>
   </div>
 
-  <!-- ── Main Content ── -->
+  <!-- ── Body ── -->
   <div class="calendar-body">
-    <div class="calendar-sidebar">
-      <button
-        class="calendar-create-btn"
-        aria-label="Create event"
-        onclick={() => {
-          eventForDate = selectedDate;
-          showEventInput = true;
-        }}
-      >
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
-          <path
-            d="M8 0a1 1 0 0 1 1 1v6h6a1 1 0 0 1 0 2H9v6a1 1 0 0 1-2 0V9H1a1 1 0 0 1 0-2h6V1a1 1 0 0 1 1-1z"
-          />
-        </svg>
-      </button>
-
-      <div class="calendar-section">
-        <span class="calendar-section-title">iCloud</span>
-        {#each calendars.icloud as cal (cal.id)}
-          <label class="calendar-list-item">
-            <input
-              type="checkbox"
-              checked={cal.checked}
-              style="accent-color: {cal.color};"
-              onchange={() => toggleCalendar(cal.id)}
-            />
-            <span class="calendar-list-color" style="background-color: {cal.color};"></span>
-            <span class="calendar-list-name">{cal.name}</span>
-          </label>
-        {/each}
-      </div>
-
-      <div class="calendar-section">
-        <span class="calendar-section-title">Other</span>
-        {#each calendars.other as cal (cal.id)}
-          <label class="calendar-list-item">
-            <input
-              type="checkbox"
-              checked={cal.checked}
-              style="accent-color: {cal.color};"
-              onchange={() => toggleCalendar(cal.id)}
-            />
-            <span class="calendar-list-color" style="background-color: {cal.color};"></span>
-            <span class="calendar-list-name">{cal.name}</span>
-          </label>
-        {/each}
-      </div>
-
-      <div class="calendar-mini-wrapper">
-        <div class="calendar-mini-header">
-          <button class="calendar-mini-nav" aria-label="Previous month" onclick={prevMonth}>
-            ‹
+    <aside class="calendar-sidebar">
+      <div class="cal-mini">
+        <div class="cal-mini-head">
+          <button class="cal-mini-nav" aria-label="Previous month" onclick={() => navigate(-1)}>
+            <ChevronLeft size={13} />
           </button>
-          <span class="calendar-mini-title">{monthNames[currentMonth]} {currentYear}</span>
-          <button class="calendar-mini-nav" aria-label="Next month" onclick={nextMonth}>›</button>
+          <span class="cal-mini-title">{monthNames[currentMonth]} {currentYear}</span>
+          <button class="cal-mini-nav" aria-label="Next month" onclick={() => navigate(1)}>
+            <ChevronRight size={13} />
+          </button>
         </div>
-        <div class="calendar-mini-grid">
-          {#each dayNamesShort as day (day)}
-            <div class="calendar-mini-day-name">{day}</div>
+        <div class="cal-mini-grid">
+          {#each weekDays as day (day)}
+            <span class="cal-mini-weekday">{day.charAt(0)}</span>
           {/each}
-          {#each miniCalendarDays as date, index (index)}
-            {@const hasEvents = !!date && getEventCount(date) > 0}
+          {#each miniDays as date, index (index)}
+            {#if date}
+              <button
+                class="cal-mini-day"
+                class:today={sameDay(date, today)}
+                class:selected={sameDay(date, selectedDate)}
+                class:outside={date.getMonth() !== currentMonth}
+                onclick={() => chooseDate(date)}
+                title={date.toDateString()}
+              >
+                {date.getDate()}
+                {#if eventsOn(date).length}<span class="cal-mini-dot"></span>{/if}
+              </button>
+            {:else}
+              <span class="cal-mini-day is-empty"></span>
+            {/if}
+          {/each}
+        </div>
+      </div>
+
+      <div class="cal-section">
+        <div class="cal-section-title">iCloud</div>
+        {#each calendars.icloud as cal (cal.id)}
+          <button class="cal-cal-item" class:disabled={!cal.checked} onclick={() => toggleCalendar(cal.id)}>
+            <span class="cal-check" class:checked={cal.checked} style={cal.checked ? `background:${cal.color}` : ''}>
+              {#if cal.checked}<Check size={10} strokeWidth={3} />{/if}
+            </span>
+            <span class="cal-cal-name">{cal.name}</span>
+          </button>
+        {/each}
+      </div>
+
+      <div class="cal-section">
+        <div class="cal-section-title">Other</div>
+        {#each calendars.other as cal (cal.id)}
+          <button class="cal-cal-item" class:disabled={!cal.checked} onclick={() => toggleCalendar(cal.id)}>
+            <span class="cal-check" class:checked={cal.checked} style={cal.checked ? `background:${cal.color}` : ''}>
+              {#if cal.checked}<Check size={10} strokeWidth={3} />{/if}
+            </span>
+            <span class="cal-cal-name">{cal.name}</span>
+          </button>
+        {/each}
+      </div>
+    </aside>
+
+    <main class="calendar-main">
+      <header class="cal-main-header">
+        <h1 class="cal-main-title">{title}</h1>
+        <div class="cal-main-nav">
+          <button class="cal-nav-btn" aria-label="Previous" onclick={() => navigate(-1)}><ChevronLeft size={16} /></button>
+          <button class="cal-today-btn" onclick={goToToday}>Today</button>
+          <button class="cal-nav-btn" aria-label="Next" onclick={() => navigate(1)}><ChevronRight size={16} /></button>
+        </div>
+      </header>
+
+      {#if view === 'Month'}
+        <div class="cal-weekdays">
+          {#each weekDays as day (day)}
+            <span>{day}</span>
+          {/each}
+        </div>
+        <div class="cal-month-grid">
+          {#each daysInMonth as item, index (index)}
+            {@const dayEvents = item.current || eventsOn(item.date).length ? eventsOn(item.date) : []}
             <div
-              class="calendar-mini-day {!date ? 'empty' : ''} {isToday(date)
-                ? 'today'
-                : ''} {isSelected(date) ? 'selected' : ''}"
+              class="cal-day"
+              class:outside={!item.current}
+              class:today={sameDay(item.date, today)}
+              class:selected={sameDay(item.date, selectedDate)}
               role="button"
-              tabindex={date ? 0 : -1}
-              onclick={() => date && handleDateClick(date)}
+              tabindex="0"
+              onclick={() => openEventEditor(item.date)}
               onkeydown={(e) => {
-                if (date && (e.key === 'Enter' || e.key === ' ')) {
+                if (e.key === 'Enter' || e.key === ' ') {
                   e.preventDefault();
-                  handleDateClick(date);
+                  openEventEditor(item.date);
                 }
               }}
             >
-              <span class="calendar-mini-day-num">{date?.getDate()}</span>
-              {#if hasEvents}
-                <span class="calendar-mini-dot"></span>
+              <span class="cal-day-num">{item.date.getDate()}</span>
+              {#if dayEvents.length}
+                <div class="cal-day-events">
+                  {#each dayEvents.slice(0, 3) as event (event.id)}
+                    <button
+                      class="cal-event-pill"
+                      style={`--event-color:${colorOf(event.calendarId)}`}
+                      onclick={(e) => {
+                        e.stopPropagation();
+                        selectedEvent = { dateKey: dateKey(item.date), event };
+                        showEventInput = false;
+                      }}
+                    >
+                      <span class="cal-event-dot"></span>
+                      <span class="cal-event-time">{event.time}</span>
+                      <span class="cal-event-label">{event.text}</span>
+                    </button>
+                  {/each}
+                  {#if dayEvents.length > 3}
+                    <span class="cal-day-more">{dayEvents.length - 3} more</span>
+                  {/if}
+                </div>
               {/if}
             </div>
           {/each}
         </div>
-      </div>
-    </div>
-
-    <div class="calendar-main">
-      <div class="calendar-main-header">
-        <h1 class="calendar-main-title">{formatMonthYear(currentDate)}</h1>
-        <div class="calendar-main-nav">
-          <button class="calendar-nav-btn" aria-label="Previous month" onclick={prevMonth}>
-            ‹
-          </button>
-          <button class="calendar-today-btn" onclick={goToToday}>Today</button>
-          <button class="calendar-nav-btn" aria-label="Next month" onclick={nextMonth}>›</button>
-        </div>
-      </div>
-
-      <div class="calendar-weekdays">
-        {#each dayNamesFull as day, index (day)}
-          <div class="calendar-weekday">
-            <span class="calendar-weekday-name">{dayNamesShort[index]}</span>
-            <span class="calendar-weekday-full">{day}</span>
-          </div>
-        {/each}
-      </div>
-
-      <div class="calendar-grid">
-        {#each daysInMonth as item, index (index)}
-          {@const date = item.date}
-          {@const eventCount = getEventCount(date)}
-          <div
-            class="calendar-day {!item.isCurrentMonth ? 'other-month' : ''} {isToday(date)
-              ? 'today'
-              : ''} {isSelected(date) ? 'selected' : ''}"
-            role="button"
-            tabindex="0"
-            onclick={() => handleDateClick(date)}
-            onkeydown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                handleDateClick(date);
-              }
-            }}
-          >
-            <span class="calendar-day-num">{date.getDate()}</span>
-            {#if eventCount > 0}
-              <div class="calendar-day-events">
-                {#each getEventsForDate(date).slice(0, 3) as evt (evt.id)}
-                  <div class="calendar-day-event">
-                    <span class="calendar-event-indicator"></span>
-                    <span class="calendar-event-title">{evt.text}</span>
-                  </div>
-                {/each}
-                {#if eventCount > 3}
-                  <div class="calendar-day-more">+{eventCount - 3} more</div>
-                {/if}
+      {:else if view === 'Week' || view === 'Day'}
+        <div class="cal-time-view" class:cal-time-view--day={view === 'Day'}>
+          <div class="cal-time-head">
+            <div class="cal-time-gutter"></div>
+            {#each timelineDates as date (dateKey(date))}
+              <div class="cal-time-col-head" class:today={sameDay(date, today)}>
+                <span>{weekDays[(date.getDay() + 6) % 7]}</span>
+                <strong>{date.getDate()}</strong>
               </div>
-            {/if}
+            {/each}
           </div>
-        {/each}
-      </div>
+          <div class="cal-all-day">
+            <div class="cal-time-gutter">all-day</div>
+            {#each timelineDates as date (dateKey(date))}
+              <div class="cal-all-day-cell">
+                {#each eventsOn(date) as event (event.id)}
+                  <button
+                    class="cal-event-pill"
+                    style={`--event-color:${colorOf(event.calendarId)}`}
+                    onclick={() => (selectedEvent = { dateKey: dateKey(date), event })}
+                  >
+                    <span class="cal-event-dot"></span><span class="cal-event-label">{event.text}</span>
+                  </button>
+                {/each}
+              </div>
+            {/each}
+          </div>
+          <div class="cal-time-scroll">
+            <div class="cal-hour-labels">
+              {#each HOURS as hour (hour)}
+                <span>{String(hour).padStart(2, '0')}:00</span>
+              {/each}
+            </div>
+            <div class="cal-time-columns">
+              {#each timelineDates as date (dateKey(date))}
+                <div class="cal-time-column" class:today={sameDay(date, today)} onclick={() => openEventEditor(date)} role="button" tabindex="0" onkeydown={(e) => e.key === 'Enter' && openEventEditor(date)}>
+                  {#each HOURS as hour (hour)}
+                    <div class="cal-hour-cell"></div>
+                  {/each}
+                  {#each eventsOn(date) as event (event.id)}
+                    <button
+                      class="cal-timed-event"
+                      class:all-day-event={!event.time}
+                      style={`--event-color:${colorOf(event.calendarId)};top:${(hourOf(event) / 24) * 100}%`}
+                      onclick={(e) => {
+                        e.stopPropagation();
+                        selectedEvent = { dateKey: dateKey(date), event };
+                      }}
+                    >
+                      <span>{event.time} {event.text}</span>
+                    </button>
+                  {/each}
+                  {#if sameDay(date, today)}
+                    <div class="cal-now-line" style={`top:${nowTop}%`}><span></span></div>
+                  {/if}
+                </div>
+              {/each}
+            </div>
+          </div>
+        </div>
+      {:else}
+        <div class="cal-year-grid">
+          {#each yearMonths as item (item.month)}
+            <button
+              class="cal-year-month"
+              class:current={item.month === today.getMonth() && currentYear === today.getFullYear()}
+              onclick={() => {
+                currentDate = new Date(currentYear, item.month, 1);
+                view = 'Month';
+              }}
+            >
+              <strong>{monthNames[item.month]}</strong>
+              <span class="cal-year-weekdays">
+                {#each weekDays as day (day)}<i>{day.charAt(0)}</i>{/each}
+              </span>
+              <span class="cal-year-days">
+                {#each item.days as day, index (index)}
+                  {#if day}
+                    <i
+                      class:current={sameDay(new Date(currentYear, item.month, day), today)}
+                      class:has-event={eventsOn(new Date(currentYear, item.month, day)).length > 0}
+                    >{day}</i>
+                  {:else}
+                    <i></i>
+                  {/if}
+                {/each}
+              </span>
+            </button>
+          {/each}
+        </div>
+      {/if}
 
       {#if showEventInput && eventForDate}
-        <div class="calendar-event-popup">
-          <div class="calendar-event-popup-header">
-            <span class="calendar-popup-title">
-              {formatMonthYear(eventForDate)}
-              {eventForDate.getDate()}
-            </span>
-            <button
-              class="calendar-popup-close"
-              aria-label="Close"
-              onclick={() => (showEventInput = false)}
-            >
-              ×
-            </button>
+        <div class="cal-event-editor">
+          <div class="cal-editor-head">
+            <span>{fullDays[(eventForDate.getDay() + 6) % 7]}, {monthNames[eventForDate.getMonth()]} {eventForDate.getDate()}</span>
+            <button aria-label="Close" onclick={() => (showEventInput = false)}><X size={14} /></button>
           </div>
           <input
-            type="text"
-            class="calendar-popup-input"
-            placeholder="Add event..."
-            value={newEventText}
-            oninput={(e) => (newEventText = e.currentTarget.value)}
+            class="cal-editor-input"
+            placeholder="Title"
+            bind:value={newEventText}
             onkeydown={(e) => e.key === 'Enter' && addEvent()}
             use:focusOnMount
           />
-          <button class="calendar-popup-add" onclick={addEvent}>Add</button>
+          <div class="cal-editor-row">
+            <label>
+              <span>Time</span>
+              <input type="time" bind:value={newEventTime} />
+            </label>
+            <label>
+              <span>Calendar</span>
+              <select bind:value={newEventCalendar}>
+                {#each allCalendars as cal (cal.id)}
+                  <option value={cal.id}>{cal.name}</option>
+                {/each}
+              </select>
+            </label>
+          </div>
+          <div class="cal-editor-actions">
+            <button class="cal-editor-cancel" onclick={() => (showEventInput = false)}>Cancel</button>
+            <button class="cal-editor-add" onclick={addEvent}>Add Event</button>
+          </div>
         </div>
       {/if}
-    </div>
+
+      {#if selectedEvent}
+        <div class="cal-event-detail">
+          <span class="cal-detail-dot" style={`background:${colorOf(selectedEvent.event.calendarId)}`}></span>
+          <div class="cal-detail-copy">
+            <strong>{selectedEvent.event.text}</strong>
+            <small>{selectedEvent.event.time || 'all-day'}</small>
+          </div>
+          <button class="cal-detail-delete" aria-label="Delete event" title="Delete event" onclick={deleteEvent}>
+            <Trash2 size={14} />
+          </button>
+          <button class="cal-detail-close" aria-label="Close" onclick={() => (selectedEvent = null)}>
+            <X size={14} />
+          </button>
+        </div>
+      {/if}
+    </main>
   </div>
 </div>

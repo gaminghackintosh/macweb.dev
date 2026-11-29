@@ -888,7 +888,7 @@
     width: 8px;
     height: 8px;
     border-radius: 999px;
-    background: #30d158;
+    background: var(--sys-success);
     box-shadow: 0 0 0 1px rgba(48, 209, 88, 0.25);
     flex-shrink: 0;
   }
@@ -979,7 +979,7 @@
     padding: 0 14px;
     border-radius: 6px;
     border: none;
-    background: #0a84ff;
+    background: var(--sys-accent);
     color: #fff;
     font-size: 12.5px;
     font-weight: 500;
@@ -1048,12 +1048,12 @@
   }
 
   .mac-menu-item:hover {
-    background: #0a84ff;
+    background: var(--sys-accent);
     color: #fff;
   }
 
   .mac-menu-item.destructive:hover {
-    background: #ff453a;
+    background: var(--sys-danger);
     color: #fff;
   }
 

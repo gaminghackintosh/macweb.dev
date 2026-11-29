@@ -23,7 +23,7 @@ $card-bg-dark: rgba(255, 255, 255, 0.1);
 $card-bg-hover-dark: rgba(255, 255, 255, 0.16);
 
 // ─── APPLE ACCENTS ─────────────────────────────────────────────────
-$accent-blue: #0a84ff;
+$accent-blue: var(--sys-accent);
 $accent-purple: #8a5cf6;
 
 // ─── TEXT — Tahoe glass is light, so text is dark by default ──────

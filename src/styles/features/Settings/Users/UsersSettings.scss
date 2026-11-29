@@ -1,6 +1,6 @@
 @use '../../../base/variables' as vars;
 
-$accent: #007aff;
+$accent: var(--sys-accent);
 $text-primary: #f5f5f7;
 $text-secondary: rgba(255, 255, 255, 0.5);
 $text-tertiary: rgba(255, 255, 255, 0.3);
@@ -27,7 +27,7 @@ $divider: rgba(255, 255, 255, 0.06);
     width: 72px;
     height: 72px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #007aff, #5856d6);
+    background: linear-gradient(135deg, var(--sys-accent), #5856d6);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -92,7 +92,7 @@ $divider: rgba(255, 255, 255, 0.06);
       padding: 2px 8px;
       border-radius: 10px;
       background: rgba(52, 199, 89, 0.15);
-      color: #34c759;
+      color: var(--sys-success);
     }
   }
 
@@ -196,13 +196,13 @@ $divider: rgba(255, 255, 255, 0.06);
     align-items: center;
     gap: 4px;
     font-size: 11px;
-    color: #34c759;
+    color: var(--sys-success);
 
     .online-dot {
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: #34c759;
+      background: var(--sys-success);
     }
   }
 
@@ -317,7 +317,7 @@ $divider: rgba(255, 255, 255, 0.06);
   .warning-icon {
     width: 20px;
     height: 20px;
-    color: #ff3b30;
+    color: var(--sys-danger);
     flex-shrink: 0;
     margin-top: 1px;
   }

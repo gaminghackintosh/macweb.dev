@@ -185,6 +185,17 @@
     const withFraction = raw.includes('.') ? `.${fraction ?? ''}` : '';
     return `${negative ? '−' : ''}${grouped}${withFraction}`;
   });
+
+  const displayFontSize = $derived.by(() => {
+    const length = formattedDisplay.length;
+    if (length <= 8) return 46;
+    if (length <= 10) return 42;
+    if (length <= 12) return 35;
+    if (length <= 14) return 30;
+    if (length <= 16) return 26;
+    if (length <= 18) return 23;
+    return 20;
+  });
 </script>
 
 <div class="calculator" bind:this={rootEl}>
@@ -197,7 +208,7 @@
 
   <div class="calculator__display">
     <div class="calculator__history">{history}</div>
-    <div class="calculator__value">{formattedDisplay}</div>
+    <div class="calculator__value" style="font-size: {displayFontSize}px">{formattedDisplay}</div>
   </div>
 
   <div class="calculator__buttons">
