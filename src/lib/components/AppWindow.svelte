@@ -238,7 +238,12 @@
   </div>
 
   {#if allowResize}
-    <div class="resize-handle" onmousedown={onResizeMouseDown} style="touch-action:none" role="presentation">
+    <div
+      class="resize-handle"
+      onmousedown={onResizeMouseDown}
+      style="touch-action:none"
+      role="presentation"
+    >
       <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
         <path d="M14 0 L14 14 L0 14" fill="none" stroke="white" stroke-width="1" opacity="0.6" />
         <path d="M10 14 L14 10" stroke="white" stroke-width="1" opacity="0.6" />

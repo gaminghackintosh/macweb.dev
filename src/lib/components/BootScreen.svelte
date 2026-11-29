@@ -66,7 +66,14 @@
   <div class="boot-bg"></div>
   <div class="boot-container">
     <div class="boot-logo" class:boot-logo--show={showLogo}>
-      <img src={AppleLogo} alt="Apple Logo" class="apple-logo" draggable="false" fetchpriority="high" decoding="async" />
+      <img
+        src={AppleLogo}
+        alt="Apple Logo"
+        class="apple-logo"
+        draggable="false"
+        fetchpriority="high"
+        decoding="async"
+      />
     </div>
     {#if showProgress}
       <div class="boot-progress">

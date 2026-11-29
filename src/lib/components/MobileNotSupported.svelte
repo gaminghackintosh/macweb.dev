@@ -75,28 +75,77 @@
         <div class="mns-app-icon" aria-hidden="true">
           <svg viewBox="0 0 64 64" width="64" height="64" fill="none">
             <defs>
-              <linearGradient id="mnsIconBg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+              <linearGradient
+                id="mnsIconBg"
+                x1="6"
+                y1="4"
+                x2="58"
+                y2="60"
+                gradientUnits="userSpaceOnUse"
+              >
                 <stop offset="0%" stop-color="#1E293B" />
                 <stop offset="100%" stop-color="#090D16" />
               </linearGradient>
-              <radialGradient id="mnsIconGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(18 14) rotate(45) scale(46)">
+              <radialGradient
+                id="mnsIconGlow"
+                cx="0"
+                cy="0"
+                r="1"
+                gradientUnits="userSpaceOnUse"
+                gradientTransform="translate(18 14) rotate(45) scale(46)"
+              >
                 <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.55" />
                 <stop offset="100%" stop-color="#0F172A" stop-opacity="0" />
               </radialGradient>
-              <linearGradient id="mnsPeak" x1="32" y1="28" x2="32" y2="46" gradientUnits="userSpaceOnUse">
+              <linearGradient
+                id="mnsPeak"
+                x1="32"
+                y1="28"
+                x2="32"
+                y2="46"
+                gradientUnits="userSpaceOnUse"
+              >
                 <stop offset="0%" stop-color="#7DD3FC" />
                 <stop offset="100%" stop-color="#2563EB" />
               </linearGradient>
             </defs>
             <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#mnsIconBg)" />
             <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#mnsIconGlow)" />
-            <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="14.25" stroke="white" stroke-opacity="0.28" stroke-width="1.5" />
-            <rect x="13" y="14" width="38" height="31" rx="5" fill="white" fill-opacity="0.12" stroke="white" stroke-opacity="0.32" stroke-width="1.2" />
+            <rect
+              x="2.75"
+              y="2.75"
+              width="58.5"
+              height="58.5"
+              rx="14.25"
+              stroke="white"
+              stroke-opacity="0.28"
+              stroke-width="1.5"
+            />
+            <rect
+              x="13"
+              y="14"
+              width="38"
+              height="31"
+              rx="5"
+              fill="white"
+              fill-opacity="0.12"
+              stroke="white"
+              stroke-opacity="0.32"
+              stroke-width="1.2"
+            />
             <circle cx="17.5" cy="18.5" r="1.2" fill="#FF5F57" />
             <circle cx="21" cy="18.5" r="1.2" fill="#FEBC2E" />
             <circle cx="24.5" cy="18.5" r="1.2" fill="#28C840" />
             <path d="M16 43L27 29.5L34 38L38.5 32.5L48 43H16Z" fill="url(#mnsPeak)" />
-            <rect x="19" y="48.5" width="26" height="5.5" rx="2.5" fill="white" fill-opacity="0.22" />
+            <rect
+              x="19"
+              y="48.5"
+              width="26"
+              height="5.5"
+              rx="2.5"
+              fill="white"
+              fill-opacity="0.22"
+            />
           </svg>
         </div>
 
@@ -104,7 +153,8 @@
           <div class="mns-badge">macOS Tahoe · Web Edition</div>
           <h1 id="mns-heading" class="mns-title">Open on a larger screen</h1>
           <p class="mns-description">
-            macweb.dev recreates a full multi-window macOS desktop in your browser. Switch to a Mac or PC to explore the complete environment.
+            macweb.dev recreates a full multi-window macOS desktop in your browser. Switch to a Mac
+            or PC to explore the complete environment.
           </p>
         </div>
       </div>

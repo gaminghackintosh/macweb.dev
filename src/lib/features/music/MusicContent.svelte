@@ -17,7 +17,7 @@
     UsersRound,
     Volume2,
     VolumeX,
-    type LucideIcon,
+    type LucideIcon
   } from '@lucide/svelte';
   import { onDestroy } from 'svelte';
   import { useWindowContext } from '$lib/context/window';
@@ -65,9 +65,7 @@
 
   let audioEl: HTMLAudioElement | null = $state(null);
 
-  const indexedSongs = $derived<IndexedSong[]>(
-    songs.map((s, i) => ({ ...s, _index: i + 1 }))
-  );
+  const indexedSongs = $derived<IndexedSong[]>(songs.map((s, i) => ({ ...s, _index: i + 1 })));
 
   const filteredSongs = $derived.by<IndexedSong[]>(() => {
     const q = searchQuery.toLowerCase();
@@ -81,9 +79,7 @@
       : indexedSongs;
   });
 
-  const activeSong = $derived<Song | null>(
-    songs.find((s) => s.id === activeId) ?? null
-  );
+  const activeSong = $derived<Song | null>(songs.find((s) => s.id === activeId) ?? null);
 
   $effect(() => {
     const audio = audioEl;
@@ -100,9 +96,15 @@
         playNext();
       }
     };
-    const onLoaded = () => { duration = audio.duration; };
-    const onPlay = () => { isPlaying = true; };
-    const onPause = () => { isPlaying = false; };
+    const onLoaded = () => {
+      duration = audio.duration;
+    };
+    const onPlay = () => {
+      isPlaying = true;
+    };
+    const onPause = () => {
+      isPlaying = false;
+    };
 
     audio.addEventListener('ended', onEnded);
     audio.addEventListener('loadedmetadata', onLoaded);
@@ -199,7 +201,7 @@
         album: '',
         genre: '',
         src: URL.createObjectURL(f),
-        _isLocal: true,
+        _isLocal: true
       };
     });
     songs = [...songs, ...newSongs];
@@ -231,7 +233,7 @@
     { id: 'albums', icon: Disc3, label: 'Albums' },
     { id: 'artists', icon: UsersRound, label: 'Artists' },
     { id: 'recent', icon: Clock, label: 'Recently Added' },
-    { id: 'playlists', icon: List, label: 'Playlists' },
+    { id: 'playlists', icon: List, label: 'Playlists' }
   ];
 </script>
 
@@ -250,12 +252,18 @@
         class="music-ctrl-btn {shuffle ? 'music-ctrl-btn--active' : ''}"
         onclick={() => (shuffle = !shuffle)}
         title="Shuffle"
-      ><Shuffle size={14} /></button>
-      <button class="music-ctrl-btn" onclick={playPrev} title="Previous"><SkipBack size={14} /></button>
+      >
+        <Shuffle size={14} />
+      </button>
+      <button class="music-ctrl-btn" onclick={playPrev} title="Previous">
+        <SkipBack size={14} />
+      </button>
       <button class="music-ctrl-btn music-ctrl-btn--play" onclick={handlePlayPause}>
         {#if isPlaying}<Pause size={18} />{:else}<Play size={18} />{/if}
       </button>
-      <button class="music-ctrl-btn" onclick={playNext} title="Next"><SkipForward size={14} /></button>
+      <button class="music-ctrl-btn" onclick={playNext} title="Next">
+        <SkipForward size={14} />
+      </button>
       <button
         class="music-ctrl-btn {repeat !== 'none' ? 'music-ctrl-btn--active' : ''}"
         onclick={cycleRepeat}
@@ -270,9 +278,15 @@
         {#if isMuted}<VolumeX size={16} />{:else}<Volume2 size={16} />{/if}
       </button>
       <input
-        type="range" min="0" max="1" step="0.01"
+        type="range"
+        min="0"
+        max="1"
+        step="0.01"
         value={isMuted ? 0 : volume}
-        oninput={(e) => { volume = +e.currentTarget.value; isMuted = false; }}
+        oninput={(e) => {
+          volume = +e.currentTarget.value;
+          isMuted = false;
+        }}
         class="music-volume-slider"
       />
     </div>
@@ -282,7 +296,12 @@
     <aside class="music-sidebar">
       <div class="music-sidebar-search">
         <Search class="music-sidebar-search-icon" size={11} />
-        <input type="text" placeholder="Search" value={searchQuery} oninput={(e) => (searchQuery = e.currentTarget.value)} />
+        <input
+          type="text"
+          placeholder="Search"
+          value={searchQuery}
+          oninput={(e) => (searchQuery = e.currentTarget.value)}
+        />
       </div>
 
       <div class="music-sidebar-section">
@@ -336,7 +355,9 @@
                 <span class="music-col-num">
                   {#if song.id === activeId}
                     {#if isPlaying}
-                      <span class="music-playing-bars"><span></span><span></span><span></span></span>
+                      <span class="music-playing-bars">
+                        <span></span><span></span><span></span>
+                      </span>
                     {:else}
                       <Play class="music-active-icon" size={11} />
                     {/if}
@@ -357,7 +378,13 @@
         </div>
         <label class="music-import-btn" title="Add music files">
           <Plus size={14} />
-          <input type="file" accept="audio/*" multiple style="display: none" onchange={handleImport} />
+          <input
+            type="file"
+            accept="audio/*"
+            multiple
+            style="display: none"
+            onchange={handleImport}
+          />
         </label>
       {:else if ['albums', 'artists', 'recent', 'playlists', 'radio'].includes(activeSection)}
         <div class="music-empty">
@@ -372,7 +399,10 @@
   {#if activeSong}
     <div class="music-now-playing">
       <div class="music-now-playing-art">
-        <Disc3 class="music-now-playing-disc{isPlaying ? ' music-now-playing-disc--spin' : ''}" size={20} />
+        <Disc3
+          class="music-now-playing-disc{isPlaying ? ' music-now-playing-disc--spin' : ''}"
+          size={20}
+        />
       </div>
       <div class="music-now-playing-info">
         <span class="music-now-playing-title">{activeSong.title}</span>

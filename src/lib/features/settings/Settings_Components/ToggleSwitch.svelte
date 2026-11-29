@@ -27,13 +27,7 @@
       {#if description}<span class="sr-desc">{description}</span>{/if}
     </div>
     <label class="toggle">
-      <input
-        type="checkbox"
-        class="toggle__input"
-        {checked}
-        {disabled}
-        onchange={handleChange}
-      />
+      <input type="checkbox" class="toggle__input" {checked} {disabled} onchange={handleChange} />
       <span class="toggle__track">
         <span class="toggle__thumb"></span>
       </span>
@@ -41,13 +35,7 @@
   </div>
 {:else}
   <label class="toggle">
-    <input
-      type="checkbox"
-      class="toggle__input"
-      {checked}
-      {disabled}
-      onchange={handleChange}
-    />
+    <input type="checkbox" class="toggle__input" {checked} {disabled} onchange={handleChange} />
     <span class="toggle__track">
       <span class="toggle__thumb"></span>
     </span>

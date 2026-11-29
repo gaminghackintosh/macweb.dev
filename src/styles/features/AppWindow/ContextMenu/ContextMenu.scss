@@ -17,13 +17,13 @@
 .context-menu {
   position: fixed;
   z-index: 100000;
-  min-width: 240px; 
-  padding: 6px; 
+  min-width: 240px;
+  padding: 6px;
   background: var(--context-bg);
   backdrop-filter: blur(12px) saturate(200%);
   -webkit-backdrop-filter: blur(12px) saturate(200%);
   border: 1px solid var(--context-border);
-  border-radius: 10px; 
+  border-radius: 10px;
   box-shadow: var(--context-shadow);
   animation: contextFade 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);
   font-family: var(--system-font-family);
@@ -31,16 +31,18 @@
   font-weight: 400;
   color: var(--context-text);
   user-select: none;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
 
   &__item {
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 4px 10px;
-    border-radius: 5px; 
-    cursor: default; 
-    transition: none; 
+    border-radius: 5px;
+    cursor: default;
+    transition: none;
     margin-bottom: 1px;
 
     &:last-child {
@@ -69,7 +71,7 @@
     font-size: 13px;
     color: var(--context-shortcut);
     margin-left: 32px;
-    letter-spacing: 1.5px; 
+    letter-spacing: 1.5px;
   }
 
   &__arrow {
@@ -82,12 +84,12 @@
   &__divider {
     height: 1px;
     background: var(--context-divider);
-    margin: 6px 4px; 
+    margin: 6px 4px;
   }
 
   &__item--disabled {
     opacity: 0.4;
-    
+
     &:hover {
       background: transparent;
     }
@@ -114,10 +116,10 @@
   --context-border: rgba(0, 0, 0, 0.15);
   --context-shadow: 0 8px 24px rgba(0, 0, 0, 0.12), 0 0 1px rgba(0, 0, 0, 0.15);
   --context-text: rgba(0, 0, 0, 0.85);
-  
-  --context-hover-bg: #0060df; 
-  --context-hover-text: #ffffff; 
-  
+
+  --context-hover-bg: #0060df;
+  --context-hover-text: #ffffff;
+
   --context-shortcut: rgba(0, 0, 0, 0.4);
   --context-divider: rgba(0, 0, 0, 0.1);
   --context-arrow: rgba(0, 0, 0, 0.4);

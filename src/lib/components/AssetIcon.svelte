@@ -36,7 +36,9 @@
     role="img"
     aria-label={alt || undefined}
     style="width:{size}px;height:{size}px;font-size:{size}px;line-height:1;display:inline-flex;align-items:center;justify-content:center;{style}"
-  >{fallback}</span>
+  >
+    {fallback}
+  </span>
 {:else}
   <span
     class={className}

@@ -13,7 +13,11 @@
     <div class="sg-divider"></div>
     <ToggleSwitch label="Magnification" checked={false} onChange={() => {}} />
     <div class="sg-divider"></div>
-    <ToggleSwitch label="Automatically hide and show the Dock" checked={false} onChange={() => {}} />
+    <ToggleSwitch
+      label="Automatically hide and show the Dock"
+      checked={false}
+      onChange={() => {}}
+    />
   </SettingsGroup>
   <SettingsGroup label="Desktop">
     <ToggleSwitch label="Show Stacks" checked={true} onChange={() => {}} />

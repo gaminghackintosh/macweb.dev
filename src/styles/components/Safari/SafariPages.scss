@@ -20,7 +20,7 @@
 .sf__section-title {
   font-size: 15px;
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.90);
+  color: rgba(255, 255, 255, 0.9);
   margin: 0 0 12px 2px;
   letter-spacing: -0.2px;
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
@@ -45,12 +45,12 @@
   width: 72px;
   transition: transform 0.15s;
 
-  &:hover { 
-    transform: translateY(-2px); 
+  &:hover {
+    transform: translateY(-2px);
   }
-  
-  &:active { 
-    transform: scale(0.95); 
+
+  &:active {
+    transform: scale(0.95);
   }
 }
 
@@ -62,16 +62,16 @@
   align-items: center;
   justify-content: center;
   box-shadow:
-    0 2px 6px rgba(0, 0, 0, 0.30),
-    0 6px 18px rgba(0, 0, 0, 0.20),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.10);
+    0 2px 6px rgba(0, 0, 0, 0.3),
+    0 6px 18px rgba(0, 0, 0, 0.2),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1);
   overflow: hidden;
   flex-shrink: 0;
   transition: box-shadow 0.15s;
 
   .sf__fav:hover & {
     box-shadow:
-      0 6px 16px rgba(0, 0, 0, 0.40),
+      0 6px 16px rgba(0, 0, 0, 0.4),
       0 12px 32px rgba(0, 0, 0, 0.25),
       inset 0 0 0 1px rgba(255, 255, 255, 0.12);
   }
@@ -86,7 +86,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   max-width: 72px;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.50);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
 }
 
 // ── Bookmarks ─────────────────────────────────────────────────────
@@ -104,7 +104,7 @@
   padding: 8px 16px;
   cursor: pointer;
   transition: background 0.15s;
-  
+
   &:hover {
     background: rgba(255, 255, 255, 0.15);
   }
@@ -120,8 +120,8 @@
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-radius: 13px;
-  border: 1px solid rgba(255, 255, 255, 0.10);
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.20);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
 }
 
 .sf__privacy-icon {
@@ -148,7 +148,7 @@
   display: flex;
   align-items: center;
   padding: 9px 13px;
-  background: rgba(40, 40, 46, 0.60);
+  background: rgba(40, 40, 46, 0.6);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.09);
@@ -162,15 +162,17 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  transition: background 0.12s, transform 0.10s;
+  transition:
+    background 0.12s,
+    transform 0.1s;
 
   &:hover {
     background: rgba(55, 55, 62, 0.75);
     transform: translateY(-1px);
   }
-  
-  &:active { 
-    transform: scale(0.98); 
+
+  &:active {
+    transform: scale(0.98);
   }
 }
 
@@ -183,9 +185,9 @@
   padding: 12px 24px;
   cursor: pointer;
   transition: background 0.2s;
-  
-  &:hover { 
-    background: rgba(255, 255, 255, 0.15); 
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.15);
   }
 }
 
@@ -195,27 +197,27 @@
 .sf-local-page {
   padding: 30px;
   color: #fff;
-  
-  h1 { 
-    font-size: 24px; 
-    margin-bottom: 20px; 
+
+  h1 {
+    font-size: 24px;
+    margin-bottom: 20px;
   }
-  
+
   .sf-local-card {
     background: rgba(40, 40, 46, 0.7);
     backdrop-filter: blur(15px);
     border-radius: 14px;
     padding: 20px;
     border: 1px solid rgba(255, 255, 255, 0.1);
-    
-    a { 
-      color: #5ac8fa; 
+
+    a {
+      color: #5ac8fa;
     }
-    
+
     ul {
       margin-top: 12px;
       padding-left: 20px;
-      
+
       li {
         margin: 8px 0;
       }
@@ -231,12 +233,11 @@
   color: #fff;
   padding: 6px 16px;
   cursor: pointer;
-  
+
   &:hover {
     background: rgba(10, 132, 255, 0.3);
   }
 }
-
 
 /* =========================================================
    LIGHT THEME
@@ -244,7 +245,7 @@
 
 .light-theme {
   .sf__section-title {
-    color: rgba(0, 0, 0, 0.90);
+    color: rgba(0, 0, 0, 0.9);
     text-shadow: none;
   }
 
@@ -256,12 +257,12 @@
   .sf__fav-icon {
     box-shadow:
       0 2px 6px rgba(0, 0, 0, 0.15),
-      0 6px 18px rgba(0, 0, 0, 0.10),
+      0 6px 18px rgba(0, 0, 0, 0.1),
       inset 0 0 0 1px rgba(0, 0, 0, 0.08);
 
     .sf__fav:hover & {
       box-shadow:
-        0 6px 16px rgba(0, 0, 0, 0.20),
+        0 6px 16px rgba(0, 0, 0, 0.2),
         0 12px 32px rgba(0, 0, 0, 0.15),
         inset 0 0 0 1px rgba(0, 0, 0, 0.12);
     }
@@ -270,7 +271,7 @@
   .sf__bookmark-btn {
     background: rgba(0, 0, 0, 0.06);
     color: rgba(0, 0, 0, 0.9);
-    
+
     &:hover {
       background: rgba(0, 0, 0, 0.1);
     }
@@ -305,25 +306,25 @@
     background: rgba(0, 0, 0, 0.06);
     border-color: rgba(0, 0, 0, 0.1);
     color: rgba(0, 0, 0, 0.9);
-    
-    &:hover { 
-      background: rgba(0, 0, 0, 0.1); 
+
+    &:hover {
+      background: rgba(0, 0, 0, 0.1);
     }
   }
 
   .sf-local-page {
     color: rgba(0, 0, 0, 0.9);
-    
-    h1 { 
-      color: rgba(0, 0, 0, 0.95); 
+
+    h1 {
+      color: rgba(0, 0, 0, 0.95);
     }
-    
+
     .sf-local-card {
       background: rgba(245, 245, 247, 0.8);
       border-color: rgba(0, 0, 0, 0.1);
-      
-      a { 
-        color: #0A84FF; 
+
+      a {
+        color: #0a84ff;
       }
     }
   }
@@ -331,8 +332,8 @@
   .sf-cat-btn {
     background: rgba(10, 132, 255, 0.12);
     border-color: rgba(10, 132, 255, 0.3);
-    color: #0A84FF;
-    
+    color: #0a84ff;
+
     &:hover {
       background: rgba(10, 132, 255, 0.2);
     }

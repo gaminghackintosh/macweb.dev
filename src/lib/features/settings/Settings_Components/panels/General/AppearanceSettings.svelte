@@ -29,7 +29,11 @@
   }
 </script>
 
-<SettingsPanel title="Appearance" description="Customize your Mac's visual style and accent color" icon="appearance">
+<SettingsPanel
+  title="Appearance"
+  description="Customize your Mac's visual style and accent color"
+  icon="appearance"
+>
   <SettingsGroup label="Appearance">
     <SettingsRow label="Mode">
       <div class="appearance-mode-picker">

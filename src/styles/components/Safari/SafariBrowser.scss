@@ -1,4 +1,4 @@
-@use "../../base/variables" as *;
+@use '../../base/variables' as *;
 
 // ─── Root window ───────────────────────────────────────────────────
 .sf {
@@ -21,7 +21,7 @@
   -webkit-backdrop-filter: blur(12px) saturate(1.2);
   background: rgba(0, 0, 0, 0.28);
   pointer-events: none;
-  
+
   transform: translateZ(0);
 }
 
@@ -44,7 +44,7 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   cursor: default;
   z-index: 10;
-  
+
   transform: translateZ(0);
 }
 
@@ -81,7 +81,7 @@
   flex-shrink: 0;
 
   &::after {
-    content: "";
+    content: '';
     position: absolute;
     inset: 0;
     border-radius: 50%;
@@ -91,29 +91,29 @@
     background-repeat: no-repeat;
     background-position: center;
   }
-  
-  &:hover::after { 
-    opacity: 1; 
+
+  &:hover::after {
+    opacity: 1;
   }
 
   &--close {
     background: #ff5f57;
-    &::after { 
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3 3l4 4M7 3l-4 4' stroke='%236e0000' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E"); 
+    &::after {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3 3l4 4M7 3l-4 4' stroke='%236e0000' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E");
     }
   }
-  
+
   &--minimize {
     background: #ffbd2e;
-    &::after { 
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 5h6' stroke='%236e4000' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E"); 
+    &::after {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 5h6' stroke='%236e4000' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E");
     }
   }
-  
+
   &--zoom {
     background: #28c840;
-    &::after { 
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 5h6M5 2v6' stroke='%23004d00' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E"); 
+    &::after {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 5h6M5 2v6' stroke='%23004d00' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E");
     }
   }
 }
@@ -128,11 +128,13 @@
   border: none;
   cursor: pointer;
   border-radius: 5px;
-  color: rgba(255, 255, 255, 0.50);
-  transition: background 0.12s, color 0.12s;
+  color: rgba(255, 255, 255, 0.5);
+  transition:
+    background 0.12s,
+    color 0.12s;
 
   &:hover {
-    background: rgba(255, 255, 255, 0.10);
+    background: rgba(255, 255, 255, 0.1);
     color: rgba(255, 255, 255, 0.85);
   }
 }
@@ -165,9 +167,9 @@
   transition: background 0.12s;
 
   &:hover:not(.sf__nav-btn--disabled) {
-    background: rgba(255, 255, 255, 0.10);
+    background: rgba(255, 255, 255, 0.1);
   }
-  
+
   &--disabled {
     color: rgba(255, 255, 255, 0.22);
     cursor: default;
@@ -196,9 +198,9 @@
 .sf__address-icon {
   color: rgba(255, 255, 255, 0.35);
   flex-shrink: 0;
-  
-  &--lock { 
-    color: rgba(255, 255, 255, 0.45); 
+
+  &--lock {
+    color: rgba(255, 255, 255, 0.45);
   }
 }
 
@@ -209,7 +211,7 @@
   outline: none;
   font-size: 12.5px;
   font-family: inherit;
-  color: rgba(255, 255, 255, 0.90);
+  color: rgba(255, 255, 255, 0.9);
   text-align: center;
   min-width: 0;
 
@@ -217,13 +219,13 @@
     color: rgba(255, 255, 255, 0.32);
     text-align: center;
   }
-  
-  &:focus::placeholder { 
-    opacity: 0; 
+
+  &:focus::placeholder {
+    opacity: 0;
   }
-  
-  &:focus { 
-    text-align: left; 
+
+  &:focus {
+    text-align: left;
   }
 }
 
@@ -239,21 +241,27 @@
   border-radius: 4px;
   color: rgba(255, 255, 255, 0.38);
   flex-shrink: 0;
-  transition: background 0.12s, color 0.12s;
+  transition:
+    background 0.12s,
+    color 0.12s;
 
   &:hover {
-    background: rgba(255, 255, 255, 0.10);
+    background: rgba(255, 255, 255, 0.1);
     color: rgba(255, 255, 255, 0.75);
   }
 }
 
-.sf--spin { 
-  animation: sf-spin 0.9s linear infinite; 
+.sf--spin {
+  animation: sf-spin 0.9s linear infinite;
 }
 
 @keyframes sf-spin {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .sf__toolbar-right {
@@ -276,7 +284,7 @@
   gap: 4px;
   overflow-x: auto;
   background: rgba(30, 30, 35, 0.85);
-  
+
   transform: translateZ(0);
 }
 
@@ -297,27 +305,27 @@
   position: relative;
   border: none;
   white-space: nowrap;
-  
+
   &:hover {
     background: rgba(255, 255, 255, 0.15);
     color: rgba(255, 255, 255, 0.95);
-    
+
     .sf__tab-close {
       opacity: 1;
     }
   }
-  
+
   &.active {
     background: rgba(255, 255, 255, 0.2);
     color: white;
   }
-  
+
   .sf__tab-title {
     flex: 1;
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  
+
   .sf__tab-close {
     background: none;
     border: none;
@@ -328,8 +336,10 @@
     padding: 0 3px;
     border-radius: 3px;
     opacity: 0;
-    transition: opacity 0.2s, background 0.2s;
-    
+    transition:
+      opacity 0.2s,
+      background 0.2s;
+
     &:hover {
       background: rgba(255, 255, 255, 0.2);
       color: white;
@@ -350,7 +360,7 @@
   color: rgba(255, 255, 255, 0.7);
   transition: all 0.2s;
   flex-shrink: 0;
-  
+
   &:hover {
     background: rgba(255, 255, 255, 0.15);
     color: white;
@@ -381,26 +391,26 @@
   background: rgba(22, 22, 26, 0.65);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
-  
+
   transform: translateZ(0);
 }
 
 .sf__blocked-icon {
   font-size: 52px;
   margin-bottom: 16px;
-  opacity: 0.80;
+  opacity: 0.8;
 }
 
 .sf__blocked h2 {
   font-size: 18px;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.90);
+  color: rgba(255, 255, 255, 0.9);
   margin: 0 0 10px;
 }
 
 .sf__blocked p {
   font-size: 13px;
-  color: rgba(255, 255, 255, 0.50);
+  color: rgba(255, 255, 255, 0.5);
   max-width: 460px;
   line-height: 1.5;
   margin: 0 0 24px;
@@ -418,11 +428,10 @@
   cursor: pointer;
   transition: background 0.15s;
 
-  &:hover { 
-    background: rgba(10, 132, 255, 0.30); 
+  &:hover {
+    background: rgba(10, 132, 255, 0.3);
   }
 }
-
 
 /* =========================================================
    LIGHT THEME
@@ -448,7 +457,7 @@
   }
 
   .sf__icon-btn {
-    color: rgba(0, 0, 0, 0.50);
+    color: rgba(0, 0, 0, 0.5);
 
     &:hover {
       background: rgba(0, 0, 0, 0.08);
@@ -462,7 +471,7 @@
     &:hover:not(.sf__nav-btn--disabled) {
       background: rgba(0, 0, 0, 0.08);
     }
-    
+
     &--disabled {
       color: rgba(0, 0, 0, 0.22);
     }
@@ -481,14 +490,14 @@
 
   .sf__address-icon {
     color: rgba(0, 0, 0, 0.35);
-    
-    &--lock { 
-      color: rgba(0, 0, 0, 0.45); 
+
+    &--lock {
+      color: rgba(0, 0, 0, 0.45);
     }
   }
 
   .sf__address-input {
-    color: rgba(0, 0, 0, 0.90);
+    color: rgba(0, 0, 0, 0.9);
 
     &::placeholder {
       color: rgba(0, 0, 0, 0.32);
@@ -513,24 +522,24 @@
     color: rgba(0, 0, 0, 0.75);
 
     &:hover {
-      background: rgba(0, 0, 0, 0.10);
+      background: rgba(0, 0, 0, 0.1);
       color: rgba(0, 0, 0, 0.95);
-      
+
       .sf__tab-close {
         color: rgba(0, 0, 0, 0.6);
-        
+
         &:hover {
           background: rgba(0, 0, 0, 0.15);
           color: rgba(0, 0, 0, 0.9);
         }
       }
     }
-    
+
     &.active {
       background: rgba(0, 0, 0, 0.12);
       color: rgba(0, 0, 0, 0.95);
     }
-    
+
     .sf__tab-close {
       color: rgba(0, 0, 0, 0.5);
     }
@@ -550,26 +559,25 @@
     background: rgba(255, 255, 255, 0.5);
   }
 
-
   .sf__blocked {
     background: rgba(245, 245, 247, 0.75);
 
     h2 {
-      color: rgba(0, 0, 0, 0.90);
+      color: rgba(0, 0, 0, 0.9);
     }
 
     p {
-      color: rgba(0, 0, 0, 0.50);
+      color: rgba(0, 0, 0, 0.5);
     }
   }
 
   .sf__blocked-back {
     background: rgba(10, 132, 255, 0.12);
     border-color: rgba(10, 132, 255, 0.3);
-    color: #0A84FF;
+    color: #0a84ff;
 
-    &:hover { 
-      background: rgba(10, 132, 255, 0.20); 
+    &:hover {
+      background: rgba(10, 132, 255, 0.2);
     }
   }
 }

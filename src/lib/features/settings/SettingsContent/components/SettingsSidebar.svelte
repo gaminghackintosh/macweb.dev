@@ -14,7 +14,13 @@
     onZoom?: () => void;
   }
 
-  let { searchQuery = $bindable(''), activeTab, onTabClick, filteredSections, onZoom }: Props = $props();
+  let {
+    searchQuery = $bindable(''),
+    activeTab,
+    onTabClick,
+    filteredSections,
+    onZoom
+  }: Props = $props();
 
   const ctx = useWindowContext();
 
@@ -30,7 +36,11 @@
 
 <div class="settings-sidebar">
   <div class="sidebar-drag-handle" onmousedown={handleMouseDown}>
-    <TrafficLights onClose={ctx.onClose} onMinimize={ctx.onMinimize} onZoom={onZoom ?? ctx.onZoom} />
+    <TrafficLights
+      onClose={ctx.onClose}
+      onMinimize={ctx.onMinimize}
+      onZoom={onZoom ?? ctx.onZoom}
+    />
   </div>
 
   <SearchBar bind:value={searchQuery} />

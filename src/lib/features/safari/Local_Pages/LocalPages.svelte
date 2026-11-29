@@ -76,7 +76,8 @@
       <div class="hero-icon">🖥️</div>
       <h1 class="sf-title">macweb.dev</h1>
       <p class="sf-description">
-        Welcome to the project! Experience a web-native macOS environment running directly in your browser. No hardware required.
+        Welcome to the project! Experience a web-native macOS environment running directly in your
+        browser. No hardware required.
       </p>
       <div class="sf-source-links">
         <a

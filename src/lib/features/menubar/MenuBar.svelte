@@ -19,12 +19,7 @@
     onZoomWindow?: () => void;
   }
 
-  let {
-    activeApp,
-    onCloseWindow,
-    onMinimizeWindow,
-    onZoomWindow
-  }: Props = $props();
+  let { activeApp, onCloseWindow, onMinimizeWindow, onZoomWindow }: Props = $props();
 
   // ─── Menu states ──────────────────────────────────────────────────
   let activeMenu = $state<string | null>(null);
@@ -169,7 +164,9 @@
                   onclick={() => handleAppleMenuSelect(opt)}
                 >
                   <span class="menuBar__dropdownLabel">
-                    {opt.dynamicApp ? `${opt.label} ${appName}…` : opt.label}{opt.dynamicUser ? ' Mari Vessence…' : ''}
+                    {opt.dynamicApp ? `${opt.label} ${appName}…` : opt.label}{opt.dynamicUser
+                      ? ' Mari Vessence…'
+                      : ''}
                   </span>
                   {#if opt.shortcut}
                     <span class="menuBar__dropdownShortcut">{opt.shortcut}</span>
@@ -186,7 +183,11 @@
         {#if activeMenu === item && MENU_OPTIONS[item]}
           <div class="menuBar__dropdown">
             {#each MENU_OPTIONS[item] as opt, idx (idx)}
-              <div class="menuBar__dropdownItem" role="presentation" onclick={() => handleMenuAction(opt)}>
+              <div
+                class="menuBar__dropdownItem"
+                role="presentation"
+                onclick={() => handleMenuAction(opt)}
+              >
                 {opt}
               </div>
             {/each}

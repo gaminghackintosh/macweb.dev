@@ -29,7 +29,16 @@
   const sigma = 52;
   const lift = 20;
 
-  const ids = ['finder', 'safari', 'calendar', 'music', 'notes', 'calculator', 'terminal', 'settings'];
+  const ids = [
+    'finder',
+    'safari',
+    'calendar',
+    'music',
+    'notes',
+    'calculator',
+    'terminal',
+    'settings'
+  ];
   const dockApps: AppDescriptor[] = ids.map(
     (id) => APPS.find((app) => app.id === id)! as AppDescriptor
   );
@@ -61,7 +70,9 @@
   function applyMagnification() {
     raf = null;
 
-    const dragging = Boolean(document.querySelector('.app-window--dragging, .app-window--resizing'));
+    const dragging = Boolean(
+      document.querySelector('.app-window--dragging, .app-window--resizing')
+    );
     const applyTo = (
       elements: (HTMLDivElement | null)[],
       centers: number[],
@@ -86,7 +97,11 @@
       });
     };
 
-    applyTo(appEntries.map((app) => itemEls[app.id]), mainCenters, mainMouseX);
+    applyTo(
+      appEntries.map((app) => itemEls[app.id]),
+      mainCenters,
+      mainMouseX
+    );
     applyTo(linkEls, linkCenters, linksMouseX);
   }
 
@@ -99,7 +114,10 @@
     const rect = container.getBoundingClientRect();
     if (isMain) {
       mainLeft = rect.left;
-      mainCenters = centersFor(container, appEntries.map((app) => itemEls[app.id]));
+      mainCenters = centersFor(
+        container,
+        appEntries.map((app) => itemEls[app.id])
+      );
     } else {
       linksLeft = rect.left;
       linkCenters = centersFor(container, linkEls);

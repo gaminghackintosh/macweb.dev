@@ -1,4 +1,4 @@
-@use "../../base/variables" as *;
+@use '../../base/variables' as *;
 
 .notes {
   display: flex;
@@ -101,7 +101,9 @@
     border-bottom: 1px solid rgba(255, 255, 255, 0.04);
     cursor: pointer;
     border-left: 3px solid transparent;
-    transition: background 0.12s, border-color 0.12s;
+    transition:
+      background 0.12s,
+      border-color 0.12s;
 
     &.active {
       background: rgba(255, 190, 0, 0.16);

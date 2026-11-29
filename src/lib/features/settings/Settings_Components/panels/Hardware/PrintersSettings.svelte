@@ -8,7 +8,11 @@
   ];
 </script>
 
-<SettingsPanel title="Printers & Scanners" description="Manage printers and scanners connected to your Mac." icon="printer">
+<SettingsPanel
+  title="Printers & Scanners"
+  description="Manage printers and scanners connected to your Mac."
+  icon="printer"
+>
   <SettingsGroup label="Printers">
     <div class="printers-list" style="padding: 10px">
       {#each printers as printer, idx (idx)}
@@ -21,7 +25,10 @@
             <div style="font-size: 12px; color: #666">{printer.location}</div>
           </div>
           <span
-            style="padding: 4px 8px; border-radius: 12px; font-size: 12px; background: {printer.status === 'Ready' ? '#d4edda' : '#f8f9fa'}; color: {printer.status === 'Ready' ? '#155724' : '#666'}"
+            style="padding: 4px 8px; border-radius: 12px; font-size: 12px; background: {printer.status ===
+            'Ready'
+              ? '#d4edda'
+              : '#f8f9fa'}; color: {printer.status === 'Ready' ? '#155724' : '#666'}"
           >
             {printer.status}
           </span>

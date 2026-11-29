@@ -10,10 +10,11 @@
   font-family: var(--system-font-family);
   color: rgba(255, 255, 255, 0.9);
   overflow-y: auto;
-  
+
   &.sf-surprise-bg {
-    background: radial-gradient(circle at top right, rgba(94, 92, 230, 0.15), transparent 50%),
-                radial-gradient(circle at bottom left, rgba(10, 132, 255, 0.15), transparent 50%);
+    background:
+      radial-gradient(circle at top right, rgba(94, 92, 230, 0.15), transparent 50%),
+      radial-gradient(circle at bottom left, rgba(10, 132, 255, 0.15), transparent 50%);
   }
 }
 
@@ -25,16 +26,18 @@
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 18px;
   padding: 36px;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
   width: 100%;
   max-width: 440px;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  
+
   transform: translateZ(0);
-  
+
   &.game-card {
     max-width: 520px;
   }
@@ -83,11 +86,11 @@
   text-decoration: none;
   border: none;
   font-family: inherit;
-  
+
   &:active {
     transform: scale(0.96);
   }
-  
+
   &:disabled {
     opacity: 0.5;
     cursor: not-allowed;
@@ -98,7 +101,7 @@
   background: #0a84ff;
   color: white;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
-  
+
   &:hover:not(:disabled) {
     background: #0070df;
   }
@@ -108,14 +111,15 @@
   background: rgba(255, 255, 255, 0.1);
   color: #ffffff;
   border: 1px solid rgba(255, 255, 255, 0.1);
-  
+
   &:hover:not(:disabled) {
     background: rgba(255, 255, 255, 0.15);
   }
 }
 
 /* ─── ABOUT & HACKINTOSH PAGES ──────────────────────────────────────────── */
-.about-icon, .hero-icon {
+.about-icon,
+.hero-icon {
   font-size: 56px;
   margin-bottom: 16px;
   line-height: 1;
@@ -138,15 +142,20 @@
   font-size: 13px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   padding-bottom: 8px;
-  
+
   &:last-child {
     border-bottom: none;
     padding-bottom: 0;
   }
 }
 
-.sf-spec-label { color: rgba(255, 255, 255, 0.5); font-weight: 500; }
-.sf-spec-value { color: rgba(255, 255, 255, 0.9); }
+.sf-spec-label {
+  color: rgba(255, 255, 255, 0.5);
+  font-weight: 500;
+}
+.sf-spec-value {
+  color: rgba(255, 255, 255, 0.9);
+}
 
 /* ─── CATS PAGE ─────────────────────────────────────────────────────────── */
 .cat-image-container {
@@ -185,13 +194,47 @@
   animation: float 3s ease-in-out infinite;
 }
 
-.fade-in { animation: fadeIn 0.3s forwards; }
-.fade-out { animation: fadeOut 0.2s forwards; }
+.fade-in {
+  animation: fadeIn 0.3s forwards;
+}
+.fade-out {
+  animation: fadeOut 0.2s forwards;
+}
 
-@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes fadeOut { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-10px); } }
-@keyframes spin { to { transform: rotate(360deg); } }
-@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
 
 /* ─── MEMORY GAME ───────────────────────────────────────────────────────── */
 .memory-grid {
@@ -206,8 +249,10 @@
   aspect-ratio: 1;
   background: transparent;
   cursor: pointer;
-  
-  &.flipped .memory-card-inner { transform: rotateY(180deg); }
+
+  &.flipped .memory-card-inner {
+    transform: rotateY(180deg);
+  }
 }
 
 .memory-card-inner {
@@ -218,7 +263,8 @@
   transform-style: preserve-3d;
 }
 
-.memory-card-front, .memory-card-back {
+.memory-card-front,
+.memory-card-back {
   position: absolute;
   width: 100%;
   height: 100%;
@@ -229,15 +275,17 @@
   align-items: center;
   justify-content: center;
   font-size: 28px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 .memory-card-front {
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.15);
   color: rgba(255, 255, 255, 0.3);
-  
-  &:hover { background: rgba(255, 255, 255, 0.12); }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.12);
+  }
 }
 
 .memory-card-back {
@@ -249,8 +297,11 @@
 .win-message {
   margin-top: 24px;
   animation: fadeIn 0.5s ease;
-  
-  h2 { font-size: 20px; margin-bottom: 16px; }
+
+  h2 {
+    font-size: 20px;
+    margin-bottom: 16px;
+  }
 }
 
 /* ─── MATH GAME (BRAIN TRAINER) ─────────────────────────────────────────── */
@@ -270,9 +321,15 @@
   margin: 24px 0 32px;
   font-variant-numeric: tabular-nums;
   transition: color 0.3s ease;
-  
-  &.status-correct { color: #34c759; animation: pop 0.3s ease; }
-  &.status-wrong { color: #ff3b30; animation: shake 0.4s ease; }
+
+  &.status-correct {
+    color: #34c759;
+    animation: pop 0.3s ease;
+  }
+  &.status-wrong {
+    color: #ff3b30;
+    animation: shake 0.4s ease;
+  }
 }
 
 .math-options-grid {
@@ -293,16 +350,16 @@
   cursor: pointer;
   transition: all 0.2s ease;
   font-family: inherit;
-  
+
   &:hover:not(:disabled) {
     background: rgba(255, 255, 255, 0.15);
     transform: translateY(-2px);
   }
-  
+
   &:active:not(:disabled) {
     transform: scale(0.96);
   }
-  
+
   &.correct {
     background: #34c759;
     border-color: #34c759;
@@ -318,8 +375,29 @@
   animation: fadeIn 0.3s ease;
 }
 
-@keyframes pop { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
-@keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+@keyframes pop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-8px);
+  }
+  75% {
+    transform: translateX(8px);
+  }
+}
 
 /* =========================================================
    LIGHT THEME
@@ -328,17 +406,20 @@
 .light-theme {
   .sf-local-page {
     color: rgba(0, 0, 0, 0.9);
-    
+
     &.sf-surprise-bg {
-      background: radial-gradient(circle at top right, rgba(94, 92, 230, 0.08), transparent 50%),
-                  radial-gradient(circle at bottom left, rgba(10, 132, 255, 0.08), transparent 50%);
+      background:
+        radial-gradient(circle at top right, rgba(94, 92, 230, 0.08), transparent 50%),
+        radial-gradient(circle at bottom left, rgba(10, 132, 255, 0.08), transparent 50%);
     }
   }
 
   .sf-glass-card {
     background: rgba(245, 245, 247, 0.75);
     border-color: rgba(0, 0, 0, 0.1);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    box-shadow:
+      0 20px 40px rgba(0, 0, 0, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8);
   }
 
   .sf-title {
@@ -356,7 +437,7 @@
   .sf-btn-primary {
     background: #0a84ff;
     color: white;
-    
+
     &:hover:not(:disabled) {
       background: #0070df;
     }
@@ -366,7 +447,7 @@
     background: rgba(0, 0, 0, 0.08);
     color: rgba(0, 0, 0, 0.9);
     border-color: rgba(0, 0, 0, 0.1);
-    
+
     &:hover:not(:disabled) {
       background: rgba(0, 0, 0, 0.12);
     }
@@ -376,12 +457,12 @@
     background: rgba(0, 0, 0, 0.05);
   }
 
-  .sf-spec-label { 
-    color: rgba(0, 0, 0, 0.5); 
+  .sf-spec-label {
+    color: rgba(0, 0, 0, 0.5);
   }
-  
-  .sf-spec-value { 
-    color: rgba(0, 0, 0, 0.9); 
+
+  .sf-spec-value {
+    color: rgba(0, 0, 0, 0.9);
   }
 
   .cat-image-container {
@@ -398,9 +479,9 @@
     background: rgba(0, 0, 0, 0.06);
     border-color: rgba(0, 0, 0, 0.12);
     color: rgba(0, 0, 0, 0.4);
-    
-    &:hover { 
-      background: rgba(0, 0, 0, 0.1); 
+
+    &:hover {
+      background: rgba(0, 0, 0, 0.1);
     }
   }
 
@@ -410,19 +491,23 @@
   }
 
   .equation-display {
-    &.status-correct { color: #34c759; }
-    &.status-wrong { color: #ff3b30; }
+    &.status-correct {
+      color: #34c759;
+    }
+    &.status-wrong {
+      color: #ff3b30;
+    }
   }
 
   .math-option-btn {
     background: rgba(0, 0, 0, 0.06);
     border-color: rgba(0, 0, 0, 0.1);
     color: rgba(0, 0, 0, 0.9);
-    
+
     &:hover:not(:disabled) {
       background: rgba(0, 0, 0, 0.1);
     }
-    
+
     &.correct {
       background: #34c759;
       border-color: #34c759;

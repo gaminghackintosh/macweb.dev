@@ -36,11 +36,29 @@
   ];
 
   const monthNames = [
-    'January', 'February', 'March', 'April', 'May', 'June',
-    'July', 'August', 'September', 'October', 'November', 'December'
+    'January',
+    'February',
+    'March',
+    'April',
+    'May',
+    'June',
+    'July',
+    'August',
+    'September',
+    'October',
+    'November',
+    'December'
   ];
   const dayNamesShort = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
-  const dayNamesFull = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const dayNamesFull = [
+    'Sunday',
+    'Monday',
+    'Tuesday',
+    'Wednesday',
+    'Thursday',
+    'Friday',
+    'Saturday'
+  ];
 
   function readStorage<T>(key: string, fallback: T): T {
     if (typeof localStorage === 'undefined') return fallback;
@@ -64,10 +82,12 @@
   let view = $state('Month');
   let searchQuery = $state('');
 
-  let calendars = $state<CalendarLists>(readStorage('calendar-lists', {
-    icloud: ICLOUD_CALENDARS,
-    other: OTHER_CALENDARS
-  }));
+  let calendars = $state<CalendarLists>(
+    readStorage('calendar-lists', {
+      icloud: ICLOUD_CALENDARS,
+      other: OTHER_CALENDARS
+    })
+  );
   let events = $state<CalendarEvents>(readStorage('calendar-events', {}));
 
   let showEventInput = $state(false);
@@ -189,7 +209,7 @@
 
   function toggleCalendar(calendarId: string) {
     const toggle = (list: CalendarItem[]) =>
-      list.map((cal) => cal.id === calendarId ? { ...cal, checked: !cal.checked } : cal);
+      list.map((cal) => (cal.id === calendarId ? { ...cal, checked: !cal.checked } : cal));
 
     calendars = {
       icloud: toggle(calendars.icloud),
@@ -234,34 +254,51 @@
 
 <div class="calendar">
   <!-- ── Title Bar ── -->
-  <div class="calendar-titlebar" role="toolbar" aria-label="Calendar window toolbar" tabindex="-1" onmousedown={onTitleBarMouseDown}>
+  <div
+    class="calendar-titlebar"
+    role="toolbar"
+    aria-label="Calendar window toolbar"
+    tabindex="-1"
+    onmousedown={onTitleBarMouseDown}
+  >
     <div class="calendar-traffic-lights">
-      <button class="calendar-traffic-light calendar-traffic-light--close" aria-label="Close" onclick={ctx.onClose}></button>
-      <button class="calendar-traffic-light calendar-traffic-light--minimize" aria-label="Minimize" onclick={ctx.onMinimize}></button>
-      <button class="calendar-traffic-light calendar-traffic-light--zoom" aria-label="Zoom" onclick={ctx.onZoom}></button>
+      <button
+        class="calendar-traffic-light calendar-traffic-light--close"
+        aria-label="Close"
+        onclick={ctx.onClose}
+      ></button>
+      <button
+        class="calendar-traffic-light calendar-traffic-light--minimize"
+        aria-label="Minimize"
+        onclick={ctx.onMinimize}
+      ></button>
+      <button
+        class="calendar-traffic-light calendar-traffic-light--zoom"
+        aria-label="Zoom"
+        onclick={ctx.onZoom}
+      ></button>
     </div>
     <div class="calendar-toolbar">
       <button class="calendar-toolbar-btn" onclick={goToToday}>Today</button>
       <div class="calendar-view-switcher">
         {#each ['Day', 'Week', 'Month', 'Year'] as v (v)}
-          <button
-            class="calendar-view-btn {view === v ? 'active' : ''}"
-            onclick={() => view = v}
-          >
+          <button class="calendar-view-btn {view === v ? 'active' : ''}" onclick={() => (view = v)}>
             {v}
           </button>
         {/each}
       </div>
       <div class="calendar-search">
         <svg class="calendar-search-icon" viewBox="0 0 16 16" fill="currentColor">
-          <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/>
+          <path
+            d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"
+          />
         </svg>
         <input
           type="text"
           class="calendar-search-input"
           placeholder="Search"
           value={searchQuery}
-          oninput={(e) => searchQuery = e.currentTarget.value}
+          oninput={(e) => (searchQuery = e.currentTarget.value)}
         />
       </div>
     </div>
@@ -279,7 +316,9 @@
         }}
       >
         <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
-          <path d="M8 0a1 1 0 0 1 1 1v6h6a1 1 0 0 1 0 2H9v6a1 1 0 0 1-2 0V9H1a1 1 0 0 1 0-2h6V1a1 1 0 0 1 1-1z"/>
+          <path
+            d="M8 0a1 1 0 0 1 1 1v6h6a1 1 0 0 1 0 2H9v6a1 1 0 0 1-2 0V9H1a1 1 0 0 1 0-2h6V1a1 1 0 0 1 1-1z"
+          />
         </svg>
       </button>
 
@@ -317,7 +356,9 @@
 
       <div class="calendar-mini-wrapper">
         <div class="calendar-mini-header">
-          <button class="calendar-mini-nav" aria-label="Previous month" onclick={prevMonth}>‹</button>
+          <button class="calendar-mini-nav" aria-label="Previous month" onclick={prevMonth}>
+            ‹
+          </button>
           <span class="calendar-mini-title">{monthNames[currentMonth]} {currentYear}</span>
           <button class="calendar-mini-nav" aria-label="Next month" onclick={nextMonth}>›</button>
         </div>
@@ -328,7 +369,9 @@
           {#each miniCalendarDays as date, index (index)}
             {@const hasEvents = !!date && getEventCount(date) > 0}
             <div
-              class="calendar-mini-day {!date ? 'empty' : ''} {isToday(date) ? 'today' : ''} {isSelected(date) ? 'selected' : ''}"
+              class="calendar-mini-day {!date ? 'empty' : ''} {isToday(date)
+                ? 'today'
+                : ''} {isSelected(date) ? 'selected' : ''}"
               role="button"
               tabindex={date ? 0 : -1}
               onclick={() => date && handleDateClick(date)}
@@ -353,7 +396,9 @@
       <div class="calendar-main-header">
         <h1 class="calendar-main-title">{formatMonthYear(currentDate)}</h1>
         <div class="calendar-main-nav">
-          <button class="calendar-nav-btn" aria-label="Previous month" onclick={prevMonth}>‹</button>
+          <button class="calendar-nav-btn" aria-label="Previous month" onclick={prevMonth}>
+            ‹
+          </button>
           <button class="calendar-today-btn" onclick={goToToday}>Today</button>
           <button class="calendar-nav-btn" aria-label="Next month" onclick={nextMonth}>›</button>
         </div>
@@ -373,7 +418,9 @@
           {@const date = item.date}
           {@const eventCount = getEventCount(date)}
           <div
-            class="calendar-day {!item.isCurrentMonth ? 'other-month' : ''} {isToday(date) ? 'today' : ''} {isSelected(date) ? 'selected' : ''}"
+            class="calendar-day {!item.isCurrentMonth ? 'other-month' : ''} {isToday(date)
+              ? 'today'
+              : ''} {isSelected(date) ? 'selected' : ''}"
             role="button"
             tabindex="0"
             onclick={() => handleDateClick(date)}
@@ -406,16 +453,23 @@
         <div class="calendar-event-popup">
           <div class="calendar-event-popup-header">
             <span class="calendar-popup-title">
-              {formatMonthYear(eventForDate)} {eventForDate.getDate()}
+              {formatMonthYear(eventForDate)}
+              {eventForDate.getDate()}
             </span>
-            <button class="calendar-popup-close" aria-label="Close" onclick={() => showEventInput = false}>×</button>
+            <button
+              class="calendar-popup-close"
+              aria-label="Close"
+              onclick={() => (showEventInput = false)}
+            >
+              ×
+            </button>
           </div>
           <input
             type="text"
             class="calendar-popup-input"
             placeholder="Add event..."
             value={newEventText}
-            oninput={(e) => newEventText = e.currentTarget.value}
+            oninput={(e) => (newEventText = e.currentTarget.value)}
             onkeydown={(e) => e.key === 'Enter' && addEvent()}
             use:focusOnMount
           />

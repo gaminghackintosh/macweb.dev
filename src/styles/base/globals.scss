@@ -1,23 +1,11 @@
-@use "./variables" as vars;
+@use './variables' as vars;
 
 :root {
-  --system-font-family: 
-    -apple-system, 
-    BlinkMacSystemFont,
-    "Inter", 
-    "Helvetica Neue",
-    "Helvetica",
-    "Arial",
-    sans-serif;
+  --system-font-family:
+    -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;
 
   --monospace-font-family:
-    "SF Mono",
-    "Menlo",
-    "Monaco",
-    "Consolas",
-    "Liberation Mono",
-    "Courier New",
-    monospace;
+    'SF Mono', 'Menlo', 'Monaco', 'Consolas', 'Liberation Mono', 'Courier New', monospace;
 }
 
 body {
@@ -34,7 +22,9 @@ body {
   user-select: none;
 }
 
-input, textarea, [contenteditable] {
+input,
+textarea,
+[contenteditable] {
   -webkit-user-select: text;
   user-select: text;
 }
@@ -42,7 +32,11 @@ input, textarea, [contenteditable] {
 * {
   font-family: var(--system-font-family);
 }
-code, pre, [class*="terminal"], [class*="code"], [class*="Terminal"] {
+code,
+pre,
+[class*='terminal'],
+[class*='code'],
+[class*='Terminal'] {
   font-family: var(--monospace-font-family);
 }
 
@@ -52,4 +46,3 @@ code, pre, [class*="terminal"], [class*="code"], [class*="Terminal"] {
 .monospace-font {
   font-family: var(--monospace-font-family) !important;
 }
-

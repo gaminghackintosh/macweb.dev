@@ -1,6 +1,16 @@
 <script lang="ts">
   import { onDestroy, onMount } from 'svelte';
-  import { ChevronLeft, ChevronRight, Columns3, Ellipsis, LayoutGrid, List, Search, Share2, Tag } from '@lucide/svelte';
+  import {
+    ChevronLeft,
+    ChevronRight,
+    Columns3,
+    Ellipsis,
+    LayoutGrid,
+    List,
+    Search,
+    Share2,
+    Tag
+  } from '@lucide/svelte';
   import { useWindowContext } from '$lib/context/window';
   import { contextMenu } from '$lib/stores/contextMenu.svelte';
   import { theme } from '$lib/stores/theme.svelte';
@@ -113,17 +123,46 @@
 
   const filesystem: Record<string, FileEntry[]> = {
     macos: [
-      { name: 'Applications', type: 'folder', iconType: 'folder', size: '--', modified: 'Today', path: '/Applications' },
-      { name: 'Library', type: 'folder', iconType: 'folder', size: '--', modified: 'Today', path: '/Library' },
-      { name: 'System', type: 'folder', iconType: 'system', size: '--', modified: 'Yesterday', path: '/System' },
-      { name: 'Users', type: 'folder', iconType: 'users', size: '--', modified: 'Today', path: '/Users' },
+      {
+        name: 'Applications',
+        type: 'folder',
+        iconType: 'folder',
+        size: '--',
+        modified: 'Today',
+        path: '/Applications'
+      },
+      {
+        name: 'Library',
+        type: 'folder',
+        iconType: 'folder',
+        size: '--',
+        modified: 'Today',
+        path: '/Library'
+      },
+      {
+        name: 'System',
+        type: 'folder',
+        iconType: 'system',
+        size: '--',
+        modified: 'Yesterday',
+        path: '/System'
+      },
+      {
+        name: 'Users',
+        type: 'folder',
+        iconType: 'users',
+        size: '--',
+        modified: 'Today',
+        path: '/Users'
+      },
       {
         name: 'README.md',
         type: 'file',
         iconType: 'code',
         size: '4.2 KB',
         modified: 'Today',
-        preview: '# macweb.dev\n\nA web-native macOS experience built with React.\n\n## Features\n- Native-like macOS interface\n- Working Finder with file preview\n- Terminal emulator\n- Notes app'
+        preview:
+          '# macweb.dev\n\nA web-native macOS experience built with React.\n\n## Features\n- Native-like macOS interface\n- Working Finder with file preview\n- Terminal emulator\n- Notes app'
       },
       {
         name: 'LICENSE',
@@ -135,35 +174,174 @@
       }
     ],
     applications: [
-      { name: 'Finder.app', type: 'app', icon: appIcon('finder'), size: '12 MB', modified: 'Today', exec: 'finder', isImageIcon: true },
-      { name: 'Safari.app', type: 'app', icon: appIcon('safari'), size: '28 MB', modified: 'Today', exec: 'safari', isImageIcon: true },
-      { name: 'Notes.app', type: 'app', icon: appIcon('notes'), size: '6 MB', modified: 'Yesterday', exec: 'notes', isImageIcon: true },
-      { name: 'Terminal.app', type: 'app', icon: appIcon('terminal'), size: '4 MB', modified: 'Today', exec: 'terminal', isImageIcon: true },
-      { name: 'Settings.app', type: 'app', icon: appIcon('settings'), size: '8 MB', modified: 'Today', exec: 'settings', isImageIcon: true },
-      { name: 'Music.app', type: 'app', icon: appIcon('music'), size: '45 MB', modified: 'Yesterday', exec: 'music', isImageIcon: true }
+      {
+        name: 'Finder.app',
+        type: 'app',
+        icon: appIcon('finder'),
+        size: '12 MB',
+        modified: 'Today',
+        exec: 'finder',
+        isImageIcon: true
+      },
+      {
+        name: 'Safari.app',
+        type: 'app',
+        icon: appIcon('safari'),
+        size: '28 MB',
+        modified: 'Today',
+        exec: 'safari',
+        isImageIcon: true
+      },
+      {
+        name: 'Notes.app',
+        type: 'app',
+        icon: appIcon('notes'),
+        size: '6 MB',
+        modified: 'Yesterday',
+        exec: 'notes',
+        isImageIcon: true
+      },
+      {
+        name: 'Terminal.app',
+        type: 'app',
+        icon: appIcon('terminal'),
+        size: '4 MB',
+        modified: 'Today',
+        exec: 'terminal',
+        isImageIcon: true
+      },
+      {
+        name: 'Settings.app',
+        type: 'app',
+        icon: appIcon('settings'),
+        size: '8 MB',
+        modified: 'Today',
+        exec: 'settings',
+        isImageIcon: true
+      },
+      {
+        name: 'Music.app',
+        type: 'app',
+        icon: appIcon('music'),
+        size: '45 MB',
+        modified: 'Yesterday',
+        exec: 'music',
+        isImageIcon: true
+      }
     ],
     desktop: [
-      { name: 'Macintosh HD', type: 'alias', iconType: 'drive', size: '--', modified: 'Today', target: 'macos' },
-      { name: 'macweb.dev', type: 'file', iconType: 'code', size: '2 KB', modified: 'Just now', preview: 'macOS web simulation built with React' },
-      { name: 'Projects', type: 'folder', iconType: 'folder', size: '--', modified: '2 days ago', path: 'projects' },
-      { name: 'README.md', type: 'file', iconType: 'code', size: '4.2 KB', modified: 'Today', preview: '# macweb.dev...' }
+      {
+        name: 'Macintosh HD',
+        type: 'alias',
+        iconType: 'drive',
+        size: '--',
+        modified: 'Today',
+        target: 'macos'
+      },
+      {
+        name: 'macweb.dev',
+        type: 'file',
+        iconType: 'code',
+        size: '2 KB',
+        modified: 'Just now',
+        preview: 'macOS web simulation built with React'
+      },
+      {
+        name: 'Projects',
+        type: 'folder',
+        iconType: 'folder',
+        size: '--',
+        modified: '2 days ago',
+        path: 'projects'
+      },
+      {
+        name: 'README.md',
+        type: 'file',
+        iconType: 'code',
+        size: '4.2 KB',
+        modified: 'Today',
+        preview: '# macweb.dev...'
+      }
     ],
     documents: [
-      { name: 'Projects', type: 'folder', iconType: 'folder', size: '--', modified: '2 days ago', path: 'projects' },
-      { name: 'Resume.pdf', type: 'file', iconType: 'file', size: '128 KB', modified: 'Last week', preview: 'Professional experience in full-stack development...' },
-      { name: 'Notes.txt', type: 'file', iconType: 'file', size: '2 KB', modified: 'Yesterday', preview: '- Coffee\n- Matcha\n- More RAM' }
+      {
+        name: 'Projects',
+        type: 'folder',
+        iconType: 'folder',
+        size: '--',
+        modified: '2 days ago',
+        path: 'projects'
+      },
+      {
+        name: 'Resume.pdf',
+        type: 'file',
+        iconType: 'file',
+        size: '128 KB',
+        modified: 'Last week',
+        preview: 'Professional experience in full-stack development...'
+      },
+      {
+        name: 'Notes.txt',
+        type: 'file',
+        iconType: 'file',
+        size: '2 KB',
+        modified: 'Yesterday',
+        preview: '- Coffee\n- Matcha\n- More RAM'
+      }
     ],
     downloads: [
-      { name: 'hackintosh-web.zip', type: 'archive', iconType: 'archive', size: '8.2 MB', modified: 'Today', preview: 'Archive contents...' },
-      { name: 'wallpaper.png', type: 'image', iconType: 'image', size: '3.1 MB', modified: 'Yesterday', preview: 'macOS default wallpaper' }
+      {
+        name: 'hackintosh-web.zip',
+        type: 'archive',
+        iconType: 'archive',
+        size: '8.2 MB',
+        modified: 'Today',
+        preview: 'Archive contents...'
+      },
+      {
+        name: 'wallpaper.png',
+        type: 'image',
+        iconType: 'image',
+        size: '3.1 MB',
+        modified: 'Yesterday',
+        preview: 'macOS default wallpaper'
+      }
     ],
     projects: [
-      { name: 'macweb.dev', type: 'folder', iconType: 'folder', size: '--', modified: 'Just now', path: 'macweb.dev' },
-      { name: 'portfolio', type: 'folder', iconType: 'folder', size: '--', modified: '3 days ago', path: 'portfolio' }
+      {
+        name: 'macweb.dev',
+        type: 'folder',
+        iconType: 'folder',
+        size: '--',
+        modified: 'Just now',
+        path: 'macweb.dev'
+      },
+      {
+        name: 'portfolio',
+        type: 'folder',
+        iconType: 'folder',
+        size: '--',
+        modified: '3 days ago',
+        path: 'portfolio'
+      }
     ],
     'macweb.dev': [
-      { name: 'src', type: 'folder', iconType: 'folder', size: '--', modified: 'Just now', path: 'src' },
-      { name: 'public', type: 'folder', iconType: 'folder', size: '--', modified: 'Just now', path: 'public' },
+      {
+        name: 'src',
+        type: 'folder',
+        iconType: 'folder',
+        size: '--',
+        modified: 'Just now',
+        path: 'src'
+      },
+      {
+        name: 'public',
+        type: 'folder',
+        iconType: 'folder',
+        size: '--',
+        modified: 'Just now',
+        path: 'public'
+      },
       {
         name: 'package.json',
         type: 'file',
@@ -172,15 +350,42 @@
         modified: 'Just now',
         preview: JSON.stringify({ name: 'macweb.dev', version: '1.0.0' }, null, 2)
       },
-      { name: 'README.md', type: 'file', iconType: 'code', size: '3.4 KB', modified: 'Just now', preview: '# macweb.dev' }
+      {
+        name: 'README.md',
+        type: 'file',
+        iconType: 'code',
+        size: '3.4 KB',
+        modified: 'Just now',
+        preview: '# macweb.dev'
+      }
     ],
     portfolio: [
-      { name: 'index.html', type: 'file', iconType: 'code', size: '9 KB', modified: '3 days ago', preview: '<!DOCTYPE html>...' },
-      { name: 'style.css', type: 'file', iconType: 'code', size: '15 KB', modified: '3 days ago', preview: 'body { margin: 0; }' }
+      {
+        name: 'index.html',
+        type: 'file',
+        iconType: 'code',
+        size: '9 KB',
+        modified: '3 days ago',
+        preview: '<!DOCTYPE html>...'
+      },
+      {
+        name: 'style.css',
+        type: 'file',
+        iconType: 'code',
+        size: '15 KB',
+        modified: '3 days ago',
+        preview: 'body { margin: 0; }'
+      }
     ],
     recents: [],
     network: [
-      { name: 'macweb.dev.local', type: 'computer', iconType: 'computer', size: '--', modified: 'Today' }
+      {
+        name: 'macweb.dev.local',
+        type: 'computer',
+        iconType: 'computer',
+        size: '--',
+        modified: 'Today'
+      }
     ],
     icloud: [],
     shared: []
@@ -203,7 +408,8 @@
   function handleFileAreaMouseDown(event: MouseEvent) {
     if (event.button !== 0) return;
     const target = event.target as HTMLElement | null;
-    if (target !== fileArea && !isClosest(target, '.finder-grid-container, .finder-list-container')) return;
+    if (target !== fileArea && !isClosest(target, '.finder-grid-container, .finder-list-container'))
+      return;
 
     if (!event.ctrlKey && !event.metaKey) {
       selectedFile = null;
@@ -322,7 +528,9 @@
       files = filesystem[currentFolder];
     } else {
       for (const items of Object.values(filesystem)) {
-        const found = items.find((entry) => entry.name === currentFolder && entry.type === 'folder');
+        const found = items.find(
+          (entry) => entry.name === currentFolder && entry.type === 'folder'
+        );
         if (found?.path && filesystem[found.path]) {
           files = filesystem[found.path];
           break;
@@ -458,7 +666,10 @@
     <div class="finder-preview-info">
       <div><strong>Size:</strong> {file.size}</div>
       <div><strong>Modified:</strong> {formatDate(file.modified)}</div>
-      <div><strong>Kind:</strong> {file.type === 'folder' ? 'Folder' : file.type === 'app' ? 'Application' : 'Document'}</div>
+      <div>
+        <strong>Kind:</strong>
+        {file.type === 'folder' ? 'Folder' : file.type === 'app' ? 'Application' : 'Document'}
+      </div>
     </div>
     {#if file.preview}<div class="finder-preview-content">{file.preview}</div>{/if}
   </div>
@@ -478,11 +689,24 @@
       <!-- svelte-ignore a11y_no_static_element_interactions -->
       <div
         class="finder-traffic-lights"
-        onmousedown={(event) => !isClosest(event.target, '.finder-traffic-light') && ctx.onTitleMouseDown(event)}
+        onmousedown={(event) =>
+          !isClosest(event.target, '.finder-traffic-light') && ctx.onTitleMouseDown(event)}
       >
-        <button class="finder-traffic-light finder-traffic-light--close" onclick={closeWindow} title="Close"></button>
-        <button class="finder-traffic-light finder-traffic-light--minimize" onclick={minimizeWindow} title="Minimize"></button>
-        <button class="finder-traffic-light finder-traffic-light--maximize" onclick={zoomWindow} title="Maximize"></button>
+        <button
+          class="finder-traffic-light finder-traffic-light--close"
+          onclick={closeWindow}
+          title="Close"
+        ></button>
+        <button
+          class="finder-traffic-light finder-traffic-light--minimize"
+          onclick={minimizeWindow}
+          title="Minimize"
+        ></button>
+        <button
+          class="finder-traffic-light finder-traffic-light--maximize"
+          onclick={zoomWindow}
+          title="Maximize"
+        ></button>
       </div>
 
       <div class="finder-sidebar-inner">
@@ -551,10 +775,16 @@
       <!-- svelte-ignore a11y_no_static_element_interactions -->
       <div
         class="finder-toolbar"
-        onmousedown={(event) => !isClosest(event.target, 'button, input') && ctx.onTitleMouseDown(event)}
+        onmousedown={(event) =>
+          !isClosest(event.target, 'button, input') && ctx.onTitleMouseDown(event)}
       >
         <div class="finder-toolbar-nav">
-          <button class="finder-toolbar-button" title="Back" aria-label="Back" onclick={() => navigateToFolder('macos')}>
+          <button
+            class="finder-toolbar-button"
+            title="Back"
+            aria-label="Back"
+            onclick={() => navigateToFolder('macos')}
+          >
             <ChevronLeft size={16} strokeWidth={2.2} />
           </button>
           <button class="finder-toolbar-button" title="Forward" aria-label="Forward" disabled>
@@ -633,12 +863,18 @@
           <div class="finder-column-headers">
             <span class="finder-column-header" style="width:{columnWidths.name}px">Name</span>
             <span class="finder-column-header" style="width:{columnWidths.size}px">Size</span>
-            <span class="finder-column-header" style="width:{columnWidths.modified}px">Date Modified</span>
+            <span class="finder-column-header" style="width:{columnWidths.modified}px">
+              Date Modified
+            </span>
           </div>
         {/if}
 
         {#if isGridView}
-          <div class="finder-grid-container" onmousedown={(event) => event.stopPropagation()} role="presentation">
+          <div
+            class="finder-grid-container"
+            onmousedown={(event) => event.stopPropagation()}
+            role="presentation"
+          >
             {#if currentFiles.length === 0}
               {@render emptyFolder()}
             {:else}
@@ -716,8 +952,12 @@
                       </span>
                       <span class="finder-list-text-name">{file.name}</span>
                     </span>
-                    <span class="finder-list-size" style="width:{columnWidths.size}px">{file.size}</span>
-                    <span class="finder-list-modified" style="width:{columnWidths.modified}px">{formatDate(file.modified)}</span>
+                    <span class="finder-list-size" style="width:{columnWidths.size}px">
+                      {file.size}
+                    </span>
+                    <span class="finder-list-modified" style="width:{columnWidths.modified}px">
+                      {formatDate(file.modified)}
+                    </span>
                   </div>
                 {/each}
               {/if}

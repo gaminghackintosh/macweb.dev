@@ -1,6 +1,6 @@
 .calculator {
   width: 250px;
-  
+
   background: #242424;
   display: flex;
   flex-direction: column;
@@ -39,12 +39,16 @@
 .traffic-light--close {
   background-color: #ff5f56;
 }
-.traffic-light--close:active { background-color: #bf4942; }
+.traffic-light--close:active {
+  background-color: #bf4942;
+}
 
 .traffic-light--minimize {
   background-color: #ffbd2e;
 }
-.traffic-light--minimize:active { background-color: #bf8e22; }
+.traffic-light--minimize:active {
+  background-color: #bf8e22;
+}
 
 .traffic-light--disabled {
   background-color: #4d4d4d;
@@ -93,7 +97,9 @@
   font-size: 20px;
   font-weight: 400;
   cursor: default;
-  transition: filter 0.1s ease, background-color 0.1s ease;
+  transition:
+    filter 0.1s ease,
+    background-color 0.1s ease;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -153,7 +159,7 @@
 .light-theme .calc__btn:not(.calc__btn--function):not(.calc__btn--operator) {
   background: #ffffff;
   color: #000000;
-  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
 }
 
 .light-theme .calc__btn:not(.calc__btn--function):not(.calc__btn--operator):active {

@@ -44,11 +44,7 @@
     {#if connecting}
       <span class="wifi-connecting-label">Connecting…</span>
     {:else if !connected && onConnect}
-      <button
-        type="button"
-        class="apple-btn-secondary apple-btn-hover-action"
-        onclick={onConnect}
-      >
+      <button type="button" class="apple-btn-secondary apple-btn-hover-action" onclick={onConnect}>
         Connect
       </button>
     {:else if connected && onDisconnect}
@@ -162,7 +158,9 @@
     background: rgba(255, 255, 255, 0.14);
     color: rgba(255, 255, 255, 0.92);
     cursor: pointer;
-    transition: opacity 0.12s ease, background-color 0.12s ease;
+    transition:
+      opacity 0.12s ease,
+      background-color 0.12s ease;
   }
 
   .apple-list-row:hover .apple-btn-hover-action,
@@ -187,7 +185,9 @@
     justify-content: center;
     padding: 0;
     cursor: pointer;
-    transition: background-color 0.12s ease, border-color 0.12s ease;
+    transition:
+      background-color 0.12s ease,
+      border-color 0.12s ease;
   }
 
   .apple-icon-circle-btn:hover,
@@ -195,5 +195,10 @@
     background: rgba(255, 255, 255, 0.14);
     border-color: rgba(255, 255, 255, 0.85);
     color: #fff;
+  }
+
+  :global(.light-theme) .apple-list-row:hover,
+  :global(.light-theme) .apple-list-row.is-menu-open {
+    background: rgba(0, 0, 0, 0.035);
   }
 </style>

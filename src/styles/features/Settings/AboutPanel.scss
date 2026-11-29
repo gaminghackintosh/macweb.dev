@@ -1,4 +1,4 @@
-@use "../../base/variables" as vars;
+@use '../../base/variables' as vars;
 
 // ═══════════════════════════════════════════════════════════════════
 //  ABOUT PANEL — macOS 26 (flat, authentic — matches sg-card system)
@@ -71,8 +71,12 @@
     flex-shrink: 0;
   }
 
-  &:hover { opacity: 0.75; }
-  &:active { transform: scale(0.98); }
+  &:hover {
+    opacity: 0.75;
+  }
+  &:active {
+    transform: scale(0.98);
+  }
 }
 
 // ─── OS ROW ─────────────────────────────────────────────────────────
@@ -151,8 +155,12 @@
   transition: background 0.1s;
   flex-shrink: 0;
 
-  &:hover  { background: rgba(255, 255, 255, 0.12); }
-  &:active { transform: scale(0.97); }
+  &:hover {
+    background: rgba(255, 255, 255, 0.12);
+  }
+  &:active {
+    transform: scale(0.97);
+  }
 }
 
 // ─── STORAGE ─────────────────────────────────────────────────────────
@@ -215,8 +223,12 @@
   border-radius: 2px;
   flex-shrink: 0;
 
-  &.system    { background: #007aff; }
-  &.available { background: rgba(255, 255, 255, 0.15); }
+  &.system {
+    background: #007aff;
+  }
+  &.available {
+    background: rgba(255, 255, 255, 0.15);
+  }
 }
 
 // ─── FOOTER ──────────────────────────────────────────────────────────
@@ -245,7 +257,9 @@
   font-family: inherit;
   transition: background 0.1s;
 
-  &:hover { background: rgba(0, 122, 255, 0.1); }
+  &:hover {
+    background: rgba(0, 122, 255, 0.1);
+  }
 }
 
 .footer-divider {
@@ -276,32 +290,58 @@
     background: rgb(0 0 0 / 5%);
     border-color: rgb(0 0 0 / 22%);
 
-    svg { fill: rgba(29, 29, 31, 0.8); }
+    svg {
+      fill: rgba(29, 29, 31, 0.8);
+    }
   }
 
-  .about-title    { color: vars.$light-color-text-primary; }
-  .about-subtitle { color: vars.$light-color-text-tertiary; }
+  .about-title {
+    color: vars.$light-color-text-primary;
+  }
+  .about-subtitle {
+    color: vars.$light-color-text-tertiary;
+  }
 
-  .os-name  { color: vars.$light-color-text-primary; }
+  .os-name {
+    color: vars.$light-color-text-primary;
+  }
   .os-version,
-  .os-build { color: vars.$light-color-text-secondary; }
+  .os-build {
+    color: vars.$light-color-text-secondary;
+  }
 
-  .storage-name { color: vars.$light-color-text-primary; }
+  .storage-name {
+    color: vars.$light-color-text-primary;
+  }
   .storage-capacity,
-  .legend-item   { color: vars.$light-color-text-tertiary; }
+  .legend-item {
+    color: vars.$light-color-text-tertiary;
+  }
 
-  .storage-bar { background: rgba(0, 0, 0, 0.07); }
-  .legend-dot.available { background: rgba(0, 0, 0, 0.15); }
+  .storage-bar {
+    background: rgba(0, 0, 0, 0.07);
+  }
+  .legend-dot.available {
+    background: rgba(0, 0, 0, 0.15);
+  }
 
   .apple-btn-secondary {
     background: rgba(0, 0, 0, 0.05);
     border-color: rgba(0, 0, 0, 0.08);
     color: rgba(29, 29, 31, 0.72);
-    &:hover { background: rgba(0, 0, 0, 0.08); }
+    &:hover {
+      background: rgba(0, 0, 0, 0.08);
+    }
   }
 
-  .footer-link:hover { background: rgba(0, 122, 255, 0.08); }
-  .footer-divider    { background: rgba(0, 0, 0, 0.1); }
+  .footer-link:hover {
+    background: rgba(0, 122, 255, 0.08);
+  }
+  .footer-divider {
+    background: rgba(0, 0, 0, 0.1);
+  }
   .footer-copyright,
-  .footer-disclaimer { color: vars.$light-color-text-tertiary; }
+  .footer-disclaimer {
+    color: vars.$light-color-text-tertiary;
+  }
 }

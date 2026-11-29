@@ -36,8 +36,13 @@
       if (!raf) raf = requestAnimationFrame(tick);
     };
     const onPause = stop;
-    const onEnded = () => { stop(); progress = 0; };
-    const onSeeked = () => { progress = audio.currentTime / (audio.duration || 1); };
+    const onEnded = () => {
+      stop();
+      progress = 0;
+    };
+    const onSeeked = () => {
+      progress = audio.currentTime / (audio.duration || 1);
+    };
 
     audio.addEventListener('play', onPlay);
     audio.addEventListener('pause', onPause);

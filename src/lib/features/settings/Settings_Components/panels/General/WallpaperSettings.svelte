@@ -20,14 +20,20 @@
   icon="wallpaper"
 >
   <SettingsGroup label="Choose a wallpaper">
-    <div class="wallpaper-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 10px">
+    <div
+      class="wallpaper-grid"
+      style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 10px"
+    >
       {#each options as wp (wp.id)}
         <div
           class="wallpaper-option {selectedWallpaper === wp.id ? 'selected' : ''}"
           onclick={() => (selectedWallpaper = wp.id)}
           role="button"
           tabindex="0"
-          style="height: 100px; border-radius: 8px; cursor: pointer; border: {selectedWallpaper === wp.id ? '3px solid #007AFF' : '2px solid transparent'}; background: {wp.background}"
+          style="height: 100px; border-radius: 8px; cursor: pointer; border: {selectedWallpaper ===
+          wp.id
+            ? '3px solid #007AFF'
+            : '2px solid transparent'}; background: {wp.background}"
         ></div>
       {/each}
     </div>

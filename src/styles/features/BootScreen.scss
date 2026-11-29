@@ -29,7 +29,7 @@
 .boot-logo {
   opacity: 0;
   transition: opacity 0.5s ease-out;
-  
+
   &--show {
     opacity: 1;
   }
@@ -42,14 +42,11 @@
   background: transparent;
   mix-blend-mode: screen;
 
-  filter:
-    drop-shadow(0 0 12px rgba(255,255,255,0.25))
-    brightness(1.05);
+  filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.25)) brightness(1.05);
 
   user-select: none;
   -webkit-user-drag: none;
 }
-
 
 /*=== Progress Bar ===*/
 .boot-progress {

@@ -68,7 +68,7 @@
     },
     {
       id: 2,
-      name: 'MERCUSYS_5G',
+      name: 'Kernel Panic Network',
       secured: true,
       signal: 3,
       connected: false,
@@ -78,7 +78,7 @@
       securityType: 'WPA2 Personal',
       ipAddress: '192.168.1.42',
       router: '192.168.1.1',
-      password: 'mercusys-5g-password'
+      password: 'Kernel-Panic-Network-password'
     },
     {
       id: 3,
@@ -107,9 +107,7 @@
   let message = $state('');
 
   const connectedNetwork = $derived(
-    networks.find((net) => net.connected) ??
-      hotspots.find((spot) => spot.connected) ??
-      null
+    networks.find((net) => net.connected) ?? hotspots.find((spot) => spot.connected) ?? null
   );
 
   const inspectedNetwork = $derived.by(() => {
@@ -155,7 +153,8 @@
     } else {
       networks = networks.map((net) => (net.id === id ? { ...net, connected: false } : net));
     }
-    const stillConnected = networks.find((net) => net.connected) ?? hotspots.find((spot) => spot.connected);
+    const stillConnected =
+      networks.find((net) => net.connected) ?? hotspots.find((spot) => spot.connected);
     wifiState.setConnected(stillConnected?.name ?? null);
     const target = (fromHotspot ? hotspots : networks).find((item) => item.id === id);
     if (target) showFeedback(`Disconnected from ${target.name}`);
@@ -170,9 +169,7 @@
       showFeedback('Wi-Fi turned off');
     } else {
       wifiState.setConnected(connectedNetwork?.name ?? null);
-      showFeedback(
-        connectedNetwork ? `Connected to ${connectedNetwork.name}` : 'Wi-Fi turned on'
-      );
+      showFeedback(connectedNetwork ? `Connected to ${connectedNetwork.name}` : 'Wi-Fi turned on');
     }
   }
 
@@ -517,11 +514,7 @@
       </div>
 
       <div class="apple-footer-controls">
-        <button
-          type="button"
-          class="apple-btn-action-panel"
-          onclick={() => (dialog = 'advanced')}
-        >
+        <button type="button" class="apple-btn-action-panel" onclick={() => (dialog = 'advanced')}>
           Advanced…
         </button>
         <button
@@ -613,9 +606,18 @@
         </div>
 
         <dl class="wifi-details-dl">
-          <div><dt>IP Address</dt><dd>{inspectedNetwork.ipAddress}</dd></div>
-          <div><dt>Router</dt><dd>{inspectedNetwork.router}</dd></div>
-          <div><dt>Security</dt><dd>{inspectedNetwork.securityType}</dd></div>
+          <div>
+            <dt>IP Address</dt>
+            <dd>{inspectedNetwork.ipAddress}</dd>
+          </div>
+          <div>
+            <dt>Router</dt>
+            <dd>{inspectedNetwork.router}</dd>
+          </div>
+          <div>
+            <dt>Security</dt>
+            <dd>{inspectedNetwork.securityType}</dd>
+          </div>
         </dl>
 
         <div class="wifi-dialog-actions between">
@@ -1228,5 +1230,85 @@
 
   .danger-text {
     color: #ff6961;
+  }
+
+  :global(.light-theme) .wifi-settings-wrapper {
+    color: rgba(29, 29, 31, 0.92);
+  }
+
+  :global(.light-theme) .wifi-settings-wrapper .wifi-page-heading h1 {
+    color: rgba(29, 29, 31, 0.95);
+  }
+
+  :global(.light-theme) .wifi-settings-wrapper .nav-chevron {
+    color: rgba(29, 29, 31, 0.55);
+  }
+
+  :global(.light-theme) .wifi-settings-wrapper .nav-chevron.disabled {
+    color: rgba(29, 29, 31, 0.22);
+  }
+
+  :global(.light-theme) .wifi-settings-wrapper .apple-section-header,
+  :global(.light-theme) .wifi-settings-wrapper .apple-label-main,
+  :global(.light-theme) .wifi-settings-wrapper .network-title-bold {
+    color: rgba(29, 29, 31, 0.88);
+  }
+
+  :global(.light-theme) .wifi-settings-wrapper .network-subtitle-status,
+  :global(.light-theme) .wifi-settings-wrapper .searching-text,
+  :global(.light-theme) .wifi-settings-wrapper .wifi-feedback,
+  :global(.light-theme) .wifi-settings-wrapper .wifi-dialog-subtitle,
+  :global(.light-theme) .wifi-settings-wrapper .wifi-mac-row,
+  :global(.light-theme) .wifi-settings-wrapper .wifi-details-dl dt {
+    color: rgba(29, 29, 31, 0.58);
+  }
+
+  :global(.light-theme) .wifi-settings-wrapper .connected-card-right,
+  :global(.light-theme) .wifi-settings-wrapper .wifi-status-icon-blue.disabled {
+    color: rgba(29, 29, 31, 0.68);
+  }
+
+  :global(.light-theme) .wifi-settings-wrapper :global(.apple-network-name),
+  :global(.light-theme) .wifi-settings-wrapper :global(.checkmark-gutter),
+  :global(.light-theme) .wifi-settings-wrapper :global(.wifi-meta-icon),
+  :global(.light-theme) .wifi-settings-wrapper :global(.wifi-connecting-label),
+  :global(.light-theme) .wifi-settings-wrapper :global(.toggle-main-label),
+  :global(.light-theme) .wifi-settings-wrapper :global(.wifi-sheet-row),
+  :global(.light-theme) .wifi-settings-wrapper :global(.wifi-advanced-header),
+  :global(.light-theme) .wifi-settings-wrapper :global(.wifi-advanced-item),
+  :global(.light-theme) .wifi-settings-wrapper :global(.wifi-details-dl dd) {
+    color: rgba(29, 29, 31, 0.92);
+  }
+
+  :global(.light-theme) .wifi-settings-wrapper :global(.toggle-hint-desc) {
+    color: rgba(29, 29, 31, 0.58);
+  }
+
+  :global(.light-theme) .wifi-settings-wrapper :global(.apple-icon-circle-btn) {
+    border-color: rgba(29, 29, 31, 0.38);
+    color: rgba(29, 29, 31, 0.68);
+  }
+
+  :global(.light-theme) .wifi-settings-wrapper :global(.apple-icon-circle-btn:hover),
+  :global(.light-theme)
+    .wifi-settings-wrapper
+    :global(.apple-list-row.is-menu-open .apple-icon-circle-btn) {
+    background: rgba(0, 0, 0, 0.08);
+    border-color: rgba(29, 29, 31, 0.55);
+    color: rgba(29, 29, 31, 0.9);
+  }
+
+  :global(.light-theme) .wifi-settings-wrapper :global(.apple-btn-hover-action),
+  :global(.light-theme) .wifi-settings-wrapper :global(.apple-btn-secondary),
+  :global(.light-theme) .wifi-settings-wrapper :global(.apple-btn-action-panel) {
+    border-color: rgba(0, 0, 0, 0.1);
+    background: rgba(0, 0, 0, 0.06);
+    color: rgba(29, 29, 31, 0.92);
+  }
+
+  :global(.light-theme) .wifi-settings-wrapper :global(.apple-btn-hover-action:hover),
+  :global(.light-theme) .wifi-settings-wrapper :global(.apple-btn-secondary:hover),
+  :global(.light-theme) .wifi-settings-wrapper :global(.apple-btn-action-panel:hover) {
+    background: rgba(0, 0, 0, 0.1);
   }
 </style>

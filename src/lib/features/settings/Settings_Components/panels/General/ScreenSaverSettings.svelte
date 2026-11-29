@@ -8,7 +8,11 @@
   let delay = $state('5');
 </script>
 
-<SettingsPanel title="Screen Saver" description="Choose a screen saver and when to activate it." icon="screensaver">
+<SettingsPanel
+  title="Screen Saver"
+  description="Choose a screen saver and when to activate it."
+  icon="screensaver"
+>
   <SettingsGroup label="Screen Saver">
     <SettingsRow label="Screen Saver">
       <select class="ctrl-select" bind:value={screenSaver}>
@@ -32,6 +36,11 @@
       </select>
     </SettingsRow>
     <div class="sg-divider"></div>
-    <ToggleSwitch label="Show with clock" description="Display clock over screen saver" checked={true} onChange={() => {}} />
+    <ToggleSwitch
+      label="Show with clock"
+      description="Display clock over screen saver"
+      checked={true}
+      onChange={() => {}}
+    />
   </SettingsGroup>
 </SettingsPanel>

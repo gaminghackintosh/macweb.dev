@@ -1,16 +1,16 @@
-@use "../../base/variables" as *;
+@use '../../base/variables' as *;
 
 // ─── Tokens ───────────────────────────────────────────────────────
-$music-bg:        #161618;
-$music-sidebar-bg:#111113;
-$music-border:    rgba(255, 255, 255, 0.06);
-$music-hover:     rgba(255, 255, 255, 0.04);
+$music-bg: #161618;
+$music-sidebar-bg: #111113;
+$music-border: rgba(255, 255, 255, 0.06);
+$music-hover: rgba(255, 255, 255, 0.04);
 $music-active-bg: rgba(255, 255, 255, 0.07);
-$music-accent:    #fa233b;
-$music-accent2:   #ff6b81;
-$text-primary:    rgba(255, 255, 255, 0.92);
-$text-secondary:  rgba(255, 255, 255, 0.45);
-$text-tertiary:   rgba(255, 255, 255, 0.25);
+$music-accent: #fa233b;
+$music-accent2: #ff6b81;
+$text-primary: rgba(255, 255, 255, 0.92);
+$text-secondary: rgba(255, 255, 255, 0.45);
+$text-tertiary: rgba(255, 255, 255, 0.25);
 
 // ─── Root ─────────────────────────────────────────────────────────
 .music {
@@ -58,7 +58,7 @@ $text-tertiary:   rgba(255, 255, 255, 0.25);
   position: relative;
 
   &::after {
-    content: "";
+    content: '';
     position: absolute;
     inset: 0;
     border-radius: 50%;
@@ -68,11 +68,28 @@ $text-tertiary:   rgba(255, 255, 255, 0.25);
     background-repeat: no-repeat;
     background-position: center;
   }
-  &:hover::after { opacity: 1; }
+  &:hover::after {
+    opacity: 1;
+  }
 
-  &--close    { background: #ff5f57; &::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3 3l4 4M7 3l-4 4' stroke='%236e0000' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E"); } }
-  &--minimize { background: #ffbd2e; &::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 5h6' stroke='%236e4000' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E"); } }
-  &--zoom     { background: #28c840; &::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 5h6M5 2v6' stroke='%23004d00' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E"); } }
+  &--close {
+    background: #ff5f57;
+    &::after {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3 3l4 4M7 3l-4 4' stroke='%236e0000' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E");
+    }
+  }
+  &--minimize {
+    background: #ffbd2e;
+    &::after {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 5h6' stroke='%236e4000' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E");
+    }
+  }
+  &--zoom {
+    background: #28c840;
+    &::after {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 5h6M5 2v6' stroke='%23004d00' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E");
+    }
+  }
 }
 
 // ── Toolbar controls ──────────────────────────────────────────────
@@ -102,13 +119,31 @@ $text-tertiary:   rgba(255, 255, 255, 0.25);
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: color 0.12s, background 0.12s;
+  transition:
+    color 0.12s,
+    background 0.12s;
 
-  &:hover     { color: $text-primary; background: rgba(255,255,255,0.06); }
-  &--play     { font-size: 18px; color: $text-primary; width: 36px; height: 36px; background: rgba(255,255,255,0.08); border-radius: 50%;
-    &:hover   { background: rgba(255,255,255,0.14); }
+  &:hover {
+    color: $text-primary;
+    background: rgba(255, 255, 255, 0.06);
   }
-  &--active   { color: $music-accent; &:hover { color: $music-accent2; } }
+  &--play {
+    font-size: 18px;
+    color: $text-primary;
+    width: 36px;
+    height: 36px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
+    &:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+  }
+  &--active {
+    color: $music-accent;
+    &:hover {
+      color: $music-accent2;
+    }
+  }
 }
 
 .music-volume-slider {
@@ -116,7 +151,7 @@ $text-tertiary:   rgba(255, 255, 255, 0.25);
   height: 3px;
   border-radius: 2px;
   appearance: none;
-  background: rgba(255,255,255,0.15);
+  background: rgba(255, 255, 255, 0.15);
   outline: none;
   cursor: pointer;
 
@@ -127,10 +162,12 @@ $text-tertiary:   rgba(255, 255, 255, 0.25);
     border-radius: 50%;
     background: #fff;
     cursor: pointer;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
     transition: transform 0.1s;
   }
-  &:hover::-webkit-slider-thumb { transform: scale(1.2); }
+  &:hover::-webkit-slider-thumb {
+    transform: scale(1.2);
+  }
 }
 
 // ═══════════════════════════════════════════════════════════════════
@@ -162,15 +199,15 @@ $text-tertiary:   rgba(255, 255, 255, 0.25);
   display: flex;
   align-items: center;
   background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255,255,255,0.06);
+  border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 8px;
   padding: 6px 10px;
   margin-bottom: 8px;
   transition: background 0.15s;
 
   &:focus-within {
-    background: rgba(255, 255, 255, 0.10);
-    border-color: rgba(255,255,255,0.1);
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.1);
   }
 
   &-icon {
@@ -187,7 +224,9 @@ $text-tertiary:   rgba(255, 255, 255, 0.25);
     color: $text-primary;
     font-size: 12px;
     width: 100%;
-    &::placeholder { color: $text-tertiary; }
+    &::placeholder {
+      color: $text-tertiary;
+    }
   }
 }
 
@@ -214,12 +253,21 @@ $text-tertiary:   rgba(255, 255, 255, 0.25);
   padding: 6px 8px;
   border-radius: 7px;
   font-size: 13px;
-  color: rgba(255, 255, 255, 0.60);
+  color: rgba(255, 255, 255, 0.6);
   cursor: pointer;
-  transition: background 0.1s, color 0.1s;
+  transition:
+    background 0.1s,
+    color 0.1s;
 
-  &:hover  { background: $music-hover; color: $text-primary; }
-  &.active { background: $music-active-bg; color: $text-primary; font-weight: 500; }
+  &:hover {
+    background: $music-hover;
+    color: $text-primary;
+  }
+  &.active {
+    background: $music-active-bg;
+    color: $text-primary;
+    font-weight: 500;
+  }
 }
 
 .music-sidebar-icon {
@@ -232,7 +280,9 @@ $text-tertiary:   rgba(255, 255, 255, 0.25);
   flex-shrink: 0;
   opacity: 0.8;
 
-  .music-sidebar-item.active & { opacity: 1; }
+  .music-sidebar-item.active & {
+    opacity: 1;
+  }
 }
 
 // ═══════════════════════════════════════════════════════════════════
@@ -288,13 +338,17 @@ $text-tertiary:   rgba(255, 255, 255, 0.25);
   margin: 1px 6px;
   transition: background 0.08s;
 
-  &:hover { background: $music-hover; }
+  &:hover {
+    background: $music-hover;
+  }
 
   &--active {
     background: $music-active-bg;
     color: $text-primary;
 
-    .music-col-title-text { color: $music-accent; }
+    .music-col-title-text {
+      color: $music-accent;
+    }
   }
 }
 
@@ -308,7 +362,9 @@ $text-tertiary:   rgba(255, 255, 255, 0.25);
   font-variant-numeric: tabular-nums;
 }
 
-.music-row-num { color: $text-tertiary; }
+.music-row-num {
+  color: $text-tertiary;
+}
 
 .music-active-icon {
   color: $music-accent;
@@ -371,15 +427,28 @@ $text-tertiary:   rgba(255, 255, 255, 0.25);
     border-radius: 1px;
     animation: music-bar 0.8s ease-in-out infinite alternate;
 
-    &:nth-child(1) { animation-delay: 0s;     height: 100%; }
-    &:nth-child(2) { animation-delay: 0.2s;   height: 60%; }
-    &:nth-child(3) { animation-delay: 0.4s;   height: 80%; }
+    &:nth-child(1) {
+      animation-delay: 0s;
+      height: 100%;
+    }
+    &:nth-child(2) {
+      animation-delay: 0.2s;
+      height: 60%;
+    }
+    &:nth-child(3) {
+      animation-delay: 0.4s;
+      height: 80%;
+    }
   }
 }
 
 @keyframes music-bar {
-  from { transform: scaleY(0.3); }
-  to   { transform: scaleY(1); }
+  from {
+    transform: scaleY(0.3);
+  }
+  to {
+    transform: scaleY(1);
+  }
 }
 
 // ─── Empty state ──────────────────────────────────────────────────
@@ -392,11 +461,21 @@ $text-tertiary:   rgba(255, 255, 255, 0.25);
   gap: 10px;
   color: $text-tertiary;
 
-  &-icon { font-size: 40px; opacity: 0.3; }
+  &-icon {
+    font-size: 40px;
+    opacity: 0.3;
+  }
 
-  p { margin: 0; font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.3); }
+  p {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.3);
+  }
 
-  .music-empty-sub { font-size: 12px; }
+  .music-empty-sub {
+    font-size: 12px;
+  }
 }
 
 // ─── Import button ────────────────────────────────────────────────
@@ -414,8 +493,10 @@ $text-tertiary:   rgba(255, 255, 255, 0.25);
   justify-content: center;
   font-size: 14px;
   cursor: pointer;
-  box-shadow: 0 4px 16px rgba($music-accent, 0.40);
-  transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: 0 4px 16px rgba($music-accent, 0.4);
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
   z-index: 2;
 
   &:hover {
@@ -447,7 +528,7 @@ $text-tertiary:   rgba(255, 255, 255, 0.25);
     width: 36px;
     height: 36px;
     border-radius: 8px;
-    background: rgba(255,255,255,0.06);
+    background: rgba(255, 255, 255, 0.06);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -493,8 +574,12 @@ $text-tertiary:   rgba(255, 255, 255, 0.25);
 }
 
 @keyframes music-spin {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 // ─── Progress bar ─────────────────────────────────────────────────
@@ -513,18 +598,23 @@ $text-tertiary:   rgba(255, 255, 255, 0.25);
     width: 32px;
     flex-shrink: 0;
 
-    &:last-child { text-align: right; }
+    &:last-child {
+      text-align: right;
+    }
   }
 
   &-track {
     flex: 1;
     height: 3px;
     border-radius: 2px;
-    background: rgba(255,255,255,0.12);
+    background: rgba(255, 255, 255, 0.12);
     position: relative;
     overflow: visible;
 
-    &:hover .music-progress-thumb { opacity: 1; transform: translateX(-50%) scale(1); }
+    &:hover .music-progress-thumb {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+    }
   }
 
   &-fill {
@@ -545,16 +635,17 @@ $text-tertiary:   rgba(255, 255, 255, 0.25);
     height: 11px;
     border-radius: 50%;
     background: #fff;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.4);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
     opacity: 0;
-    transition: opacity 0.15s, transform 0.15s;
+    transition:
+      opacity 0.15s,
+      transform 0.15s;
     pointer-events: none;
     margin-top: 0;
     top: 50%;
     transform: translateX(-50%) translateY(-50%);
   }
 }
-
 
 /* =========================================================
    LIGHT THEME
@@ -571,9 +662,21 @@ $text-tertiary:   rgba(255, 255, 255, 0.25);
   }
 
   .music-tl {
-    &--close    { &::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3 3l4 4M7 3l-4 4' stroke='%236e0000' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E"); } }
-    &--minimize { &::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 5h6' stroke='%236e4000' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E"); } }
-    &--zoom     { &::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 5h6M5 2v6' stroke='%23004d00' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E"); } }
+    &--close {
+      &::after {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3 3l4 4M7 3l-4 4' stroke='%236e0000' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E");
+      }
+    }
+    &--minimize {
+      &::after {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 5h6' stroke='%236e4000' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E");
+      }
+    }
+    &--zoom {
+      &::after {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 5h6M5 2v6' stroke='%23004d00' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E");
+      }
+    }
   }
 
   .music-toolbar-center,
@@ -581,25 +684,25 @@ $text-tertiary:   rgba(255, 255, 255, 0.25);
     .music-ctrl-btn {
       color: rgba(0, 0, 0, 0.5);
 
-      &:hover { 
-        color: rgba(0, 0, 0, 0.9); 
-        background: rgba(0, 0, 0, 0.06); 
+      &:hover {
+        color: rgba(0, 0, 0, 0.9);
+        background: rgba(0, 0, 0, 0.06);
       }
-      
-      &--play { 
-        color: rgba(0, 0, 0, 0.9); 
+
+      &--play {
+        color: rgba(0, 0, 0, 0.9);
         background: rgba(0, 0, 0, 0.08);
-        
-        &:hover { 
-          background: rgba(0, 0, 0, 0.14); 
+
+        &:hover {
+          background: rgba(0, 0, 0, 0.14);
         }
       }
-      
-      &--active { 
-        color: #fa233b; 
-        
-        &:hover { 
-          color: #ff6b81; 
+
+      &--active {
+        color: #fa233b;
+
+        &:hover {
+          color: #ff6b81;
         }
       }
     }
@@ -610,7 +713,7 @@ $text-tertiary:   rgba(255, 255, 255, 0.25);
 
     &::-webkit-slider-thumb {
       background: #333;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
     }
   }
 
@@ -634,9 +737,9 @@ $text-tertiary:   rgba(255, 255, 255, 0.25);
 
     input {
       color: rgba(0, 0, 0, 0.9);
-      
-      &::placeholder { 
-        color: rgba(0, 0, 0, 0.3); 
+
+      &::placeholder {
+        color: rgba(0, 0, 0, 0.3);
       }
     }
   }
@@ -648,14 +751,14 @@ $text-tertiary:   rgba(255, 255, 255, 0.25);
   .music-sidebar-item {
     color: rgba(0, 0, 0, 0.65);
 
-    &:hover { 
-      background: rgba(0, 0, 0, 0.04); 
-      color: rgba(0, 0, 0, 0.9); 
+    &:hover {
+      background: rgba(0, 0, 0, 0.04);
+      color: rgba(0, 0, 0, 0.9);
     }
-    
-    &.active { 
-      background: rgba(0, 0, 0, 0.08); 
-      color: rgba(0, 0, 0, 0.9); 
+
+    &.active {
+      background: rgba(0, 0, 0, 0.08);
+      color: rgba(0, 0, 0, 0.9);
     }
   }
 
@@ -680,16 +783,16 @@ $text-tertiary:   rgba(255, 255, 255, 0.25);
   .music-row {
     color: rgba(0, 0, 0, 0.75);
 
-    &:hover { 
-      background: rgba(0, 0, 0, 0.04); 
+    &:hover {
+      background: rgba(0, 0, 0, 0.04);
     }
 
     &--active {
       background: rgba(0, 0, 0, 0.08);
       color: rgba(0, 0, 0, 0.95);
 
-      .music-col-title-text { 
-        color: #fa233b; 
+      .music-col-title-text {
+        color: #fa233b;
       }
     }
   }
@@ -698,12 +801,12 @@ $text-tertiary:   rgba(255, 255, 255, 0.25);
     color: rgba(0, 0, 0, 0.45);
   }
 
-  .music-row-num { 
-    color: rgba(0, 0, 0, 0.3); 
+  .music-row-num {
+    color: rgba(0, 0, 0, 0.3);
   }
 
-  .music-active-icon { 
-    color: #fa233b; 
+  .music-active-icon {
+    color: #fa233b;
   }
 
   .music-col-title-text {
@@ -729,12 +832,12 @@ $text-tertiary:   rgba(255, 255, 255, 0.25);
   .music-empty {
     color: rgba(0, 0, 0, 0.3);
 
-    p { 
-      color: rgba(0, 0, 0, 0.35); 
+    p {
+      color: rgba(0, 0, 0, 0.35);
     }
 
-    &-sub { 
-      color: rgba(0, 0, 0, 0.25); 
+    &-sub {
+      color: rgba(0, 0, 0, 0.25);
     }
   }
 
@@ -768,7 +871,7 @@ $text-tertiary:   rgba(255, 255, 255, 0.25);
 
     &-thumb {
       background: #333;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
     }
   }
 }

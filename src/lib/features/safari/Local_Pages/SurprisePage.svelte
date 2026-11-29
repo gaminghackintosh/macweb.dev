@@ -8,14 +8,38 @@
   }
 
   const SURPRISES: Surprise[] = [
-    { emoji: '🐱', title: 'Cat Approved!', text: "You've clicked the button 42 times today? The cat is impressed." },
-    { emoji: '🍕', title: 'Secret Pizza', text: "There's a hidden pizza in macOS. Just kidding. Or is there?" },
-    { emoji: '🚀', title: "You're a Hacker!", text: 'You just hacked the mainframe. (Just kidding)' },
+    {
+      emoji: '🐱',
+      title: 'Cat Approved!',
+      text: "You've clicked the button 42 times today? The cat is impressed."
+    },
+    {
+      emoji: '🍕',
+      title: 'Secret Pizza',
+      text: "There's a hidden pizza in macOS. Just kidding. Or is there?"
+    },
+    {
+      emoji: '🚀',
+      title: "You're a Hacker!",
+      text: 'You just hacked the mainframe. (Just kidding)'
+    },
     { emoji: '🎲', title: 'Randomness', text: "The chance you're reading this is exactly 100%." },
-    { emoji: '🐢', title: 'Slow Internet?', text: "It's not Safari lagging – a turtle got stuck in the router." },
-    { emoji: '💻', title: 'Fun Fact', text: 'This Safari window is completely fake, but it feels real, right?' },
+    {
+      emoji: '🐢',
+      title: 'Slow Internet?',
+      text: "It's not Safari lagging – a turtle got stuck in the router."
+    },
+    {
+      emoji: '💻',
+      title: 'Fun Fact',
+      text: 'This Safari window is completely fake, but it feels real, right?'
+    },
     { emoji: '🎭', title: 'Surprise!', text: 'You expected an error, but got another surprise!' },
-    { emoji: '🧠', title: 'Knowledge', text: "Apple M3 Max in a browser? That's React magic, not silicon." }
+    {
+      emoji: '🧠',
+      title: 'Knowledge',
+      text: "Apple M3 Max in a browser? That's React magic, not silicon."
+    }
   ];
 
   const getRandomSurprise = () => SURPRISES[Math.floor(Math.random() * SURPRISES.length)];

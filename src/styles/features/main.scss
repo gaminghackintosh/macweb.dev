@@ -3,35 +3,35 @@
 // ═══════════════════════════════════════════════════════════════════
 
 // ─── 1. CORE (base styles) ─────────────────────────────────────────
-@use "../base/variables" as *;
-@use "../base/mixins" as *;
-@use "../base/theme" as *;
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+@use '../base/theme' as *;
 
 // ─── 2. GLOBAL ─────────────────────────────────────────────────────
-@use "../base/globals";
-@use "../base/icons";
+@use '../base/globals';
+@use '../base/icons';
 
 // ─── 3. SYSTEM COMPONENTS ──────────────────────────────────────────
-@use "../features/AppWindow";           
-@use "./Dock";
-@use "./ControlCenter/ControlCenter";
-@use "./ControlCenter/Sliders";
-@use "./MobileNotSupported/main";
+@use '../features/AppWindow';
+@use './Dock';
+@use './ControlCenter/ControlCenter';
+@use './ControlCenter/Sliders';
+@use './MobileNotSupported/main';
 
 // ─── 4. SYSTEM APPS ────────────────────────────────────────────────
-@use "BootScreen";
-@use "Finder";
-@use "Settings/index" as settings-index;         
-@use "../components/AboutThisMac/ATM";
+@use 'BootScreen';
+@use 'Finder';
+@use 'Settings/index' as settings-index;
+@use '../components/AboutThisMac/ATM';
 
 // ─── 5. APPLICATIONS ───────────────────────────────────────────────
-@use "../components/NotesWindow/Notes";
-@use "../components/Musics/Music";
-@use "../components/Terminal/Terminal";
-@use "../components/Safari/index" as safari-index;                 
-@use "../components/Calendar/index" as calendar-index;              
-@use "../components/CalendarWidget/calendar_widget";
-@use "../components/Calculator/Calculator";
+@use '../components/NotesWindow/Notes';
+@use '../components/Musics/Music';
+@use '../components/Terminal/Terminal';
+@use '../components/Safari/index' as safari-index;
+@use '../components/Calendar/index' as calendar-index;
+@use '../components/CalendarWidget/calendar_widget';
+@use '../components/Calculator/Calculator';
 
 // ═══════════════════════════════════════════════════════════════════
 //  BASE STYLES
@@ -44,10 +44,10 @@ body {
   overflow: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  
+
   text-rendering: optimizeLegibility;
   -webkit-tap-highlight-color: transparent;
-  
+
   @include dark-theme;
 }
 
@@ -69,7 +69,7 @@ body.light-theme {
   background-position: center;
   background-repeat: no-repeat;
   contain: layout style paint;
-  
+
   transform: translateZ(0);
   will-change: auto;
 }

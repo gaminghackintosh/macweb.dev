@@ -63,4 +63,12 @@
     flex-shrink: 0;
     padding-top: 1px;
   }
+
+  :global(.light-theme) .toggle-main-label {
+    color: rgba(29, 29, 31, 0.92);
+  }
+
+  :global(.light-theme) .toggle-hint-desc {
+    color: rgba(29, 29, 31, 0.58);
+  }
 </style>

@@ -22,7 +22,7 @@
       id: 2,
       title: 'Debugging Thoughts',
       content:
-        'useEffect(() => {\n  // why is this running 17 times?\n  // I didn\'t change anything\n  // it just started working differently\n}, [])\n\n// 2 hours later:\n// turns out I did change everything',
+        "useEffect(() => {\n  // why is this running 17 times?\n  // I didn't change anything\n  // it just started working differently\n}, [])\n\n// 2 hours later:\n// turns out I did change everything",
       modified: 'Yesterday'
     },
     {
@@ -50,7 +50,7 @@
       id: 6,
       title: 'Git Commit Reality',
       content:
-        'feat: added feature\nfix: fixed feature\nchore: touched something I don\'t understand\nrefactor: moved code around and prayed\n\n// everything works until you push to production',
+        "feat: added feature\nfix: fixed feature\nchore: touched something I don't understand\nrefactor: moved code around and prayed\n\n// everything works until you push to production",
       modified: 'Today'
     }
   ];
@@ -117,7 +117,6 @@
       class="notes-editor"
       value={activeNote?.content || ''}
       oninput={(event) => updateContent((event.currentTarget as HTMLTextAreaElement).value)}
-      placeholder="Start writing..."
-    ></textarea>
+      placeholder="Start writing..."></textarea>
   </div>
 </div>

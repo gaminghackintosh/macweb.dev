@@ -8,7 +8,11 @@
   let delay = $state('short');
 </script>
 
-<SettingsPanel title="Keyboard" description="Adjust keyboard settings including key repeat, delay, and text input." icon="keyboard">
+<SettingsPanel
+  title="Keyboard"
+  description="Adjust keyboard settings including key repeat, delay, and text input."
+  icon="keyboard"
+>
   <SettingsGroup label="Keyboard">
     <SettingsRow label="Key Repeat">
       <select class="ctrl-select" bind:value={keyRepeat}>

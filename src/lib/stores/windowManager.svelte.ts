@@ -15,20 +15,27 @@ class WindowManager {
     this.minimizedApps = this.minimizedApps.filter((id) => id !== appId);
 
     if (!this.windows.some((win) => win.id === appId)) {
-      const position = INITIAL_POSITIONS[appId as keyof typeof INITIAL_POSITIONS] ?? { x: 120, y: 80, w: 600, h: 420 };
+      const position = INITIAL_POSITIONS[appId as keyof typeof INITIAL_POSITIONS] ?? {
+        x: 120,
+        y: 80,
+        w: 600,
+        h: 420
+      };
       const app = APPS.find((item) => item.id === appId);
-      const width = appId === 'settings' && browser
-        ? Math.min(position.w, Math.max(320, window.innerWidth - 32))
-        : position.w;
-      const height = appId === 'settings' && browser
-        ? Math.min(position.h, Math.max(300, window.innerHeight - 48))
-        : position.h;
-      const x = appId === 'settings' && browser
-        ? Math.round((window.innerWidth - width) / 2)
-        : position.x;
-      const y = appId === 'settings' && browser
-        ? Math.max(28, Math.round((window.innerHeight - height) / 2))
-        : position.y;
+      const width =
+        appId === 'settings' && browser
+          ? Math.min(position.w, Math.max(320, window.innerWidth - 32))
+          : position.w;
+      const height =
+        appId === 'settings' && browser
+          ? Math.min(position.h, Math.max(300, window.innerHeight - 48))
+          : position.h;
+      const x =
+        appId === 'settings' && browser ? Math.round((window.innerWidth - width) / 2) : position.x;
+      const y =
+        appId === 'settings' && browser
+          ? Math.max(28, Math.round((window.innerHeight - height) / 2))
+          : position.y;
       this.windows.push({
         id: appId,
         title: appName ?? app?.name ?? appId,

@@ -58,7 +58,9 @@
         <span class="context-menu__label">{item.label}</span>
         {#if item.shortcut}<span class="context-menu__shortcut">{item.shortcut}</span>{/if}
         {#if item.submenu}
-          <svg class="context-menu__arrow" viewBox="0 0 16 16" fill="currentColor"><path d="M6 4l4 4-4 4V4z" /></svg>
+          <svg class="context-menu__arrow" viewBox="0 0 16 16" fill="currentColor">
+            <path d="M6 4l4 4-4 4V4z" />
+          </svg>
         {/if}
       </div>
     {/if}

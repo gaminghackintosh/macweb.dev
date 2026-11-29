@@ -13,7 +13,12 @@
 
 <span class="tab-icon grid size-[22px] shrink-0 place-items-center">
   {#if item.iconType === 'image'}
-    <img src={item.icon as string} alt={item.label} class="size-[22px] object-contain" loading="lazy" />
+    <img
+      src={item.icon as string}
+      alt={item.label}
+      class="size-[22px] object-contain"
+      loading="lazy"
+    />
   {:else if item.iconType === 'lucide'}
     {@const Icon = item.icon as IconComponent}
     <span

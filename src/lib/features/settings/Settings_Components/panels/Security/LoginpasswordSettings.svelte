@@ -13,6 +13,10 @@
     <div class="sg-divider"></div>
     <ToggleSwitch label="Use Touch ID to unlock" checked={true} onChange={() => {}} />
     <div class="sg-divider"></div>
-    <ToggleSwitch label="Allow user to reset password using Apple ID" checked={true} onChange={() => {}} />
+    <ToggleSwitch
+      label="Allow user to reset password using Apple ID"
+      checked={true}
+      onChange={() => {}}
+    />
   </SettingsGroup>
 </SettingsPanel>

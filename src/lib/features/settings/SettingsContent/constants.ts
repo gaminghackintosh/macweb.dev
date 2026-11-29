@@ -141,7 +141,13 @@ export const MENU_SECTIONS: MenuSection[] = [
     id: 'network',
     items: [
       { id: 'wifi', label: 'Wi-Fi', icon: Wifi, iconType: 'lucide', accent: '#0a84ff' },
-      { id: 'bluetooth', label: 'Bluetooth', icon: Bluetooth, iconType: 'lucide', accent: '#0a84ff' },
+      {
+        id: 'bluetooth',
+        label: 'Bluetooth',
+        icon: Bluetooth,
+        iconType: 'lucide',
+        accent: '#0a84ff'
+      },
       { id: 'network', label: 'Network', icon: Globe, iconType: 'lucide', accent: '#0a84ff' },
       { id: 'vpn', label: 'VPN', icon: ShieldCheck, iconType: 'lucide', accent: '#5e5ce6' }
     ]
@@ -149,62 +155,199 @@ export const MENU_SECTIONS: MenuSection[] = [
   {
     id: 'system',
     items: [
-      { id: 'notifications', label: 'Notifications', icon: Notification_Icon, iconType: 'image', accent: '#ff453a' },
+      {
+        id: 'notifications',
+        label: 'Notifications',
+        icon: Notification_Icon,
+        iconType: 'image',
+        accent: '#ff453a'
+      },
       { id: 'sound', label: 'Sound', icon: Sounds_Icon, iconType: 'image', accent: '#ff453a' },
       { id: 'focus', label: 'Focus', icon: Focus_Icon, iconType: 'image', accent: '#5e5ce6' },
-      { id: 'screentime', label: 'Screen Time', icon: ScreenTime_Icon, iconType: 'image', accent: '#ff9f0a' }
+      {
+        id: 'screentime',
+        label: 'Screen Time',
+        icon: ScreenTime_Icon,
+        iconType: 'image',
+        accent: '#ff9f0a'
+      }
     ]
   },
   {
     id: 'general',
     items: [
-      { id: 'general', label: 'General', icon: GeneralSettings_Icon, iconType: 'image', accent: '#8e8e93' },
-      { id: 'appearance', label: 'Appearance', icon: Appearance_Icon, iconType: 'image', accent: '#0a84ff' },
-      { id: 'accessibility', label: 'Accessibility', icon: Accessibility_Icon, iconType: 'image', accent: '#0a84ff' },
-      { id: 'controlcenter', label: 'Control Center', icon: ControlCenter_Icon, iconType: 'image', accent: '#5e5ce6' },
-      { id: 'appleintelligence', label: 'Apple Intelligence & Siri', icon: Sparkles, iconType: 'lucide', accent: '#5e5ce6' },
+      {
+        id: 'general',
+        label: 'General',
+        icon: GeneralSettings_Icon,
+        iconType: 'image',
+        accent: '#8e8e93'
+      },
+      {
+        id: 'appearance',
+        label: 'Appearance',
+        icon: Appearance_Icon,
+        iconType: 'image',
+        accent: '#0a84ff'
+      },
+      {
+        id: 'accessibility',
+        label: 'Accessibility',
+        icon: Accessibility_Icon,
+        iconType: 'image',
+        accent: '#0a84ff'
+      },
+      {
+        id: 'controlcenter',
+        label: 'Control Center',
+        icon: ControlCenter_Icon,
+        iconType: 'image',
+        accent: '#5e5ce6'
+      },
+      {
+        id: 'appleintelligence',
+        label: 'Apple Intelligence & Siri',
+        icon: Sparkles,
+        iconType: 'lucide',
+        accent: '#5e5ce6'
+      },
       { id: 'spotlight', label: 'Spotlight', icon: Search, iconType: 'lucide', accent: '#0a84ff' },
-      { id: 'privacy', label: 'Privacy & Security', icon: Security_Icon, iconType: 'image', accent: '#30d158' }
+      {
+        id: 'privacy',
+        label: 'Privacy & Security',
+        icon: Security_Icon,
+        iconType: 'image',
+        accent: '#30d158'
+      }
     ]
   },
   {
     id: 'personal',
     items: [
-      { id: 'desktopdock', label: 'Desktop & Dock', icon: DesktopAndDock_Icon, iconType: 'image', accent: '#0a84ff' },
-      { id: 'displays', label: 'Displays', icon: Displays_Icon, iconType: 'image', accent: '#0a84ff' },
-      { id: 'wallpaper', label: 'Wallpaper', icon: Wallpapers_Icon, iconType: 'image', accent: '#30d158' },
-      { id: 'screensaver', label: 'Screen Saver', icon: ScreenSaver_Icon, iconType: 'image', accent: '#5e5ce6' },
+      {
+        id: 'desktopdock',
+        label: 'Desktop & Dock',
+        icon: DesktopAndDock_Icon,
+        iconType: 'image',
+        accent: '#0a84ff'
+      },
+      {
+        id: 'displays',
+        label: 'Displays',
+        icon: Displays_Icon,
+        iconType: 'image',
+        accent: '#0a84ff'
+      },
+      {
+        id: 'wallpaper',
+        label: 'Wallpaper',
+        icon: Wallpapers_Icon,
+        iconType: 'image',
+        accent: '#30d158'
+      },
+      {
+        id: 'screensaver',
+        label: 'Screen Saver',
+        icon: ScreenSaver_Icon,
+        iconType: 'image',
+        accent: '#5e5ce6'
+      },
       { id: 'battery', label: 'Battery', icon: BatteryFull, iconType: 'lucide', accent: '#30d158' }
     ]
   },
   {
     id: 'security',
     items: [
-      { id: 'lockscreen', label: 'Lock Screen', icon: LockScreen_Icon, iconType: 'image', accent: '#0a84ff' },
-      { id: 'loginpassword', label: 'Login Password', icon: LoginPass_Icon, iconType: 'image', accent: '#0a84ff' },
-      { id: 'usersgroups', label: 'Users & Groups', icon: Users_Icon, iconType: 'image', accent: '#0a84ff' },
-      { id: 'loginitems', label: 'Login Items & Extensions', icon: Folder, iconType: 'lucide', accent: '#0a84ff' }
+      {
+        id: 'lockscreen',
+        label: 'Lock Screen',
+        icon: LockScreen_Icon,
+        iconType: 'image',
+        accent: '#0a84ff'
+      },
+      {
+        id: 'loginpassword',
+        label: 'Login Password',
+        icon: LoginPass_Icon,
+        iconType: 'image',
+        accent: '#0a84ff'
+      },
+      {
+        id: 'usersgroups',
+        label: 'Users & Groups',
+        icon: Users_Icon,
+        iconType: 'image',
+        accent: '#0a84ff'
+      },
+      {
+        id: 'loginitems',
+        label: 'Login Items & Extensions',
+        icon: Folder,
+        iconType: 'lucide',
+        accent: '#0a84ff'
+      }
     ]
   },
   {
     id: 'accounts',
     items: [
-      { id: 'passwords', label: 'Passwords', icon: Pass_Icon, iconType: 'image', accent: '#ff9f0a' },
-      { id: 'internetaccounts', label: 'Internet Accounts', icon: Mail_Icon, iconType: 'image', accent: '#0a84ff' },
-      { id: 'gamecenter', label: 'Game Center', icon: GameCenter_Icon, iconType: 'image', accent: '#ff2d55' },
-      { id: 'wallet', label: 'Wallet & Apple Pay', icon: Wallet_Icon, iconType: 'image', accent: '#ff453a' }
+      {
+        id: 'passwords',
+        label: 'Passwords',
+        icon: Pass_Icon,
+        iconType: 'image',
+        accent: '#ff9f0a'
+      },
+      {
+        id: 'internetaccounts',
+        label: 'Internet Accounts',
+        icon: Mail_Icon,
+        iconType: 'image',
+        accent: '#0a84ff'
+      },
+      {
+        id: 'gamecenter',
+        label: 'Game Center',
+        icon: GameCenter_Icon,
+        iconType: 'image',
+        accent: '#ff2d55'
+      },
+      {
+        id: 'wallet',
+        label: 'Wallet & Apple Pay',
+        icon: Wallet_Icon,
+        iconType: 'image',
+        accent: '#ff453a'
+      }
     ]
   },
   {
     id: 'hardware',
     items: [
-      { id: 'airpods', label: 'AirPods Pro', icon: Headphones, iconType: 'lucide', accent: '#0a84ff' },
+      {
+        id: 'airpods',
+        label: 'AirPods Pro',
+        icon: Headphones,
+        iconType: 'lucide',
+        accent: '#0a84ff'
+      },
       { id: 'keyboard', label: 'Keyboard', icon: Keyboard, iconType: 'lucide', accent: '#8e8e93' },
       { id: 'mouse', label: 'Mouse', icon: Mouse, iconType: 'lucide', accent: '#8e8e93' },
       { id: 'trackpad', label: 'Trackpad', icon: Mouse, iconType: 'lucide', accent: '#8e8e93' },
-      { id: 'gamecontrollers', label: 'Game Controllers', icon: Gamepad2, iconType: 'lucide', accent: '#5e5ce6' },
-      { id: 'printersscanners', label: 'Printers & Scanners', icon: Printer, iconType: 'lucide', accent: '#8e8e93' }
+      {
+        id: 'gamecontrollers',
+        label: 'Game Controllers',
+        icon: Gamepad2,
+        iconType: 'lucide',
+        accent: '#5e5ce6'
+      },
+      {
+        id: 'printersscanners',
+        label: 'Printers & Scanners',
+        icon: Printer,
+        iconType: 'lucide',
+        accent: '#8e8e93'
+      }
     ]
   }
 ];
-

@@ -10,14 +10,7 @@
     icon?: Component<any>;
   }
 
-  let {
-    value,
-    onChange,
-    min = 0,
-    max = 100,
-    step = 1,
-    icon: Icon
-  }: Props = $props();
+  let { value, onChange, min = 0, max = 100, step = 1, icon: Icon }: Props = $props();
 
   let barEl: HTMLDivElement | null = $state(null);
   let fillEl: HTMLDivElement | null = $state(null);

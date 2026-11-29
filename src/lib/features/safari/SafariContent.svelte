@@ -72,8 +72,7 @@
       if (typeof localStorage !== 'undefined') {
         localStorage.setItem('safari_bookmarks', JSON.stringify(next));
       }
-    } catch {
-    }
+    } catch {}
   }
 
   let tabs = $state<Tab[]>([{ id: 1, title: 'Start Page', url: '', isStart: true }]);
@@ -160,9 +159,7 @@
   function handleToolbarMouseDown(event: MouseEvent) {
     const target = event.target as HTMLElement | null;
     if (
-      !target?.closest(
-        '.sf__tl, .sf__icon-btn, .sf__nav-btn, .sf__address-input, .sf__refresh-btn'
-      )
+      !target?.closest('.sf__tl, .sf__icon-btn, .sf__nav-btn, .sf__address-input, .sf__refresh-btn')
     ) {
       ctx.onTitleMouseDown(event);
     }
@@ -178,7 +175,8 @@
       <div class="sf__toolbar-left">
         <div class="sf__tl-group">
           <button class="sf__tl sf__tl--close" onclick={closeWindow} title="Close"></button>
-          <button class="sf__tl sf__tl--minimize" onclick={minimizeWindow} title="Minimize"></button>
+          <button class="sf__tl sf__tl--minimize" onclick={minimizeWindow} title="Minimize"
+          ></button>
           <button class="sf__tl sf__tl--zoom" onclick={zoomWindow} title="Zoom"></button>
         </div>
         <button class="sf__icon-btn" title="Toggle Sidebar">
@@ -237,7 +235,11 @@
         >
           <span class="sf__tab-title">{tab.title}</span>
           {#if tabs.length > 1}
-            <button class="sf__tab-close" onclick={(event) => closeTab(tab.id, event)} title="Close">
+            <button
+              class="sf__tab-close"
+              onclick={(event) => closeTab(tab.id, event)}
+              title="Close"
+            >
               ×
             </button>
           {/if}
@@ -261,19 +263,46 @@
                   <span class="sf__fav-icon" style={`background: ${fav.bg}`}>
                     {#if fav.icon === 'apple'}
                       <svg viewBox="0 0 60 60" width="30" height="30" fill="#1d1d1f">
-                        <path d="M42.56 46.5c-1.93 2.87-3.97 5.67-7.05 5.73-3.1.07-4.1-1.84-7.61-1.84-3.55 0-4.63 1.79-7.57 1.91-3.03.11-5.33-3.06-7.27-5.87C9.83 39.37 6.86 28.84 10.87 21.7c2.01-3.52 5.63-5.74 9.54-5.81 2.97-.05 5.78 2.01 7.62 2.01 1.8 0 5.23-2.48 8.82-2.1 1.5.06 5.71.6 8.42 4.58-.2.14-5.02 2.97-4.97 8.83.06 6.99 6.14 9.32 6.2 9.35-.06.16-.98 3.34-3.2 6.54M30.15 8.1c1.7-1.92 4.49-3.38 6.81-3.47.3 2.7-.78 5.44-2.4 7.38-1.6 1.97-4.24 3.5-6.83 3.29-.35-2.65.96-5.43 2.42-7.2" />
+                        <path
+                          d="M42.56 46.5c-1.93 2.87-3.97 5.67-7.05 5.73-3.1.07-4.1-1.84-7.61-1.84-3.55 0-4.63 1.79-7.57 1.91-3.03.11-5.33-3.06-7.27-5.87C9.83 39.37 6.86 28.84 10.87 21.7c2.01-3.52 5.63-5.74 9.54-5.81 2.97-.05 5.78 2.01 7.62 2.01 1.8 0 5.23-2.48 8.82-2.1 1.5.06 5.71.6 8.42 4.58-.2.14-5.02 2.97-4.97 8.83.06 6.99 6.14 9.32 6.2 9.35-.06.16-.98 3.34-3.2 6.54M30.15 8.1c1.7-1.92 4.49-3.38 6.81-3.47.3 2.7-.78 5.44-2.4 7.38-1.6 1.97-4.24 3.5-6.83 3.29-.35-2.65.96-5.43 2.42-7.2"
+                        />
                       </svg>
                     {:else if fav.icon === 'yandex'}
                       <svg viewBox="0 0 60 60" width="28" height="28" fill="white">
-                        <text x="12" y="44" font-family="Georgia,serif" font-size="44" font-weight="700">Y</text>
+                        <text
+                          x="12"
+                          y="44"
+                          font-family="Georgia,serif"
+                          font-size="44"
+                          font-weight="700"
+                        >
+                          Y
+                        </text>
                       </svg>
                     {:else if fav.icon === 'bing'}
                       <svg viewBox="0 0 60 60" width="28" height="28" fill="white">
-                        <text x="10" y="46" font-family="Segoe UI,sans-serif" font-size="46" font-weight="700">B</text>
+                        <text
+                          x="10"
+                          y="46"
+                          font-family="Segoe UI,sans-serif"
+                          font-size="46"
+                          font-weight="700"
+                        >
+                          B
+                        </text>
                       </svg>
                     {:else}
                       <svg viewBox="0 0 60 60" width="30" height="30">
-                        <text x="6" y="46" font-family="Product Sans,sans-serif" font-size="46" font-weight="700" fill="#4285f4">G</text>
+                        <text
+                          x="6"
+                          y="46"
+                          font-family="Product Sans,sans-serif"
+                          font-size="46"
+                          font-weight="700"
+                          fill="#4285f4"
+                        >
+                          G
+                        </text>
                         <circle cx="44" cy="35" r="4" fill="#34a853" />
                         <circle cx="44" cy="22" r="4" fill="#ea4335" />
                         <circle cx="33" cy="16" r="4" fill="#fbbc05" />
@@ -304,8 +333,8 @@
             <div class="sf__privacy-card">
               <span class="sf__privacy-icon"><ShieldCheck size={20} /></span>
               <p class="sf__privacy-text">
-                Safari has not encountered any trackers in the last seven days.
-                Safari can hide your IP address from known trackers.
+                Safari has not encountered any trackers in the last seven days. Safari can hide your
+                IP address from known trackers.
               </p>
             </div>
           </section>
@@ -341,7 +370,8 @@
         <div class="sf__blocked-icon">🧭</div>
         <h2>Safari Can't Open the Page</h2>
         <p>
-          Safari can't open <strong>"{activeTab.url}"</strong> because web content cannot be loaded in this environment.
+          Safari can't open <strong>"{activeTab.url}"</strong> because web content cannot be loaded in
+          this environment.
         </p>
         <button class="sf__blocked-back" onclick={goHome}>Go to Start Page</button>
       </div>

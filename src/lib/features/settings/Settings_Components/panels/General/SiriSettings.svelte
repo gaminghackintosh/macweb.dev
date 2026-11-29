@@ -14,7 +14,12 @@
   icon="appleintelligence"
 >
   <SettingsGroup label="Siri">
-    <ToggleSwitch label="Ask Siri" description="Enable Siri assistant" checked={askSiri} onChange={() => (askSiri = !askSiri)} />
+    <ToggleSwitch
+      label="Ask Siri"
+      description="Enable Siri assistant"
+      checked={askSiri}
+      onChange={() => (askSiri = !askSiri)}
+    />
     <div class="sg-divider"></div>
     <SettingsRow label="Language">
       <select class="ctrl-select" bind:value={language}>

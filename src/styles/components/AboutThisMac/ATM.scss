@@ -1,5 +1,5 @@
-@use "../../base/variables" as *;
-@use "../../base/mixins" as *;
+@use '../../base/variables' as *;
+@use '../../base/mixins' as *;
 
 .about-mac-backdrop {
   position: fixed;
@@ -14,8 +14,12 @@
 }
 
 @keyframes aboutMacFadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .about-mac-window {
@@ -28,8 +32,12 @@
 }
 
 @keyframes aboutMacSlideIn {
-  from { opacity: 0; }
-  to   { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .about-mac-titlebar {
@@ -75,11 +83,11 @@
 }
 .about-mac-traffic .tl-min {
   background: rgba(255, 255, 255, 0.15);
-  cursor: default;  
+  cursor: default;
 }
 .about-mac-traffic .tl-max {
   background: rgba(255, 255, 255, 0.15);
-  cursor: default;     
+  cursor: default;
 }
 
 .about-mac-content {

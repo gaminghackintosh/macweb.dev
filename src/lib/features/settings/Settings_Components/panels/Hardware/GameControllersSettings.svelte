@@ -9,15 +9,31 @@
   let notifs = $state(true);
 </script>
 
-<SettingsPanel title="Game Controllers" description="Configure connected game controllers and settings" icon="trackpad">
+<SettingsPanel
+  title="Game Controllers"
+  description="Configure connected game controllers and settings"
+  icon="trackpad"
+>
   <SettingsGroup label="Connected Controllers">
     <SettingsRow label="No controllers detected" value="—" />
   </SettingsGroup>
   <SettingsGroup label="Settings">
-    <ToggleSwitch label="Bluetooth Gaming Mode" checked={btMode} onChange={() => (btMode = !btMode)} />
+    <ToggleSwitch
+      label="Bluetooth Gaming Mode"
+      checked={btMode}
+      onChange={() => (btMode = !btMode)}
+    />
     <div class="sg-divider"></div>
-    <ToggleSwitch label="Controller Vibrations" checked={vibration} onChange={() => (vibration = !vibration)} />
+    <ToggleSwitch
+      label="Controller Vibrations"
+      checked={vibration}
+      onChange={() => (vibration = !vibration)}
+    />
     <div class="sg-divider"></div>
-    <ToggleSwitch label="Show Controller Notifications" checked={notifs} onChange={() => (notifs = !notifs)} />
+    <ToggleSwitch
+      label="Show Controller Notifications"
+      checked={notifs}
+      onChange={() => (notifs = !notifs)}
+    />
   </SettingsGroup>
 </SettingsPanel>

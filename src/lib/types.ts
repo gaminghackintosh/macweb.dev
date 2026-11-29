@@ -1,12 +1,5 @@
 export type AppId =
-  | 'finder'
-  | 'safari'
-  | 'notes'
-  | 'terminal'
-  | 'music'
-  | 'settings'
-  | 'calendar'
-  | 'calculator';
+  'finder' | 'safari' | 'notes' | 'terminal' | 'music' | 'settings' | 'calendar' | 'calculator';
 
 export interface Rect {
   x: number;

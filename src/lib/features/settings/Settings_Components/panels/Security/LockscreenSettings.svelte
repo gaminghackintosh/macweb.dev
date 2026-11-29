@@ -26,6 +26,10 @@
       </select>
     </SettingsRow>
     <div class="sg-divider"></div>
-    <ToggleSwitch label="Show lock screen after sleep or screen saver" checked={true} onChange={() => {}} />
+    <ToggleSwitch
+      label="Show lock screen after sleep or screen saver"
+      checked={true}
+      onChange={() => {}}
+    />
   </SettingsGroup>
 </SettingsPanel>

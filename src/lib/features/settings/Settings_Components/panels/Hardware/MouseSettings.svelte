@@ -10,17 +10,34 @@
   let acceleration = $state(true);
 </script>
 
-<SettingsPanel title="Mouse" description="Adjust tracking speed, scrolling, and click options" icon="mouse">
+<SettingsPanel
+  title="Mouse"
+  description="Adjust tracking speed, scrolling, and click options"
+  icon="mouse"
+>
   <SettingsGroup label="Tracking">
     <SettingsRow label="Tracking Speed">
       <input type="range" min="1" max="100" bind:value={speed} class="ctrl-slider" />
     </SettingsRow>
     <div class="sg-divider"></div>
-    <ToggleSwitch label="Mouse Acceleration" checked={acceleration} onChange={() => (acceleration = !acceleration)} />
+    <ToggleSwitch
+      label="Mouse Acceleration"
+      checked={acceleration}
+      onChange={() => (acceleration = !acceleration)}
+    />
   </SettingsGroup>
   <SettingsGroup label="Scrolling">
-    <ToggleSwitch label="Natural Scroll Direction" description="Scroll content in the direction of finger movement" checked={natural} onChange={() => (natural = !natural)} />
+    <ToggleSwitch
+      label="Natural Scroll Direction"
+      description="Scroll content in the direction of finger movement"
+      checked={natural}
+      onChange={() => (natural = !natural)}
+    />
     <div class="sg-divider"></div>
-    <ToggleSwitch label="Secondary Click" checked={secondary} onChange={() => (secondary = !secondary)} />
+    <ToggleSwitch
+      label="Secondary Click"
+      checked={secondary}
+      onChange={() => (secondary = !secondary)}
+    />
   </SettingsGroup>
 </SettingsPanel>

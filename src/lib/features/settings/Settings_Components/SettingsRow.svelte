@@ -26,10 +26,7 @@
   const isClickable = $derived(!!onClick || chevron);
 </script>
 
-<div
-  class="sr-row{isClickable ? ' sr-row--clickable' : ''}"
-  onclick={onClick}
->
+<div class="sr-row{isClickable ? ' sr-row--clickable' : ''}" onclick={onClick}>
   {#if icon}
     <div class="sr-icon-badge" style={iconBg ? `background: ${iconBg}` : undefined}>
       {@render icon()}

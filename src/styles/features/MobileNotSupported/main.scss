@@ -1,181 +1,205 @@
 // ════════════════════════════════════════════════════════
 //  MobileNotSupported — macOS Tahoe Glass Sheet
 // ════════════════════════════════════════════════════════
-@use "../../base/variables" as *;
-@use "../../base/mixins" as *;
+@use '../../base/variables' as *;
+@use '../../base/mixins' as *;
 
-$win-w      : 92%;
-$max-win-w  : 420px;
-$titlebar-h : 42px;
-$radius     : 16px;
-$font-ui    : -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", sans-serif;
+$win-w: 92%;
+$max-win-w: 420px;
+$titlebar-h: 42px;
+$radius: 16px;
+$font-ui: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', sans-serif;
 
 .mns-backdrop {
-  position        : fixed;
-  inset           : 0;
-  z-index         : 10000;
-  display         : flex;
-  align-items     : center;
-  justify-content : center;
-  padding         : env(safe-area-inset-top, 16px) 16px env(safe-area-inset-bottom, 16px);
-  overflow        : hidden;
-  font-family     : $font-ui;
-  background      : radial-gradient(
-    ellipse 90% 60% at 50% -10%,
-    rgba(56, 189, 248, 0.24) 0%,
-    rgba(37, 99, 235, 0.12) 42%,
-    rgba(10, 12, 18, 0.96) 100%
-  ),
-  $color-bg-body;
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: env(safe-area-inset-top, 16px) 16px env(safe-area-inset-bottom, 16px);
+  overflow: hidden;
+  font-family: $font-ui;
+  background:
+    radial-gradient(
+      ellipse 90% 60% at 50% -10%,
+      rgba(56, 189, 248, 0.24) 0%,
+      rgba(37, 99, 235, 0.12) 42%,
+      rgba(10, 12, 18, 0.96) 100%
+    ),
+    $color-bg-body;
 }
 
 .mns-aurora {
-  position       : absolute;
-  width          : 460px;
-  height         : 460px;
-  top            : -160px;
-  left           : 50%;
-  transform      : translateX(-50%);
-  border-radius  : 50%;
-  background     : radial-gradient(circle, rgba(56, 189, 248, 0.28) 0%, rgba(129, 140, 248, 0.1) 48%, transparent 72%);
-  filter         : blur(36px);
-  pointer-events : none;
-  animation      : mns-pulse 7s ease-in-out infinite alternate;
+  position: absolute;
+  width: 460px;
+  height: 460px;
+  top: -160px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(56, 189, 248, 0.28) 0%,
+    rgba(129, 140, 248, 0.1) 48%,
+    transparent 72%
+  );
+  filter: blur(36px);
+  pointer-events: none;
+  animation: mns-pulse 7s ease-in-out infinite alternate;
 }
 
 @keyframes mns-pulse {
-  from { opacity: 0.7; transform: translateX(-50%) scale(0.95); }
-  to   { opacity: 1; transform: translateX(-50%) scale(1.06); }
+  from {
+    opacity: 0.7;
+    transform: translateX(-50%) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.06);
+  }
 }
 
 .mns-desktop-bg {
-  position        : absolute;
-  inset           : 0;
-  backdrop-filter : blur(18px) saturate(1.4);
+  position: absolute;
+  inset: 0;
+  backdrop-filter: blur(18px) saturate(1.4);
   -webkit-backdrop-filter: blur(18px) saturate(1.4);
-  pointer-events  : none;
-  opacity         : 0.65;
+  pointer-events: none;
+  opacity: 0.65;
 }
 
 // ── Window ───────────────────────────────────────────────
 .mns-window {
-  position       : relative;
-  width          : $win-w;
-  max-width      : $max-win-w;
-  border-radius  : $radius;
-  overflow       : hidden;
+  position: relative;
+  width: $win-w;
+  max-width: $max-win-w;
+  border-radius: $radius;
+  overflow: hidden;
   @include glass-dark(rgba(24, 25, 30, 0.82), 44px, 0.14, true);
-  border         : 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow     :
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
     0 28px 70px rgba(0, 0, 0, 0.65),
     0 4px 16px rgba(0, 0, 0, 0.35),
     inset 0 1px 0 rgba(255, 255, 255, 0.2);
-  animation      : mns-open 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: mns-open 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .mns-rim {
-  position       : absolute;
-  inset          : 0;
-  border-radius  : inherit;
-  pointer-events : none;
-  background     : linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, transparent 24%);
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, transparent 24%);
 }
 
 @keyframes mns-open {
-  from { opacity: 0; transform: scale(0.94) translateY(14px); }
-  to   { opacity: 1; transform: scale(1) translateY(0); }
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
 }
 
 // ── Titlebar ─────────────────────────────────────────────
 .mns-titlebar {
-  position        : relative;
-  height          : $titlebar-h;
-  display         : flex;
-  align-items     : center;
-  padding         : 0 14px;
-  background      : rgba(12, 13, 16, 0.36);
-  backdrop-filter : blur(16px);
-  border-bottom   : 1px solid rgba(255, 255, 255, 0.08);
-  user-select     : none;
+  position: relative;
+  height: $titlebar-h;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  background: rgba(12, 13, 16, 0.36);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  user-select: none;
 }
 
 .mns-titlebar-pill {
-  position      : absolute;
-  left          : 50%;
-  transform     : translateX(-50%);
-  display       : inline-flex;
-  align-items   : center;
-  gap           : 6px;
-  padding       : 3px 10px;
-  border-radius : 999px;
-  background    : rgba(255, 255, 255, 0.05);
-  border        : 1px solid rgba(255, 255, 255, 0.07);
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.07);
 }
 
 .mns-status-dot {
-  width         : 6px;
-  height        : 6px;
-  border-radius : 50%;
-  background    : #38bdf8;
-  box-shadow    : 0 0 8px rgba(56, 189, 248, 0.85);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.85);
 }
 
 .mns-titlebar-label {
-  font-size      : 12px;
-  font-weight    : 500;
-  color          : rgba(255, 255, 255, 0.86);
-  letter-spacing : 0.2px;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.86);
+  letter-spacing: 0.2px;
 }
 
 .mns-titlebar-spacer {
-  width        : 52px;
-  margin-left  : auto;
+  width: 52px;
+  margin-left: auto;
 }
 
 // ── Traffic Lights ───────────────────────────────────────
 .mns-traffic {
-  display : flex;
-  gap     : 7px;
-  z-index : 2;
+  display: flex;
+  gap: 7px;
+  z-index: 2;
 }
 
 .tl {
-  width         : 11.5px;
-  height        : 11.5px;
-  border-radius : 50%;
-  box-shadow    : inset 0 0 0 0.5px rgba(0, 0, 0, 0.25);
+  width: 11.5px;
+  height: 11.5px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.25);
 
-  &.tl-close { background: #ff5f57; }
-  &.tl-min   { background: #ffbd2e; }
-  &.tl-max   { background: #28c840; }
+  &.tl-close {
+    background: #ff5f57;
+  }
+  &.tl-min {
+    background: #ffbd2e;
+  }
+  &.tl-max {
+    background: #28c840;
+  }
 }
 
 // ── Window Body ──────────────────────────────────────────
 .mns-body {
-  padding : 22px 22px 18px;
+  padding: 22px 22px 18px;
 }
 
 // ── Hero Section ─────────────────────────────────────────
 .mns-hero {
-  display        : flex;
-  flex-direction : column;
-  align-items    : center;
-  text-align     : center;
-  gap            : 14px;
-  margin-bottom  : 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  margin-bottom: 20px;
 }
 
 .mns-app-icon {
-  width           : 64px;
-  height          : 64px;
-  border-radius   : 16px;
-  box-shadow      :
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  box-shadow:
     0 12px 26px rgba(0, 0, 0, 0.45),
     0 0 24px rgba(56, 189, 248, 0.2);
-  display         : flex;
-  align-items     : center;
-  justify-content : center;
-  transition      : transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 
   &:hover {
     transform: translateY(-2px) scale(1.03);
@@ -183,57 +207,57 @@ $font-ui    : -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display"
 }
 
 .mns-hero-text {
-  display        : flex;
-  flex-direction : column;
-  align-items    : center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .mns-badge {
-  display         : inline-flex;
-  align-items     : center;
-  padding         : 3px 9px;
-  margin-bottom   : 8px;
-  border-radius   : 999px;
-  font-size       : 10.5px;
-  font-weight     : 600;
-  letter-spacing  : 0.4px;
-  text-transform  : uppercase;
-  color           : #7dd3fc;
-  background      : rgba(56, 189, 248, 0.12);
-  border          : 1px solid rgba(56, 189, 248, 0.25);
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  margin-bottom: 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: #7dd3fc;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.25);
 }
 
 .mns-title {
-  font-size      : 20px;
-  font-weight    : 650;
-  color          : $color-text-primary;
-  letter-spacing : -0.35px;
-  margin         : 0 0 6px;
+  font-size: 20px;
+  font-weight: 650;
+  color: $color-text-primary;
+  letter-spacing: -0.35px;
+  margin: 0 0 6px;
 }
 
 .mns-description {
-  font-size   : 13px;
-  line-height : 1.5;
-  color       : rgba(255, 255, 255, 0.65);
-  margin      : 0;
-  max-width   : 330px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.65);
+  margin: 0;
+  max-width: 330px;
 }
 
 // ── Specs Block ──────────────────────────────────────────
 .mns-features-box {
-  background     : rgba(255, 255, 255, 0.035);
-  border-radius  : 12px;
-  border         : 1px solid rgba(255, 255, 255, 0.09);
-  margin-bottom  : 18px;
-  overflow       : hidden;
+  background: rgba(255, 255, 255, 0.035);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  margin-bottom: 18px;
+  overflow: hidden;
 }
 
 .mns-feature-row {
-  display     : flex;
-  align-items : center;
-  gap         : 12px;
-  padding     : 11px 14px;
-  transition  : background 0.18s ease;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  transition: background 0.18s ease;
 
   &:hover {
     background: rgba(255, 255, 255, 0.05);
@@ -245,64 +269,64 @@ $font-ui    : -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display"
 }
 
 .mns-feature-icon {
-  width           : 32px;
-  height          : 32px;
-  border-radius   : 8px;
-  flex-shrink     : 0;
-  display         : flex;
-  align-items     : center;
-  justify-content : center;
-  color           : var(--icon-accent, #38bdf8);
-  background      : color-mix(in srgb, var(--icon-accent, #38bdf8) 15%, transparent);
-  border          : 1px solid color-mix(in srgb, var(--icon-accent, #38bdf8) 28%, transparent);
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--icon-accent, #38bdf8);
+  background: color-mix(in srgb, var(--icon-accent, #38bdf8) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--icon-accent, #38bdf8) 28%, transparent);
 }
 
 .mns-feature-text {
-  flex           : 1;
-  min-width      : 0;
-  display        : flex;
-  flex-direction : column;
-  gap            : 1px;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
 }
 
 .mns-feature-title {
-  font-size   : 12.5px;
-  font-weight : 600;
-  color       : rgba(255, 255, 255, 0.94);
-  line-height : 1.35;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.94);
+  line-height: 1.35;
 }
 
 .mns-feature-desc {
-  font-size   : 11px;
-  color       : rgba(255, 255, 255, 0.54);
-  line-height : 1.35;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.54);
+  line-height: 1.35;
 }
 
 // ── Actions ──────────────────────────────────────────────
 .mns-actions {
-  display               : grid;
-  grid-template-columns : 1fr auto;
-  gap                   : 8px;
-  margin-bottom         : 14px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  margin-bottom: 14px;
 }
 
 .mns-btn {
-  position        : relative;
-  height          : 42px;
-  border-radius   : 11px;
-  font-family     : $font-ui;
-  font-size       : 13.5px;
-  font-weight     : 550;
-  cursor          : pointer;
-  border          : none;
-  display         : inline-flex;
-  align-items     : center;
-  justify-content : center;
-  gap             : 7px;
-  transition      : all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
-  padding         : 0 16px;
-  letter-spacing  : -0.15px;
-  white-space     : nowrap;
+  position: relative;
+  height: 42px;
+  border-radius: 11px;
+  font-family: $font-ui;
+  font-size: 13.5px;
+  font-weight: 550;
+  cursor: pointer;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  padding: 0 16px;
+  letter-spacing: -0.15px;
+  white-space: nowrap;
 
   &:active {
     transform: scale(0.97);
@@ -310,23 +334,23 @@ $font-ui    : -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display"
 }
 
 .mns-btn--primary {
-  background   : linear-gradient(180deg, #1d8cf8 0%, #0071e3 100%);
-  color        : #ffffff;
-  box-shadow   :
+  background: linear-gradient(180deg, #1d8cf8 0%, #0071e3 100%);
+  color: #ffffff;
+  box-shadow:
     0 4px 14px rgba(0, 113, 227, 0.38),
     inset 0 1px 0 rgba(255, 255, 255, 0.28);
 
   &:hover {
-    filter     : brightness(1.06);
-    box-shadow : 0 6px 20px rgba(0, 113, 227, 0.48);
+    filter: brightness(1.06);
+    box-shadow: 0 6px 20px rgba(0, 113, 227, 0.48);
   }
 }
 
 .mns-btn--secondary {
-  background : rgba(255, 255, 255, 0.08);
-  color      : rgba(255, 255, 255, 0.9);
-  border     : 1px solid rgba(255, 255, 255, 0.12);
-  padding    : 0 14px;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 0 14px;
 
   &:hover {
     background: rgba(255, 255, 255, 0.13);
@@ -334,24 +358,24 @@ $font-ui    : -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display"
 }
 
 .mns-btn--success {
-  background : linear-gradient(180deg, #34c759 0%, #28a745 100%);
-  color      : #ffffff;
-  box-shadow :
+  background: linear-gradient(180deg, #34c759 0%, #28a745 100%);
+  color: #ffffff;
+  box-shadow:
     0 4px 14px rgba(52, 199, 89, 0.35),
     inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
 // ── Footer ───────────────────────────────────────────────
 .mns-footer {
-  display         : flex;
-  align-items     : center;
-  justify-content : center;
-  gap             : 6px;
-  font-size       : 10.5px;
-  color           : rgba(255, 255, 255, 0.38);
-  letter-spacing  : 0.2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.38);
+  letter-spacing: 0.2px;
 }
 
 .mns-footer-dot {
-  opacity : 0.6;
+  opacity: 0.6;
 }

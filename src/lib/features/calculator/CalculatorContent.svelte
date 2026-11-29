@@ -64,11 +64,20 @@
       let result: number;
 
       switch (operation) {
-        case '+': result = currentValue + inputValue; break;
-        case '-': result = currentValue - inputValue; break;
-        case '×': result = currentValue * inputValue; break;
-        case '÷': result = currentValue / inputValue; break;
-        default: result = inputValue;
+        case '+':
+          result = currentValue + inputValue;
+          break;
+        case '-':
+          result = currentValue - inputValue;
+          break;
+        case '×':
+          result = currentValue * inputValue;
+          break;
+        case '÷':
+          result = currentValue / inputValue;
+          break;
+        default:
+          result = inputValue;
       }
 
       display = String(result);
@@ -87,11 +96,20 @@
     let result: number;
 
     switch (operation) {
-      case '+': result = previousValue + inputValue; break;
-      case '-': result = previousValue - inputValue; break;
-      case '×': result = previousValue * inputValue; break;
-      case '÷': result = previousValue / inputValue; break;
-      default: result = inputValue;
+      case '+':
+        result = previousValue + inputValue;
+        break;
+      case '-':
+        result = previousValue - inputValue;
+        break;
+      case '×':
+        result = previousValue * inputValue;
+        break;
+      case '÷':
+        result = previousValue / inputValue;
+        break;
+      default:
+        result = inputValue;
     }
 
     history = `${previousValue} ${operation} ${inputValue} =`;
@@ -167,7 +185,8 @@
 <div class="calculator" bind:this={rootEl}>
   <div class="calculator__header" onmousedown={handleTitleMouseDown}>
     <button class="traffic-light traffic-light--close" onclick={onClose} type="button"></button>
-    <button class="traffic-light traffic-light--minimize" onclick={onMinimize} type="button"></button>
+    <button class="traffic-light traffic-light--minimize" onclick={onMinimize} type="button"
+    ></button>
     <button class="traffic-light traffic-light--disabled" disabled type="button"></button>
   </div>
 
@@ -184,7 +203,9 @@
       class="calc__btn calc__btn--operator {operation === '÷' ? 'calc__btn--active' : ''}"
       onclick={() => performOperation('÷')}
       type="button"
-    >÷</button>
+    >
+      ÷
+    </button>
     <button class="calc__btn" onclick={() => inputDigit(7)} type="button">7</button>
     <button class="calc__btn" onclick={() => inputDigit(8)} type="button">8</button>
     <button class="calc__btn" onclick={() => inputDigit(9)} type="button">9</button>
@@ -192,7 +213,9 @@
       class="calc__btn calc__btn--operator {operation === '×' ? 'calc__btn--active' : ''}"
       onclick={() => performOperation('×')}
       type="button"
-    >×</button>
+    >
+      ×
+    </button>
     <button class="calc__btn" onclick={() => inputDigit(4)} type="button">4</button>
     <button class="calc__btn" onclick={() => inputDigit(5)} type="button">5</button>
     <button class="calc__btn" onclick={() => inputDigit(6)} type="button">6</button>
@@ -200,7 +223,9 @@
       class="calc__btn calc__btn--operator {operation === '-' ? 'calc__btn--active' : ''}"
       onclick={() => performOperation('-')}
       type="button"
-    >−</button>
+    >
+      −
+    </button>
     <button class="calc__btn" onclick={() => inputDigit(1)} type="button">1</button>
     <button class="calc__btn" onclick={() => inputDigit(2)} type="button">2</button>
     <button class="calc__btn" onclick={() => inputDigit(3)} type="button">3</button>
@@ -208,8 +233,12 @@
       class="calc__btn calc__btn--operator {operation === '+' ? 'calc__btn--active' : ''}"
       onclick={() => performOperation('+')}
       type="button"
-    >+</button>
-    <button class="calc__btn calc__btn--large" onclick={() => inputDigit(0)} type="button">0</button>
+    >
+      +
+    </button>
+    <button class="calc__btn calc__btn--large" onclick={() => inputDigit(0)} type="button">
+      0
+    </button>
     <button class="calc__btn" onclick={inputDecimal} type="button">.</button>
     <button class="calc__btn calc__btn--operator" onclick={calculate} type="button">=</button>
   </div>

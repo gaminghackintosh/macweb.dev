@@ -51,7 +51,13 @@
       if (event.target === event.currentTarget) configOpen = false;
     }}
   >
-    <div class="wifi-dialog" role="dialog" aria-modal="true" aria-labelledby="vpn-dialog-title" tabindex="-1">
+    <div
+      class="wifi-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="vpn-dialog-title"
+      tabindex="-1"
+    >
       <button
         type="button"
         class="wifi-dialog-close"
@@ -83,9 +89,7 @@
         <button type="button" class="apple-btn-secondary" onclick={() => (configOpen = false)}>
           Cancel
         </button>
-        <button type="button" class="apple-btn-secondary" onclick={saveConfig}>
-          Save
-        </button>
+        <button type="button" class="apple-btn-secondary" onclick={saveConfig}> Save </button>
       </div>
     </div>
   </div>

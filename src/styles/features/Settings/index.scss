@@ -1,9 +1,8 @@
-@use "Settings";
-@use "AboutPanel";
+@use 'Settings';
+@use 'AboutPanel';
 
-@use "Network/WiFiSettings";
-@use "Network/BluetoothSettings";
-@use "Network/NetworkSettings";
+@use 'Network/WiFiSettings';
+@use 'Network/BluetoothSettings';
+@use 'Network/NetworkSettings';
 
-@use "Users/UsersSettings";
-
+@use 'Users/UsersSettings';

@@ -4,38 +4,42 @@
 
 // ─── DIMENSIONS ────────────────────────────────────────────────────
 $panel-radius: 24px;
-$card-radius:  18px;
-$btn-radius:   16px;
+$card-radius: 18px;
+$btn-radius: 16px;
 $gap-sm: 8px;
 $gap-md: 10px;
 
 // ─── LIQUID GLASS ───
-$glass-bg:        rgba(250, 250, 252, 0.35);
-$glass-border:    rgba(255, 255, 255, 0.5);
-$card-bg:         rgba(255, 255, 255, 0.28);
-$card-bg-hover:   rgba(255, 255, 255, 0.42);
-$card-bg-active:  rgba(255, 255, 255, 0.55);
+$glass-bg: rgba(250, 250, 252, 0.35);
+$glass-border: rgba(255, 255, 255, 0.5);
+$card-bg: rgba(255, 255, 255, 0.28);
+$card-bg-hover: rgba(255, 255, 255, 0.42);
+$card-bg-active: rgba(255, 255, 255, 0.55);
 
 // ─── DARK VARIANT (slightly darker glass, same family) ─────────────
-$glass-bg-dark:      rgba(60, 60, 66, 0.45);
-$glass-border-dark:  rgba(255, 255, 255, 0.14);
-$card-bg-dark:       rgba(255, 255, 255, 0.1);
+$glass-bg-dark: rgba(60, 60, 66, 0.45);
+$glass-border-dark: rgba(255, 255, 255, 0.14);
+$card-bg-dark: rgba(255, 255, 255, 0.1);
 $card-bg-hover-dark: rgba(255, 255, 255, 0.16);
 
 // ─── APPLE ACCENTS ─────────────────────────────────────────────────
-$accent-blue:   #0a84ff;
+$accent-blue: #0a84ff;
 $accent-purple: #8a5cf6;
 
 // ─── TEXT — Tahoe glass is light, so text is dark by default ──────
-$text-primary:   rgba(0, 0, 0, 0.85);
+$text-primary: rgba(0, 0, 0, 0.85);
 $text-secondary: rgba(0, 0, 0, 0.45);
 
-$text-primary-dark:   rgba(255, 255, 255, 0.95);
+$text-primary-dark: rgba(255, 255, 255, 0.95);
 $text-secondary-dark: rgba(255, 255, 255, 0.55);
 
 // ─── SHADOWS ────────────────────────────────────────────────────────
-$shadow: 0 20px 50px rgba(0, 0, 0, 0.25), 0 0 0 0.5px rgba(255, 255, 255, 0.4) inset;
-$shadow-dark: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 0 0.5px rgba(255, 255, 255, 0.08) inset;
+$shadow:
+  0 20px 50px rgba(0, 0, 0, 0.25),
+  0 0 0 0.5px rgba(255, 255, 255, 0.4) inset;
+$shadow-dark:
+  0 20px 50px rgba(0, 0, 0, 0.4),
+  0 0 0 0.5px rgba(255, 255, 255, 0.08) inset;
 
 // ═══════════════════════════════════════════════════════════════════
 //  MAIN PANEL
@@ -65,8 +69,14 @@ $shadow-dark: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 0 0.5px rgba(255, 255, 255, 0.
 }
 
 @keyframes cc-enter {
-  from { opacity: 0; transform: scale(0.96) translateY(-4px); }
-  to   { opacity: 1; transform: scale(1) translateY(0); }
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
 }
 
 // ─── Title Bar ──────────────────────
@@ -92,7 +102,10 @@ $shadow-dark: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 0 0.5px rgba(255, 255, 255, 0.
     background: $accent-purple;
     color: #fff;
 
-    svg { width: 12px; height: 12px; }
+    svg {
+      width: 12px;
+      height: 12px;
+    }
   }
 
   span {
@@ -149,8 +162,12 @@ $shadow-dark: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 0 0.5px rgba(255, 255, 255, 0.
   cursor: pointer;
   transition: background 0.15s ease;
 
-  &:hover  { background: rgba(255, 255, 255, 0.3); }
-  &:active { transform: scale(0.98); }
+  &:hover {
+    background: rgba(255, 255, 255, 0.3);
+  }
+  &:active {
+    transform: scale(0.98);
+  }
 }
 
 .cc-icon-circle {
@@ -164,7 +181,9 @@ $shadow-dark: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 0 0.5px rgba(255, 255, 255, 0.
   justify-content: center;
   flex-shrink: 0;
   overflow: hidden;
-  transition: background 0.12s, color 0.12s;
+  transition:
+    background 0.12s,
+    color 0.12s;
 
   &.active-blue {
     background: $accent-blue;
@@ -224,8 +243,12 @@ $shadow-dark: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 0 0.5px rgba(255, 255, 255, 0.
   text-align: left;
   color: $text-primary;
 
-  &:hover  { background: rgba(255, 255, 255, 0.36); }
-  &:active { transform: scale(0.98); }
+  &:hover {
+    background: rgba(255, 255, 255, 0.36);
+  }
+  &:active {
+    transform: scale(0.98);
+  }
 
   .cc-icon-circle {
     width: 28px;
@@ -239,10 +262,14 @@ $shadow-dark: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 0 0.5px rgba(255, 255, 255, 0.
       background: rgba(255, 255, 255, 0.22);
       color: #fff;
 
-      svg { color: #fff; }
+      svg {
+        color: #fff;
+      }
     }
 
-    .cc-label-main { color: #fff; }
+    .cc-label-main {
+      color: #fff;
+    }
   }
 }
 
@@ -337,8 +364,13 @@ $shadow-dark: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 0 0.5px rgba(255, 255, 255, 0.
   transition: all 0.15s ease;
   opacity: 0.85;
 
-  &:hover  { background: rgba(0, 0, 0, 0.06); opacity: 1; }
-  &:active { transform: scale(0.92); }
+  &:hover {
+    background: rgba(0, 0, 0, 0.06);
+    opacity: 1;
+  }
+  &:active {
+    transform: scale(0.92);
+  }
 
   &--play {
     opacity: 1;
@@ -372,16 +404,24 @@ $shadow-dark: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 0 0.5px rgba(255, 255, 255, 0.
   text-align: left;
   color: $text-primary;
 
-  svg { color: $text-primary; }
+  svg {
+    color: $text-primary;
+  }
 
-  &:hover  { background: rgba(255, 255, 255, 0.36); }
-  &:active { transform: scale(0.98); }
+  &:hover {
+    background: rgba(255, 255, 255, 0.36);
+  }
+  &:active {
+    transform: scale(0.98);
+  }
 
   &.active-opaque {
     background: $accent-blue;
     color: #fff;
 
-    svg { color: #fff; }
+    svg {
+      color: #fff;
+    }
   }
 
   .cc-utility-label {
@@ -434,13 +474,23 @@ $shadow-dark: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 0 0.5px rgba(255, 255, 255, 0.
   color: $text-primary;
   transition: background 0.12s;
 
-  &:hover  { background: rgba(0, 0, 0, 0.1); }
-  &:active { transform: scale(0.94); }
+  &:hover {
+    background: rgba(0, 0, 0, 0.1);
+  }
+  &:active {
+    transform: scale(0.94);
+  }
 
-  svg { width: 15px; height: 15px; }
+  svg {
+    width: 15px;
+    height: 15px;
+  }
 }
 
-.cc-slider-block { width: 100%; flex: 1; }
+.cc-slider-block {
+  width: 100%;
+  flex: 1;
+}
 
 .cc-slider-bar {
   width: 100%;
@@ -454,11 +504,15 @@ $shadow-dark: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 0 0.5px rgba(255, 255, 255, 0.
   touch-action: none;
   -webkit-tap-highlight-color: transparent;
 
-  &:active { transform: scale(0.99); }
+  &:active {
+    transform: scale(0.99);
+  }
 
   &:focus-visible {
     outline: none;
-    box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.04), 0 0 0 3px rgba(10, 132, 255, 0.35);
+    box-shadow:
+      inset 0 0 0 0.5px rgba(0, 0, 0, 0.04),
+      0 0 0 3px rgba(10, 132, 255, 0.35);
   }
 
   &.is-dragging .cc-slider-fill {
@@ -514,8 +568,12 @@ $shadow-dark: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 0 0.5px rgba(255, 255, 255, 0.
   text-align: left;
   color: $text-primary;
 
-  &:hover  { background: rgba(255, 255, 255, 0.36); }
-  &:active { transform: scale(0.99); }
+  &:hover {
+    background: rgba(255, 255, 255, 0.36);
+  }
+  &:active {
+    transform: scale(0.99);
+  }
 
   .cc-shazam-icon {
     width: 34px;
@@ -528,7 +586,10 @@ $shadow-dark: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 0 0.5px rgba(255, 255, 255, 0.
     justify-content: center;
     flex-shrink: 0;
 
-    svg { width: 16px; height: 16px; }
+    svg {
+      width: 16px;
+      height: 16px;
+    }
   }
 
   .cc-shazam-text {
@@ -559,10 +620,16 @@ $shadow-dark: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 0 0.5px rgba(255, 255, 255, 0.
   color: $text-primary;
   transition: background 0.15s ease;
 
-  svg { color: inherit; }
+  svg {
+    color: inherit;
+  }
 
-  &:hover  { background: rgba(255, 255, 255, 0.36); }
-  &:active { transform: scale(0.96); }
+  &:hover {
+    background: rgba(255, 255, 255, 0.36);
+  }
+  &:active {
+    transform: scale(0.96);
+  }
 
   &--active {
     background: $accent-blue;
@@ -580,7 +647,9 @@ $shadow-dark: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 0 0.5px rgba(255, 255, 255, 0.
   box-shadow: $shadow-dark;
   color: $text-primary-dark;
 
-  .cc-now-context { color: $text-primary-dark; }
+  .cc-now-context {
+    color: $text-primary-dark;
+  }
 
   .cc-card,
   .cc-focus-row,
@@ -590,20 +659,29 @@ $shadow-dark: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 0 0.5px rgba(255, 255, 255, 0.
     background: $card-bg-dark;
     color: $text-primary-dark;
 
-    &:hover { background: $card-bg-hover-dark; }
+    &:hover {
+      background: $card-bg-hover-dark;
+    }
   }
 
-  .cc-conn-item:hover { background: rgba(255, 255, 255, 0.08); }
+  .cc-conn-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
 
   .cc-icon-circle,
   .cc-output-btn {
     background: rgba(255, 255, 255, 0.12);
     color: $text-primary-dark;
 
-    &.active-blue { background: $accent-blue; color: #fff; }
+    &.active-blue {
+      background: $accent-blue;
+      color: #fff;
+    }
   }
 
-  .cc-output-btn:hover { background: rgba(255, 255, 255, 0.18); }
+  .cc-output-btn:hover {
+    background: rgba(255, 255, 255, 0.18);
+  }
 
   .cc-label-main,
   .cc-music-title,
@@ -624,11 +702,15 @@ $shadow-dark: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 0 0.5px rgba(255, 255, 255, 0.
     box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.05);
 
     &:focus-visible {
-      box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.05), 0 0 0 3px rgba(10, 132, 255, 0.5);
+      box-shadow:
+        inset 0 0 0 0.5px rgba(255, 255, 255, 0.05),
+        0 0 0 3px rgba(10, 132, 255, 0.5);
     }
   }
 
-  .cc-slider-track-bg { color: $text-primary-dark; }
+  .cc-slider-track-bg {
+    color: $text-primary-dark;
+  }
 
   .cc-music-art,
   .cc-music-art-placeholder {
@@ -637,18 +719,24 @@ $shadow-dark: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 0 0.5px rgba(255, 255, 255, 0.
 
   .cc-music-btn {
     color: $text-primary-dark;
-    &:hover { background: rgba(255, 255, 255, 0.1); }
+    &:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
   }
 
   .cc-utility-square,
   .cc-focus-row,
   .cc-quick-action {
-    svg { color: $text-primary-dark; }
+    svg {
+      color: $text-primary-dark;
+    }
 
     &.active-opaque,
     &.active-purple,
     &--active {
-      svg { color: #fff; }
+      svg {
+        color: #fff;
+      }
     }
   }
 }
