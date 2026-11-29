@@ -14,10 +14,11 @@
 }
 
 .calculator__header {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 12px 14px;
+  padding: 10px 14px 4px;
   cursor: default;
   -webkit-app-region: drag;
   -webkit-user-select: none;
@@ -59,22 +60,25 @@
 
 /* === SCREEN AND BUTTONS === */
 .calculator__display {
-  flex: 1;
-  min-height: 0;
+  flex: 1 0 auto;
+  min-height: 78px;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   align-items: flex-end;
-  padding: 0 18px 14px;
+  padding: 2px 18px 10px;
+  box-sizing: border-box;
 }
 
 .calculator__history {
+  flex-shrink: 0;
   box-sizing: border-box;
   width: 100%;
   font-size: 13px;
+  line-height: 1.2;
   color: rgba(255, 255, 255, 0.55);
-  min-height: 18px;
-  margin-bottom: 4px;
+  min-height: 16px;
+  margin-bottom: 2px;
   text-align: right;
   white-space: nowrap;
   overflow: hidden;
@@ -83,12 +87,13 @@
 }
 
 .calculator__value {
+  flex-shrink: 0;
   box-sizing: border-box;
   width: 100%;
   font-size: 46px;
   font-weight: 300;
   color: #ffffff;
-  line-height: 1;
+  line-height: 1.15;
   text-align: right;
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
@@ -99,6 +104,7 @@
 }
 
 .calculator__buttons {
+  flex-shrink: 0;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   grid-gap: 8px;
