@@ -69,10 +69,13 @@
 }
 
 .calculator__history {
+  box-sizing: border-box;
+  width: 100%;
   font-size: 13px;
   color: rgba(255, 255, 255, 0.55);
   min-height: 18px;
   margin-bottom: 4px;
+  text-align: right;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -80,12 +83,14 @@
 }
 
 .calculator__value {
+  box-sizing: border-box;
+  width: 100%;
   font-size: 46px;
   font-weight: 300;
   color: #ffffff;
   line-height: 1;
   text-align: right;
-  letter-spacing: -1.5px;
+  letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
   max-width: 100%;
   overflow: hidden;
