@@ -66,7 +66,6 @@
     { id: 0, label: 'Macintosh HD', folder: 'macos' }
   ]);
 
-  // Selection box state
   let isSelecting = $state(false);
   let selectionStart = $state<Point | null>(null);
   let selectionEnd = $state<Point | null>(null);
@@ -289,7 +288,6 @@
     if (rafId !== null) cancelAnimationFrame(rafId);
   });
 
-  // Debounced search
   $effect(() => {
     const query = searchQuery;
     const timer = setTimeout(() => {
@@ -624,7 +622,6 @@
         </div>
       </div>
 
-      <!-- Tabs -->
       <div class="finder-tabs">
         {#each tabs as tab (tab.id)}
           <div class="finder-tab {activeTab === tab.id ? 'active' : ''}" onclick={() => switchTab(tab)} role="tab" tabindex="0" onkeydown={(event) => event.key === 'Enter' && switchTab(tab)}>
@@ -669,7 +666,6 @@
           </div>
         {/if}
 
-        <!-- Grid view -->
         {#if isGridView}
           <div class="finder-grid-container" onmousedown={(event) => event.stopPropagation()} role="presentation">
             {#if currentFiles.length === 0}
@@ -696,7 +692,6 @@
           </div>
         {/if}
 
-        <!-- Column view -->
         {#if isColumnView}
           <div class="finder-column-container">
             <div class="finder-column-list">
@@ -724,7 +719,6 @@
           </div>
         {/if}
 
-        <!-- List view -->
         {#if !isGridView && !isColumnView}
           <div class="finder-list-wrapper">
             <div class="finder-list-container" role="presentation">

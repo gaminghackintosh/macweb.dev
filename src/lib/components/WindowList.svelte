@@ -12,8 +12,6 @@
     onZoom: () => void;
   }
 
-  // Колбэки создаются один раз на окно: при смене activeWin Svelte не будет
-  // инвалидировать содержимое всех приложений новыми функциями.
   const callbackCache = new Map<string, WindowCallbacks>();
   function callbacksFor(id: string): WindowCallbacks {
     let callbacks = callbackCache.get(id);

@@ -1,6 +1,5 @@
 @use "../../../base/variables" as vars;
 
-// Design tokens
 $accent: #007aff;
 $text-primary: #f5f5f7;
 $text-secondary: rgba(255, 255, 255, 0.5);
@@ -12,7 +11,6 @@ $divider: rgba(255, 255, 255, 0.06);
 // ═══════════════════════════════════════════════════════════════════
 
 .users-settings {
-  // Current user card
   .current-user-card {
     display: flex;
     align-items: center;
@@ -104,7 +102,6 @@ $divider: rgba(255, 255, 255, 0.06);
     margin-top: 2px;
   }
 
-  // Lock/Unlock button
   .lock-status-section {
     display: flex;
     align-items: center;
@@ -143,7 +140,6 @@ $divider: rgba(255, 255, 255, 0.06);
     }
   }
 
-  // Users list
   .users-list-section {
     padding: 16px 0 0;
     border-top: 1px solid $divider;
@@ -210,7 +206,6 @@ $divider: rgba(255, 255, 255, 0.06);
     }
   }
 
-  // Add user button
   .add-user-section {
     padding: 16px 0 0;
   }
@@ -236,14 +231,12 @@ $divider: rgba(255, 255, 255, 0.06);
     }
   }
 
-  // Login options
   .login-options-section {
     padding: 16px 0 0;
     border-top: 1px solid $divider;
     margin-top: 8px;
   }
 
-  // Fast user switching
   .fast-user-switching {
     padding: 12px 0;
   }
@@ -269,7 +262,6 @@ $divider: rgba(255, 255, 255, 0.06);
     color: $text-secondary;
   }
 
-  // Guest user
   .guest-user-section {
     padding: 12px 0;
   }
@@ -311,7 +303,6 @@ $divider: rgba(255, 255, 255, 0.06);
     margin-top: 2px;
   }
 
-  // Delete user warning
   .delete-user-warning {
     display: flex;
     align-items: flex-start;

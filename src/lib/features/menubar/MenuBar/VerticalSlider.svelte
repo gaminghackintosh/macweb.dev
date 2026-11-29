@@ -25,7 +25,6 @@
   let dragging = $state(false);
   let isDragging = false;
   let rafId: number | null = null;
-  // Captured once, like React's useRef(value) — deliberately not reactive.
   // svelte-ignore state_referenced_locally
   let pendingValue: number = $state.snapshot(value);
 
@@ -82,7 +81,6 @@
     dragging = false;
     barEl?.releasePointerCapture?.(event.pointerId);
 
-    // Always commit the exact final value.
     if (rafId != null) {
       cancelAnimationFrame(rafId);
       rafId = null;

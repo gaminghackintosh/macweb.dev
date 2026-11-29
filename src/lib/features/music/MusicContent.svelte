@@ -89,7 +89,6 @@
     const audio = audioEl;
     if (!audio) return;
 
-    // Re-bind listeners when the repeat mode or the current track changes.
     const currentRepeat = repeat;
     void activeId;
 
@@ -207,7 +206,6 @@
     input.value = '';
   }
 
-  // Blob-URL'ы удерживают файл в памяти до перезагрузки страницы.
   onDestroy(() => {
     if (audioEl) {
       audioEl.pause();
@@ -238,7 +236,6 @@
 </script>
 
 <div class="music">
-  <!-- Hidden audio element for playback -->
   <audio bind:this={audioEl} style="display: none"></audio>
 
   <div class="music-header" onmousedown={handleHeaderMouseDown}>

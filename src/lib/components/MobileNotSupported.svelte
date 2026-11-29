@@ -1,8 +1,8 @@
 <script lang="ts">
   const features = [
-    { icon: '🌄', title: 'Для большого экрана', desc: 'Интерфейс macOS воссоздан для разрешения от 1024 px' },
-    { icon: '✨', title: 'Живая атмосфера', desc: 'Матовое стекло, мягкие тени и плавные анимации' },
-    { icon: '🖥️', title: 'Настоящие приложения', desc: 'Finder, Терминал, Notes, Dock — всё как на Mac' }
+    { icon: '🌄', title: 'For large screens', desc: 'macOS interface recreated for screens from 1024 px' },
+    { icon: '✨', title: 'Living atmosphere', desc: 'Frosted glass, soft shadows and smooth animations' },
+    { icon: '🖥️', title: 'Real apps', desc: 'Finder, Terminal, Notes, Dock — just like on a Mac' }
   ];
 
   let copied = $state(false);
@@ -19,7 +19,7 @@
   <div class="mns-window" role="dialog" aria-modal="true">
     <div class="mns-titlebar">
       <div class="mns-traffic">
-        <div class="tl tl-close" title="Доступно только на ПК"></div>
+        <div class="tl tl-close" title="Desktop only"></div>
         <div class="tl tl-min"></div>
         <div class="tl tl-max"></div>
       </div>
@@ -31,11 +31,11 @@
       <div class="mns-hero">
         <div class="mns-app-icon" aria-hidden="true"><span class="mns-app-icon-inner">🏔️</span></div>
         <div class="mns-hero-text">
-          <h1 class="mns-title">Откройте на большом экране</h1>
+          <h1 class="mns-title">Open on a larger screen</h1>
           <p class="mns-subtitle">macOS Experience · Svelte 5</p>
           <p class="mns-description">
-            macweb.dev — это полноценная среда macOS прямо в браузере. На телефоне ей тесно.
-            Возьмите ноутбук или компьютер, чтобы погрузиться в атмосферу настоящего Mac.
+            macweb.dev is a full macOS environment right in your browser, but it needs space.
+            Use a laptop or desktop computer to enjoy the real Mac experience.
           </p>
         </div>
       </div>
@@ -57,9 +57,9 @@
       <div class="mns-actions">
         <button class="mns-btn" class:mns-btn--success={copied} class:mns-btn--primary={!copied} onclick={copyLink}>
           {#if copied}
-            <span class="mns-btn-icon">✅</span><span>Ссылка скопирована!</span>
+            <span class="mns-btn-icon">✅</span><span>Link copied!</span>
           {:else}
-            <span class="mns-btn-icon">📋</span><span>Скопировать ссылку</span>
+            <span class="mns-btn-icon">📋</span><span>Copy link</span>
           {/if}
         </button>
       </div>

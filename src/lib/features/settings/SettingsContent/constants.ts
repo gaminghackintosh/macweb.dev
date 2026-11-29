@@ -17,7 +17,6 @@ import {
   Wifi
 } from '@lucide/svelte';
 
-// Other Icons
 import Notification_Icon from '$lib/assets/icons/Settings_menuSections/Second_Part/notifications.png';
 import Sounds_Icon from '$lib/assets/icons/Settings_menuSections/Second_Part/Sounds.webp';
 import Focus_Icon from '$lib/assets/icons/Settings_menuSections/Second_Part/Focus.webp';

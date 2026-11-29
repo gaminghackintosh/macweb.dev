@@ -35,16 +35,9 @@
     width: win.width ?? 600,
     height: win.height ?? 420
   }));
-  // Позиция живёт в state только на границах drag (start/end). во время
-  // движения пишем сразу в DOM — ни один Svelte-компонент не перерисовывается.
-  // Как и в macos-web.app от PuruVJ, используем CSS-свойство `translate`,
-  // а не `transform`: scale оверлеев не конфликтует с позицией окна.
   let pos = $state({ x: initial.x, y: initial.y });
   let size = $state({ width: initial.width, height: initial.height });
 
-  // Геометрия, которую мы последний раз получили из стора. Позволяет не
-  // откатывать локальные изменения после drag/resize: effect реагирует только
-  // на реальное внешнее изменение (например, maximize из меню).
   let lastSynced = { ...initial };
 
   let dragging = false;
@@ -52,8 +45,6 @@
   let offset = { x: 0, y: 0 };
   let startSize = { width: 0, height: 0 };
   let cleanup: (() => void) | null = null;
-  // Запись стилей батчится по кадрам: при частых mousemove браузер не делает
-  // несколько пересчётов стилей/compositing в одном кадре.
   let frame: number | null = null;
 
   const isMaximized = $derived(

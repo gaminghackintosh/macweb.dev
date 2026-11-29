@@ -250,7 +250,6 @@
 // ═══════════════════════════════════════════════════════════════════
 
 .light-theme .bluetooth-settings-wrapper {
-  // Header
   .bt-header-title {
     color: #1d1d1f;
   }
@@ -259,12 +258,10 @@
     color: rgba(29, 29, 31, 0.5);
   }
 
-  // Section header
   .bt-section-header {
     color: rgba(29, 29, 31, 0.5);
   }
 
-  // Device row
   .bt-device-name {
     color: #1d1d1f;
   }
@@ -281,7 +278,6 @@
     border-bottom-color: rgba(0, 0, 0, 0.06);
   }
 
-  // Info button
   .bt-info-btn {
     background: rgba(0, 0, 0, 0.04);
 
@@ -298,7 +294,6 @@
     }
   }
 
-  // Help button
   .bt-help-btn {
     background: rgba(0, 0, 0, 0.08);
 
@@ -315,7 +310,6 @@
     }
   }
 
-  // Searching
   .bt-searching-icon {
     color: rgba(29, 29, 31, 0.35);
   }

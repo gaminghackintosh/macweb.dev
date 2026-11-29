@@ -12,17 +12,17 @@
     <div class="version-switcher__menu" role="menu">
       <a href={reactHref} role="menuitem">
         <span class="version-switcher__dot version-switcher__dot--react"></span>
-        <span><strong>React 19</strong><small>Архивная версия</small></span>
+        <span><strong>React 19</strong><small>Archive version</small></span>
       </a>
       <a href={svelteHref} role="menuitem" aria-current="page">
         <span class="version-switcher__dot version-switcher__dot--svelte"></span>
-        <span><strong>Svelte 5</strong><small>Актуальная версия</small></span>
+        <span><strong>Svelte 5</strong><small>Current version</small></span>
       </a>
     </div>
   {/if}
   <button
     class="version-switcher__trigger"
-    aria-label="Переключить версию сайта"
+    aria-label="Switch site version"
     aria-expanded={open}
     onclick={() => (open = !open)}
   >

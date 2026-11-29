@@ -2,13 +2,11 @@
   let time = $state(new Date());
 
   $effect(() => {
-    // Time until the start of the next minute.
     const now = new Date();
     const msUntilNextMinute = (60 - now.getSeconds()) * 1000 - now.getMilliseconds();
 
     let intervalId: ReturnType<typeof setInterval> | undefined;
 
-    // First update lands exactly on the minute, then keep it ticking every second.
     const timeoutId = setTimeout(() => {
       time = new Date();
       intervalId = setInterval(() => {

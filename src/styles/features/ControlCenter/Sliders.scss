@@ -39,7 +39,7 @@ $shadow-light: 0 12px 30px rgba(0, 0, 0, 0.15), 0 0 0 0.5px rgba(255, 255, 255, 
 
 .cc-slider-bar {
   width: 100%;
-  height: 24px; // Правильная толщина капсулы macOS
+  height: 24px;
   background: rgba(255, 255, 255, 0.1);
   border-radius: 12px;
   position: relative;
@@ -47,7 +47,7 @@ $shadow-light: 0 12px 30px rgba(0, 0, 0, 0.15), 0 0 0 0.5px rgba(255, 255, 255, 
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
 
   &:active {
-    transform: scale(0.98); // Мягкий эффект нажатия
+    transform: scale(0.98);
   }
 }
 
@@ -57,7 +57,7 @@ $shadow-light: 0 12px 30px rgba(0, 0, 0, 0.15), 0 0 0 0.5px rgba(255, 255, 255, 
   display: flex;
   align-items: center;
   padding-left: 8px;
-  color: rgba(255, 255, 255, 0.5); // Цвет иконки на пустом треке
+  color: rgba(255, 255, 255, 0.5);
 }
 
 .cc-slider-fill {
@@ -67,7 +67,7 @@ $shadow-light: 0 12px 30px rgba(0, 0, 0, 0.15), 0 0 0 0.5px rgba(255, 255, 255, 
   bottom: 0;
   background: #fff;
   border-radius: 12px;
-  overflow: hidden; // Ключевой момент для обрезки инвертированной иконки
+  overflow: hidden;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
   pointer-events: none;
 }
@@ -77,5 +77,5 @@ $shadow-light: 0 12px 30px rgba(0, 0, 0, 0.15), 0 0 0 0.5px rgba(255, 255, 255, 
   left: 8px;
   top: 50%;
   transform: translateY(-50%);
-  color: #1d1d1f; // Цвет иконки внутри белого заполнения
+  color: #1d1d1f;
 }

@@ -8,7 +8,6 @@
 
   let { onClose }: Props = $props();
 
-  // Close only when the backdrop itself is clicked, not the window.
   function handleBackdropClick(event: MouseEvent) {
     if (event.target === event.currentTarget) {
       onClose();

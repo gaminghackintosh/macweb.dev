@@ -32,7 +32,6 @@
       raf = requestAnimationFrame(tick);
     };
 
-    // Один цикл на плеер: повторные play не должны плодить rAF-петли.
     const onPlay = () => {
       if (!raf) raf = requestAnimationFrame(tick);
     };

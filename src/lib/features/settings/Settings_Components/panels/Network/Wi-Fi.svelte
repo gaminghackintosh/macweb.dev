@@ -291,7 +291,6 @@
       <h1>Wi-Fi</h1>
     </div>
 
-    <!-- БЛОК ТЕКУЩЕГО СТАТУСА И ВКЛЮЧЕНИЯ -->
     <div class="apple-settings-block">
       <SettingsGroup>
         <div class="apple-wifi-header-row">

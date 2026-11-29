@@ -20,7 +20,7 @@
   ]);
   let nearbyDevices = $state<NearbyDevice[]>([
     { id: 101, name: 'Car Stereo', type: 'generic' },
-    { id: 102, name: 'Телевизор в гостиной', type: 'generic' }
+    { id: 102, name: 'Living Room TV', type: 'generic' }
   ]);
   let selectedDevice = $state<BluetoothDevice | null>(null);
   let statusMessage = $state('');

@@ -1,6 +1,3 @@
-# GitLab — зеркало GitHub. Обе версии собираются из канонических веток,
-# поэтому push в svelte-new или react-source обновляет оба сайта сразу.
-# Сборка идёт на собственном project runner (shell executor), поэтому image не нужен.
 workflow:
   rules:
     - if: '$CI_COMMIT_BRANCH == "svelte-new" || $CI_COMMIT_BRANCH == "react-source"'
@@ -17,7 +14,6 @@ pages:
   stage: deploy
   script:
     - git fetch origin '+refs/heads/*:refs/remotes/origin/*'
-    # Runner может оставлять registration и каталоги worktree между джобами.
     - git worktree prune
     - rm -rf svelte-src react-src
     - git worktree add --detach svelte-src origin/svelte-new

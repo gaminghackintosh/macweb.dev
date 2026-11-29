@@ -98,7 +98,6 @@
 
   <!-- ── Main Content ── -->
   <div class="notes-body">
-    <!-- Sidebar -->
     <div class="notes-sidebar">
       <div class="notes-sidebar-header">ALL NOTES — {notes.length}</div>
       <div class="notes-list">
@@ -114,7 +113,6 @@
       </div>
     </div>
 
-    <!-- Editor -->
     <textarea
       class="notes-editor"
       value={activeNote?.content || ''}

@@ -85,7 +85,6 @@
   const currentYear = $derived(currentDate.getFullYear());
   const currentMonth = $derived(currentDate.getMonth());
 
-  // Days for the main 6-row grid, including adjacent months.
   const daysInMonth = $derived.by(() => {
     const firstDay = new Date(currentYear, currentMonth, 1);
     const lastDay = new Date(currentYear, currentMonth + 1, 0);
@@ -120,7 +119,6 @@
     return days;
   });
 
-  // Mini calendar in the sidebar.
   const miniCalendarDays = $derived.by(() => {
     const firstDay = new Date(currentYear, currentMonth, 1);
     const lastDay = new Date(currentYear, currentMonth + 1, 0);
@@ -271,7 +269,6 @@
 
   <!-- ── Main Content ── -->
   <div class="calendar-body">
-    <!-- Sidebar -->
     <div class="calendar-sidebar">
       <button
         class="calendar-create-btn"
@@ -352,7 +349,6 @@
       </div>
     </div>
 
-    <!-- Main Calendar Grid -->
     <div class="calendar-main">
       <div class="calendar-main-header">
         <h1 class="calendar-main-title">{formatMonthYear(currentDate)}</h1>

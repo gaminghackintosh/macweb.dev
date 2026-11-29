@@ -34,6 +34,6 @@ process.on('SIGTERM', () => stop(0));
 run('svelte', ['run', 'dev'], process.cwd());
 run('react', ['run', 'dev:react'], process.cwd());
 
-console.log('\nОткройте один адрес: http://localhost:5173/');
+console.log('\nOpen one address: http://localhost:5173/');
 console.log('  React  → http://localhost:5173/macweb.dev/react/');
 console.log('  Svelte → http://localhost:5173/macweb.dev/svelte/\n');

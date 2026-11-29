@@ -124,8 +124,6 @@
     showCC = !showCC;
   }
 
-  // The panel's outside-click listener lives on `mousedown`; when it is open,
-  // keep the button's own press from closing it before its click re-opens it.
   function handleCCMouseDown(event: MouseEvent) {
     if (showCC) event.stopPropagation();
   }

@@ -5,7 +5,6 @@
   import { windowManager } from '$lib/stores/windowManager.svelte';
 
   interface Props {
-    /** Optional app opener; the window manager is used when no prop is supplied. */
     openApp?: (appId: string) => void;
   }
 
@@ -28,7 +27,6 @@
 
   const ctx = useWindowContext();
 
-  // Массив для команды fortune
   const FORTUNES = [
     'The best way to predict the future is to invent it.',
     'When in doubt, use brute force.',
@@ -39,7 +37,6 @@
     'The only thing constant in life is change... and bugs.'
   ];
 
-  // Генерация случайной строки для "matrix"
   const randomMatrixString = (length = 20) => {
     const chars = '01アイウエオカキクケコサシスセソタチツテト';
     let result = '';
@@ -75,15 +72,12 @@
   let bottomEl = $state<HTMLDivElement | null>(null);
   let inputEl = $state<HTMLInputElement | null>(null);
 
-  // Авто-скролл без smooth: при частых выводах (matrix) он перезапускал
-  // анимацию каждый тик и заставлял браузер пересчитывать layout.
   $effect(() => {
     if (history.length === 0) return;
     const area = bottomEl?.parentElement;
     if (area) area.scrollTop = area.scrollHeight;
   });
 
-  // Fetch Git log + initial focus
   onMount(() => {
     inputEl?.focus();
 
@@ -128,7 +122,7 @@
     };
   });
 
-  // ─── ХЕЛПЕРЫ ДЛЯ КОМАНД ──────────────────────────────────────────
+  // ─── COMMAND HELPERS ──────────────────────────────────────────
 
   const openAppHelper = (appName: string) => {
     const appMap: Record<string, string> = {
@@ -149,7 +143,7 @@
     }
   };
 
-  // ─── ОСНОВНАЯ ФУНКЦИЯ ОБРАБОТКИ КОМАНД ──────────────────────────
+  // ─── COMMAND HANDLER ──────────────────────────
 
   const runCommand = (raw: string): CommandResult => {
     const parts = raw.trim().split(/\s+/);
@@ -264,7 +258,7 @@
       return { clear: false, lines: gitLogLines.length ? gitLogLines : ['No commit history available.'] };
     }
 
-    // === NEOFETCH (ПОЛНЫЙ) ===
+    // === NEOFETCH (FULL) ===
     if (cmd === 'neofetch') {
       const resolution = `${window.innerWidth}x${window.innerHeight}`;
       const uptime = Math.floor(performance.now() / 1000);
@@ -548,7 +542,7 @@
     };
   };
 
-  // ─── ОТПРАВКА КОМАНДЫ ──────────────────────────────────────────────
+  // ─── COMMAND SUBMIT ──────────────────────────────────────────────
 
   const handleSubmit = () => {
     const cmd = input.trim();
@@ -570,17 +564,17 @@
     input = '';
   };
 
-  // ─── ANSI ПАРСЕР ────────────────────────────────────────────────────
+  // ─── ANSI PARSER ────────────────────────────────────────────────────
 
   const parseAnsi = (text: string): AnsiSegment[] => {
     const ansiColorMap: Record<string, string | undefined> = {
-      '31': '#ff5f56', // red
-      '32': '#27c93f', // green
-      '33': '#ffbd2e', // yellow
-      '34': '#0a84ff', // blue
-      '35': '#bf5af2', // purple
-      '36': '#5ac8fa', // cyan
-      '37': '#f2f2f7', // white
+      '31': '#ff5f56',
+      '32': '#27c93f',
+      '33': '#ffbd2e',
+      '34': '#0a84ff',
+      '35': '#bf5af2',
+      '36': '#5ac8fa',
+      '37': '#f2f2f7',
       '0': undefined
     };
 
@@ -640,7 +634,6 @@
 </script>
 
 <div class="terminal-container">
-  <!-- Шапка окна macOS -->
   <div class="terminal-window-header" role="presentation" onmousedown={handleHeaderMouseDown}>
     <div class="terminal-traffic-lights">
       <button class="terminal-btn terminal-btn--close" onclick={ctx.onClose} aria-label="Close"></button>
@@ -653,7 +646,6 @@
     </div>
   </div>
 
-  <!-- Тело терминала -->
   <div class="terminal-window-body" role="presentation" onclick={() => inputEl?.focus()}>
     <div class="terminal-history-area">
       {#each history as entry, i (i)}
@@ -668,7 +660,6 @@
       <div bind:this={bottomEl}></div>
     </div>
 
-    <!-- Зона ввода -->
     <div class="terminal-input-wrapper">
       <span class="prompt-user">marivessence</span><span class="prompt-divider">@</span><span class="prompt-host">macweb.dev</span><span class="prompt-sign">:~$ </span>
       <input

@@ -1,5 +1,4 @@
 // ─── macOS Sequoia ───────────────────────────────────────────────────
-// Full-size (5K)
 import Sequoia_1 from "$lib/assets/images/wallpapers/Sequoia/wallpaper_default.png";
 import Sequoia_2 from "$lib/assets/images/wallpapers/Sequoia/wallpaper_2.png";
 import Sequoia_3 from "$lib/assets/images/wallpapers/Sequoia/wallpaper_3.png";
@@ -12,7 +11,6 @@ import Sequoia_9 from "$lib/assets/images/wallpapers/Sequoia/wallpaper_9.png";
 import Sequoia_10 from "$lib/assets/images/wallpapers/Sequoia/wallpaper_10.png";
 import Sequoia_11 from "$lib/assets/images/wallpapers/Sequoia/wallpaper_11.png";
 
-// Thumbnails for Settings
 import Sequoia_1_thumb from "$lib/assets/images/wallpapers/Sequoia/thumbs/wallpaper_default_thumb.png";
 import Sequoia_2_thumb from "$lib/assets/images/wallpapers/Sequoia/thumbs/wallpaper_2_thumb.png";
 import Sequoia_3_thumb from "$lib/assets/images/wallpapers/Sequoia/thumbs/wallpaper_3_thumb.png";
@@ -26,7 +24,6 @@ import Sequoia_10_thumb from "$lib/assets/images/wallpapers/Sequoia/thumbs/wallp
 import Sequoia_11_thumb from "$lib/assets/images/wallpapers/Sequoia/thumbs/wallpaper_11_thumb.png";
 
 // ─── macOS Tahoe ─────────────────────────────────────────────────────
-// Full-size (5K)
 import Tahoe_1 from "$lib/assets/images/wallpapers/Tahoe/Tahoe Light.webp";
 import Tahoe_2 from "$lib/assets/images/wallpapers/Tahoe/Tahoe Dark.webp";
 
@@ -83,7 +80,6 @@ export const WALLPAPER_GROUPS = [
 const SEQUOIA_GROUP = 0;
 const TAHOE_GROUP = 1;
 
-// Default Dark Themes (Tahoe Dark)
 export const DEFAULT_WALLPAPER = WALLPAPER_GROUPS[TAHOE_GROUP].wallpapers[3];
 export const WALLPAPERS = WALLPAPER_GROUPS.flatMap(g => g.wallpapers);
 

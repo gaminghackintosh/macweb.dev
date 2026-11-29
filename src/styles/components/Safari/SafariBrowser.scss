@@ -12,7 +12,7 @@
   color: rgba(255, 255, 255, 0.92);
 }
 
-// ── Фоновый оверлей (блюр + затемнение) ─────────────────────────
+// ── Background Overlay ─────────────────────────
 .sf__bg-overlay {
   position: absolute;
   inset: 0;
@@ -22,7 +22,6 @@
   background: rgba(0, 0, 0, 0.28);
   pointer-events: none;
   
-  // Firefox optimization
   transform: translateZ(0);
 }
 
@@ -33,7 +32,7 @@
 }
 
 // ═══════════════════════════════════════════════════════════════════
-//  TOOLBAR — dark frosted glass (С ВКЛАДКАМИ)
+//  TOOLBAR
 // ═══════════════════════════════════════════════════════════════════
 .sf__toolbar {
   display: flex;
@@ -46,11 +45,9 @@
   cursor: default;
   z-index: 10;
   
-  // Firefox optimization
   transform: translateZ(0);
 }
 
-// Верхняя часть тулбара (огни, кнопки)
 .sf__toolbar-top {
   display: flex;
   align-items: center;
@@ -59,7 +56,6 @@
   gap: 12px;
 }
 
-// Left section
 .sf__toolbar-left {
   display: flex;
   align-items: center;
@@ -68,7 +64,6 @@
   width: 100px;
 }
 
-// Traffic lights
 .sf__tl-group {
   display: flex;
   align-items: center;
@@ -123,7 +118,6 @@
   }
 }
 
-// Icon buttons
 .sf__icon-btn {
   width: 28px;
   height: 26px;
@@ -143,7 +137,6 @@
   }
 }
 
-// Center section
 .sf__toolbar-center {
   flex: 1;
   display: flex;
@@ -151,7 +144,6 @@
   justify-content: center;
 }
 
-// Nav buttons
 .sf__nav-buttons {
   display: flex;
   align-items: center;
@@ -182,7 +174,6 @@
   }
 }
 
-// Address bar
 .sf__address {
   display: flex;
   align-items: center;
@@ -265,7 +256,6 @@
   to   { transform: rotate(360deg); }
 }
 
-// Right section
 .sf__toolbar-right {
   display: flex;
   align-items: center;
@@ -276,7 +266,7 @@
 }
 
 // ═══════════════════════════════════════════════════════════════════
-//  TABS BAR (новая секция - вкладки отдельно под тулбаром)
+//  TABS BAR
 // ═══════════════════════════════════════════════════════════════════
 .sf__tabs-bar {
   display: flex;
@@ -287,7 +277,6 @@
   overflow-x: auto;
   background: rgba(30, 30, 35, 0.85);
   
-  // Firefox optimization
   transform: translateZ(0);
 }
 
@@ -348,7 +337,6 @@
   }
 }
 
-// Кнопка добавления новой вкладки
 .sf__new-tab-btn {
   width: 24px;
   height: 24px;
@@ -394,7 +382,6 @@
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
   
-  // Firefox optimization
   transform: translateZ(0);
 }
 

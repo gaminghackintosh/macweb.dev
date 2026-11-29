@@ -73,7 +73,6 @@
         localStorage.setItem('safari_bookmarks', JSON.stringify(next));
       }
     } catch {
-      // Storage may be unavailable (private mode / SSR) — bookmarks stay in memory.
     }
   }
 

@@ -9,7 +9,6 @@
 
   let { label, description, checked, disabled = false, onChange }: Props = $props();
 
-  // Keep the native checkbox controlled, like React's `checked` + `onChange`.
   function handleChange(event: Event) {
     const input = event.currentTarget as HTMLInputElement | null;
     if (disabled) {

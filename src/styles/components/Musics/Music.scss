@@ -41,7 +41,6 @@ $text-tertiary:   rgba(255, 255, 255, 0.25);
   -webkit-app-region: drag;
 }
 
-// Traffic lights
 .music-traffic-lights {
   display: flex;
   gap: 7px;
@@ -403,7 +402,7 @@ $text-tertiary:   rgba(255, 255, 255, 0.25);
 // ─── Import button ────────────────────────────────────────────────
 .music-import-btn {
   position: absolute;
-  bottom: 70px; // above now-playing bar
+  bottom: 70px;
   right: 20px;
   width: 36px;
   height: 36px;

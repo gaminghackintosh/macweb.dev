@@ -59,8 +59,6 @@ class WindowManager {
   focusWindow = (appId: string) => {
     const target = this.windows.find((win) => win.id === appId);
     if (!target) return;
-    // Клик по уже активному верхнему окну не должен каждый раз менять z-index
-    // и инвалидировать все окна.
     if (this.activeWin === appId && target.zIndex === this.zCounter) return;
     target.zIndex = ++this.zCounter;
     this.activeWin = appId;
@@ -98,7 +96,6 @@ class WindowManager {
     if (!win) return;
     win.x = x;
     win.y = y;
-    // Restore после maximize должен возвращать актуальную (перетащенную) позицию.
     const saved = this.windowStates[appId];
     if (saved) {
       saved.x = x;

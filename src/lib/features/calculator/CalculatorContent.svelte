@@ -111,7 +111,6 @@
 
   $effect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      // Калькулятор не должен перехватывать ввод в других окнах/полях.
       const target = event.target as HTMLElement | null;
       if (target?.closest('input, textarea, [contenteditable="true"]')) return;
       if (rootEl) {
@@ -169,7 +168,6 @@
   <div class="calculator__header" onmousedown={handleTitleMouseDown}>
     <button class="traffic-light traffic-light--close" onclick={onClose} type="button"></button>
     <button class="traffic-light traffic-light--minimize" onclick={onMinimize} type="button"></button>
-    <!-- Кнопка Maximize отключена, как в настоящей macOS -->
     <button class="traffic-light traffic-light--disabled" disabled type="button"></button>
   </div>
 
