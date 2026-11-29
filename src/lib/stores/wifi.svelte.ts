@@ -1,6 +1,6 @@
 class WifiState {
   enabled = $state(true);
-  connectedName = $state<string | null>('MERCUSYS_5G');
+  connectedName = $state<string | null>(null);
 
   toggle = () => {
     this.enabled = !this.enabled;

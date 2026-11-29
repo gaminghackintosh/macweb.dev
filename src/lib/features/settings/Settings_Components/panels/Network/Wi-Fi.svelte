@@ -71,7 +71,7 @@
       name: 'MERCUSYS_5G',
       secured: true,
       signal: 3,
-      connected: true,
+      connected: false,
       autoJoin: true,
       privateAddress: 'Fixed',
       limitIpTracking: true,
@@ -112,10 +112,6 @@
       null
   );
 
-  $effect(() => {
-    wifiState.setConnected(connectedNetwork?.name ?? null);
-  });
-
   const inspectedNetwork = $derived.by(() => {
     if (inspectedNetworkId !== null) {
       return (
@@ -147,6 +143,7 @@
       }));
       connectingId = null;
       const target = (fromHotspot ? hotspots : networks).find((item) => item.id === id);
+      wifiState.setConnected(target?.name ?? null);
       if (target) showFeedback(`Connected to ${target.name}`);
     }, 180);
   }
@@ -158,6 +155,8 @@
     } else {
       networks = networks.map((net) => (net.id === id ? { ...net, connected: false } : net));
     }
+    const stillConnected = networks.find((net) => net.connected) ?? hotspots.find((spot) => spot.connected);
+    wifiState.setConnected(stillConnected?.name ?? null);
     const target = (fromHotspot ? hotspots : networks).find((item) => item.id === id);
     if (target) showFeedback(`Disconnected from ${target.name}`);
   }
@@ -170,6 +169,7 @@
       dialog = null;
       showFeedback('Wi-Fi turned off');
     } else {
+      wifiState.setConnected(connectedNetwork?.name ?? null);
       showFeedback(
         connectedNetwork ? `Connected to ${connectedNetwork.name}` : 'Wi-Fi turned on'
       );
@@ -196,6 +196,7 @@
     if (wasConnected && networks.length > 0) {
       networks = networks.map((item, idx) => ({ ...item, connected: idx === 0 }));
     }
+    wifiState.setConnected(networks.find((net) => net.connected)?.name ?? null);
 
     if (inspectedNetworkId === id) {
       inspectedNetworkId = null;
@@ -255,6 +256,7 @@
       hotspots = hotspots.map((spot) => ({ ...spot, connected: false }));
     }
 
+    wifiState.setConnected(name);
     customNetwork = '';
     customPassword = '';
     customSecurity = 'WPA2 Personal';
