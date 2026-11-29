@@ -10,9 +10,6 @@
   }
   let { appId, onClose, onMinimize, onZoom }: Props = $props();
 
-  // Ленивая загрузка приложений: тяжёлые модули подгружаются только
-  // при открытии окна, как в macos-web.app (AppNexus). Это уменьшает
-  // начальный бандл и память.
   const loaders: Record<string, () => Promise<any>> = {
     finder: () => import('$features/finder/FinderContent.svelte'),
     safari: () => import('$features/safari/SafariContent.svelte'),

@@ -6,7 +6,6 @@ const REACT_BASE = '/macweb.dev/react';
 const REACT_DEV_PORT = 5174;
 
 export default defineConfig(({ command }) => {
-  // В dev версии различаются путями на одном порту; в production Svelte — корень.
   const SVELTE_BASE = command === 'build' ? '/macweb.dev' : '/macweb.dev/svelte';
 
   return {
@@ -16,8 +15,9 @@ export default defineConfig(({ command }) => {
       {
         name: 'dev-root-redirect',
         configureServer(server) {
-          server.middlewares.use((req: any, res: any, next: () => void) => {
-            if (req.url === '/' || req.url === '/index.html' || req.url === '/macweb.dev/') {
+          server.middlewares.use((req, res, next) => {
+            const url = req.originalUrl ?? '';
+            if (url === '/' || url === '/index.html' || url === '/macweb.dev' || url === '/macweb.dev/') {
               res.statusCode = 302;
               res.setHeader('Location', `${SVELTE_BASE}/`);
               res.end();
@@ -34,6 +34,7 @@ export default defineConfig(({ command }) => {
       sourcemap: false
     },
     server: {
+      host: true,
       port: 5173,
       strictPort: true,
       proxy: {
@@ -43,6 +44,10 @@ export default defineConfig(({ command }) => {
           ws: true
         }
       }
+    },
+    preview: {
+      host: true,
+      port: 4173
     }
   };
 });

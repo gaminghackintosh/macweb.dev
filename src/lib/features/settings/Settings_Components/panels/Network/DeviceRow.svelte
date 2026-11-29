@@ -1,22 +1,24 @@
 <script lang="ts">
-  interface Device {
+  export interface BluetoothDevice {
     id: number;
     name: string;
-    type: string;
+    type: 'headphones' | 'keyboard' | 'mouse' | 'generic' | string;
     connected: boolean;
+    battery?: number;
   }
 
   interface Props {
-    device: Device;
-    onInfo?: (device: Device) => void;
+    device: BluetoothDevice;
+    onInfo?: (device: BluetoothDevice) => void;
+    onToggleConnect?: (device: BluetoothDevice) => void;
   }
 
-  let { device, onInfo }: Props = $props();
+  let { device, onInfo, onToggleConnect }: Props = $props();
 </script>
 
-<div class="bt-device-row">
+<div class="bt-device-row" class:is-connected={device.connected}>
   <div class="bt-device-left">
-    <span class="bt-device-icon">
+    <span class="bt-device-icon" aria-hidden="true">
       {#if device.type === 'keyboard'}
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
           <rect x="2" y="4" width="20" height="16" rx="2" />
@@ -37,11 +39,31 @@
     </span>
     <div class="bt-device-info">
       <span class="bt-device-name">{device.name}</span>
-      <span class="bt-device-status">{device.connected ? 'Connected' : 'Not Connected'}</span>
+      <span class="bt-device-status">
+        {#if device.connected}
+          Connected{typeof device.battery === 'number' ? ` · ${device.battery}%` : ''}
+        {:else}
+          Not Connected
+        {/if}
+      </span>
     </div>
   </div>
   <div class="bt-device-right">
-    <button class="bt-info-btn" onclick={() => onInfo?.(device)} aria-label="Info">
+    {#if onToggleConnect}
+      <button
+        type="button"
+        class="apple-btn-secondary apple-btn-compact"
+        onclick={() => onToggleConnect(device)}
+      >
+        {device.connected ? 'Disconnect' : 'Connect'}
+      </button>
+    {/if}
+    <button
+      type="button"
+      class="bt-info-btn"
+      onclick={() => onInfo?.(device)}
+      aria-label={`Info for ${device.name}`}
+    >
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <circle cx="12" cy="12" r="10" />
         <path d="M12 16v-4M12 8h.01" />

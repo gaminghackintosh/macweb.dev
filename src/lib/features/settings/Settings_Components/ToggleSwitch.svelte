@@ -3,14 +3,19 @@
     label?: string;
     description?: string;
     checked: boolean;
+    disabled?: boolean;
     onChange?: (event: Event) => void;
   }
 
-  let { label, description, checked, onChange }: Props = $props();
+  let { label, description, checked, disabled = false, onChange }: Props = $props();
 
   // Keep the native checkbox controlled, like React's `checked` + `onChange`.
   function handleChange(event: Event) {
     const input = event.currentTarget as HTMLInputElement | null;
+    if (disabled) {
+      if (input) input.checked = checked;
+      return;
+    }
     onChange?.(event);
     if (input) input.checked = checked;
   }
@@ -27,6 +32,7 @@
         type="checkbox"
         class="toggle__input"
         {checked}
+        {disabled}
         onchange={handleChange}
       />
       <span class="toggle__track">
@@ -40,6 +46,7 @@
       type="checkbox"
       class="toggle__input"
       {checked}
+      {disabled}
       onchange={handleChange}
     />
     <span class="toggle__track">

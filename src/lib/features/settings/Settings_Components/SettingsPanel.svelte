@@ -145,19 +145,6 @@
 </script>
 
 <div class="settings-panel">
-  {#if !hideHeader}
-    <div class="panel-header">
-      {#if icon}
-        <div class="panel-icon">
-          {#if iconSrc}
-            <img src={iconSrc} alt={title} />
-          {/if}
-        </div>
-      {/if}
-      <h2 class="panel-title">{title}</h2>
-      {#if description}<p class="panel-description">{description}</p>{/if}
-    </div>
-  {/if}
   <div class="panel-body">
     {@render children?.()}
   </div>

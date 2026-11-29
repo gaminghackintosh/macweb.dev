@@ -3,7 +3,7 @@
   import AppContent from './AppContent.svelte';
   import { windowManager } from '$lib/stores/windowManager.svelte';
 
-  const fixedSizeApps = ['calculator'];
+  const fixedSizeApps = ['calculator', 'settings'];
 
   interface WindowCallbacks {
     onClose: () => void;

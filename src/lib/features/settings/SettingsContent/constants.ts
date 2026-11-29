@@ -2,21 +2,20 @@ import type { Component } from 'svelte';
 
 import {
   BatteryFull,
+  Bluetooth,
+  Globe,
   Gamepad2,
   Headphones,
   Keyboard,
   Mouse,
+  Network,
   Printer,
   Search,
+  ShieldCheck,
   Sparkles,
-  Folder
+  Folder,
+  Wifi
 } from '@lucide/svelte';
-
-// Network Icons
-import WiFi_Icon from '$lib/assets/icons/Settings_menuSections/Network/Wi-Fi.png';
-import Bluetooth_Icon from '$lib/assets/icons/Settings_menuSections/Network/Bluetooth.png';
-import Network_Icon from '$lib/assets/icons/Settings_menuSections/Network/Network.ico';
-import Vpn_Icon from '$lib/assets/icons/Settings_menuSections/Network/VPN.png';
 
 // Other Icons
 import Notification_Icon from '$lib/assets/icons/Settings_menuSections/Second_Part/notifications.png';
@@ -142,10 +141,10 @@ export const MENU_SECTIONS: MenuSection[] = [
   {
     id: 'network',
     items: [
-      { id: 'wifi', label: 'Wi-Fi', icon: WiFi_Icon, iconType: 'image', accent: '#0a84ff' },
-      { id: 'bluetooth', label: 'Bluetooth', icon: Bluetooth_Icon, iconType: 'image', accent: '#0a84ff' },
-      { id: 'network', label: 'Network', icon: Network_Icon, iconType: 'image', accent: '#0a84ff' },
-      { id: 'vpn', label: 'VPN', icon: Vpn_Icon, iconType: 'image', accent: '#5e5ce6' }
+      { id: 'wifi', label: 'Wi-Fi', icon: Wifi, iconType: 'lucide', accent: '#0a84ff' },
+      { id: 'bluetooth', label: 'Bluetooth', icon: Bluetooth, iconType: 'lucide', accent: '#0a84ff' },
+      { id: 'network', label: 'Network', icon: Globe, iconType: 'lucide', accent: '#0a84ff' },
+      { id: 'vpn', label: 'VPN', icon: ShieldCheck, iconType: 'lucide', accent: '#5e5ce6' }
     ]
   },
   {

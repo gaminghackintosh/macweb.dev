@@ -1,5 +1,5 @@
 <script lang="ts">
-  import appleIdAvatar from '$lib/assets/images/logo/logo_butterfly.png';
+  import appleIdAvatar from '$lib/assets/images/logo/logo_marivessence.jpg';
 </script>
 
 <div class="apple-id-avatar">

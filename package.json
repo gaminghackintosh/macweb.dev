@@ -1,7 +1,8 @@
 {
-  "name": "macweb-svelte",
+  "name": "macweb.dev-svelte",
   "private": true,
-  "version": "0.0.0",
+  "version": "2.0.0",
+  "description": "macOS desktop environment rebuilt with Svelte 5, SvelteKit, and TypeScript",
   "type": "module",
   "scripts": {
     "dev": "vite dev",

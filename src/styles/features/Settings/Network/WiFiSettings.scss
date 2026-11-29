@@ -5,14 +5,38 @@
 .wifi-settings-wrapper {
   font-family: var(--system-font-family);
   -webkit-font-smoothing: antialiased;
-  padding: 4px 0;
+  padding: 0 20px 24px;
+
+  .wifi-page-heading {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 34px;
+    margin: 0 0 10px;
+    color: rgba(255, 255, 255, 0.9);
+
+    h1 { margin: 0; font-size: 14px; font-weight: 600; line-height: 1; text-align: center; }
+  }
+
+  .wifi-page-navigation {
+    position: absolute;
+    left: 0;
+    display: flex;
+    gap: 14px;
+    margin-right: 18px;
+    color: rgba(255, 255, 255, 0.42);
+    font-size: 25px;
+    line-height: 1;
+    user-select: none;
+  }
 
   .apple-settings-block {
-    margin-bottom: 22px;
+    margin-bottom: 20px;
   }
 
   .apple-section-container {
-    margin-bottom: 18px;
+    margin-bottom: 16px;
   }
 
   // ─── HEADER ROW  ──────────────────────────
@@ -20,7 +44,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 10px 12px; // Внутренний отступ карточки
+    padding: 8px 10px;
   }
 
   .wifi-title-wrapper {
@@ -30,24 +54,23 @@
   }
 
   .wifi-status-icon-blue {
-    width: 32px;
-    height: 32px;
-    border-radius: 7px;
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
     display: flex;
     align-items: center;
     justify-content: center;
+    background: #0a84ff;
     flex-shrink: 0;
     transition: all 0.2s ease;
 
-    img {
-      width: 32px;
-      height: 32px;
-      object-fit: contain;
+    svg {
+      color: #fff;
     }
 
     &.disabled {
       background: rgba(120, 120, 128, 0.24);
-      img {
+      svg {
         opacity: 0.4;
       }
     }
@@ -64,7 +87,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 10px 12px;
+    padding: 8px 10px;
   }
 
   .connected-card-left {
@@ -128,7 +151,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 10px 12px;
+    padding: 7px 10px;
     min-height: 38px;
 
     &:not(:last-child) {
@@ -207,7 +230,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 76px;
+    min-height: 58px;
     padding: 12px;
     width: 100%;
 
@@ -244,7 +267,7 @@
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    padding: 12px;
+    padding: 9px 10px;
     gap: 24px;
 
     &:not(:last-child) {
@@ -323,6 +346,83 @@
       color: rgba(255, 255, 255, 0.9);
     }
   }
+
+  .wifi-feedback {
+    margin: 8px 4px 0;
+    color: #34c759;
+    font-size: 11px;
+  }
+
+  .wifi-dialog-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.48);
+    backdrop-filter: blur(8px);
+  }
+
+  .wifi-dialog {
+    position: relative;
+    width: min(380px, 100%);
+    padding: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    background: #303234;
+    color: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.45);
+
+    h2 { margin: 0 24px 14px 0; font-size: 16px; font-weight: 600; }
+    p { color: rgba(255, 255, 255, 0.62); font-size: 12px; }
+    label { display: block; margin: 12px 0 5px; font-size: 12px; }
+    input, select {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 7px;
+      background: rgba(0, 0, 0, 0.2);
+      color: inherit;
+      font: inherit;
+    }
+    dl { display: grid; grid-template-columns: 1fr auto; gap: 10px; font-size: 12px; }
+    dt { color: rgba(255, 255, 255, 0.56); }
+    dd { margin: 0; }
+  }
+
+  .wifi-dialog-close {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    border: 0;
+    background: none;
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 22px;
+    cursor: pointer;
+  }
+
+  .wifi-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 18px;
+  }
+
+  .wifi-advanced-list {
+    margin: 14px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    > div { display: flex; align-items: center; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1); font-size: 12px; }
+  }
+}
+
+.settings-panel:has(.wifi-settings-wrapper) {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+
+  .panel-body { gap: 0; }
 }
 
 // ═══════════════════════════════════════════════════════════════════
