@@ -136,16 +136,6 @@ npm run preview    # Preview production bundle locally
 | `react` | Frozen production snapshot of the React build |
 | `gh-pages` | Combined static deployment artifact |
 
-### Dual-Remote Mirroring (GitHub + GitLab)
-
-Pushing to `svelte` triggers **GitHub Actions** and **GitLab CI** to build both versions and deploy them simultaneously:
-
-```bash
-git remote set-url --add --push origin https://github.com/gaminghackintosh/macweb.dev.git
-git remote set-url --add --push origin git@gitlab.com:marivessence/macweb.dev.git
-
-git push origin svelte
-```
 
 ---
 
