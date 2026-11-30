@@ -1,7 +1,6 @@
 <script lang="ts">
-  import { Check, Ellipsis, Link2, LockKeyhole, Wifi } from '@lucide/svelte';
-
-  interface Props {
+  import UiIcon from '$lib/components/UiIcon.svelte';
+interface Props {
     name: string;
     secured: boolean;
     signal: number;
@@ -34,7 +33,7 @@
   <div class="row-left-content">
     <div class="checkmark-gutter" aria-hidden="true">
       {#if connected}
-        <Check size={13} strokeWidth={2.5} />
+        <UiIcon name="Check" size={13} strokeWidth={2.5} />
       {/if}
     </div>
     <span class="apple-network-name">{name}</span>
@@ -59,17 +58,17 @@
 
     {#if secured}
       <span class="wifi-meta-icon" title="Secured network">
-        <LockKeyhole size={13} strokeWidth={2} />
+        <UiIcon name="LockKeyhole" size={13} strokeWidth={2} />
       </span>
     {/if}
 
     {#if isHotspot}
       <span class="wifi-meta-icon" title="Personal Hotspot">
-        <Link2 size={14} strokeWidth={2} />
+        <UiIcon name="Link2" size={14} strokeWidth={2} />
       </span>
     {:else}
       <span class="wifi-meta-icon" title={`Signal strength: ${signal}/3`}>
-        <Wifi size={15} strokeWidth={2} style={`opacity:${signalOpacity}`} />
+        <UiIcon name="Wifi" size={15} strokeWidth={2} style={`opacity:${signalOpacity}`} />
       </span>
     {/if}
 
@@ -81,7 +80,7 @@
         aria-expanded={menuOpen}
         onclick={onMore}
       >
-        <Ellipsis size={13} strokeWidth={2.1} />
+        <UiIcon name="Ellipsis" size={13} strokeWidth={2.1} />
       </button>
     {/if}
   </div>

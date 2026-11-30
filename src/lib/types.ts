@@ -1,13 +1,6 @@
 export type AppId =
   'finder' | 'safari' | 'notes' | 'terminal' | 'music' | 'settings' | 'calendar' | 'calculator';
 
-export interface Rect {
-  x: number;
-  y: number;
-  w: number;
-  h: number;
-}
-
 export interface WindowState {
   id: string;
   title: string;
@@ -32,12 +25,6 @@ export interface Wallpaper {
   name: string;
   image: string;
   thumbnail: string;
-}
-
-export interface WallpaperGroup {
-  id: string;
-  title: string;
-  wallpapers: Wallpaper[];
 }
 
 export interface ContextMenuItem {

@@ -1,5 +1,6 @@
 <script lang="ts">
-  import type { Component } from 'svelte';
+  import UiIcon from '$lib/components/UiIcon.svelte';
+  import type { IconName } from '$lib/icons/uiIcons';
 
   interface Props {
     value: number;
@@ -7,95 +8,62 @@
     min?: number;
     max?: number;
     step?: number;
-    icon?: Component<any>;
+    icon?: IconName;
   }
 
-  let { value, onChange, min = 0, max = 100, step = 1, icon: Icon }: Props = $props();
+  let { value, onChange, min = 0, max = 100, step = 1, icon }: Props = $props();
 
-  let barEl: HTMLDivElement | null = $state(null);
-  let fillEl: HTMLDivElement | null = $state(null);
+  let trackEl: HTMLDivElement | null = $state(null);
+  let dragging = false;
 
-  let dragging = $state(false);
-  let isDragging = false;
-  let rafId: number | null = null;
-  // svelte-ignore state_referenced_locally
-  let pendingValue = value;
-  let cachedRect: DOMRect | null = null;
+  const percent = $derived(max === min ? 0 : Math.min(100, Math.max(0, ((value - min) / (max - min)) * 100)));
 
-  // ── Cursor coordinate → value ────────────────────────────────────
-  function clientXToValue(clientX: number) {
-    const rect = cachedRect ?? barEl?.getBoundingClientRect();
+  function valueFromClientX(clientX: number) {
+    const rect = trackEl?.getBoundingClientRect();
     if (!rect || rect.width === 0) return value;
-    let percent = (clientX - rect.left) / rect.width;
-    percent = percent < 0 ? 0 : percent > 1 ? 1 : percent;
-    return min + percent * (max - min);
+    const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+    return min + ratio * (max - min);
   }
 
-  // ── Instant visual update straight through the DOM (no re-render) ─
-  function paintFill(val: number) {
-    if (!fillEl) return;
-    const percent = ((val - min) / (max - min)) * 100;
-    fillEl.style.width = `${percent}%`;
+  function commit(clientX: number) {
+    const next = valueFromClientX(clientX);
+    if (next !== value) onChange?.(next);
   }
 
-  // ── Throttle onChange with requestAnimationFrame ─────────────────
-  function scheduleCommit(val: number) {
-    pendingValue = val;
-    if (rafId != null) return;
-
-    rafId = requestAnimationFrame(() => {
-      rafId = null;
-      onChange?.(pendingValue);
-    });
-  }
-
-  function handlePointerMove(clientX: number) {
-    const newVal = clientXToValue(clientX);
-    paintFill(newVal);
-    scheduleCommit(newVal);
-  }
-
-  // ── Pointer events cover mouse, touch and pen ────────────────────
   function onPointerDown(event: PointerEvent) {
     event.preventDefault();
-    barEl?.setPointerCapture?.(event.pointerId);
-    cachedRect = barEl?.getBoundingClientRect() ?? null;
-    pendingValue = value;
-    isDragging = true;
     dragging = true;
-    handlePointerMove(event.clientX);
+    trackEl?.setPointerCapture?.(event.pointerId);
+    commit(event.clientX);
   }
 
   function onPointerMove(event: PointerEvent) {
-    if (!isDragging) return;
-    handlePointerMove(event.clientX);
+    if (dragging) commit(event.clientX);
   }
 
   function onPointerUp(event: PointerEvent) {
-    if (!isDragging) return;
-    isDragging = false;
     dragging = false;
-    cachedRect = null;
-    barEl?.releasePointerCapture?.(event.pointerId);
-
-    if (rafId != null) {
-      cancelAnimationFrame(rafId);
-      rafId = null;
+    if (trackEl?.hasPointerCapture?.(event.pointerId)) {
+      trackEl.releasePointerCapture(event.pointerId);
     }
-    onChange?.(pendingValue);
   }
 
-  // ── Keyboard: arrows / Home / End ────────────────────────────────
   function onKeyDown(event: KeyboardEvent) {
     let next = value;
     switch (event.key) {
       case 'ArrowRight':
       case 'ArrowUp':
-        next = Math.min(max, value + step);
+        next = value + step;
         break;
       case 'ArrowLeft':
       case 'ArrowDown':
-        next = Math.max(min, value - step);
+        next = value - step;
+        break;
+      case 'PageUp':
+        next = value + step * 10;
+        break;
+      case 'PageDown':
+        next = value - step * 10;
         break;
       case 'Home':
         next = min;
@@ -107,50 +75,38 @@
         return;
     }
     event.preventDefault();
-    paintFill(next);
-    onChange?.(next);
+    next = Math.min(max, Math.max(min, next));
+    if (next !== value) onChange?.(next);
   }
-
-  // ── Sync the DOM from the external value while not dragging ──────
-  $effect(() => {
-    value;
-    min;
-    max;
-    if (!isDragging) paintFill(value);
-  });
-
-  // ── Clean up the pending frame on unmount ─────────────────────────
-  $effect(() => () => {
-    if (rafId != null) cancelAnimationFrame(rafId);
-  });
-
-  const initialPercent = $derived(((value - min) / (max - min)) * 100);
 </script>
 
-<div class="cc-slider" class:is-dragging={dragging}>
+<div class="cc-slider">
   <div
     class="cc-slider__track"
-    bind:this={barEl}
+    bind:this={trackEl}
     onpointerdown={onPointerDown}
     onpointermove={onPointerMove}
     onpointerup={onPointerUp}
     onpointercancel={onPointerUp}
+    onlostpointercapture={() => (dragging = false)}
     onkeydown={onKeyDown}
     role="slider"
+    aria-orientation="horizontal"
     aria-valuemin={min}
     aria-valuemax={max}
     aria-valuenow={value}
+    aria-valuetext={`${Math.round(value)}%`}
     tabindex="0"
   >
-    <span class="cc-slider__glyph">
-      {#if Icon}
-        <Icon size={14} />
-      {/if}
-    </span>
+    {#if icon}
+      <span class="cc-slider__glyph" aria-hidden="true">
+        <UiIcon name={icon} size={14} />
+      </span>
+    {/if}
 
-    <div class="cc-slider__fill" bind:this={fillEl} style={`width:${initialPercent}%`}>
-      {#if Icon}
-        <Icon size={14} class="cc-slider__icon" />
+    <div class="cc-slider__fill" style={`width:${percent}%`} aria-hidden="true">
+      {#if icon}
+        <UiIcon name={icon} size={14} class="cc-slider__icon" />
       {/if}
     </div>
   </div>

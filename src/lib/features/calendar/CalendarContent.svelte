@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Check, ChevronLeft, ChevronRight, Plus, Search, Trash2, X } from '@lucide/svelte';
+  import UiIcon from '$lib/components/UiIcon.svelte';
   import { useWindowContext } from '$lib/context/window';
 
   const ctx = useWindowContext();
@@ -315,7 +315,7 @@
 
     <div class="cal-toolbar-center">
       <button class="cal-tool-btn" aria-label="New Event" title="New Event" onclick={() => openEventEditor(selectedDate)}>
-        <Plus size={16} />
+        <UiIcon name="Plus" size={16} />
       </button>
       <div class="cal-view-switcher" role="tablist" aria-label="Calendar view">
         {#each ['Day', 'Week', 'Month', 'Year'] as mode (mode)}
@@ -337,7 +337,7 @@
     </div>
 
     <div class="cal-search">
-      <Search size={13} />
+      <UiIcon name="Search" size={13} />
       <input
         type="text"
         placeholder="Search"
@@ -348,7 +348,7 @@
       />
       {#if searchQuery}
         <button class="cal-search-clear" aria-label="Clear search" onclick={() => (searchQuery = '')}>
-          <X size={11} />
+          <UiIcon name="X" size={11} />
         </button>
       {/if}
 
@@ -387,11 +387,11 @@
       <div class="cal-mini">
         <div class="cal-mini-head">
           <button class="cal-mini-nav" aria-label="Previous month" onclick={() => navigate(-1)}>
-            <ChevronLeft size={13} />
+            <UiIcon name="ChevronLeft" size={13} />
           </button>
           <span class="cal-mini-title">{monthNames[currentMonth]} {currentYear}</span>
           <button class="cal-mini-nav" aria-label="Next month" onclick={() => navigate(1)}>
-            <ChevronRight size={13} />
+            <UiIcon name="ChevronRight" size={13} />
           </button>
         </div>
         <div class="cal-mini-grid">
@@ -423,7 +423,7 @@
         {#each calendars.icloud as cal (cal.id)}
           <button class="cal-cal-item" class:disabled={!cal.checked} onclick={() => toggleCalendar(cal.id)}>
             <span class="cal-check" class:checked={cal.checked} style={cal.checked ? `background:${cal.color}` : ''}>
-              {#if cal.checked}<Check size={10} strokeWidth={3} />{/if}
+              {#if cal.checked}<UiIcon name="Check" size={10} strokeWidth={3} />{/if}
             </span>
             <span class="cal-cal-name">{cal.name}</span>
           </button>
@@ -435,7 +435,7 @@
         {#each calendars.other as cal (cal.id)}
           <button class="cal-cal-item" class:disabled={!cal.checked} onclick={() => toggleCalendar(cal.id)}>
             <span class="cal-check" class:checked={cal.checked} style={cal.checked ? `background:${cal.color}` : ''}>
-              {#if cal.checked}<Check size={10} strokeWidth={3} />{/if}
+              {#if cal.checked}<UiIcon name="Check" size={10} strokeWidth={3} />{/if}
             </span>
             <span class="cal-cal-name">{cal.name}</span>
           </button>
@@ -447,9 +447,9 @@
       <header class="cal-main-header">
         <h1 class="cal-main-title">{title}</h1>
         <div class="cal-main-nav">
-          <button class="cal-nav-btn" aria-label="Previous" onclick={() => navigate(-1)}><ChevronLeft size={16} /></button>
+          <button class="cal-nav-btn" aria-label="Previous" onclick={() => navigate(-1)}><UiIcon name="ChevronLeft" size={16} /></button>
           <button class="cal-today-btn" onclick={goToToday}>Today</button>
-          <button class="cal-nav-btn" aria-label="Next" onclick={() => navigate(1)}><ChevronRight size={16} /></button>
+          <button class="cal-nav-btn" aria-label="Next" onclick={() => navigate(1)}><UiIcon name="ChevronRight" size={16} /></button>
         </div>
       </header>
 
@@ -599,7 +599,7 @@
         <div class="cal-event-editor">
           <div class="cal-editor-head">
             <span>{fullDays[(eventForDate.getDay() + 6) % 7]}, {monthNames[eventForDate.getMonth()]} {eventForDate.getDate()}</span>
-            <button aria-label="Close" onclick={() => (showEventInput = false)}><X size={14} /></button>
+            <button aria-label="Close" onclick={() => (showEventInput = false)}><UiIcon name="X" size={14} /></button>
           </div>
           <input
             class="cal-editor-input"
@@ -637,10 +637,10 @@
             <small>{selectedEvent.event.time || 'all-day'}</small>
           </div>
           <button class="cal-detail-delete" aria-label="Delete event" title="Delete event" onclick={deleteEvent}>
-            <Trash2 size={14} />
+            <UiIcon name="Trash2" size={14} />
           </button>
           <button class="cal-detail-close" aria-label="Close" onclick={() => (selectedEvent = null)}>
-            <X size={14} />
+            <UiIcon name="X" size={14} />
           </button>
         </div>
       {/if}

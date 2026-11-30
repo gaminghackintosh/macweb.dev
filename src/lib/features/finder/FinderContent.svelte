@@ -1,31 +1,5 @@
-<script lang="ts">
-  import { onDestroy, onMount } from 'svelte';
-  import {
-    ChevronLeft,
-    ChevronRight,
-    Columns3,
-    Ellipsis,
-    LayoutGrid,
-    List,
-    Search,
-    Share2,
-    Tag
-  } from '@lucide/svelte';
-  import { useWindowContext } from '$lib/context/window';
-  import { contextMenu } from '$lib/stores/contextMenu.svelte';
-  import { theme } from '$lib/stores/theme.svelte';
-  import { windowManager } from '$lib/stores/windowManager.svelte';
+<script module lang="ts">
   import { APPS } from '$lib/constants/apps';
-  import type { ContextMenuItem } from '$lib/types';
-  import SidebarIcon from './SidebarIcon.svelte';
-  import FinderIcon from './FinderIcon.svelte';
-
-  interface Props {
-    openApp?: (appId: string) => void;
-    onClose?: () => void;
-    onMinimize?: () => void;
-    onMaximize?: () => void;
-  }
 
   interface FileEntry {
     name: string;
@@ -46,41 +20,6 @@
       fallback?: string;
     };
   }
-
-  interface Point {
-    x: number;
-    y: number;
-  }
-
-  interface SelectionBox {
-    left: number;
-    top: number;
-    width: number;
-    height: number;
-  }
-
-  let { openApp, onClose, onMinimize, onMaximize }: Props = $props();
-
-  const ctx = useWindowContext();
-  const closeWindow = $derived(onClose ?? ctx.onClose);
-  const minimizeWindow = $derived(onMinimize ?? ctx.onMinimize);
-  const zoomWindow = $derived(onMaximize ?? ctx.onZoom);
-
-  let selectedFile = $state<string | null>(null);
-  let selectedFiles = $state<string[]>([]);
-  let currentFolder = $state('macos');
-  let viewMode = $state<'list' | 'grid' | 'columns'>('grid');
-  let searchQuery = $state('');
-  let debouncedSearchQuery = $state('');
-
-  let isSelecting = $state(false);
-  let selectionBox = $state<SelectionBox | null>(null);
-  let fileArea: HTMLDivElement | null = $state(null);
-  let rafId: number | null = null;
-  let dragStart: Point | null = null;
-  let dragEnd: Point | null = null;
-  let selectionOrigin = { left: 0, top: 0 };
-  let selectionItems: { name: string; rect: DOMRect }[] = [];
 
   const columnWidths = { name: 300, size: 100, modified: 150 };
 
@@ -393,6 +332,90 @@
     shared: []
   };
 
+  const folderMap: Record<string, string> = {
+    'Macintosh HD': 'macos',
+    macOS: 'macos',
+    Applications: 'applications',
+    Documents: 'documents',
+    Downloads: 'downloads',
+    Desktop: 'desktop',
+    Projects: 'projects',
+    Network: 'network',
+    Recents: 'recents',
+    AirDrop: 'airdrop',
+    'iCloud Drive': 'icloud',
+    Shared: 'shared'
+  };
+
+  const displayNames: Record<string, string> = {
+    macos: 'Macintosh HD',
+    applications: 'Applications',
+    desktop: 'Desktop',
+    documents: 'Documents',
+    downloads: 'Downloads',
+    recents: 'Recents',
+    airdrop: 'AirDrop',
+    network: 'Network',
+    icloud: 'iCloud Drive',
+    shared: 'Shared'
+  };
+</script>
+
+<script lang="ts">
+  import { onDestroy, onMount } from 'svelte';
+  import UiIcon from '$lib/components/UiIcon.svelte';
+  import { useWindowContext } from '$lib/context/window';
+  import { contextMenu } from '$lib/stores/contextMenu.svelte';
+  import { theme } from '$lib/stores/theme.svelte';
+  import { windowManager } from '$lib/stores/windowManager.svelte';
+  import type { ContextMenuItem } from '$lib/types';
+  import SidebarIcon from './SidebarIcon.svelte';
+  import FinderIcon from './FinderIcon.svelte';
+
+  interface Props {
+    openApp?: (appId: string) => void;
+    onClose?: () => void;
+    onMinimize?: () => void;
+    onMaximize?: () => void;
+  }
+
+  interface Point {
+    x: number;
+    y: number;
+  }
+
+  interface SelectionBox {
+    left: number;
+    top: number;
+    width: number;
+    height: number;
+  }
+
+  let { openApp, onClose, onMinimize, onMaximize }: Props = $props();
+
+  const ctx = useWindowContext();
+  const closeWindow = $derived(onClose ?? ctx.onClose);
+  const minimizeWindow = $derived(onMinimize ?? ctx.onMinimize);
+  const zoomWindow = $derived(onMaximize ?? ctx.onZoom);
+
+  let selectedFile = $state<string | null>(null);
+  let selectedFiles = $state<string[]>([]);
+  let currentFolder = $state('macos');
+  let viewMode = $state<'list' | 'grid' | 'columns'>('grid');
+  let searchQuery = $state('');
+  let debouncedSearchQuery = $state('');
+
+  let isSelecting = $state(false);
+  let selectionBox = $state<SelectionBox | null>(null);
+  let fileArea: HTMLDivElement | null = $state(null);
+  let rafId: number | null = null;
+  let dragStart: Point | null = null;
+  let dragEnd: Point | null = null;
+  let selectionOrigin = { left: 0, top: 0 };
+  let fileRects: { name: string; rect: DOMRect }[] = [];
+  let fileRectIndexByName = new Map<string, number>();
+  let selectionIndices: number[] = [];
+
   function isClosest(target: EventTarget | null, selector: string): boolean {
     return target instanceof Element && !!target.closest(selector);
   }
@@ -404,6 +427,19 @@
       width: Math.abs(end.x - start.x),
       height: Math.abs(end.y - start.y)
     };
+  }
+
+  function measureFileRects() {
+    if (!fileArea) {
+      fileRects = [];
+      fileRectIndexByName = new Map();
+      return;
+    }
+    fileRects = Array.from(fileArea.querySelectorAll<HTMLElement>('[data-filename]')).map((item) => ({
+      name: item.dataset.filename ?? '',
+      rect: item.getBoundingClientRect()
+    }));
+    fileRectIndexByName = new Map(fileRects.map((item, index) => [item.name, index]));
   }
 
   function handleFileAreaMouseDown(event: MouseEvent) {
@@ -423,12 +459,9 @@
 
     const areaRect = fileArea?.getBoundingClientRect();
     selectionOrigin = { left: areaRect?.left ?? 0, top: areaRect?.top ?? 0 };
-    selectionItems = fileArea
-      ? Array.from(fileArea.querySelectorAll<HTMLElement>('[data-filename]')).map((item) => ({
-          name: item.dataset.filename ?? '',
-          rect: item.getBoundingClientRect()
-        }))
-      : [];
+    selectionIndices = selectedFiles
+      .map((name) => fileRectIndexByName.get(name))
+      .filter((index): index is number => index !== undefined);
 
     selectionBox = computeSelectionBox(dragStart, dragEnd);
   }
@@ -456,18 +489,25 @@
         bottom: Math.max(start.y, end.y)
       };
 
-      const names: string[] = [];
-      selectionItems.forEach(({ name, rect }) => {
+      const nextIndices: number[] = [];
+      for (let i = 0; i < fileRects.length; i++) {
+        const { name, rect } = fileRects[i];
         const intersects = !(
           rect.right < box.left ||
           rect.left > box.right ||
           rect.bottom < box.top ||
           rect.top > box.bottom
         );
-        if (intersects && name) names.push(name);
-      });
+        if (intersects && name) nextIndices.push(i);
+      }
 
-      if (names.join('\u0000') !== selectedFiles.join('\u0000')) selectedFiles = names;
+      if (
+        nextIndices.length !== selectionIndices.length ||
+        nextIndices.some((index, i) => index !== selectionIndices[i])
+      ) {
+        selectionIndices = nextIndices;
+        selectedFiles = nextIndices.map((index) => fileRects[index].name);
+      }
     });
   }
 
@@ -477,7 +517,7 @@
     isSelecting = false;
     dragStart = null;
     dragEnd = null;
-    selectionItems = [];
+    selectionIndices = [];
     selectionBox = null;
 
     if (selectedFiles.length === 1) {
@@ -492,13 +532,17 @@
     isSelecting = false;
     dragStart = null;
     dragEnd = null;
-    selectionItems = [];
+    selectionIndices = [];
     selectionBox = null;
   }
 
   onMount(() => {
     document.addEventListener('mouseup', handleGlobalMouseUp);
-    return () => document.removeEventListener('mouseup', handleGlobalMouseUp);
+    window.addEventListener('resize', measureFileRects);
+    return () => {
+      document.removeEventListener('mouseup', handleGlobalMouseUp);
+      window.removeEventListener('resize', measureFileRects);
+    };
   });
 
   onDestroy(() => {
@@ -563,33 +607,16 @@
   const isGridView = $derived(viewMode === 'grid');
   const isColumnView = $derived(viewMode === 'columns');
 
-  const folderMap: Record<string, string> = {
-    'Macintosh HD': 'macos',
-    macOS: 'macos',
-    Applications: 'applications',
-    Documents: 'documents',
-    Downloads: 'downloads',
-    Desktop: 'desktop',
-    Projects: 'projects',
-    Network: 'network',
-    Recents: 'recents',
-    AirDrop: 'airdrop',
-    'iCloud Drive': 'icloud',
-    Shared: 'shared'
-  };
-
-  const displayNames: Record<string, string> = {
-    macos: 'Macintosh HD',
-    applications: 'Applications',
-    desktop: 'Desktop',
-    documents: 'Documents',
-    downloads: 'Downloads',
-    recents: 'Recents',
-    airdrop: 'AirDrop',
-    network: 'Network',
-    icloud: 'iCloud Drive',
-    shared: 'Shared'
-  };
+  $effect(() => {
+    currentFiles;
+    viewMode;
+    const area = fileArea;
+    if (!area) return;
+    measureFileRects();
+    const handleScroll = () => measureFileRects();
+    area.addEventListener('scroll', handleScroll, true);
+    return () => area.removeEventListener('scroll', handleScroll, true);
+  });
 
   function getFolderDisplayName(): string {
     return displayNames[currentFolder] || currentFolder;
@@ -629,14 +656,14 @@
     event.stopPropagation();
     const items: ContextMenuItem[] = [
       { label: 'Open', action: () => openApplication(file.exec) },
-      { label: 'Open with...', action: () => console.log('Open with...') },
+      { label: 'Open with...' },
       { type: 'divider' },
-      { label: 'Cut', action: () => console.log('Cut') },
-      { label: 'Copy', action: () => console.log('Copy') },
-      { label: 'Paste', action: () => console.log('Paste') },
+      { label: 'Cut' },
+      { label: 'Copy' },
+      { label: 'Paste' },
       { type: 'divider' },
-      { label: 'Move to Trash', action: () => console.log('Move to Trash') },
-      { label: 'Get Info', action: () => console.log('Get Info') }
+      { label: 'Move to Trash' },
+      { label: 'Get Info' }
     ];
     contextMenu.open(event, items);
   }
@@ -807,10 +834,10 @@
             aria-label="Back"
             onclick={() => navigateToFolder('macos')}
           >
-            <ChevronLeft size={16} strokeWidth={2.2} />
+            <UiIcon name="ChevronLeft" size={16} strokeWidth={2.2} />
           </button>
           <button class="finder-toolbar-button" title="Forward" aria-label="Forward" disabled>
-            <ChevronRight size={16} strokeWidth={2.2} />
+            <UiIcon name="ChevronRight" size={16} strokeWidth={2.2} />
           </button>
         </div>
 
@@ -824,7 +851,7 @@
               aria-label="List View"
               onclick={() => (viewMode = 'list')}
             >
-              <List size={15} strokeWidth={2} />
+              <UiIcon name="List" size={15} strokeWidth={2} />
             </button>
             <button
               class="finder-view-button {viewMode === 'grid' ? 'active' : ''}"
@@ -832,7 +859,7 @@
               aria-label="Icon View"
               onclick={() => (viewMode = 'grid')}
             >
-              <LayoutGrid size={15} strokeWidth={2} />
+              <UiIcon name="LayoutGrid" size={15} strokeWidth={2} />
             </button>
             <button
               class="finder-view-button {viewMode === 'columns' ? 'active' : ''}"
@@ -840,20 +867,20 @@
               aria-label="Column View"
               onclick={() => (viewMode = 'columns')}
             >
-              <Columns3 size={15} strokeWidth={2} />
+              <UiIcon name="Columns3" size={15} strokeWidth={2} />
             </button>
           </div>
           <button class="finder-toolbar-action" title="Share" aria-label="Share">
-            <Share2 size={15} strokeWidth={1.9} />
+            <UiIcon name="Share2" size={15} strokeWidth={1.9} />
           </button>
           <button class="finder-toolbar-action" title="Tags" aria-label="Tags">
-            <Tag size={15} strokeWidth={1.9} />
+            <UiIcon name="Tag" size={15} strokeWidth={1.9} />
           </button>
           <button class="finder-toolbar-action" title="More" aria-label="More">
-            <Ellipsis size={15} strokeWidth={2} />
+            <UiIcon name="Ellipsis" size={15} strokeWidth={2} />
           </button>
           <div class="finder-search-container">
-            <Search size={13} strokeWidth={2} class="finder-search-icon" />
+            <UiIcon name="Search" size={13} strokeWidth={2} class="finder-search-icon" />
             <input
               type="text"
               placeholder="Search"

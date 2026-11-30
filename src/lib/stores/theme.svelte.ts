@@ -1,7 +1,10 @@
 import { browser } from '$app/environment';
 
+const THEME_TRANSITION_MS = 500;
+
 class ThemeStore {
   isLightTheme = $state(false);
+  private transitionTimer: ReturnType<typeof setTimeout> | null = null;
 
   constructor() {
     if (browser) {
@@ -21,14 +24,41 @@ class ThemeStore {
     localStorage.setItem('theme', this.isLightTheme ? 'light' : 'dark');
   }
 
+  private withTransition(update: () => void) {
+    if (
+      !browser ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      update();
+      return;
+    }
+
+    const root = document.documentElement;
+    root.classList.add('theme-transition');
+    // Make sure the transition rules are active before the theme classes flip.
+    void root.offsetWidth;
+    update();
+
+    if (this.transitionTimer) clearTimeout(this.transitionTimer);
+    this.transitionTimer = setTimeout(() => {
+      root.classList.remove('theme-transition');
+      this.transitionTimer = null;
+    }, THEME_TRANSITION_MS);
+  }
+
   toggleTheme = () => {
-    this.isLightTheme = !this.isLightTheme;
-    this.apply();
+    this.withTransition(() => {
+      this.isLightTheme = !this.isLightTheme;
+      this.apply();
+    });
   };
 
   setTheme = (value: boolean) => {
-    this.isLightTheme = value;
-    this.apply();
+    if (value === this.isLightTheme) return;
+    this.withTransition(() => {
+      this.isLightTheme = value;
+      this.apply();
+    });
   };
 }
 

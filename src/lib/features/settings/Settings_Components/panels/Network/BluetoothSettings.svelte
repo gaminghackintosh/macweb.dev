@@ -2,6 +2,7 @@
   import SettingsPanel from '../../SettingsPanel.svelte';
   import SettingsGroup from '../../SettingsGroup.svelte';
   import ToggleSwitch from '../../ToggleSwitch.svelte';
+  import PageHeading from '../../PageHeading.svelte';
   import SpinnerIcon from '../../SettingsIcons/SpinnerIcon.svelte';
   import DeviceRow, { type BluetoothDevice } from './DeviceRow.svelte';
   import bluetoothIcon from '$lib/assets/icons/Settings_menuSections/Network/Bluetooth.png';
@@ -69,7 +70,9 @@
   description="Connect and manage Bluetooth devices like AirPods, keyboards, and mice"
   icon="bluetooth"
 >
-  <div class="bluetooth-settings-wrapper">
+  <div class="bluetooth-settings-wrapper system-settings-page">
+    <PageHeading title="Bluetooth" />
+
     <SettingsGroup>
       <div class="bt-header-card">
         <div class="bt-header-left">

@@ -7,36 +7,6 @@
   -webkit-font-smoothing: antialiased;
   padding: 0 20px 24px;
 
-  .wifi-page-heading {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 34px;
-    margin: 0 0 10px;
-    color: rgba(255, 255, 255, 0.9);
-
-    h1 {
-      margin: 0;
-      font-size: 14px;
-      font-weight: 600;
-      line-height: 1;
-      text-align: center;
-    }
-  }
-
-  .wifi-page-navigation {
-    position: absolute;
-    left: 0;
-    display: flex;
-    gap: 14px;
-    margin-right: 18px;
-    color: rgba(255, 255, 255, 0.42);
-    font-size: 25px;
-    line-height: 1;
-    user-select: none;
-  }
-
   .apple-settings-block {
     margin-bottom: 20px;
   }
@@ -448,16 +418,6 @@
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
       font-size: 12px;
     }
-  }
-}
-
-.settings-panel:has(.wifi-settings-wrapper) {
-  max-width: none;
-  margin: 0;
-  padding: 0;
-
-  .panel-body {
-    gap: 0;
   }
 }
 

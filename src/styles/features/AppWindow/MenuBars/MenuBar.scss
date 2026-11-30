@@ -59,7 +59,7 @@ $dropdown-divider: rgba(255, 255, 255, 0.06);
 }
 
 .menuBar__right {
-  gap: 16px;
+  gap: 14px;
   font-feature-settings: 'tnum';
   font-variant-numeric: tabular-nums;
 }
@@ -155,6 +155,13 @@ $dropdown-divider: rgba(255, 255, 255, 0.06);
   font-weight: 400;
   letter-spacing: -0.01em;
   color: rgba(255, 255, 255, 0.9);
+}
+
+body:is(.light-theme, .dark-theme) .menuBar__dropdown:not(.menuBar__dropdown--settled) {
+  background:
+    linear-gradient(180deg, var(--sys-sheen) 0%, transparent 46%), var(--sys-sidebar, $dropdown-bg) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
 /* =========================================================
@@ -326,8 +333,8 @@ $dropdown-divider: rgba(255, 255, 255, 0.06);
 ========================================================= */
 
 .menuBar__iconImg {
-  width: 15px;
-  height: 15px;
+  width: 20px;
+  height: 20px;
   object-fit: contain;
   opacity: 0.95;
   filter: brightness(1.05) invert(1);
@@ -346,9 +353,15 @@ $dropdown-divider: rgba(255, 255, 255, 0.06);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 8px;
+  padding: 4px;
+  margin-right: -4px;
   border-radius: 6px;
   transition: background-color 0.1s ease;
+
+  .menuBar__iconImg {
+    width: 17px;
+    height: 17px;
+  }
 
   &:hover {
     background: $item-hover-bg;
@@ -506,8 +519,7 @@ $dropdown-divider: rgba(255, 255, 255, 0.06);
   }
 
   .menuBar__iconImg {
-    filter: brightness(0.85) invert(0);
-    opacity: 0.9;
+    filter: brightness(1.05) invert(1) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
   }
 
   .menuBar__date,

@@ -1,7 +1,6 @@
 <script lang="ts">
-  import { Search, ExternalLink, Sparkles, Globe, ShieldCheck } from '@lucide/svelte';
-
-  interface Props {
+  import UiIcon from '$lib/components/UiIcon.svelte';
+interface Props {
     query: string;
     engine?: string;
     onSearch: (query: string) => void;
@@ -189,7 +188,7 @@
       <span class="sf-res__brand-text">{engine}</span>
     </div>
     <form class="sf-res__form" onsubmit={submit}>
-      <Search size={15} />
+      <UiIcon name="Search" size={15} />
       <input
         bind:value={draft}
         placeholder={isPrivateEngine ? 'Search the web without being tracked' : `Search ${engine}`}
@@ -198,7 +197,7 @@
       />
     </form>
     <button class="sf-res__open" onclick={openFull} title="Open full results in a new tab">
-      <ExternalLink size={14} />
+      <UiIcon name="ExternalLink" size={14} />
       <span>Open on {engine}</span>
     </button>
   </div>
@@ -226,10 +225,10 @@
           {engine} doesn't allow its pages to be embedded. Your search is ready — open it in the real
           web browser.
         </p>
-        <button onclick={openFull}>Search {engine} <ExternalLink size={13} /></button>
+        <button onclick={openFull}>Search {engine} <UiIcon name="ExternalLink" size={13} /></button>
       </div>
       <div class="sf-res__footer">
-        <ShieldCheck size={13} />
+        <UiIcon name="ShieldCheck" size={13} />
         <span>Switch to DuckDuckGo in the address bar for private results here</span>
       </div>
     {:else if loading}
@@ -243,7 +242,7 @@
     {:else}
       {#if answer}
         <div class="sf-res__answer">
-          <Sparkles size={16} />
+          <UiIcon name="Sparkles" size={16} />
           <span>{answer}</span>
         </div>
       {/if}
@@ -299,17 +298,17 @@
 
       {#if failed || (!results.length && !summary && !answer)}
         <div class="sf-res__empty">
-          <Globe size={28} />
+          <UiIcon name="Globe" size={28} />
           <p>This page is a simulation, so full web pages can't be framed here.</p>
           <button class="sf-res__empty-btn" onclick={openFull}>
             Search “{query}” on DuckDuckGo
-            <ExternalLink size={13} />
+            <UiIcon name="ExternalLink" size={13} />
           </button>
         </div>
       {/if}
 
       <div class="sf-res__footer">
-        <ShieldCheck size={13} />
+        <UiIcon name="ShieldCheck" size={13} />
         <span>Private search by default · no trackers, no profiling</span>
       </div>
     {/if}

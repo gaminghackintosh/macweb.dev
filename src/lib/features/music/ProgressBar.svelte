@@ -2,12 +2,13 @@
   interface Props {
     audioEl: HTMLAudioElement | null;
     duration: number;
+    externalElapsed?: number;
+    onSeekExternal?: (seconds: number) => void;
   }
 
-  let { audioEl, duration }: Props = $props();
+  let { audioEl, duration, externalElapsed, onSeekExternal }: Props = $props();
 
   let progress = $state(0);
-  let timer: ReturnType<typeof setInterval> | null = null;
 
   function formatTime(sec: number) {
     if (!sec || isNaN(sec)) return '0:00';
@@ -21,51 +22,57 @@
     if (!audio) return;
 
     const update = () => {
-      progress = audio.currentTime / (audio.duration || 1);
+      const total = Number.isFinite(audio.duration) ? audio.duration : duration;
+      progress = total > 0 ? Math.min(audio.currentTime / total, 1) : 0;
     };
-    const stop = () => {
-      if (timer != null) clearInterval(timer);
-      timer = null;
-    };
-    const start = () => {
-      if (timer != null) return;
-      update();
-      timer = setInterval(update, 100);
-    };
-
-    const onPlay = start;
-    const onPause = stop;
     const onEnded = () => {
-      stop();
       progress = 0;
     };
-    const onSeeked = update;
 
-    audio.addEventListener('play', onPlay);
-    audio.addEventListener('pause', onPause);
+    audio.addEventListener('play', update);
+    audio.addEventListener('pause', update);
+    audio.addEventListener('timeupdate', update);
+    audio.addEventListener('durationchange', update);
+    audio.addEventListener('loadedmetadata', update);
+    audio.addEventListener('seeked', update);
     audio.addEventListener('ended', onEnded);
-    audio.addEventListener('seeked', onSeeked);
-    if (!audio.paused) start();
+    if (!audio.paused) update();
 
     return () => {
-      audio.removeEventListener('play', onPlay);
-      audio.removeEventListener('pause', onPause);
+      audio.removeEventListener('play', update);
+      audio.removeEventListener('pause', update);
+      audio.removeEventListener('timeupdate', update);
+      audio.removeEventListener('durationchange', update);
+      audio.removeEventListener('loadedmetadata', update);
+      audio.removeEventListener('seeked', update);
       audio.removeEventListener('ended', onEnded);
-      audio.removeEventListener('seeked', onSeeked);
-      stop();
     };
   });
 
+  $effect(() => {
+    if (externalElapsed === undefined) return;
+    progress = duration > 0 ? Math.min(externalElapsed / duration, 1) : 0;
+  });
+
   function handleSeek(event: MouseEvent) {
+    const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
+    const ratio = Math.min(Math.max((event.clientX - rect.left) / rect.width, 0), 1);
+    const seconds = ratio * (duration || 0);
+
+    if (onSeekExternal) {
+      onSeekExternal(seconds);
+      progress = ratio;
+      return;
+    }
+
     const audio = audioEl;
     if (!audio || !audio.duration) return;
-    const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
-    const ratio = (event.clientX - rect.left) / rect.width;
-    audio.currentTime = ratio * audio.duration;
+    audio.currentTime = seconds;
     progress = ratio;
   }
 </script>
 
+<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
 <div class="music-progress" onclick={handleSeek}>
   <span class="music-progress-time">{formatTime(progress * (duration || 0))}</span>
   <div class="music-progress-track">

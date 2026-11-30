@@ -4,6 +4,10 @@
 .cc-slider {
   width: 100%;
   min-width: 0;
+  flex-direction: row;
+  gap: 10px;
+  display: flex;
+  justify-content: space-between;
 }
 
 .cc-slider__track {
@@ -12,20 +16,20 @@
   box-sizing: border-box;
   position: relative;
   overflow: hidden;
-  border-radius: 14px;
+  border-radius: 999px;
   background: var(--cc-track);
   border: 1px solid var(--cc-track-border);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
   cursor: pointer;
   touch-action: none;
+  user-select: none;
   -webkit-tap-highlight-color: transparent;
-
-  &:active {
-    transform: scale(0.99);
-  }
 
   &:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 3px var(--sys-accent-shadow);
+    box-shadow:
+      0 0 0 3px var(--sys-accent-shadow),
+      inset 0 1px 2px rgba(0, 0, 0, 0.05);
   }
 }
 
@@ -43,15 +47,13 @@
 
 .cc-slider__fill {
   position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
+  inset: 0 auto 0 0;
   overflow: hidden;
-  border-radius: 13px;
+  border-radius: inherit;
   background: #fff;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
   pointer-events: none;
-  transition: width 0.05s linear;
+  transition: none;
 }
 
 .cc-slider__icon {
@@ -60,8 +62,4 @@
   top: 50%;
   transform: translateY(-50%);
   color: #1d1d1f;
-}
-
-.cc-slider.is-dragging .cc-slider__fill {
-  transition: none;
 }

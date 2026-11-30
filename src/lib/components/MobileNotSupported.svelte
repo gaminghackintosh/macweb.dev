@@ -1,21 +1,28 @@
 <script lang="ts">
-  import { AppWindow, Check, Copy, ExternalLink, Monitor, Sparkles } from '@lucide/svelte';
+  import { onDestroy } from 'svelte';
+  import UiIcon from '$lib/components/UiIcon.svelte';
+  import type { IconName } from '$lib/icons/uiIcons';
 
-  const features = [
+  const features: Array<{
+    icon: IconName;
+    title: string;
+    desc: string;
+    accent: string;
+  }> = [
     {
-      icon: Monitor,
+      icon: 'Monitor',
       title: 'For large screens',
       desc: 'macOS interface recreated for screens from 1024 px',
       accent: '#38bdf8'
     },
     {
-      icon: Sparkles,
+      icon: 'Sparkles',
       title: 'Living atmosphere',
       desc: 'Frosted glass, soft shadows and smooth animations',
       accent: '#a78bfa'
     },
     {
-      icon: AppWindow,
+      icon: 'AppWindow',
       title: 'Real apps',
       desc: 'Finder, Terminal, Notes, Dock — just like on a Mac',
       accent: '#34c759'
@@ -25,10 +32,25 @@
   let copied = $state(false);
   let shared = $state(false);
 
+  const resetTimers = new Set<ReturnType<typeof setTimeout>>();
+
+  function scheduleReset(reset: () => void) {
+    const timer = setTimeout(() => {
+      resetTimers.delete(timer);
+      reset();
+    }, 2500);
+    resetTimers.add(timer);
+  }
+
+  onDestroy(() => {
+    for (const timer of resetTimers) clearTimeout(timer);
+    resetTimers.clear();
+  });
+
   function copyLink() {
     navigator.clipboard?.writeText(window.location.href);
     copied = true;
-    setTimeout(() => (copied = false), 2500);
+    scheduleReset(() => (copied = false));
   }
 
   async function shareLink() {
@@ -43,7 +65,7 @@
         navigator.clipboard?.writeText(window.location.href);
       }
       shared = true;
-      setTimeout(() => (shared = false), 2500);
+      scheduleReset(() => (shared = false));
     } catch {
       return;
     }
@@ -162,14 +184,13 @@
       <div class="mns-features-box">
         <div class="mns-features" role="list">
           {#each features as feature (feature.title)}
-            {@const Icon = feature.icon}
             <div class="mns-feature-row" role="listitem">
               <div
                 class="mns-feature-icon"
                 style="--icon-accent: {feature.accent}"
                 aria-hidden="true"
               >
-                <Icon size={17} strokeWidth={2} />
+                <UiIcon name={feature.icon} size={17} strokeWidth={2} />
               </div>
               <div class="mns-feature-text">
                 <span class="mns-feature-title">{feature.title}</span>
@@ -189,10 +210,10 @@
           onclick={copyLink}
         >
           {#if copied}
-            <Check size={16} strokeWidth={2.4} />
+            <UiIcon name="Check" size={16} strokeWidth={2.4} />
             <span>Copied to clipboard</span>
           {:else}
-            <Copy size={16} strokeWidth={2} />
+            <UiIcon name="Copy" size={16} strokeWidth={2} />
             <span>Copy desktop link</span>
           {/if}
         </button>
@@ -203,7 +224,7 @@
           onclick={shareLink}
           aria-label="Send link to another device"
         >
-          <ExternalLink size={15} strokeWidth={2} />
+          <UiIcon name="ExternalLink" size={15} strokeWidth={2} />
           <span>{shared ? 'Sent!' : 'Send to Mac'}</span>
         </button>
       </div>

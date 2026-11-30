@@ -24,14 +24,21 @@
     ctx.onZoom?.();
   }
 
-  const filteredSections = $derived(
-    MENU_SECTIONS.map((section) => ({
-      ...section,
-      items: section.items.filter((item) =>
-        item.label.toLowerCase().includes(searchQuery.toLowerCase())
-      )
-    })).filter((section) => section.items.length > 0)
-  );
+  const searchableSections = MENU_SECTIONS.map((section) => ({
+    section,
+    items: section.items.map((item) => ({ item, label: item.label.toLowerCase() }))
+  }));
+
+  const filteredSections = $derived.by(() => {
+    const query = searchQuery.toLowerCase();
+    if (!query) return MENU_SECTIONS;
+    return searchableSections
+      .map(({ section, items }) => ({
+        ...section,
+        items: items.filter(({ label }) => label.includes(query)).map(({ item }) => item)
+      }))
+      .filter((section) => section.items.length > 0);
+  });
 
   function handleTabClick(id: string) {
     activeTab = id === 'appleid' ? 'about' : id;

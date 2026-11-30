@@ -21,18 +21,16 @@
   }
 
   .bt-icon-square {
-    width: 40px;
-    height: 40px;
-    border-radius: 8px;
-    background: rgba(0, 122, 255, 0.1);
+    width: 28px;
+    height: 28px;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
 
     img {
-      width: 40px;
-      height: 40px;
+      width: 28px;
+      height: 28px;
       object-fit: contain;
     }
   }

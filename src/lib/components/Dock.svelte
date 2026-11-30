@@ -48,6 +48,14 @@
   let linkCenters: number[] = [];
   let mainEls: (HTMLDivElement | null)[] = [];
   let linkElsSnapshot: (HTMLDivElement | null)[] = [];
+  let mainWrappers: (HTMLElement | null)[] = [];
+  let linkWrappers: (HTMLElement | null)[] = [];
+  let mainTransforms: string[] = [];
+  let linkTransforms: string[] = [];
+  let mainZIndexes: string[] = [];
+  let linkZIndexes: string[] = [];
+  let mainTooltipRises: string[] = [];
+  let linkTooltipRises: string[] = [];
   let hoveredMain = -1;
   let hoveredLinks = -1;
   let mainLeft = 0;
@@ -55,6 +63,9 @@
   let mainMouseX: number | null = null;
   let linksMouseX: number | null = null;
   let activeDock: 'main' | 'links' | null = null;
+  let lastMainMouseX: number | null | undefined;
+  let lastLinksMouseX: number | null | undefined;
+  let lastDragging: boolean | undefined;
 
   function centersFor(container: HTMLDivElement, elements: (HTMLDivElement | null)[]) {
     const containerRect = container.getBoundingClientRect();
@@ -69,9 +80,25 @@
     raf = null;
 
     const dragging = windowManager.isWindowInteracting;
+    if (
+      mainMouseX === lastMainMouseX &&
+      linksMouseX === lastLinksMouseX &&
+      dragging === lastDragging
+    ) {
+      return;
+    }
+
+    lastMainMouseX = mainMouseX;
+    lastLinksMouseX = linksMouseX;
+    lastDragging = dragging;
+
     const applyTo = (
       elements: (HTMLDivElement | null)[],
+      wrappers: (HTMLElement | null)[],
       centers: number[],
+      transforms: string[],
+      zIndexes: string[],
+      tooltipRises: string[],
       mouseX: number | null,
       key: 'main' | 'links'
     ) => {
@@ -91,23 +118,49 @@
 
       elements.forEach((el, i) => {
         if (!el) return;
-        const wrapper = el.parentElement as HTMLElement | null;
+        const wrapper = wrappers[i] ?? null;
+
         if (mouseX == null || dragging) {
-          el.style.transform = '';
-          el.style.zIndex = '';
-          wrapper?.style.removeProperty('--dock-tooltip-rise');
+          if (transforms[i]) {
+            el.style.transform = '';
+            transforms[i] = '';
+          }
+          if (zIndexes[i]) {
+            el.style.zIndex = '';
+            zIndexes[i] = '';
+          }
+          if (tooltipRises[i]) {
+            wrapper?.style.removeProperty('--dock-tooltip-rise');
+            tooltipRises[i] = '';
+          }
           return;
         }
+
         const distance = mouseX - (centers[i] ?? 0);
         const scale = 1 + (maxScale - 1) * Math.exp(-(distance * distance) / (2 * sigma * sigma));
         const raise = (lift * (scale - 1)) / (maxScale - 1);
-        el.style.transform = `translateZ(0) scale(${scale.toFixed(3)}) translateY(${-raise.toFixed(2)}px)`;
-        el.style.zIndex = scale > 1.015 ? '50' : '';
+        const transform = `translateZ(0) scale(${scale.toFixed(3)}) translateY(${-raise.toFixed(2)}px)`;
+        const zIndex = scale > 1.015 ? '50' : '';
+
+        if (transforms[i] !== transform) {
+          el.style.transform = transform;
+          transforms[i] = transform;
+        }
+        if (zIndexes[i] !== zIndex) {
+          el.style.zIndex = zIndex;
+          zIndexes[i] = zIndex;
+        }
+
         if (i === nearest) {
           const tooltipRise = (scale - 1) * baseIconSize + scale * raise;
-          wrapper?.style.setProperty('--dock-tooltip-rise', `${tooltipRise.toFixed(2)}px`);
-        } else if (i === previousHover) {
+          const value = `${tooltipRise.toFixed(2)}px`;
+          if (wrapper && tooltipRises[i] !== value) {
+            wrapper.style.setProperty('--dock-tooltip-rise', value);
+            tooltipRises[i] = value;
+          }
+        } else if (i === previousHover && tooltipRises[i]) {
           wrapper?.style.removeProperty('--dock-tooltip-rise');
+          tooltipRises[i] = '';
         }
       });
 
@@ -115,24 +168,64 @@
       else hoveredLinks = nearest;
     };
 
-    applyTo(mainEls, mainCenters, mainMouseX, 'main');
-    applyTo(linkElsSnapshot, linkCenters, linksMouseX, 'links');
+    applyTo(
+      mainEls,
+      mainWrappers,
+      mainCenters,
+      mainTransforms,
+      mainZIndexes,
+      mainTooltipRises,
+      mainMouseX,
+      'main'
+    );
+    applyTo(
+      linkElsSnapshot,
+      linkWrappers,
+      linkCenters,
+      linkTransforms,
+      linkZIndexes,
+      linkTooltipRises,
+      linksMouseX,
+      'links'
+    );
   }
 
   function schedule() {
     if (raf == null) raf = requestAnimationFrame(applyMagnification);
   }
 
+  $effect(() => {
+    void windowManager.isWindowInteracting;
+    schedule();
+  });
+
   function measure(container: HTMLDivElement | null, isMain: boolean) {
     if (!container) return;
     const rect = container.getBoundingClientRect();
+
+    lastMainMouseX = undefined;
+    lastLinksMouseX = undefined;
+    lastDragging = undefined;
+
     if (isMain) {
       mainLeft = rect.left;
       mainEls = appEntries.map((app) => itemEls[app.id]);
+      mainWrappers = mainEls.map((el) => el?.parentElement ?? null);
+      mainTransforms = mainEls.map((el) => el?.style.transform ?? '');
+      mainZIndexes = mainEls.map((el) => el?.style.zIndex ?? '');
+      mainTooltipRises = mainEls.map(
+        (el) => el?.parentElement?.style.getPropertyValue('--dock-tooltip-rise') ?? ''
+      );
       mainCenters = centersFor(container, mainEls);
     } else {
       linksLeft = rect.left;
       linkElsSnapshot = [...linkEls];
+      linkWrappers = linkElsSnapshot.map((el) => el?.parentElement ?? null);
+      linkTransforms = linkElsSnapshot.map((el) => el?.style.transform ?? '');
+      linkZIndexes = linkElsSnapshot.map((el) => el?.style.zIndex ?? '');
+      linkTooltipRises = linkElsSnapshot.map(
+        (el) => el?.parentElement?.style.getPropertyValue('--dock-tooltip-rise') ?? ''
+      );
       linkCenters = centersFor(container, linkElsSnapshot);
     }
   }

@@ -1,16 +1,5 @@
 <script lang="ts">
-  import {
-    Activity,
-    Bluetooth,
-    Camera,
-    Clock,
-    Grid3x3,
-    Headphones,
-    Moon,
-    Radio,
-    Sun,
-    Wifi
-  } from '@lucide/svelte';
+  import UiIcon from '$lib/components/UiIcon.svelte';
 
   import { theme } from '$lib/stores/theme.svelte';
   import { wifiState } from '$lib/stores/wifi.svelte';
@@ -25,6 +14,7 @@
     brightness?: number;
     volume?: number;
     onClose: () => void;
+    onOpenDisplay: () => void;
   }
 
   let {
@@ -35,7 +25,8 @@
     screenMirror = $bindable(false),
     brightness = $bindable(75),
     volume = $bindable(55),
-    onClose
+    onClose,
+    onOpenDisplay
   }: Props = $props();
 
   let ccEl: HTMLDivElement | null = $state(null);
@@ -88,7 +79,7 @@
 <div class="cc-panel" class:cc-panel--dark={!theme.isLightTheme} bind:this={ccEl}>
   <div class="cc-panel__context">
     <span class="cc-panel__context-icon">
-      <Headphones size={12} />
+      <UiIcon name="Headphones" size={12} />
     </span>
     <span class="cc-panel__context-label">Audio Routing Kit (ARK)</span>
   </div>
@@ -102,7 +93,7 @@
         onclick={wifiState.toggle}
       >
         <span class="cc-connectivity__icon" class:is-active={wifiState.enabled}>
-          <Wifi size={14} />
+          <UiIcon name="Wifi" size={14} />
         </span>
         <span class="cc-connectivity__text">
           <span class="cc-connectivity__title">Wi-Fi</span>
@@ -119,7 +110,7 @@
         onclick={() => (bluetooth = !bluetooth)}
       >
         <span class="cc-connectivity__icon" class:is-active={bluetooth}>
-          <Bluetooth size={14} />
+          <UiIcon name="Bluetooth" size={14} />
         </span>
         <span class="cc-connectivity__text">
           <span class="cc-connectivity__title">Bluetooth</span>
@@ -184,53 +175,44 @@
   </div>
 
   <div class="cc-panel__sliders">
-    <section class="cc-tile cc-slider-tile">
-      <div class="cc-slider-tile__header">
+    <section class="cc-tile cc-slider-tile cc-slider-tile--display">
+      <button
+        class="cc-slider-tile__header cc-slider-tile__header--action"
+        type="button"
+        title="Display settings"
+        aria-label="Display settings"
+        onclick={onOpenDisplay}
+      >
         <span class="cc-tile__label">Display</span>
-      </div>
-      <VerticalSlider value={brightness} icon={Sun} onChange={(value) => (brightness = value)} />
+      </button>
+
+      <VerticalSlider value={brightness} icon="Sun" onChange={(value) => (brightness = value)} />
     </section>
 
-    <section class="cc-tile cc-slider-tile">
+    <section class="cc-tile cc-slider-tile cc-slider-tile--sound">
       <div class="cc-slider-tile__header">
         <span class="cc-tile__label">Sound</span>
-        <button class="cc-slider-tile__output" type="button" title="Output device" aria-label="Output device">
-          <Radio size={14} />
+      </div>
+
+      <div class="cc-slider__label">
+        <VerticalSlider value={volume} icon="Headphones" onChange={(value) => (volume = value)} />
+
+        <button
+          class="cc-slider-tile__output"
+          type="button"
+          title="Output device"
+          aria-label="Output device"
+        >
+          <UiIcon name="Radio" size={28} />
         </button>
       </div>
-      <VerticalSlider value={volume} icon={Headphones} onChange={(value) => (volume = value)} />
     </section>
   </div>
 
   <button class="cc-tile cc-recognition" type="button">
     <span class="cc-recognition__icon">
-      <Activity size={16} />
+      <UiIcon name="Activity" size={16} />
     </span>
     <span class="cc-tile__label">Music Recognition</span>
   </button>
-
-  <div class="cc-panel__quick-actions">
-    <button
-      class="cc-tile cc-quick-action"
-      type="button"
-      title={theme.isLightTheme ? 'Light Mode' : 'Dark Mode'}
-      aria-label={theme.isLightTheme ? 'Light Mode' : 'Dark Mode'}
-      onclick={theme.toggleTheme}
-    >
-      {#if theme.isLightTheme}
-        <Sun size={18} />
-      {:else}
-        <Moon size={18} />
-      {/if}
-    </button>
-    <button class="cc-tile cc-quick-action" type="button" title="Calculator" aria-label="Calculator" onclick={() => {}}>
-      <Grid3x3 size={18} />
-    </button>
-    <button class="cc-tile cc-quick-action" type="button" title="Clock" aria-label="Clock" onclick={() => {}}>
-      <Clock size={18} />
-    </button>
-    <button class="cc-tile cc-quick-action" type="button" title="Camera" aria-label="Camera" onclick={() => {}}>
-      <Camera size={18} />
-    </button>
-  </div>
 </div>

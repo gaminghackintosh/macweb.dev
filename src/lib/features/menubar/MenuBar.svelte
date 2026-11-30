@@ -4,6 +4,7 @@
 
   import MenuBarClock from './MenuBar/MenuBarClock.svelte';
   import ControlCenter from './MenuBar/ControlCenter.svelte';
+  import DisplayPanel from './MenuBar/DisplayPanel.svelte';
   import { APPLE_MENU_OPTIONS, MENU_OPTIONS, type AppleMenuOption } from './MenuBar/constants';
 
   import batteryIcon from '$lib/assets/icons/menuBar/battery_charge.png';
@@ -24,9 +25,19 @@
   // ─── Menu states ──────────────────────────────────────────────────
   let activeMenu = $state<string | null>(null);
   let showCC = $state(false);
+  let showDisplay = $state(false);
   let showAbout = $state(false);
   const closeCC = () => (showCC = false);
+  const closeDisplay = () => (showDisplay = false);
   const closeAbout = () => (showAbout = false);
+
+  function resetDropdownAnimation(event: AnimationEvent) {
+    (event.currentTarget as HTMLElement).classList.remove('menuBar__dropdown--settled');
+  }
+
+  function markDropdownSettled(event: AnimationEvent) {
+    (event.currentTarget as HTMLElement).classList.add('menuBar__dropdown--settled');
+  }
 
   // ─── Connectivity states ──────────────────────────────────────────
   let bluetooth = $state(true);
@@ -118,11 +129,25 @@
   }
 
   function handleCCClick() {
+    if (showDisplay) {
+      showDisplay = false;
+      return;
+    }
     showCC = !showCC;
   }
 
   function handleCCMouseDown(event: MouseEvent) {
-    if (showCC) event.stopPropagation();
+    if (showCC || showDisplay) event.stopPropagation();
+  }
+
+  function openDisplay() {
+    showCC = false;
+    showDisplay = true;
+  }
+
+  function backToControlCenter() {
+    showDisplay = false;
+    showCC = true;
   }
 
   const leftItems = $derived([' ', appName, 'File', 'Edit', 'View', 'Window', 'Help']);
@@ -155,7 +180,11 @@
         {/if}
 
         {#if activeMenu === ' ' && i === 0}
-          <div class="menuBar__dropdown apple-menu">
+          <div
+            class="menuBar__dropdown apple-menu"
+            onanimationstart={resetDropdownAnimation}
+            onanimationend={markDropdownSettled}
+          >
             {#each APPLE_MENU_OPTIONS as opt (opt.id)}
               {#if opt.type === 'divider'}
                 <div class="menuBar__dropdownDivider"></div>
@@ -183,7 +212,11 @@
         {/if}
 
         {#if activeMenu === item && MENU_OPTIONS[item]}
-          <div class="menuBar__dropdown">
+          <div
+            class="menuBar__dropdown"
+            onanimationstart={resetDropdownAnimation}
+            onanimationend={markDropdownSettled}
+          >
             {#each MENU_OPTIONS[item] as opt, idx (idx)}
               <div
                 class="menuBar__dropdownItem"
@@ -224,6 +257,14 @@
     bind:brightness
     bind:volume
     onClose={closeCC}
+    onOpenDisplay={openDisplay}
+  />
+{:else if showDisplay}
+  <DisplayPanel
+    {brightness}
+    onBrightnessChange={(value) => (brightness = value)}
+    onBack={backToControlCenter}
+    onClose={closeDisplay}
   />
 {/if}
 

@@ -1,8 +1,7 @@
 <script lang="ts">
   import { onDestroy } from 'svelte';
-  import { ArrowRight, Compass, Sparkles, Dices, ShieldCheck } from '@lucide/svelte';
-
-  interface Props {
+  import UiIcon from '$lib/components/UiIcon.svelte';
+interface Props {
     egg: string;
     onNavigate: (command: string) => void;
   }
@@ -94,7 +93,7 @@
           {column}{column}
         </span>
       {/each}
-      <div class="sf-egg__matrix-label"><Sparkles size={14} /> Follow the white rabbit</div>
+      <div class="sf-egg__matrix-label"><UiIcon name="Sparkles" size={14} /> Follow the white rabbit</div>
     </div>
   {:else if egg === 'konami'}
     <div class="sf-egg__card">
@@ -114,7 +113,7 @@
       <h1>{greeting}!</h1>
       <p>Welcome to macweb.dev — a little piece of macOS living in your browser.</p>
       <button class="sf-egg__btn" onclick={() => onNavigate('secret')}>
-        Show me secrets <ArrowRight size={14} />
+        Show me secrets <UiIcon name="ArrowRight" size={14} />
       </button>
     </div>
   {:else if egg === 'sudo'}
@@ -144,14 +143,14 @@ Password:
     </div>
   {:else if egg === 'dice'}
     <div class="sf-egg__card">
-      <div class="sf-egg__emoji"><Dices size={34} /></div>
+      <div class="sf-egg__emoji"><UiIcon name="Dices" size={34} /></div>
       <h1>Feeling lucky?</h1>
       <div class={`sf-egg__die${rolling ? ' sf-egg__die--rolling' : ''}`}>{die}</div>
       <button class="sf-egg__btn" onclick={rollDice} disabled={rolling}>Roll the dice</button>
     </div>
   {:else if egg === '404'}
     <div class="sf-egg__card">
-      <div class="sf-egg__emoji"><Compass size={38} /></div>
+      <div class="sf-egg__emoji"><UiIcon name="Compass" size={38} /></div>
       <div class="sf-egg__answer">404</div>
       <h1>This page took a vacation</h1>
       <p>It might have been here a moment ago. Try the Start Page instead.</p>
@@ -171,7 +170,7 @@ Password:
     <span class="sf-egg__tag">&lt;/script&gt;</span>
   <span class="sf-egg__tag">&lt;/body&gt;</span>
 <span class="sf-egg__tag">&lt;/html&gt;</span></pre>
-      <p class="sf-egg__hint"><ShieldCheck size={13} /> Nothing dangerous here, promise.</p>
+      <p class="sf-egg__hint"><UiIcon name="ShieldCheck" size={13} /> Nothing dangerous here, promise.</p>
     </div>
   {:else}
     <div class="sf-egg__card">

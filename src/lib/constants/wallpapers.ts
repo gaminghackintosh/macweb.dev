@@ -96,12 +96,6 @@ export const WALLPAPER_GROUPS = [
   }
 ];
 
-const SEQUOIA_GROUP = 0;
 const TAHOE_GROUP = 1;
 
 export const DEFAULT_WALLPAPER = WALLPAPER_GROUPS[TAHOE_GROUP].wallpapers[4];
-export const WALLPAPERS = WALLPAPER_GROUPS.flatMap((g) => g.wallpapers);
-
-export function getWallpaperById(id: string) {
-  return WALLPAPERS.find((w) => w.id === id) || DEFAULT_WALLPAPER;
-}

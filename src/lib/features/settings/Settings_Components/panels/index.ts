@@ -7,7 +7,6 @@ export { default as ControlCenterSettings } from './General/ControlCenterSetting
 export { default as AccessibilitySettings } from './General/AccessibilitySettings.svelte';
 export { default as PrivacySettings } from './General/PrivacySettings.svelte';
 export { default as ScreenSaverSettings } from './General/ScreenSaverSettings.svelte';
-export { default as WallpaperSettings } from './General/WallpaperSettings.svelte';
 export { default as SiriSettings } from './General/SiriSettings.svelte';
 
 export { default as WiFiSettings } from './Network/Wi-Fi.svelte';

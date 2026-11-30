@@ -1,22 +1,10 @@
 import type { Component } from 'svelte';
 
-import {
-  BatteryFull,
-  Bluetooth,
-  Globe,
-  Gamepad2,
-  Headphones,
-  Keyboard,
-  Mouse,
-  Network,
-  Printer,
-  Search,
-  ShieldCheck,
-  Sparkles,
-  Folder,
-  Wifi
-} from '@lucide/svelte';
-
+import type { IconName } from '$lib/icons/uiIcons';
+import WifiBadgeIcon from '$lib/assets/icons/Settings_menuSections/Network/wi-fi_black.png';
+import BluetoothBadgeIcon from '$lib/assets/icons/Settings_menuSections/Network/Bluetooth.png';
+import NetworkBadgeIcon from '$lib/assets/icons/Settings_menuSections/Network/Network.png';
+import VpnBadgeIcon from '$lib/assets/icons/Settings_menuSections/Network/VPN.png';
 import Notification_Icon from '$lib/assets/icons/Settings_menuSections/Second_Part/notifications.png';
 import Sounds_Icon from '$lib/assets/icons/Settings_menuSections/Second_Part/Sounds.webp';
 import Focus_Icon from '$lib/assets/icons/Settings_menuSections/Second_Part/Focus.webp';
@@ -25,13 +13,11 @@ import GeneralSettings_Icon from '$lib/assets/icons/apps/Light_Themes/settings_1
 import Appearance_Icon from '$lib/assets/icons/Settings_menuSections/General/Appearance.png';
 import Accessibility_Icon from '$lib/assets/icons/Settings_menuSections/General/Accessibility.png';
 import ControlCenter_Icon from '$lib/assets/icons/Settings_menuSections/General/Control_Center.svg';
-import Siri_Icon from '$lib/assets/icons/Settings_menuSections/General/Siri.webp';
 import Security_Icon from '$lib/assets/icons/Settings_menuSections/General/security_privacy.png';
 import DesktopAndDock_Icon from '$lib/assets/icons/Settings_menuSections/Personalization/DesktopAndDock.png';
 import Displays_Icon from '$lib/assets/icons/Settings_menuSections/Personalization/Displays.png';
 import Wallpapers_Icon from '$lib/assets/icons/Settings_menuSections/Personalization/Wallpapers.png';
 import ScreenSaver_Icon from '$lib/assets/icons/Settings_menuSections/Personalization/ScreenSaver.svg';
-import EnergySaver_Icon from '$lib/assets/icons/Settings_menuSections/Personalization/Energy_Saver.svg';
 import Users_Icon from '$lib/assets/icons/Settings_menuSections/Security/Users.png';
 import LockScreen_Icon from '$lib/assets/icons/Settings_menuSections/Security/lockScreen.svg';
 import LoginPass_Icon from '$lib/assets/icons/Settings_menuSections/Security/LoginPass.svg';
@@ -68,7 +54,6 @@ import {
   UsersgroupsSettings as UsersSettings,
   VPNSettings,
   WalletSettings,
-  WallpaperSettings,
   WiFiSettings
 } from '$lib/features/settings/Settings_Components/panels';
 import ScreenTimePanel from './panels/ScreenTimePanel.svelte';
@@ -77,13 +62,11 @@ import SpotlightPanel from './panels/SpotlightPanel.svelte';
 import TrackpadPanel from './panels/TrackpadPanel.svelte';
 import AirPodsPanel from './panels/AirPodsPanel.svelte';
 
-type IconComponent = Component<{ size?: number; strokeWidth?: number }>;
-
 export interface MenuItem {
   id: string;
   label: string;
-  icon: string | IconComponent;
-  iconType: 'image' | 'svg' | 'emoji' | 'lucide';
+  icon: string | IconName;
+  iconType: 'image' | 'image-badge' | 'ui';
   accent?: string;
   badge?: string;
 }
@@ -114,7 +97,6 @@ export const PANELS: Record<string, Component> = {
 
   desktopdock: DesktopDockSettings,
   displays: DisplaysSettings,
-  wallpaper: WallpaperSettings,
   screensaver: ScreenSaverSettings,
   battery: EnergySaverSettings,
 
@@ -140,16 +122,34 @@ export const MENU_SECTIONS: MenuSection[] = [
   {
     id: 'network',
     items: [
-      { id: 'wifi', label: 'Wi-Fi', icon: Wifi, iconType: 'lucide', accent: '#0a84ff' },
+      {
+        id: 'wifi',
+        label: 'Wi-Fi',
+        icon: WifiBadgeIcon,
+        iconType: 'image-badge',
+        accent: 'rgb(12, 121, 255)'
+      },
       {
         id: 'bluetooth',
         label: 'Bluetooth',
-        icon: Bluetooth,
-        iconType: 'lucide',
+        icon: BluetoothBadgeIcon,
+        iconType: 'image',
         accent: '#0a84ff'
       },
-      { id: 'network', label: 'Network', icon: Globe, iconType: 'lucide', accent: '#0a84ff' },
-      { id: 'vpn', label: 'VPN', icon: ShieldCheck, iconType: 'lucide', accent: '#5e5ce6' }
+      {
+        id: 'network',
+        label: 'Network',
+        icon: NetworkBadgeIcon,
+        iconType: 'image',
+        accent: '#0a84ff'
+      },
+      {
+        id: 'vpn',
+        label: 'VPN',
+        icon: VpnBadgeIcon,
+        iconType: 'image',
+        accent: '#5e5ce6'
+      }
     ]
   },
   {
@@ -207,11 +207,11 @@ export const MENU_SECTIONS: MenuSection[] = [
       {
         id: 'appleintelligence',
         label: 'Apple Intelligence & Siri',
-        icon: Sparkles,
-        iconType: 'lucide',
+        icon: 'Sparkles',
+        iconType: 'ui',
         accent: '#5e5ce6'
       },
-      { id: 'spotlight', label: 'Spotlight', icon: Search, iconType: 'lucide', accent: '#0a84ff' },
+      { id: 'spotlight', label: 'Spotlight', icon: 'Search', iconType: 'ui', accent: '#0a84ff' },
       {
         id: 'privacy',
         label: 'Privacy & Security',
@@ -252,7 +252,7 @@ export const MENU_SECTIONS: MenuSection[] = [
         iconType: 'image',
         accent: '#5e5ce6'
       },
-      { id: 'battery', label: 'Battery', icon: BatteryFull, iconType: 'lucide', accent: '#30d158' }
+      { id: 'battery', label: 'Battery', icon: 'BatteryFull', iconType: 'ui', accent: '#30d158' }
     ]
   },
   {
@@ -282,8 +282,8 @@ export const MENU_SECTIONS: MenuSection[] = [
       {
         id: 'loginitems',
         label: 'Login Items & Extensions',
-        icon: Folder,
-        iconType: 'lucide',
+        icon: 'Folder',
+        iconType: 'ui',
         accent: '#0a84ff'
       }
     ]
@@ -327,25 +327,25 @@ export const MENU_SECTIONS: MenuSection[] = [
       {
         id: 'airpods',
         label: 'AirPods Pro',
-        icon: Headphones,
-        iconType: 'lucide',
+        icon: 'Headphones',
+        iconType: 'ui',
         accent: '#0a84ff'
       },
-      { id: 'keyboard', label: 'Keyboard', icon: Keyboard, iconType: 'lucide', accent: '#8e8e93' },
-      { id: 'mouse', label: 'Mouse', icon: Mouse, iconType: 'lucide', accent: '#8e8e93' },
-      { id: 'trackpad', label: 'Trackpad', icon: Mouse, iconType: 'lucide', accent: '#8e8e93' },
+      { id: 'keyboard', label: 'Keyboard', icon: 'Keyboard', iconType: 'ui', accent: '#8e8e93' },
+      { id: 'mouse', label: 'Mouse', icon: 'Mouse', iconType: 'ui', accent: '#8e8e93' },
+      { id: 'trackpad', label: 'Trackpad', icon: 'Mouse', iconType: 'ui', accent: '#8e8e93' },
       {
         id: 'gamecontrollers',
         label: 'Game Controllers',
-        icon: Gamepad2,
-        iconType: 'lucide',
+        icon: 'Gamepad2',
+        iconType: 'ui',
         accent: '#5e5ce6'
       },
       {
         id: 'printersscanners',
         label: 'Printers & Scanners',
-        icon: Printer,
-        iconType: 'lucide',
+        icon: 'Printer',
+        iconType: 'ui',
         accent: '#8e8e93'
       }
     ]

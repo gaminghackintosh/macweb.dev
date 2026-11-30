@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { TerminalSquare } from '@lucide/svelte';
+  import UiIcon from '$lib/components/UiIcon.svelte';
   import { useWindowContext } from '$lib/context/window';
   import { windowManager } from '$lib/stores/windowManager.svelte';
 
@@ -12,9 +12,10 @@
     id: number;
     type: 'output' | 'prompt';
     text: string;
+    segments: AnsiSegment[];
   }
 
-  type TerminalEntryInput = Omit<TerminalEntry, 'id'>;
+  type TerminalEntryInput = Omit<TerminalEntry, 'id' | 'segments'>;
 
   interface AnsiSegment {
     text: string;
@@ -50,10 +51,132 @@
     return result;
   };
 
+  // ─── ANSI PARSER ────────────────────────────────────────────────────
+
+  const ANSI_COLOR_DARK: Record<string, string | undefined> = {
+    '30': '#1d1d1f',
+    '31': '#ff5f56',
+    '32': '#27c93f',
+    '33': '#ffbd2e',
+    '34': '#0a84ff',
+    '35': '#bf5af2',
+    '36': '#5ac8fa',
+    '37': '#f2f2f7'
+  };
+
+  const ANSI_COLOR_LIGHT: Record<string, string | undefined> = {
+    ...ANSI_COLOR_DARK,
+    '37': '#282a36'
+  };
+
+  const ANSI_BACKGROUND_MAP: Record<string, string | undefined> = {
+    '40': '#000000',
+    '41': '#ff5f56',
+    '42': '#27c93f',
+    '43': '#ffbd2e',
+    '44': '#0a84ff',
+    '45': '#bf5af2',
+    '46': '#5ac8fa',
+    '47': '#f2f2f7'
+  };
+
+  const ANSI_LEVELS = [0, 95, 135, 175, 215, 255];
+
+  const parseAnsi = (text: string): AnsiSegment[] => {
+    const isLight =
+      typeof document !== 'undefined' && document.documentElement.classList.contains('light-theme');
+    const ansiColorMap = isLight ? ANSI_COLOR_LIGHT : ANSI_COLOR_DARK;
+    const ansiBackgroundMap = ANSI_BACKGROUND_MAP;
+
+    const ansi256 = (code: string): string | undefined => {
+      const value = Number(code);
+      if (!Number.isInteger(value) || value < 16 || value > 255) return undefined;
+      if (value >= 232) {
+        const gray = 8 + (value - 232) * 10;
+        return `rgb(${gray}, ${gray}, ${gray})`;
+      }
+      const cube = value - 16;
+      const r = ANSI_LEVELS[Math.floor(cube / 36)] ?? 0;
+      const g = ANSI_LEVELS[Math.floor((cube % 36) / 6)] ?? 0;
+      const b = ANSI_LEVELS[cube % 6] ?? 0;
+      return `rgb(${r}, ${g}, ${b})`;
+    };
+
+    const ansiTrueColor = (code: string): string | undefined => {
+      const parts = code.split(';').map(Number);
+      if (parts.length !== 3 || parts.some((v) => !Number.isInteger(v) || v < 0 || v > 255)) {
+        return undefined;
+      }
+      return `rgb(${parts[0]}, ${parts[1]}, ${parts[2]})`;
+    };
+
+    const ansiEscape = '\x1b';
+    const segments: AnsiSegment[] = [];
+    let currentColor: string | undefined;
+    let currentBackground: string | undefined;
+    let buffer = '';
+
+    const flush = () => {
+      if (buffer.length === 0) return;
+      segments.push({ text: buffer, color: currentColor, background: currentBackground });
+      buffer = '';
+    };
+
+    for (let i = 0; i < text.length; i++) {
+      if (text[i] === ansiEscape && text[i + 1] === '[') {
+        const endIdx = text.indexOf('m', i + 2);
+        if (endIdx === -1) {
+          buffer += text[i];
+          continue;
+        }
+
+        flush();
+
+        const code = text.slice(i + 2, endIdx);
+        if (code === '0') {
+          currentColor = undefined;
+          currentBackground = undefined;
+        } else if (code === '39') {
+          currentColor = undefined;
+        } else if (code === '49') {
+          currentBackground = undefined;
+        } else if (code.startsWith('38;5;')) {
+          currentColor = ansi256(code.slice(5));
+        } else if (code.startsWith('48;5;')) {
+          currentBackground = ansi256(code.slice(5));
+        } else if (code.startsWith('38;2;')) {
+          currentColor = ansiTrueColor(code.slice(5));
+        } else if (code.startsWith('48;2;')) {
+          currentBackground = ansiTrueColor(code.slice(5));
+        } else if (ansiColorMap[code] !== undefined) {
+          currentColor = ansiColorMap[code];
+        } else if (ansiBackgroundMap[code] !== undefined) {
+          currentBackground = ansiBackgroundMap[code];
+        }
+
+        i = endIdx;
+        continue;
+      }
+      buffer += text[i];
+    }
+
+    flush();
+    return segments;
+  };
+
+  const segmentStyle = (segment: AnsiSegment): string =>
+    [
+      segment.color ? `color: ${segment.color}` : '',
+      segment.background ? `background-color: ${segment.background}` : ''
+    ]
+      .filter(Boolean)
+      .join('; ');
+
   let nextEntryId = 0;
   const createEntry = (entry: TerminalEntryInput): TerminalEntry => ({
     ...entry,
-    id: nextEntryId++
+    id: nextEntryId++,
+    segments: parseAnsi(entry.text)
   });
 
   let history = $state<TerminalEntry[]>(
@@ -635,127 +758,6 @@
     input = '';
   };
 
-  // ─── ANSI PARSER ────────────────────────────────────────────────────
-
-  const ANSI_COLOR_DARK: Record<string, string | undefined> = {
-    '30': '#1d1d1f',
-    '31': '#ff5f56',
-    '32': '#27c93f',
-    '33': '#ffbd2e',
-    '34': '#0a84ff',
-    '35': '#bf5af2',
-    '36': '#5ac8fa',
-    '37': '#f2f2f7'
-  };
-
-  const ANSI_COLOR_LIGHT: Record<string, string | undefined> = {
-    ...ANSI_COLOR_DARK,
-    '37': '#282a36'
-  };
-
-  const ANSI_BACKGROUND_MAP: Record<string, string | undefined> = {
-    '40': '#000000',
-    '41': '#ff5f56',
-    '42': '#27c93f',
-    '43': '#ffbd2e',
-    '44': '#0a84ff',
-    '45': '#bf5af2',
-    '46': '#5ac8fa',
-    '47': '#f2f2f7'
-  };
-
-  const ANSI_LEVELS = [0, 95, 135, 175, 215, 255];
-
-  const parseAnsi = (text: string): AnsiSegment[] => {
-    const isLight =
-      typeof document !== 'undefined' && document.documentElement.classList.contains('light-theme');
-    const ansiColorMap = isLight ? ANSI_COLOR_LIGHT : ANSI_COLOR_DARK;
-    const ansiBackgroundMap = ANSI_BACKGROUND_MAP;
-
-    const ansi256 = (code: string): string | undefined => {
-      const value = Number(code);
-      if (!Number.isInteger(value) || value < 16 || value > 255) return undefined;
-      if (value >= 232) {
-        const gray = 8 + (value - 232) * 10;
-        return `rgb(${gray}, ${gray}, ${gray})`;
-      }
-      const cube = value - 16;
-      const r = ANSI_LEVELS[Math.floor(cube / 36)] ?? 0;
-      const g = ANSI_LEVELS[Math.floor((cube % 36) / 6)] ?? 0;
-      const b = ANSI_LEVELS[cube % 6] ?? 0;
-      return `rgb(${r}, ${g}, ${b})`;
-    };
-
-    const ansiTrueColor = (code: string): string | undefined => {
-      const parts = code.split(';').map(Number);
-      if (parts.length !== 3 || parts.some((v) => !Number.isInteger(v) || v < 0 || v > 255)) {
-        return undefined;
-      }
-      return `rgb(${parts[0]}, ${parts[1]}, ${parts[2]})`;
-    };
-
-    const ansiEscape = '\x1b';
-    const segments: AnsiSegment[] = [];
-    let currentColor: string | undefined;
-    let currentBackground: string | undefined;
-    let buffer = '';
-
-    const flush = () => {
-      if (buffer.length === 0) return;
-      segments.push({ text: buffer, color: currentColor, background: currentBackground });
-      buffer = '';
-    };
-
-    for (let i = 0; i < text.length; i++) {
-      if (text[i] === ansiEscape && text[i + 1] === '[') {
-        const endIdx = text.indexOf('m', i + 2);
-        if (endIdx === -1) {
-          buffer += text[i];
-          continue;
-        }
-
-        flush();
-
-        const code = text.slice(i + 2, endIdx);
-        if (code === '0') {
-          currentColor = undefined;
-          currentBackground = undefined;
-        } else if (code === '39') {
-          currentColor = undefined;
-        } else if (code === '49') {
-          currentBackground = undefined;
-        } else if (code.startsWith('38;5;')) {
-          currentColor = ansi256(code.slice(5));
-        } else if (code.startsWith('48;5;')) {
-          currentBackground = ansi256(code.slice(5));
-        } else if (code.startsWith('38;2;')) {
-          currentColor = ansiTrueColor(code.slice(5));
-        } else if (code.startsWith('48;2;')) {
-          currentBackground = ansiTrueColor(code.slice(5));
-        } else if (ansiColorMap[code] !== undefined) {
-          currentColor = ansiColorMap[code];
-        } else if (ansiBackgroundMap[code] !== undefined) {
-          currentBackground = ansiBackgroundMap[code];
-        }
-
-        i = endIdx;
-        continue;
-      }
-      buffer += text[i];
-    }
-
-    flush();
-    return segments;
-  };
-
-  const segmentStyle = (segment: AnsiSegment): string =>
-    [
-      segment.color ? `color: ${segment.color}` : '',
-      segment.background ? `background-color: ${segment.background}` : ''
-    ]
-      .filter(Boolean)
-      .join('; ');
-
   function handleKeyDown(event: KeyboardEvent) {
     if (event.key === 'Enter') handleSubmit();
     if (event.key === 'ArrowUp') {
@@ -791,7 +793,7 @@
       ></button>
     </div>
     <div class="terminal-window-title">
-      <TerminalSquare class="terminal-header-icon" size={14} />
+      <UiIcon name="TerminalSquare" class="terminal-header-icon" size={14} />
       <span>marivessence — -hacksh - 80x24</span>
     </div>
   </div>
@@ -804,7 +806,7 @@
             <span><span class="prompt-user">marivessence</span><span class="prompt-divider">@</span><span class="prompt-host">macweb.dev</span><span class="prompt-sign">{' ~ % '}</span><span class="prompt-text">{entry.text}</span></span>
           {:else}
             <span style="white-space: pre">
-              {#each parseAnsi(entry.text) as seg, idx (idx)}<span
+              {#each entry.segments as seg, idx (idx)}<span
                   style={segmentStyle(seg) || undefined}
                 >
                   {seg.text}

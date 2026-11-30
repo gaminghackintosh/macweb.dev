@@ -35,6 +35,5 @@ export const APP_ICON_FALLBACK = {
   music: '🎵',
   settings: '⚙️',
   calendar: '📅',
-  calculator: '🧮',
-  logotype: '🍎'
+  calculator: '🧮'
 };

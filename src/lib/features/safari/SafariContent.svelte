@@ -1,75 +1,5 @@
-<script lang="ts">
-  import {
-    ArrowLeft,
-    ArrowRight,
-    RotateCw,
-    Share2,
-    Plus,
-    Search,
-    Lock,
-    ShieldCheck,
-    PanelLeft,
-    PanelLeftClose,
-    SlidersHorizontal,
-    Bookmark,
-    Clock,
-    Globe,
-    X,
-    ExternalLink,
-    Copy,
-    ChevronDown,
-    LayoutGrid,
-    Compass,
-    Sparkles
-  } from '@lucide/svelte';
-  import { onDestroy } from 'svelte';
-  import { useWindowContext } from '$lib/context/window';
-  import LocalPages from './Local_Pages/LocalPages.svelte';
-  import SurprisePage from './Local_Pages/SurprisePage.svelte';
-  import MemoryGame from './Local_Pages/MemoryGame.svelte';
-  import SearchResults from './Local_Pages/SearchResults.svelte';
-  import EggPage from './Local_Pages/EggPage.svelte';
-
-  interface Props {
-    onClose?: () => void;
-    onMinimize?: () => void;
-    onZoom?: () => void;
-  }
-
-  type ViewKind = 'start' | 'local' | 'search' | 'external' | 'egg';
+<script module lang="ts">
   type Engine = 'DuckDuckGo' | 'Google' | 'Bing';
-
-  interface Entry {
-    kind: ViewKind;
-    value: string;
-    title: string;
-    address: string;
-  }
-
-  interface Tab {
-    id: number;
-    entries: Entry[];
-    index: number;
-  }
-
-  interface SavedItem {
-    title: string;
-    address: string;
-  }
-
-  interface Suggestion {
-    label: string;
-    sub: string;
-    action: string;
-    kind: 'search' | 'local' | 'url' | 'history';
-  }
-
-  let { onClose, onMinimize, onZoom }: Props = $props();
-
-  const ctx = useWindowContext();
-  const closeWindow = () => (onClose ?? ctx.onClose)();
-  const minimizeWindow = () => (onMinimize ?? ctx.onMinimize)();
-  const zoomWindow = () => (onZoom ?? ctx.onZoom)();
 
   const ENGINES: Engine[] = ['DuckDuckGo', 'Google', 'Bing'];
   const ENGINE_SEARCH: Record<Engine, string> = {
@@ -118,6 +48,57 @@
     '404': 'Page Not Found', 'view-source': 'View Source'
   };
   const KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+</script>
+
+<script lang="ts">
+  import UiIcon from '$lib/components/UiIcon.svelte';
+  import { onDestroy } from 'svelte';
+  import { useWindowContext } from '$lib/context/window';
+  import LocalPages from './Local_Pages/LocalPages.svelte';
+  import SurprisePage from './Local_Pages/SurprisePage.svelte';
+  import MemoryGame from './Local_Pages/MemoryGame.svelte';
+  import SearchResults from './Local_Pages/SearchResults.svelte';
+  import EggPage from './Local_Pages/EggPage.svelte';
+
+  interface Props {
+    onClose?: () => void;
+    onMinimize?: () => void;
+    onZoom?: () => void;
+  }
+
+  type ViewKind = 'start' | 'local' | 'search' | 'external' | 'egg';
+
+  interface Entry {
+    kind: ViewKind;
+    value: string;
+    title: string;
+    address: string;
+  }
+
+  interface Tab {
+    id: number;
+    entries: Entry[];
+    index: number;
+  }
+
+  interface SavedItem {
+    title: string;
+    address: string;
+  }
+
+  interface Suggestion {
+    label: string;
+    sub: string;
+    action: string;
+    kind: 'search' | 'local' | 'url' | 'history';
+  }
+
+  let { onClose, onMinimize, onZoom }: Props = $props();
+
+  const ctx = useWindowContext();
+  const closeWindow = () => (onClose ?? ctx.onClose)();
+  const minimizeWindow = () => (onMinimize ?? ctx.onMinimize)();
+  const zoomWindow = () => (onZoom ?? ctx.onZoom)();
 
   function readSaved(key: string): SavedItem[] {
     try {
@@ -162,13 +143,14 @@
   let readingList = $state<SavedItem[]>(readSaved('safari_reading_list'));
   let history = $state<SavedItem[]>(readSaved('safari_history'));
   let reloadTimer: ReturnType<typeof setTimeout> | null = null;
+  const suggestionCache = new Map<string, { source: SavedItem[]; value: Suggestion[] }>();
 
   const activeTab = $derived(tabs.find((tab) => tab.id === activeTabId) ?? tabs[0]);
   const current = $derived(activeTab.entries[activeTab.index]);
   const canGoBack = $derived(activeTab.index > 0);
   const canGoForward = $derived(activeTab.index < activeTab.entries.length - 1);
   const isBookmarked = $derived(bookmarks.some((item) => item.address === current?.address));
-  const suggestions = $derived(buildSuggestions(addressDraft));
+  const suggestions = $derived(getSuggestions(addressDraft));
   const ddgUrl = $derived(`https://duckduckgo.com/?q=${encodeURIComponent(current?.kind === 'search' ? current.value : '')}`);
 
   function hostOf(url: string) {
@@ -184,8 +166,9 @@
   }
 
   function searchFromAddress(value: string) {
+    if (!isWebAddress(value)) return null;
     try {
-      const url = new URL(isWebAddress(value) && !value.startsWith('http') ? `https://${value}` : value);
+      const url = new URL(!value.startsWith('http') ? `https://${value}` : value);
       const host = url.hostname.toLowerCase();
       if (['duckduckgo.com', 'www.google.com', 'www.bing.com'].some((item) => host.includes(item))) {
         return url.searchParams.get('q') ?? url.searchParams.get('text');
@@ -218,6 +201,16 @@
       items.push({ label: `Go to ${term}`, sub: 'Website', action: term, kind: 'url' });
     }
     return items.slice(0, 7);
+  }
+
+  function getSuggestions(value: string): Suggestion[] {
+    const key = value.trim();
+    const cached = suggestionCache.get(key);
+    if (cached && cached.source === history) return cached.value;
+    const items = buildSuggestions(value);
+    if (suggestionCache.size > 50) suggestionCache.clear();
+    suggestionCache.set(key, { source: history, value: items });
+    return items;
   }
 
   function startLoading() {
@@ -436,15 +429,15 @@
       onclick={() => (sidebarOpen = !sidebarOpen)}
       title={sidebarOpen ? 'Hide Sidebar' : 'Show Sidebar'}
     >
-      {#if sidebarOpen}<PanelLeftClose size={16} />{:else}<PanelLeft size={16} />{/if}
+      {#if sidebarOpen}<UiIcon name="PanelLeftClose" size={16} />{:else}<UiIcon name="PanelLeft" size={16} />{/if}
     </button>
 
     <div class="sf__nav-buttons">
       <button class="sf__nav-btn" onclick={goBack} disabled={!canGoBack} title="Back">
-        <ArrowLeft size={14} />
+        <UiIcon name="ArrowLeft" size={14} />
       </button>
       <button class="sf__nav-btn" onclick={goForward} disabled={!canGoForward} title="Forward">
-        <ArrowRight size={14} />
+        <UiIcon name="ArrowRight" size={14} />
       </button>
     </div>
 
@@ -453,15 +446,15 @@
         <button class="sf__engine-pill" onclick={() => (showEngines = !showEngines)} title="Search Engine">
           <span class="sf__engine-mark">D</span>
           <span class="sf__engine-name">{engine}</span>
-          <ChevronDown size={10} />
+          <UiIcon name="ChevronDown" size={10} />
         </button>
         <span class="sf__address-divider"></span>
         {#if current?.kind === 'external'}
-          <Lock size={12} class="sf__address-icon" />
+          <UiIcon name="Lock" size={12} class="sf__address-icon" />
         {:else if current?.kind === 'search'}
-          <Search size={12} class="sf__address-icon" />
+          <UiIcon name="Search" size={12} class="sf__address-icon" />
         {:else}
-          <Compass size={12} class="sf__address-icon" />
+          <UiIcon name="Compass" size={12} class="sf__address-icon" />
         {/if}
         <input
           bind:this={addressInput}
@@ -485,7 +478,7 @@
           aria-label="Address and search bar"
         />
         <button class="sf__refresh-btn" onclick={() => (isLoading ? (isLoading = false) : startLoading())} title="Reload">
-          <RotateCw size={12} class={isLoading ? 'sf--spin' : ''} />
+          <UiIcon name="RotateCw" size={12} class={isLoading ? 'sf--spin' : ''} />
         </button>
       </div>
 
@@ -526,33 +519,33 @@
 
     <div class="sf__toolbar-right">
       <button class="sf__icon-btn" onclick={() => (showShare = !showShare)} title="Share">
-        <Share2 size={15} />
+        <UiIcon name="Share2" size={15} />
       </button>
       <button
         class={`sf__icon-btn ${isBookmarked ? 'sf__icon-btn--active' : ''}`}
         onclick={toggleBookmark}
         title={isBookmarked ? 'Remove Bookmark' : 'Add Bookmark'}
       >
-        <Bookmark size={15} fill={isBookmarked ? 'currentColor' : 'none'} />
+        <UiIcon name="Bookmark" size={15} fill={isBookmarked ? 'currentColor' : 'none'} />
       </button>
       <button class="sf__icon-btn" onclick={() => (showBookmarks = !showBookmarks)} title="Bookmarks">
-        <SlidersHorizontal size={15} />
+        <UiIcon name="SlidersHorizontal" size={15} />
       </button>
       <button class="sf__icon-btn sf__tabs-btn" onclick={() => (showOverview = !showOverview)} title="Show All Tabs">
-        <LayoutGrid size={14} />
+        <UiIcon name="LayoutGrid" size={14} />
         {#if tabs.length > 1}<span class="sf__tabs-count">{tabs.length}</span>{/if}
       </button>
       <button class="sf__icon-btn sf__add-tab-btn" onclick={addTab} title="New Tab (⌘T)">
-        <Plus size={16} />
+        <UiIcon name="Plus" size={16} />
       </button>
     </div>
 
     {#if showShare}
       <div class="sf__popover sf__share">
         <div class="sf__popover-title">Share</div>
-        <button class="sf__popover-item" onclick={copyLink}><Copy size={14} /> Copy Link</button>
-        <button class="sf__popover-item" onclick={() => openExternal()}><ExternalLink size={14} /> Open in New Tab</button>
-        <button class="sf__popover-item" onclick={addToReadingList}><Bookmark size={14} /> Add to Reading List</button>
+        <button class="sf__popover-item" onclick={copyLink}><UiIcon name="Copy" size={14} /> Copy Link</button>
+        <button class="sf__popover-item" onclick={() => openExternal()}><UiIcon name="ExternalLink" size={14} /> Open in New Tab</button>
+        <button class="sf__popover-item" onclick={addToReadingList}><UiIcon name="Bookmark" size={14} /> Add to Reading List</button>
       </div>
     {/if}
 
@@ -562,7 +555,7 @@
         {#if bookmarks.length}
           {#each bookmarks as item, i (item.address + i)}
             <button class="sf__popover-item" onclick={() => navigate(item.address)}>
-              <Bookmark size={13} /> <span class="sf__popover-label">{item.title}</span>
+              <UiIcon name="Bookmark" size={13} /> <span class="sf__popover-label">{item.title}</span>
               <span class="sf__popover-remove" role="button" tabindex="0" onclick={(event) => { event.stopPropagation(); bookmarks = bookmarks.filter((_, index) => index !== i); saveSaved('safari_bookmarks', bookmarks); }} onkeydown={(event) => { if (event.key === 'Enter') event.stopPropagation(); }}>×</span>
             </button>
           {/each}
@@ -590,7 +583,7 @@
             </span>
             <span class="sf__tab-title">{tab.entries[tab.index]?.title}</span>
             <button class="sf__tab-close" onclick={(event) => closeTab(tab.id, event)} title="Close Tab">
-              <X size={11} />
+              <UiIcon name="X" size={11} />
             </button>
           </div>
         {/each}
@@ -604,27 +597,27 @@
     {#if sidebarOpen}
       <aside class="sf__sidebar">
         <div class="sf__side-section">
-          <h4><Sparkles size={12} /> Favorites</h4>
+          <h4><UiIcon name="Sparkles" size={12} /> Favorites</h4>
           {#each FAVORITES as fav (fav.title)}
             <button onclick={() => navigate(fav.url)}><span class="sf__side-dot sf__side-dot--fav"></span>{fav.title}</button>
           {/each}
         </div>
         <div class="sf__side-section">
-          <h4><Bookmark size={12} /> Bookmarks</h4>
+          <h4><UiIcon name="Bookmark" size={12} /> Bookmarks</h4>
           {#each bookmarks as item (item.address)}
             <button onclick={() => navigate(item.address)}><span class="sf__side-dot"></span>{item.title}</button>
           {/each}
           {#if !bookmarks.length}<p class="sf__side-empty">Nothing saved</p>{/if}
         </div>
         <div class="sf__side-section">
-          <h4><Bookmark size={12} /> Reading List</h4>
+          <h4><UiIcon name="Bookmark" size={12} /> Reading List</h4>
           {#each readingList as item (item.address)}
             <button onclick={() => navigate(item.address)}><span class="sf__side-dot sf__side-dot--read"></span>{item.title}</button>
           {/each}
           {#if !readingList.length}<p class="sf__side-empty">Nothing saved</p>{/if}
         </div>
         <div class="sf__side-section">
-          <h4><Clock size={12} /> History</h4>
+          <h4><UiIcon name="Clock" size={12} /> History</h4>
           {#each history.slice(0, 6) as item (item.address)}
             <button onclick={() => navigate(item.address)}><span class="sf__side-dot sf__side-dot--history"></span>{item.title}</button>
           {/each}
@@ -639,7 +632,7 @@
           <div class="sf__start-inner">
             <section class="sf__promo">
               <div class="sf__promo-art" aria-hidden="true">
-                <span class="sf__promo-compass"><Compass size={32} /></span>
+                <span class="sf__promo-compass"><UiIcon name="Compass" size={32} /></span>
                 <span class="sf__promo-chip sf__promo-chip--one">%</span>
                 <span class="sf__promo-chip sf__promo-chip--two">✦</span>
                 <span class="sf__promo-chip sf__promo-chip--three">⌘</span>
@@ -651,7 +644,7 @@
                   more.
                 </p>
                 <button class="sf__promo-link" onclick={() => navigate('safari.apple.com/extensions')}>
-                  Browse Extensions <ArrowRight size={12} />
+                  Browse Extensions <UiIcon name="ArrowRight" size={12} />
                 </button>
               </div>
             </section>
@@ -702,7 +695,7 @@
 
             <section class="sf__section sf__section--privacy">
               <div class="sf__privacy-card">
-                <span class="sf__privacy-icon"><ShieldCheck size={20} /></span>
+                <span class="sf__privacy-icon"><UiIcon name="ShieldCheck" size={20} /></span>
                 <div class="sf__privacy-copy">
                   <h3 class="sf__section-title">Privacy Report</h3>
                   <p class="sf__privacy-text">
@@ -754,7 +747,7 @@
         />
       {:else if current?.kind === 'external'}
         <div class="sf__blocked">
-          <div class="sf__blocked-icon"><Globe size={44} /></div>
+          <div class="sf__blocked-icon"><UiIcon name="Globe" size={44} /></div>
           <h2>{current.title}</h2>
           <p>
             Real websites block being shown inside another page. Open
@@ -762,9 +755,9 @@
           </p>
           <div class="sf__blocked-actions">
             <button class="sf__blocked-back" onclick={() => openExternal()}>
-              Open in New Tab <ExternalLink size={13} />
+              Open in New Tab <UiIcon name="ExternalLink" size={13} />
             </button>
-            <button class="sf__blocked-copy" onclick={copyLink}><Copy size={13} /> Copy Address</button>
+            <button class="sf__blocked-copy" onclick={copyLink}><UiIcon name="Copy" size={13} /> Copy Address</button>
           </div>
         </div>
       {/if}
@@ -772,14 +765,14 @@
   </div>
 
   {#if hoverUrl}
-    <div class="sf__status"><Globe size={11} /> {hoverUrl}</div>
+    <div class="sf__status"><UiIcon name="Globe" size={11} /> {hoverUrl}</div>
   {/if}
 
   {#if showOverview}
     <div class="sf__overview">
       <div class="sf__overview-head">
         <strong>All Tabs</strong>
-        <button onclick={() => (showOverview = false)} title="Close overview"><X size={15} /></button>
+        <button onclick={() => (showOverview = false)} title="Close overview"><UiIcon name="X" size={15} /></button>
       </div>
       <div class="sf__overview-grid">
         {#each tabs as tab (tab.id)}

@@ -1,8 +1,10 @@
 <script lang="ts">
+  import { onDestroy } from 'svelte';
   import SettingsPanel from '../../SettingsPanel.svelte';
   import SettingsGroup from '../../SettingsGroup.svelte';
+  import PageHeading from '../../PageHeading.svelte';
   import ToggleSwitch from '../../ToggleSwitch.svelte';
-  import { Check, LockKeyhole, Wifi } from '@lucide/svelte';
+  import UiIcon from '$lib/components/UiIcon.svelte';
   import NetworkRow from './NetworkRow.svelte';
   import ToggleRow from './ToggleRow.svelte';
   import { wifiState } from '$lib/stores/wifi.svelte';
@@ -106,6 +108,13 @@
   let customPassword = $state('');
   let message = $state('');
 
+  const connectTimers = new Set<ReturnType<typeof setTimeout>>();
+
+  onDestroy(() => {
+    for (const timer of connectTimers) clearTimeout(timer);
+    connectTimers.clear();
+  });
+
   const connectedNetwork = $derived(
     networks.find((net) => net.connected) ?? hotspots.find((spot) => spot.connected) ?? null
   );
@@ -130,7 +139,8 @@
     activeMenuId = null;
     connectingId = id;
 
-    setTimeout(() => {
+    const timer = setTimeout(() => {
+      connectTimers.delete(timer);
       networks = networks.map((net) => ({
         ...net,
         connected: !fromHotspot && net.id === id
@@ -144,6 +154,7 @@
       wifiState.setConnected(target?.name ?? null);
       if (target) showFeedback(`Connected to ${target.name}`);
     }, 180);
+    connectTimers.add(timer);
   }
 
   function disconnectFrom(id: number, fromHotspot = false) {
@@ -280,20 +291,14 @@
   icon="wifi"
 >
   <div class="wifi-settings-wrapper">
-    <div class="wifi-page-heading">
-      <div class="wifi-page-navigation" aria-hidden="true">
-        <span class="nav-chevron">‹</span>
-        <span class="nav-chevron disabled">›</span>
-      </div>
-      <h1>Wi-Fi</h1>
-    </div>
+    <PageHeading title="Wi-Fi" />
 
     <div class="apple-settings-block">
       <SettingsGroup>
         <div class="apple-wifi-header-row">
           <div class="wifi-title-wrapper">
             <div class="wifi-status-icon-blue{!wifiEnabled ? ' disabled' : ''}">
-              <Wifi size={18} strokeWidth={2.3} aria-label="Wi-Fi" />
+              <UiIcon name="Wifi" size={18} strokeWidth={2.3} aria-label="Wi-Fi" />
             </div>
             <span class="apple-label-main">Wi-Fi</span>
           </div>
@@ -313,9 +318,9 @@
               </div>
               <div class="connected-card-right">
                 {#if connectedNetwork.secured}
-                  <LockKeyhole size={13} strokeWidth={2} />
+                  <UiIcon name="LockKeyhole" size={13} strokeWidth={2} />
                 {/if}
-                <Wifi size={15} strokeWidth={2} />
+                <UiIcon name="Wifi" size={15} strokeWidth={2} />
                 <button
                   type="button"
                   class="apple-btn-secondary"
@@ -427,7 +432,7 @@
                       }}
                     >
                       <span class="menu-check-slot">
-                        {#if net.autoJoin}<Check size={12} strokeWidth={2.5} />{/if}
+                        {#if net.autoJoin}<UiIcon name="Check" size={12} strokeWidth={2.5} />{/if}
                       </span>
                       <span>Auto-Join</span>
                     </button>
@@ -552,7 +557,7 @@
       {#if dialog === 'details' && inspectedNetwork}
         <div class="wifi-dialog-header">
           <div class="wifi-status-icon-blue">
-            <Wifi size={18} strokeWidth={2.3} />
+            <UiIcon name="Wifi" size={18} strokeWidth={2.3} />
           </div>
           <div>
             <h2 id="wifi-dialog-title">{inspectedNetwork.name}</h2>
@@ -769,39 +774,6 @@
     height: 1px;
     margin: 0 14px;
     background: rgba(255, 255, 255, 0.08);
-  }
-
-  .wifi-page-heading {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: 12px 0 4px;
-  }
-
-  .wifi-page-navigation {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    font-size: 22px;
-    line-height: 1;
-    user-select: none;
-  }
-
-  .nav-chevron {
-    color: rgba(255, 255, 255, 0.55);
-    font-weight: 300;
-  }
-
-  .nav-chevron.disabled {
-    color: rgba(255, 255, 255, 0.22);
-  }
-
-  .wifi-page-heading h1 {
-    margin: 0;
-    font-size: 15px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    color: rgba(255, 255, 255, 0.95);
   }
 
   .apple-settings-block,
@@ -1234,18 +1206,6 @@
 
   :global(.light-theme) .wifi-settings-wrapper {
     color: rgba(29, 29, 31, 0.92);
-  }
-
-  :global(.light-theme) .wifi-settings-wrapper .wifi-page-heading h1 {
-    color: rgba(29, 29, 31, 0.95);
-  }
-
-  :global(.light-theme) .wifi-settings-wrapper .nav-chevron {
-    color: rgba(29, 29, 31, 0.55);
-  }
-
-  :global(.light-theme) .wifi-settings-wrapper .nav-chevron.disabled {
-    color: rgba(29, 29, 31, 0.22);
   }
 
   :global(.light-theme) .wifi-settings-wrapper .apple-section-header,

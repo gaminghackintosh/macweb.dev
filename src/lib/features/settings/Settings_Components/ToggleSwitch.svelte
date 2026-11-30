@@ -5,9 +5,17 @@
     checked: boolean;
     disabled?: boolean;
     onChange?: (event: Event) => void;
+    'aria-label'?: string;
   }
 
-  let { label, description, checked, disabled = false, onChange }: Props = $props();
+  let {
+    label,
+    description,
+    checked,
+    disabled = false,
+    onChange,
+    'aria-label': ariaLabel
+  }: Props = $props();
 
   function handleChange(event: Event) {
     const input = event.currentTarget as HTMLInputElement | null;
@@ -27,7 +35,14 @@
       {#if description}<span class="sr-desc">{description}</span>{/if}
     </div>
     <label class="toggle">
-      <input type="checkbox" class="toggle__input" {checked} {disabled} onchange={handleChange} />
+      <input
+        type="checkbox"
+        class="toggle__input"
+        {checked}
+        {disabled}
+        aria-label={ariaLabel}
+        onchange={handleChange}
+      />
       <span class="toggle__track">
         <span class="toggle__thumb"></span>
       </span>
@@ -35,7 +50,14 @@
   </div>
 {:else}
   <label class="toggle">
-    <input type="checkbox" class="toggle__input" {checked} {disabled} onchange={handleChange} />
+    <input
+      type="checkbox"
+      class="toggle__input"
+      {checked}
+      {disabled}
+      aria-label={ariaLabel}
+      onchange={handleChange}
+    />
     <span class="toggle__track">
       <span class="toggle__thumb"></span>
     </span>
