@@ -127,10 +127,9 @@
   const initialPercent = $derived(((value - min) / (max - min)) * 100);
 </script>
 
-<div class="cc-slider-block">
+<div class="cc-slider" class:is-dragging={dragging}>
   <div
-    class="cc-slider-bar"
-    class:is-dragging={dragging}
+    class="cc-slider__track"
     bind:this={barEl}
     onpointerdown={onPointerDown}
     onpointermove={onPointerMove}
@@ -143,15 +142,15 @@
     aria-valuenow={value}
     tabindex="0"
   >
-    <div class="cc-slider-track-bg">
+    <span class="cc-slider__glyph">
       {#if Icon}
         <Icon size={14} />
       {/if}
-    </div>
+    </span>
 
-    <div class="cc-slider-fill" bind:this={fillEl} style={`width:${initialPercent}%`}>
+    <div class="cc-slider__fill" bind:this={fillEl} style={`width:${initialPercent}%`}>
       {#if Icon}
-        <Icon size={14} class="cc-slider-icon-fill" />
+        <Icon size={14} class="cc-slider__icon" />
       {/if}
     </div>
   </div>

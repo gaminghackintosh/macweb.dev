@@ -1,264 +1,269 @@
 // ═══════════════════════════════════════════════════════════════════
-//  CONTROL CENTER — macOS 26 Tahoe (Liquid Glass)
+//  CONTROL CENTER — macOS 26
 // ═══════════════════════════════════════════════════════════════════
 
-// ─── DIMENSIONS ────────────────────────────────────────────────────
-$panel-radius: 24px;
-$card-radius: 18px;
-$btn-radius: 16px;
-$gap-sm: 8px;
-$gap-md: 10px;
+$panel-radius: 28px;
+$tile-radius: 18px;
+$control-radius: 14px;
+$gap: 10px;
+$focus-purple: #8a5cf6;
 
-// ─── LIQUID GLASS ───
-$glass-bg: rgba(250, 250, 252, 0.35);
-$glass-border: rgba(255, 255, 255, 0.5);
-$card-bg: rgba(255, 255, 255, 0.28);
-$card-bg-hover: rgba(255, 255, 255, 0.42);
-$card-bg-active: rgba(255, 255, 255, 0.55);
-
-// ─── DARK VARIANT (slightly darker glass, same family) ─────────────
-$glass-bg-dark: rgba(60, 60, 66, 0.45);
-$glass-border-dark: rgba(255, 255, 255, 0.14);
-$card-bg-dark: rgba(255, 255, 255, 0.1);
-$card-bg-hover-dark: rgba(255, 255, 255, 0.16);
-
-// ─── APPLE ACCENTS ─────────────────────────────────────────────────
-$accent-blue: var(--sys-accent);
-$accent-purple: #8a5cf6;
-
-// ─── TEXT — Tahoe glass is light, so text is dark by default ──────
-$text-primary: rgba(0, 0, 0, 0.85);
-$text-secondary: rgba(0, 0, 0, 0.45);
-
-$text-primary-dark: rgba(255, 255, 255, 0.95);
-$text-secondary-dark: rgba(255, 255, 255, 0.55);
-
-// ─── SHADOWS ────────────────────────────────────────────────────────
-$shadow:
-  0 20px 50px rgba(0, 0, 0, 0.25),
-  0 0 0 0.5px rgba(255, 255, 255, 0.4) inset;
-$shadow-dark:
-  0 20px 50px rgba(0, 0, 0, 0.4),
-  0 0 0 0.5px rgba(255, 255, 255, 0.08) inset;
-
-// ═══════════════════════════════════════════════════════════════════
-//  MAIN PANEL
-// ═══════════════════════════════════════════════════════════════════
 .cc-panel {
+  --cc-track: rgba(0, 0, 0, 0.08);
+  --cc-track-border: rgba(0, 0, 0, 0.05);
+  --cc-icon-bg: rgba(0, 0, 0, 0.07);
+  --cc-focus: #{$focus-purple};
+
   position: fixed;
   top: 38px;
   right: 14px;
-  width: 320px;
-  padding: $gap-md;
+  z-index: 10005;
+  width: 330px;
+  box-sizing: border-box;
+  padding: 12px;
   display: flex;
   flex-direction: column;
-  gap: $gap-md;
-  border-radius: $panel-radius;
-  box-sizing: border-box;
-  z-index: 10005;
+  gap: $gap;
   overflow: hidden;
-
-  background: $glass-bg;
-  backdrop-filter: blur(12px) saturate(190%);
-  -webkit-backdrop-filter: blur(12px) saturate(190%);
-  border: 0.5px solid $glass-border;
-  box-shadow: $shadow;
-
+  border-radius: $panel-radius;
+  background: var(--sys-sidebar);
+  backdrop-filter: blur(var(--sys-blur)) saturate(var(--sys-saturate));
+  -webkit-backdrop-filter: blur(var(--sys-blur)) saturate(var(--sys-saturate));
+  border: 1px solid var(--sys-border);
+  box-shadow: var(--sys-shadow);
+  color: var(--sys-text);
   font-family: var(--system-font-family);
-  color: $text-primary;
 }
 
-@keyframes cc-enter {
-  from {
-    opacity: 0;
-    transform: scale(0.96) translateY(-4px);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
+.cc-panel--dark {
+  --cc-track: rgba(255, 255, 255, 0.1);
+  --cc-track-border: rgba(255, 255, 255, 0.06);
+  --cc-icon-bg: rgba(255, 255, 255, 0.11);
 }
 
-// ─── Title Bar ──────────────────────
-.cc-now-context {
+// ═══════════════════════════════════════════════════════════════════
+//  PANEL STRUCTURE
+// ═══════════════════════════════════════════════════════════════════
+.cc-panel__context {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 6px 4px 4px;
-  font-size: 13px;
-  font-weight: 600;
-  color: $text-primary;
-  text-align: center;
-
-  .cc-context-icon {
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    background: $accent-purple;
-    color: #fff;
-
-    svg {
-      width: 12px;
-      height: 12px;
-    }
-  }
-
-  span {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
+  min-height: 24px;
+  padding: 2px 4px;
+  color: var(--sys-text);
 }
 
-// ═══════════════════════════════════════════════════════════════════
-//  MAIN GRID — left: Connectivity card / right: Focus + Stage/Mirroring
-// ═══════════════════════════════════════════════════════════════════
-.cc-grid-main {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: $gap-md;
-  align-items: stretch;
-}
-
-// ─── Right column ────────────
-.cc-right-column {
-  display: flex;
-  flex-direction: column;
-  gap: $gap-sm;
-}
-
-// ═══════════════════════════════════════════════════════════════════
-//  BASE CARD
-// ═══════════════════════════════════════════════════════════════════
-.cc-card {
-  background: $card-bg;
-  border-radius: $card-radius;
-  overflow: hidden;
-  transition: background 0.15s;
-}
-
-// ═══════════════════════════════════════════════════════════════════
-//  CONNECTIVITY CARD (Wi-Fi / Bluetooth / AirDrop)
-// ═══════════════════════════════════════════════════════════════════
-.cc-card--connectivity {
-  padding: 6px;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  justify-content: space-between;
-}
-
-.cc-conn-item {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  padding: 7px 8px;
-  border-radius: 12px;
-  cursor: pointer;
-  transition: background 0.15s ease;
-
-  &:hover {
-    background: rgba(255, 255, 255, 0.3);
-  }
-  &:active {
-    transform: scale(0.98);
-  }
-}
-
-.cc-icon-circle {
-  width: 30px;
-  height: 30px;
+.cc-panel__context-icon {
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
-  background: rgba(0, 0, 0, 0.08);
-  color: $text-primary;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  overflow: hidden;
-  transition:
-    background 0.12s,
-    color 0.12s;
+  background: var(--cc-focus);
+  color: #fff;
 
-  &.active-blue {
-    background: $accent-blue;
-    color: #fff;
+  svg {
+    width: 12px;
+    height: 12px;
   }
 }
 
-.cc-icon-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.cc-icon-circle.active-blue svg {
-  color: #fff;
-}
-
-.cc-conn-text {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-width: 0;
-}
-
-.cc-label-main {
+.cc-panel__context-label {
   font-size: 12.5px;
   font-weight: 600;
-  line-height: 1.25;
-  color: $text-primary;
-}
-
-.cc-label-sub {
-  font-size: 10.5px;
-  font-weight: 400;
-  color: $text-secondary;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  margin-top: 1px;
+}
+
+.cc-panel__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $gap;
+  align-items: stretch;
+}
+
+.cc-panel__side {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: $gap;
+}
+
+.cc-panel__utilities {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $gap;
+}
+
+.cc-panel__sliders {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $gap;
+}
+
+.cc-panel__quick-actions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $gap;
 }
 
 // ═══════════════════════════════════════════════════════════════════
-//  FOCUS ROW
+//  BASE TILE
 // ═══════════════════════════════════════════════════════════════════
-.cc-focus-row {
-  flex: 0 0 auto;
+.cc-tile {
+  min-width: 0;
+  box-sizing: border-box;
+  background: var(--sys-card);
+  border: 1px solid var(--sys-border);
+  border-radius: $tile-radius;
+  box-shadow: none;
+  color: var(--sys-text);
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.12s ease;
+}
+
+.cc-tile__label {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: inherit;
+}
+
+// ═══════════════════════════════════════════════════════════════════
+//  CONNECTIVITY
+// ═══════════════════════════════════════════════════════════════════
+.cc-connectivity {
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cc-connectivity__item {
+  width: 100%;
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 10px 12px;
-  border: none;
-  cursor: pointer;
-  background: $card-bg;
-  border-radius: $card-radius;
-  transition: background 0.15s ease;
+  padding: 7px 8px;
+  border: 0;
+  border-radius: $control-radius;
+  background: transparent;
+  color: inherit;
   text-align: left;
-  color: $text-primary;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    transform 0.12s ease;
 
   &:hover {
-    background: rgba(255, 255, 255, 0.36);
-  }
-  &:active {
-    transform: scale(0.98);
+    background: var(--sys-hover);
   }
 
-  .cc-icon-circle {
+  &:active {
+    transform: scale(0.985);
+  }
+}
+
+.cc-connectivity__icon {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cc-icon-bg);
+  color: var(--sys-text);
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+
+  &.is-active {
+    background: var(--sys-accent);
+    color: var(--sys-on-accent);
+
+    svg {
+      color: var(--sys-on-accent);
+    }
+  }
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+.cc-connectivity__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.cc-connectivity__title {
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--sys-text);
+}
+
+.cc-connectivity__subtitle {
+  margin-top: 1px;
+  font-size: 10.5px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--sys-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+// ═══════════════════════════════════════════════════════════════════
+//  FOCUS + UTILITIES
+// ═══════════════════════════════════════════════════════════════════
+.cc-tile--focus {
+  width: 100%;
+  min-height: 48px;
+  padding: 9px 11px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  text-align: left;
+
+  &:hover {
+    background: var(--sys-hover);
+  }
+
+  &:active {
+    transform: scale(0.985);
+  }
+
+  .cc-tile__icon {
     width: 28px;
     height: 28px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--cc-icon-bg);
+    color: var(--sys-text);
   }
 
-  &.active-purple {
-    background: $accent-purple;
+  &.is-active {
+    background: var(--cc-focus);
+    border-color: transparent;
+    color: #fff;
 
-    .cc-icon-circle {
+    .cc-tile__icon {
       background: rgba(255, 255, 255, 0.22);
       color: #fff;
 
@@ -266,325 +271,122 @@ $shadow-dark:
         color: #fff;
       }
     }
-
-    .cc-label-main {
-      color: #fff;
-    }
   }
 }
 
-// ═══════════════════════════════════════════════════════════════════
-//  MUSIC / NOW PLAYING WIDGET
-// ═══════════════════════════════════════════════════════════════════
-.cc-music-widget {
-  background: $card-bg;
-  border-radius: $card-radius;
-  padding: 10px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.cc-music-main-info {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  min-width: 0;
-  flex: 1;
-}
-
-.cc-music-art {
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
-  background: rgba(0, 0, 0, 0.08);
-  overflow: hidden;
-  flex-shrink: 0;
-  position: relative;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-}
-
-.cc-music-art-img {
-  width: 100%;
+.cc-tile--utility {
   height: 100%;
-  object-fit: cover;
-}
-
-.cc-music-art-placeholder {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: $text-secondary;
-  background: rgba(0, 0, 0, 0.04);
-}
-
-.cc-music-text {
-  flex: 1;
-  min-width: 0;
-}
-
-.cc-music-title {
-  font-size: 12.5px;
-  font-weight: 600;
-  line-height: 1.35;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  color: $text-primary;
-}
-
-.cc-music-artist {
-  font-size: 11px;
-  color: $text-secondary;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  margin-top: 2px;
-}
-
-.cc-music-controls {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  flex-shrink: 0;
-}
-
-.cc-music-btn {
-  background: none;
-  border: none;
-  color: $text-primary;
-  padding: 8px;
-  cursor: pointer;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.15s ease;
-  opacity: 0.85;
-
-  &:hover {
-    background: rgba(0, 0, 0, 0.06);
-    opacity: 1;
-  }
-  &:active {
-    transform: scale(0.92);
-  }
-
-  &--play {
-    opacity: 1;
-  }
-}
-
-// ═══════════════════════════════════════════════════════════════════
-//  STAGE MANAGER / SCREEN MIRRORING
-// ═══════════════════════════════════════════════════════════════════
-.cc-utilities-row {
-  flex: 1;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: $gap-sm;
-}
-
-.cc-utility-square {
+  min-height: 82px;
+  padding: 10px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   justify-content: space-between;
   gap: 8px;
-  height: 100%;
-  min-height: 64px;
-  padding: 10px;
-  background: $card-bg;
-  border: none;
-  border-radius: $card-radius;
   cursor: pointer;
-  transition: background 0.15s ease;
   text-align: left;
-  color: $text-primary;
 
-  svg {
-    color: $text-primary;
-  }
-
-  &:hover {
-    background: rgba(255, 255, 255, 0.36);
-  }
-  &:active {
-    transform: scale(0.98);
-  }
-
-  &.active-opaque {
-    background: $accent-blue;
-    color: #fff;
+  .cc-tile__glyph {
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: inherit;
 
     svg {
-      color: #fff;
+      color: inherit;
     }
   }
 
-  .cc-utility-label {
-    font-size: 11.5px;
-    font-weight: 600;
-    line-height: 1.25;
+  &:hover {
+    background: var(--sys-hover);
+  }
+
+  &:active {
+    transform: scale(0.985);
+  }
+
+  &.is-active {
+    background: var(--sys-accent);
+    border-color: transparent;
+    color: var(--sys-on-accent);
+
+    .cc-tile__glyph svg {
+      color: var(--sys-on-accent);
+    }
   }
 }
 
 // ═══════════════════════════════════════════════════════════════════
-//  SLIDER CARDS (Display / Sound)
+//  DISPLAY + SOUND
 // ═══════════════════════════════════════════════════════════════════
-.cc-card--slider-wrapper {
-  padding: 10px 12px 12px;
+.cc-slider-tile {
+  padding: 10px 11px 12px;
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
-.cc-slider-header {
+.cc-slider-tile__header {
+  min-height: 16px;
   display: flex;
   align-items: center;
-  font-size: 12.5px;
-  font-weight: 600;
-  color: $text-primary;
+  justify-content: space-between;
+  gap: 6px;
 }
 
-.cc-slider-title {
-  flex: 1;
-}
-
-// ─── Sound row: slider + output-device button ──────────────────────
-.cc-sound-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.cc-output-btn {
-  width: 36px;
-  height: 36px;
+.cc-slider-tile__output {
+  width: 24px;
+  height: 24px;
   flex-shrink: 0;
+  border: 0;
   border-radius: 50%;
-  background: rgba(0, 0, 0, 0.06);
-  border: none;
   display: flex;
   align-items: center;
   justify-content: center;
+  background: var(--cc-icon-bg);
+  color: var(--sys-text);
   cursor: pointer;
-  color: $text-primary;
-  transition: background 0.12s;
+  transition: background 0.15s ease;
 
   &:hover {
-    background: rgba(0, 0, 0, 0.1);
+    background: var(--sys-hover);
   }
+
   &:active {
     transform: scale(0.94);
   }
 
   svg {
-    width: 15px;
-    height: 15px;
+    width: 13px;
+    height: 13px;
   }
-}
-
-.cc-slider-block {
-  width: 100%;
-  flex: 1;
-}
-
-.cc-slider-bar {
-  width: 100%;
-  height: 36px;
-  background: rgba(0, 0, 0, 0.08);
-  border-radius: 18px;
-  position: relative;
-  cursor: pointer;
-  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.04);
-  overflow: hidden;
-  touch-action: none;
-  -webkit-tap-highlight-color: transparent;
-
-  &:active {
-    transform: scale(0.99);
-  }
-
-  &:focus-visible {
-    outline: none;
-    box-shadow:
-      inset 0 0 0 0.5px rgba(0, 0, 0, 0.04),
-      0 0 0 3px rgba(10, 132, 255, 0.35);
-  }
-
-  &.is-dragging .cc-slider-fill {
-    transition: none;
-  }
-}
-
-.cc-slider-track-bg {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  padding-left: 12px;
-  color: $text-primary;
-  pointer-events: none;
-}
-
-.cc-slider-fill {
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  background: #ffffff;
-  border-radius: 18px;
-  overflow: hidden;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
-  pointer-events: none;
-  transition: width 0.05s linear;
-}
-
-.cc-slider-icon-fill {
-  position: absolute;
-  left: 12px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: #1d1d1f;
 }
 
 // ═══════════════════════════════════════════════════════════════════
-//  MUSIC RECOGNITION ROW (Shazam-style)
+//  MUSIC RECOGNITION
 // ═══════════════════════════════════════════════════════════════════
-.cc-shazam-row {
+.cc-recognition {
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 12px;
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 12px;
-  background: $card-bg;
-  border: none;
-  border-radius: $card-radius;
   cursor: pointer;
-  transition: background 0.15s ease;
-  width: 100%;
   text-align: left;
-  color: $text-primary;
 
-  &:hover {
-    background: rgba(255, 255, 255, 0.36);
-  }
-  &:active {
-    transform: scale(0.99);
-  }
-
-  .cc-shazam-icon {
+  .cc-recognition__icon {
     width: 34px;
     height: 34px;
+    flex-shrink: 0;
     border-radius: 50%;
-    background: #000;
-    color: #fff;
     display: flex;
     align-items: center;
     justify-content: center;
-    flex-shrink: 0;
+    background: #000;
+    color: #fff;
 
     svg {
       width: 16px;
@@ -592,151 +394,37 @@ $shadow-dark:
     }
   }
 
-  .cc-shazam-text {
-    font-size: 13px;
-    font-weight: 600;
-    line-height: 1.3;
+  &:hover {
+    background: var(--sys-hover);
+  }
+
+  &:active {
+    transform: scale(0.99);
   }
 }
 
 // ═══════════════════════════════════════════════════════════════════
-//  QUICK ACTIONS SHELF
+//  QUICK ACTIONS
 // ═══════════════════════════════════════════════════════════════════
-.cc-quick-actions-shelf {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-}
-
 .cc-quick-action {
-  background: $card-bg;
-  border: none;
-  border-radius: $btn-radius;
   height: 44px;
-  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: $text-primary;
-  transition: background 0.15s ease;
-
-  svg {
-    color: inherit;
-  }
+  cursor: pointer;
+  color: inherit;
 
   &:hover {
-    background: rgba(255, 255, 255, 0.36);
+    background: var(--sys-hover);
   }
+
   &:active {
     transform: scale(0.96);
   }
 
-  &--active {
-    background: $accent-blue;
-    color: #fff;
-  }
-}
-
-// ═══════════════════════════════════════════════════════════════════
-//  DARK THEME
-// ═══════════════════════════════════════════════════════════════════
-.dark-theme.cc-panel,
-.cc-panel.dark-theme {
-  background: $glass-bg-dark;
-  border-color: $glass-border-dark;
-  box-shadow: $shadow-dark;
-  color: $text-primary-dark;
-
-  .cc-now-context {
-    color: $text-primary-dark;
-  }
-
-  .cc-card,
-  .cc-focus-row,
-  .cc-utility-square,
-  .cc-quick-action,
-  .cc-shazam-row {
-    background: $card-bg-dark;
-    color: $text-primary-dark;
-
-    &:hover {
-      background: $card-bg-hover-dark;
-    }
-  }
-
-  .cc-conn-item:hover {
-    background: rgba(255, 255, 255, 0.08);
-  }
-
-  .cc-icon-circle,
-  .cc-output-btn {
-    background: rgba(255, 255, 255, 0.12);
-    color: $text-primary-dark;
-
-    &.active-blue {
-      background: $accent-blue;
-      color: #fff;
-    }
-  }
-
-  .cc-output-btn:hover {
-    background: rgba(255, 255, 255, 0.18);
-  }
-
-  .cc-label-main,
-  .cc-music-title,
-  .cc-utility-label,
-  .cc-shazam-text,
-  .cc-slider-header,
-  .cc-slider-title {
-    color: $text-primary-dark;
-  }
-
-  .cc-label-sub,
-  .cc-music-artist {
-    color: $text-secondary-dark;
-  }
-
-  .cc-slider-bar {
-    background: rgba(255, 255, 255, 0.1);
-    box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.05);
-
-    &:focus-visible {
-      box-shadow:
-        inset 0 0 0 0.5px rgba(255, 255, 255, 0.05),
-        0 0 0 3px rgba(10, 132, 255, 0.5);
-    }
-  }
-
-  .cc-slider-track-bg {
-    color: $text-primary-dark;
-  }
-
-  .cc-music-art,
-  .cc-music-art-placeholder {
-    background: rgba(255, 255, 255, 0.08);
-  }
-
-  .cc-music-btn {
-    color: $text-primary-dark;
-    &:hover {
-      background: rgba(255, 255, 255, 0.1);
-    }
-  }
-
-  .cc-utility-square,
-  .cc-focus-row,
-  .cc-quick-action {
-    svg {
-      color: $text-primary-dark;
-    }
-
-    &.active-opaque,
-    &.active-purple,
-    &--active {
-      svg {
-        color: #fff;
-      }
-    }
+  &.is-active {
+    background: var(--sys-accent);
+    border-color: transparent;
+    color: var(--sys-on-accent);
   }
 }

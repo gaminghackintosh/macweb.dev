@@ -40,7 +40,6 @@
 
   let ccEl: HTMLDivElement | null = $state(null);
 
-  // ── Close when clicking outside the panel ────────────────────────
   $effect(() => {
     const handleOutsideClick = (event: MouseEvent) => {
       if (ccEl && !ccEl.contains(event.target as Node)) onClose();
@@ -86,113 +85,134 @@
   </svg>
 {/snippet}
 
-<div class="cc-panel" class:dark-theme={!theme.isLightTheme} bind:this={ccEl}>
-  <!-- ── ACTIVE AUDIO CONTEXT ── -->
-  <div class="cc-now-context">
-    <span class="cc-context-icon">
+<div class="cc-panel" class:cc-panel--dark={!theme.isLightTheme} bind:this={ccEl}>
+  <div class="cc-panel__context">
+    <span class="cc-panel__context-icon">
       <Headphones size={12} />
     </span>
-    <span>Audio Routing Kit (ARK)</span>
+    <span class="cc-panel__context-label">Audio Routing Kit (ARK)</span>
   </div>
 
-  <!-- ── CONNECTIVITY + FOCUS / STAGE MANAGER / SCREEN MIRRORING ── -->
-  <div class="cc-grid-main">
-    <div class="cc-card cc-card--connectivity">
-      <div class="cc-conn-item" onclick={wifiState.toggle} role="presentation">
-        <div class="cc-icon-circle" class:active-blue={wifiState.enabled}>
+  <div class="cc-panel__grid">
+    <section class="cc-tile cc-connectivity" aria-label="Connectivity">
+      <button
+        class="cc-connectivity__item"
+        class:is-active={wifiState.enabled}
+        type="button"
+        onclick={wifiState.toggle}
+      >
+        <span class="cc-connectivity__icon" class:is-active={wifiState.enabled}>
           <Wifi size={14} />
-        </div>
-        <div class="cc-conn-text">
-          <span class="cc-label-main">Wi-Fi</span>
-          <span class="cc-label-sub">
+        </span>
+        <span class="cc-connectivity__text">
+          <span class="cc-connectivity__title">Wi-Fi</span>
+          <span class="cc-connectivity__subtitle">
             {wifiState.enabled ? (wifiState.connectedName ?? 'Not Connected') : 'Off'}
           </span>
-        </div>
-      </div>
-
-      <div class="cc-conn-item" onclick={() => (bluetooth = !bluetooth)} role="presentation">
-        <div class="cc-icon-circle" class:active-blue={bluetooth}>
-          <Bluetooth size={14} />
-        </div>
-        <div class="cc-conn-text">
-          <span class="cc-label-main">Bluetooth</span>
-          <span class="cc-label-sub">{bluetooth ? 'On' : 'Off'}</span>
-        </div>
-      </div>
-
-      <div class="cc-conn-item" onclick={() => (airdrop = !airdrop)} role="presentation">
-        <div class="cc-icon-circle" class:active-blue={airdrop}>
-          {@render airdropIcon()}
-        </div>
-        <div class="cc-conn-text">
-          <span class="cc-label-main">AirDrop</span>
-          <span class="cc-label-sub">{airdrop ? 'Everyone' : 'Off'}</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="cc-right-column">
-      <button class="cc-focus-row" class:active-purple={focus} onclick={() => (focus = !focus)}>
-        <div class="cc-icon-circle">
-          {@render focusIcon()}
-        </div>
-        <span class="cc-label-main">Focus</span>
+        </span>
       </button>
 
-      <div class="cc-utilities-row">
+      <button
+        class="cc-connectivity__item"
+        class:is-active={bluetooth}
+        type="button"
+        onclick={() => (bluetooth = !bluetooth)}
+      >
+        <span class="cc-connectivity__icon" class:is-active={bluetooth}>
+          <Bluetooth size={14} />
+        </span>
+        <span class="cc-connectivity__text">
+          <span class="cc-connectivity__title">Bluetooth</span>
+          <span class="cc-connectivity__subtitle">{bluetooth ? 'On' : 'Off'}</span>
+        </span>
+      </button>
+
+      <button
+        class="cc-connectivity__item"
+        class:is-active={airdrop}
+        type="button"
+        onclick={() => (airdrop = !airdrop)}
+      >
+        <span class="cc-connectivity__icon" class:is-active={airdrop}>
+          {@render airdropIcon()}
+        </span>
+        <span class="cc-connectivity__text">
+          <span class="cc-connectivity__title">AirDrop</span>
+          <span class="cc-connectivity__subtitle">{airdrop ? 'Everyone' : 'Off'}</span>
+        </span>
+      </button>
+    </section>
+
+    <div class="cc-panel__side">
+      <button
+        class="cc-tile cc-tile--focus"
+        class:is-active={focus}
+        type="button"
+        onclick={() => (focus = !focus)}
+      >
+        <span class="cc-tile__icon">
+          {@render focusIcon()}
+        </span>
+        <span class="cc-tile__label">Focus</span>
+      </button>
+
+      <div class="cc-panel__utilities">
         <button
-          class="cc-utility-square"
-          class:active-opaque={stageManager}
+          class="cc-tile cc-tile--utility"
+          class:is-active={stageManager}
+          type="button"
           onclick={() => (stageManager = !stageManager)}
         >
-          {@render stageManagerIcon()}
-          <span class="cc-utility-label">Stage Manager</span>
+          <span class="cc-tile__glyph">
+            {@render stageManagerIcon()}
+          </span>
+          <span class="cc-tile__label">Stage Manager</span>
         </button>
         <button
-          class="cc-utility-square"
-          class:active-opaque={screenMirror}
+          class="cc-tile cc-tile--utility"
+          class:is-active={screenMirror}
+          type="button"
           onclick={() => (screenMirror = !screenMirror)}
         >
-          {@render screenMirroringIcon()}
-          <span class="cc-utility-label">Screen Mirroring</span>
+          <span class="cc-tile__glyph">
+            {@render screenMirroringIcon()}
+          </span>
+          <span class="cc-tile__label">Screen Mirroring</span>
         </button>
       </div>
     </div>
   </div>
 
-  <!-- ── DISPLAY ── -->
-  <div class="cc-card cc-card--slider-wrapper">
-    <div class="cc-slider-header">
-      <span class="cc-slider-title">Display</span>
-    </div>
-    <VerticalSlider value={brightness} icon={Sun} onChange={(value) => (brightness = value)} />
-  </div>
+  <div class="cc-panel__sliders">
+    <section class="cc-tile cc-slider-tile">
+      <div class="cc-slider-tile__header">
+        <span class="cc-tile__label">Display</span>
+      </div>
+      <VerticalSlider value={brightness} icon={Sun} onChange={(value) => (brightness = value)} />
+    </section>
 
-  <!-- ── SOUND ── -->
-  <div class="cc-card cc-card--slider-wrapper">
-    <div class="cc-slider-header">
-      <span class="cc-slider-title">Sound</span>
-    </div>
-    <div class="cc-sound-row">
+    <section class="cc-tile cc-slider-tile">
+      <div class="cc-slider-tile__header">
+        <span class="cc-tile__label">Sound</span>
+        <button class="cc-slider-tile__output" type="button" title="Output device" aria-label="Output device">
+          <Radio size={14} />
+        </button>
+      </div>
       <VerticalSlider value={volume} icon={Headphones} onChange={(value) => (volume = value)} />
-      <button class="cc-output-btn" title="Output device" aria-label="Output device">
-        <Radio />
-      </button>
-    </div>
+    </section>
   </div>
 
-  <!-- ── MUSIC RECOGNITION ── -->
-  <button class="cc-shazam-row">
-    <span class="cc-shazam-icon">
+  <button class="cc-tile cc-recognition" type="button">
+    <span class="cc-recognition__icon">
       <Activity size={16} />
     </span>
-    <span class="cc-shazam-text">Music Recognition</span>
+    <span class="cc-tile__label">Music Recognition</span>
   </button>
 
-  <!-- ── QUICK ACTIONS ── -->
-  <div class="cc-quick-actions-shelf">
+  <div class="cc-panel__quick-actions">
     <button
-      class="cc-quick-action"
+      class="cc-tile cc-quick-action"
+      type="button"
       title={theme.isLightTheme ? 'Light Mode' : 'Dark Mode'}
       aria-label={theme.isLightTheme ? 'Light Mode' : 'Dark Mode'}
       onclick={theme.toggleTheme}
@@ -203,13 +223,13 @@
         <Moon size={18} />
       {/if}
     </button>
-    <button class="cc-quick-action" title="Calculator" aria-label="Calculator" onclick={() => {}}>
+    <button class="cc-tile cc-quick-action" type="button" title="Calculator" aria-label="Calculator" onclick={() => {}}>
       <Grid3x3 size={18} />
     </button>
-    <button class="cc-quick-action" title="Clock" aria-label="Clock" onclick={() => {}}>
+    <button class="cc-tile cc-quick-action" type="button" title="Clock" aria-label="Clock" onclick={() => {}}>
       <Clock size={18} />
     </button>
-    <button class="cc-quick-action" title="Camera" aria-label="Camera" onclick={() => {}}>
+    <button class="cc-tile cc-quick-action" type="button" title="Camera" aria-label="Camera" onclick={() => {}}>
       <Camera size={18} />
     </button>
   </div>

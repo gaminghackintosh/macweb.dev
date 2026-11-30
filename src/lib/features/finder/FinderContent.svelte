@@ -128,7 +128,7 @@
       {
         name: 'Applications',
         type: 'folder',
-        iconType: 'folder',
+        iconType: 'applications',
         size: '--',
         modified: 'Today',
         path: '/Applications'
@@ -136,7 +136,7 @@
       {
         name: 'Library',
         type: 'folder',
-        iconType: 'folder',
+        iconType: 'library',
         size: '--',
         modified: 'Today',
         path: '/Library'
@@ -722,11 +722,13 @@
       </div>
 
       <div class="finder-sidebar-inner">
-        <div class="finder-sidebar-section">
+        <div class="finder-sidebar-section finder-sidebar-section--favorites">
           <div class="finder-sidebar-title">Favorites</div>
           {#each sidebar.favorites as item (item.name)}
             <div
-              class="finder-sidebar-item {currentFolder === item.action ? 'active' : ''}"
+              class="finder-sidebar-item finder-sidebar-item--favorites finder-sidebar-item--{item.action} {currentFolder === item.action ? 'active' : ''}"
+              data-sidebar-section="favorites"
+              data-sidebar-item={item.action}
               onclick={() => navigateToFolder(item.name)}
               role="button"
               tabindex="0"
@@ -738,11 +740,13 @@
           {/each}
         </div>
 
-        <div class="finder-sidebar-section">
+        <div class="finder-sidebar-section finder-sidebar-section--icloud">
           <div class="finder-sidebar-title">iCloud</div>
           {#each sidebar.icloud as item (item.name)}
             <div
-              class="finder-sidebar-item {currentFolder === item.action ? 'active' : ''}"
+              class="finder-sidebar-item finder-sidebar-item--icloud finder-sidebar-item--{item.action} {currentFolder === item.action ? 'active' : ''}"
+              data-sidebar-section="icloud"
+              data-sidebar-item={item.action}
               onclick={() => navigateToFolder(item.name)}
               role="button"
               tabindex="0"
@@ -754,11 +758,13 @@
           {/each}
         </div>
 
-        <div class="finder-sidebar-section">
+        <div class="finder-sidebar-section finder-sidebar-section--locations">
           <div class="finder-sidebar-title">Locations</div>
           {#each sidebar.locations as item (item.name)}
             <div
-              class="finder-sidebar-item {currentFolder === item.action ? 'active' : ''}"
+              class="finder-sidebar-item finder-sidebar-item--locations finder-sidebar-item--{item.action} {currentFolder === item.action ? 'active' : ''}"
+              data-sidebar-section="locations"
+              data-sidebar-item={item.action}
               onclick={() => navigateToFolder(item.name)}
               role="button"
               tabindex="0"
@@ -770,10 +776,14 @@
           {/each}
         </div>
 
-        <div class="finder-sidebar-section">
+        <div class="finder-sidebar-section finder-sidebar-section--tags">
           <div class="finder-sidebar-title">Tags</div>
           {#each sidebar.tags as tag (tag.name)}
-            <div class="finder-sidebar-item">
+            <div
+              class="finder-sidebar-item finder-sidebar-item--tags finder-sidebar-item--tag-{tag.action}"
+              data-sidebar-section="tags"
+              data-sidebar-item={tag.action}
+            >
               <span class="finder-tag-dot" style="background-color:{tag.color}"></span>
               <span>{tag.name}</span>
             </div>

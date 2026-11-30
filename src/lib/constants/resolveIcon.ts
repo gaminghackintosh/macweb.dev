@@ -4,6 +4,7 @@ const assetModules = import.meta.glob(
     '../assets/icons/apps/Light_Themes/*.{png,svg,webp,jpg,jpeg,ico}',
     '../assets/icons/apps/macintosh_HD.ico',
     '../assets/icons/finder/*.{png,svg,webp,jpg,jpeg,ico}',
+    '../assets/icons/Finder_Icn/*.{png,svg,webp,jpg,jpeg,ico}',
     '../assets/icons/menu/*.{png,svg,webp,jpg,jpeg,ico}',
     '../assets/images/logo/*.{png,svg,webp,jpg,jpeg,ico}'
   ],

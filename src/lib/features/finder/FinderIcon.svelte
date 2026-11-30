@@ -1,6 +1,6 @@
 <script lang="ts">
   import AssetIcon from '$components/AssetIcon.svelte';
-  import folderIconPng from '$lib/assets/icons/desktop/folder_icon.png';
+  import { FINDER_ICON_PATHS } from '$lib/constants/finderIcons';
 
   interface FinderFileIconData {
     name: string;
@@ -35,6 +35,22 @@
     sizeOverride ? `width:${sizeOverride}px;height:${sizeOverride}px` : ''
   );
   const iconSize = $derived(sizeOverride || (isGridView ? 48 : 18));
+  const assetIcon = $derived.by(() => {
+    switch (file?.iconType) {
+      case 'folder':
+        return { path: FINDER_ICON_PATHS.folder, fallback: '📁' };
+      case 'applications':
+        return { path: FINDER_ICON_PATHS.applications, fallback: '📦' };
+      case 'library':
+        return { path: FINDER_ICON_PATHS.library, fallback: '📚' };
+      case 'system':
+        return { path: FINDER_ICON_PATHS.system, fallback: '🖥️' };
+      case 'users':
+        return { path: FINDER_ICON_PATHS.users, fallback: '👤' };
+      default:
+        return null;
+    }
+  });
 </script>
 
 {#if variant === 'empty'}
@@ -66,49 +82,16 @@
   />
 {:else}
   <div class="finder-svg-wrapper" style={wrapperStyle}>
-    {#if file?.iconType === 'folder'}
-      <img
-        src={folderIconPng}
-        alt="Folder"
-        style="width:100%;height:100%;object-fit:contain"
-        draggable="false"
-        loading="lazy"
+    {#if assetIcon}
+      <AssetIcon
+        path={assetIcon.path}
+        fallback={assetIcon.fallback}
+        size={iconSize}
+        alt={file?.name || assetIcon.fallback}
+        style="border-radius:{isGridView ? 10 : 4}px"
+        imgStyle="object-fit:contain"
+        {isLightTheme}
       />
-    {:else if file?.iconType === 'system'}
-      <svg
-        width="100%"
-        height="100%"
-        viewBox="0 0 24 24"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          d="M4 5.5C4 4.67157 4.67157 4 5.5 4H9.58579C9.98361 4 10.3652 4.15804 10.6464 4.43934L12.5607 6.35355C12.842 6.63485 13.2236 6.79289 13.6214 6.79289H18.5C19.3284 6.79289 20 7.46447 20 8.29289V18.5C20 19.3284 19.3284 20 18.5 20H5.5C4.67157 20 4 19.3284 4 18.5V5.5Z"
-          fill="#ff453a"
-          fill-opacity="0.2"
-          stroke="#ff453a"
-          stroke-width="1.5"
-        />
-        <circle cx="12" cy="13" r="2.5" stroke="#ff453a" stroke-width="1.5" />
-      </svg>
-    {:else if file?.iconType === 'users'}
-      <svg
-        width="100%"
-        height="100%"
-        viewBox="0 0 24 24"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          d="M4 5.5C4 4.67157 4.67157 4 5.5 4H9.58579C9.98361 4 10.3652 4.15804 10.6464 4.43934L12.5607 6.35355C12.842 6.63485 13.2236 6.79289 13.6214 6.79289H18.5C19.3284 6.79289 20 7.46447 20 8.29289V18.5C20 19.3284 19.3284 20 18.5 20H5.5C4.67157 20 4 19.3284 4 18.5V5.5Z"
-          fill="#bf5af2"
-          fill-opacity="0.2"
-          stroke="#bf5af2"
-          stroke-width="1.5"
-        />
-        <circle cx="12" cy="11" r="2" fill="#bf5af2" />
-        <path d="M8 16.5C8 14.5 10 14 12 14C14 14 16 14.5 16 16.5V17H8V16.5Z" fill="#bf5af2" />
-      </svg>
     {:else if file?.iconType === 'drive'}
       <svg
         width="100%"
