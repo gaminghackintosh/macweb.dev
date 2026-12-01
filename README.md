@@ -102,7 +102,7 @@ All implementations are compiled into a single static bundle and can be opened t
 | Implementation           | Status     | GitHub Pages                                                                                                          | GitLab Pages                                                                                                  |
 | :----------------------- | :--------- | :-------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------ |
 | **Svelte 5 + SvelteKit** | `Active`   | [gaminghackintosh.github.io/macweb.dev](https://gaminghackintosh.github.io/macweb.dev/)                               | [marivessence.gitlab.io/macweb.dev](https://marivessence.gitlab.io/macweb.dev/)                               |
-| **Classic / System 7**   | `Active`   | [gaminghackintosh.github.io/macweb.dev/svelte/classic](https://gaminghackintosh.github.io/macweb.dev/svelte/classic/) | [marivessence.gitlab.io/macweb.dev/svelte/classic](https://marivessence.gitlab.io/macweb.dev/svelte/classic/) |
+| **Classic / System 7**   | `Active`   | [gaminghackintosh.github.io/macweb.dev/svelte/classic](https://gaminghackintosh.github.io/macweb.dev/classic/) | [marivessence.gitlab.io/macweb.dev/svelte/classic](https://marivessence.gitlab.io/macweb.dev/classic/) |
 | **React 19**             | `Archived` | [gaminghackintosh.github.io/macweb.dev/react](https://gaminghackintosh.github.io/macweb.dev/react/)                   | [marivessence.gitlab.io/macweb.dev/react](https://marivessence.gitlab.io/macweb.dev/react/)                   |
 
 ---
