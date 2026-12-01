@@ -4,40 +4,40 @@
 //  macOS System Settings — Authentic Design Tokens
 // ═══════════════════════════════════════════════════════════════════
 
-$sidebar-w:       220px;
-$radius-card:     8px;
-$radius-sm:       5px;
-$accent:          #007aff;
+$sidebar-w: 220px;
+$radius-card: 8px;
+$radius-sm: 5px;
+$accent: #007aff;
 
 // ─── Dark Theme ─────────────────────────────────────────────────────
-$text-primary-d:    rgba(255, 255, 255, 0.92);
-$text-secondary-d:  rgba(255, 255, 255, 0.52);
-$text-tertiary-d:   rgba(255, 255, 255, 0.32);
-$divider-d:         rgba(255, 255, 255, 0.07);
-$sidebar-bg-d:      rgba(40, 40, 42, 0.67);
-$sidebar-hover-d:   rgba(255, 255, 255, 0.06);
-$sidebar-active-d:  #007aff;
-$search-bg-d:       rgba(40, 40, 42, 0.5);
-$search-border-d:   rgba(255, 255, 255, 0.08);
-$content-bg-d:      rgba(20, 20, 22, 0.99);
-$card-bg-d:         rgba(255, 255, 255, 0.055);
-$card-border-d:     rgba(255, 255, 255, 0.07);
-$badge-red-d:       #ff3b30;
+$text-primary-d: rgba(255, 255, 255, 0.92);
+$text-secondary-d: rgba(255, 255, 255, 0.52);
+$text-tertiary-d: rgba(255, 255, 255, 0.32);
+$divider-d: rgba(255, 255, 255, 0.07);
+$sidebar-bg-d: rgba(40, 40, 42, 0.67);
+$sidebar-hover-d: rgba(255, 255, 255, 0.06);
+$sidebar-active-d: #007aff;
+$search-bg-d: rgba(40, 40, 42, 0.5);
+$search-border-d: rgba(255, 255, 255, 0.08);
+$content-bg-d: rgba(20, 20, 22, 0.99);
+$card-bg-d: rgba(255, 255, 255, 0.055);
+$card-border-d: rgba(255, 255, 255, 0.07);
+$badge-red-d: #ff3b30;
 
 // ─── Light Theme ────────────────────────────────────────────────────
-$text-primary-l:    #1d1d1f;
-$text-secondary-l:  rgba(29, 29, 31, 0.52);
-$text-tertiary-l:   rgba(29, 29, 31, 0.35);
-$divider-l:         rgba(0, 0, 0, 0.07);
-$sidebar-bg-l:      rgba(238, 238, 243, 0.67);
-$sidebar-hover-l:   rgba(0, 0, 0, 0.05);
-$sidebar-active-l:  #007aff;
-$search-bg-l:       rgba(255, 255, 255, 0.75);
-$search-border-l:   rgba(0, 0, 0, 0.1);
-$content-bg-l:      rgba(246, 246, 248, 0.99);
-$card-bg-l:         rgba(255, 255, 255, 0.82);
-$card-border-l:     rgba(0, 0, 0, 0.07);
-$badge-red-l:       #ff3b30;
+$text-primary-l: #1d1d1f;
+$text-secondary-l: rgba(29, 29, 31, 0.52);
+$text-tertiary-l: rgba(29, 29, 31, 0.35);
+$divider-l: rgba(0, 0, 0, 0.07);
+$sidebar-bg-l: rgba(238, 238, 243, 0.67);
+$sidebar-hover-l: rgba(0, 0, 0, 0.05);
+$sidebar-active-l: #007aff;
+$search-bg-l: rgba(255, 255, 255, 0.75);
+$search-border-l: rgba(0, 0, 0, 0.1);
+$content-bg-l: rgba(246, 246, 248, 0.99);
+$card-bg-l: rgba(255, 255, 255, 0.82);
+$card-border-l: rgba(0, 0, 0, 0.07);
+$badge-red-l: #ff3b30;
 
 // ═══════════════════════════════════════════════════════════════════
 //  ROOT
@@ -104,24 +104,30 @@ $badge-red-l:       #ff3b30;
     transition: opacity 0.1s;
     position: absolute;
   }
-  
+
   &:hover svg {
     opacity: 1;
   }
 
   &--close {
     background: #ff5f57;
-    &:hover { filter: brightness(0.9); }
+    &:hover {
+      filter: brightness(0.9);
+    }
   }
 
   &--minimize {
     background: #ffbd2e;
-    &:hover { filter: brightness(0.9); }
+    &:hover {
+      filter: brightness(0.9);
+    }
   }
 
   &--zoom {
     background: #28c840;
-    &:hover { filter: brightness(0.9); }
+    &:hover {
+      filter: brightness(0.9);
+    }
   }
 }
 
@@ -140,13 +146,17 @@ $badge-red-l:       #ff3b30;
     color: $text-primary-d;
     font-size: 12px;
     outline: none;
-    transition: background 0.12s, border-color 0.12s;
+    transition:
+      background 0.12s,
+      border-color 0.12s;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='M21 21l-4.35-4.35'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: 8px center;
     background-size: 13px 13px;
 
-    &::placeholder { color: $text-tertiary-d; }
+    &::placeholder {
+      color: $text-tertiary-d;
+    }
 
     &:focus {
       background-color: rgba(255, 255, 255, 0.1);
@@ -166,12 +176,18 @@ $badge-red-l:       #ff3b30;
   cursor: pointer;
   transition: background 0.1s;
 
-  &:hover { background: $sidebar-hover-d; }
+  &:hover {
+    background: $sidebar-hover-d;
+  }
 
   &.active {
     background: $sidebar-active-d;
-    .apple-id-name { color: #fff; }
-    .apple-id-email { color: rgba(255,255,255,0.75); }
+    .apple-id-name {
+      color: #fff;
+    }
+    .apple-id-email {
+      color: rgba(255, 255, 255, 0.75);
+    }
   }
 }
 
@@ -200,7 +216,10 @@ $badge-red-l:       #ff3b30;
   text-transform: uppercase;
 }
 
-.apple-id-info { min-width: 0; flex: 1; }
+.apple-id-info {
+  min-width: 0;
+  flex: 1;
+}
 
 .apple-id-name {
   font-size: 12px;
@@ -226,7 +245,9 @@ $badge-red-l:       #ff3b30;
   cursor: pointer;
   transition: background 0.1s;
 
-  &:hover { background: $sidebar-hover-d; }
+  &:hover {
+    background: $sidebar-hover-d;
+  }
 }
 
 .update-info {
@@ -261,7 +282,9 @@ $badge-red-l:       #ff3b30;
 }
 
 // ─── Section Headers ─────────────────────────────────────────────────
-.sidebar-section { margin-bottom: 4px; }
+.sidebar-section {
+  margin-bottom: 4px;
+}
 
 .section-header {
   padding: 6px 14px 4px;
@@ -288,12 +311,16 @@ $badge-red-l:       #ff3b30;
   scrollbar-width: none;
   padding: 2px 6px 12px;
 
-  &::-webkit-scrollbar { display: none; }
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 .menu-section {
   margin-bottom: 2px;
-  &:last-child { margin-bottom: 0; }
+  &:last-child {
+    margin-bottom: 0;
+  }
 }
 
 .tab-item {
@@ -309,7 +336,9 @@ $badge-red-l:       #ff3b30;
   font-size: 12.5px;
   font-weight: 400;
 
-  &:hover:not(.active) { background: $sidebar-hover-d; }
+  &:hover:not(.active) {
+    background: $sidebar-hover-d;
+  }
 
   &.active {
     background: $sidebar-active-d;
@@ -365,23 +394,29 @@ $badge-red-l:       #ff3b30;
   background: $content-bg-d;
   -webkit-overflow-scrolling: touch;
 
-  &::-webkit-scrollbar { width: 5px; }
+  &::-webkit-scrollbar {
+    width: 5px;
+  }
   &::-webkit-scrollbar-thumb {
-    background: rgba(255,255,255,0.15);
+    background: rgba(255, 255, 255, 0.15);
     border-radius: 3px;
   }
 }
 
 .settings-panel {
   max-width: 580px;
-  margin: 0 auto;
-  padding: 28px 28px 40px;
   animation: panel-enter 0.15s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @keyframes panel-enter {
-  from { opacity: 0; transform: translateY(5px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .panel-header {
@@ -398,7 +433,7 @@ $badge-red-l:       #ff3b30;
   align-items: center;
   justify-content: center;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
-  
+
   > img {
     width: 72px;
     height: 72px;
@@ -483,12 +518,18 @@ $badge-red-l:       #ff3b30;
   min-height: 36px;
   transition: background 0.07s;
 
-  &:first-child { padding-top: 10px; }
-  &:last-child  { padding-bottom: 10px; }
+  &:first-child {
+    padding-top: 10px;
+  }
+  &:last-child {
+    padding-bottom: 10px;
+  }
 
   &--clickable {
     cursor: pointer;
-    &:hover { background: rgba(255, 255, 255, 0.05); }
+    &:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
   }
 }
 
@@ -543,10 +584,22 @@ $badge-red-l:       #ff3b30;
   border-radius: 7px;
   line-height: 1.4;
 
-  &--blue  { background: rgba(0, 122, 255, 0.15); color: #007aff; }
-  &--green { background: rgba(52, 199, 89, 0.15);  color: #34c759; }
-  &--gray  { background: rgba(118, 118, 128, 0.15); color: $text-secondary-d; }
-  &--red   { background: rgba(255, 59, 48, 0.15);  color: #ff3b30; }
+  &--blue {
+    background: rgba(0, 122, 255, 0.15);
+    color: #007aff;
+  }
+  &--green {
+    background: rgba(52, 199, 89, 0.15);
+    color: #34c759;
+  }
+  &--gray {
+    background: rgba(118, 118, 128, 0.15);
+    color: $text-secondary-d;
+  }
+  &--red {
+    background: rgba(255, 59, 48, 0.15);
+    color: #ff3b30;
+  }
 }
 
 // ═══════════════════════════════════════════════════════════════════
@@ -641,8 +694,12 @@ $badge-red-l:       #ff3b30;
   cursor: pointer;
   transition: all 0.1s;
 
-  &:hover  { background: rgba(255, 255, 255, 0.1); }
-  &:active { transform: scale(0.97); }
+  &:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+  &:active {
+    transform: scale(0.97);
+  }
 }
 
 // ═══════════════════════════════════════════════════════════════════
@@ -657,7 +714,9 @@ $badge-red-l:       #ff3b30;
     border-right-color: $divider-l;
   }
 
-  .settings-content { background: $content-bg-l; }
+  .settings-content {
+    background: $content-bg-l;
+  }
 
   .sidebar-search input {
     background: $search-bg-l;
@@ -668,9 +727,11 @@ $badge-red-l:       #ff3b30;
     background-position: 8px center;
     background-size: 13px 13px;
     padding-left: 26px;
-    
-    &::placeholder { color: rgba(29, 29, 31, 0.38); }
-    
+
+    &::placeholder {
+      color: rgba(29, 29, 31, 0.38);
+    }
+
     &:focus {
       background-color: rgba(255, 255, 255, 0.9);
       border-color: rgba(0, 0, 0, 0.15);
@@ -678,56 +739,108 @@ $badge-red-l:       #ff3b30;
   }
 
   .sidebar-apple-id {
-    &:hover  { background: $sidebar-hover-l; }
-    &.active { background: $sidebar-active-l; }
+    &:hover {
+      background: $sidebar-hover-l;
+    }
+    &.active {
+      background: $sidebar-active-l;
+    }
   }
 
-  .apple-id-name  { color: $text-primary-l; }
-  .apple-id-email { color: $text-secondary-l; }
+  .apple-id-name {
+    color: $text-primary-l;
+  }
+  .apple-id-email {
+    color: $text-secondary-l;
+  }
 
   .software-update {
-    &:hover       { background: $sidebar-hover-l; }
-    .update-text  { color: $text-primary-l; }
-    .update-icon  { color: $text-secondary-l; }
+    &:hover {
+      background: $sidebar-hover-l;
+    }
+    .update-text {
+      color: $text-primary-l;
+    }
+    .update-icon {
+      color: $text-secondary-l;
+    }
   }
 
-  .section-header  { color: $text-tertiary-l; }
+  .section-header {
+    color: $text-tertiary-l;
+  }
 
   .sidebar-divider,
-  .section-divider { background: $divider-l; }
+  .section-divider {
+    background: $divider-l;
+  }
 
   .tab-item {
     color: $text-primary-l;
-    &:hover:not(.active) { background: $sidebar-hover-l; }
-    &.active { background: $sidebar-active-l; color: #fff; }
+    &:hover:not(.active) {
+      background: $sidebar-hover-l;
+    }
+    &.active {
+      background: $sidebar-active-l;
+      color: #fff;
+    }
   }
 
-  .panel-title       { color: $text-primary-l; }
-  .panel-description { color: $text-secondary-l; }
+  .panel-title {
+    color: $text-primary-l;
+  }
+  .panel-description {
+    color: $text-secondary-l;
+  }
 
   .panel-icon {
-    background: linear-gradient(135deg, rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.02));
+    background: linear-gradient(
+      135deg,
+      rgba(0, 0, 0, 0.05),
+      rgba(0, 0, 0, 0.02)
+    );
     border-color: rgba(0, 0, 0, 0.08);
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-    
+
     > svg {
       color: $text-primary-l;
     }
   }
 
-  .sg-label          { color: $text-tertiary-l; }
-  .sg-card           { background: $card-bg-l; border-color: $card-border-l; }
-  .sg-divider        { background: $divider-l; }
-  .sg-footer         { color: $text-tertiary-l; }
+  .sg-label {
+    color: $text-tertiary-l;
+  }
+  .sg-card {
+    background: $card-bg-l;
+    border-color: $card-border-l;
+  }
+  .sg-divider {
+    background: $divider-l;
+  }
+  .sg-footer {
+    color: $text-tertiary-l;
+  }
 
-  .sr-label          { color: $text-primary-l; }
-  .sr-desc           { color: $text-secondary-l; }
-  .sr-value          { color: $text-secondary-l; }
-  .sr-chevron        { color: $text-tertiary-l; }
+  .sr-label {
+    color: $text-primary-l;
+  }
+  .sr-desc {
+    color: $text-secondary-l;
+  }
+  .sr-value {
+    color: $text-secondary-l;
+  }
+  .sr-chevron {
+    color: $text-tertiary-l;
+  }
 
-  .sr-row--clickable:hover { background: rgba(0, 0, 0, 0.03); }
+  .sr-row--clickable:hover {
+    background: rgba(0, 0, 0, 0.03);
+  }
 
-  .toggle__track { background: rgba(118, 118, 128, 0.2); }
+  .toggle__track {
+    background: rgba(118, 118, 128, 0.2);
+  }
 
   .ctrl-select {
     background: rgba(255, 255, 255, 0.75);
@@ -736,13 +849,18 @@ $badge-red-l:       #ff3b30;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 12 12'%3E%3Cpath fill='%23555' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 9px center;
-    option { background: #f5f5f7; color: $text-primary-l; }
+    option {
+      background: #f5f5f7;
+      color: $text-primary-l;
+    }
   }
 
   .ctrl-button {
     background: rgba(255, 255, 255, 0.75);
     border-color: rgba(0, 0, 0, 0.1);
-    &:hover { background: rgba(255, 255, 255, 0.9); }
+    &:hover {
+      background: rgba(255, 255, 255, 0.9);
+    }
   }
 }
 

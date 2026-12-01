@@ -1,4 +1,12 @@
-import React, { useState, useCallback, useRef, useEffect, memo, forwardRef, useMemo } from "react";
+import React, {
+  useState,
+  useCallback,
+  useRef,
+  useEffect,
+  memo,
+  forwardRef,
+  useMemo,
+} from "react";
 import { APPS } from "@/core/constants/apps";
 import { AssetIcon } from "@/ui";
 
@@ -6,7 +14,7 @@ const GITHUB_APP = {
   id: "github",
   name: "View Source by GitHub",
   isLink: true,
-  url: 'https://github.com/gaminghackintosh/macweb.dev',
+  url: "https://github.com/gaminghackintosh/macweb.dev",
   icon: "https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png",
 };
 
@@ -15,32 +23,33 @@ const GITLAB_APP = {
   name: "View Source by GitLab",
   isLink: true,
   url: "https://gitlab.com/marivessence/macweb.dev",
-  icon: "https://cdn.simpleicons.org/gitlab/FC6D26",
+  icon: "https://about.gitlab.com/images/press/press-kit-icon.svg",
 };
 
 const LINK_APPS = [GITHUB_APP, GITLAB_APP];
 
-const BASE_ICON_SIZE = 58;
+const BASE_ICON_SIZE = 60;
 
 // ─── MAGNIFICATION TUNING ─────────────────────────
 const MAX_SCALE = 1.1;
-const SIGMA = 62;  
-const LIFT = 22;        
+const SIGMA = 62;
+const LIFT = 22;
 
 const DOCK_APPS = [
-  APPS.find(a => a.id === "finder"),
-  APPS.find(a => a.id === "safari"),
-  APPS.find(a => a.id === "calendar"),
-  APPS.find(a => a.id === "music"),
+  APPS.find((a) => a.id === "finder"),
+  APPS.find((a) => a.id === "safari"),
+  APPS.find((a) => a.id === "calendar"),
+  APPS.find((a) => a.id === "music"),
   { type: "divider" },
-  APPS.find(a => a.id === "notes"),
-  APPS.find(a => a.id === "calculator"),
-  APPS.find(a => a.id === "terminal"),
-  APPS.find(a => a.id === "settings"),
+  APPS.find((a) => a.id === "notes"),
+  APPS.find((a) => a.id === "calculator"),
+  APPS.find((a) => a.id === "terminal"),
+  APPS.find((a) => a.id === "settings"),
 ];
 
-const FILTERED_DOCK_APPS = DOCK_APPS.filter(app => app && app.id !== undefined);
-
+const FILTERED_DOCK_APPS = DOCK_APPS.filter(
+  (app) => app && app.id !== undefined,
+);
 
 function useDockMagnification(containerRef) {
   const itemsRef = useRef([]);
@@ -74,7 +83,8 @@ function useDockMagnification(containerRef) {
 
       const center = centersRef.current[i] ?? 0;
       const d = mouseX - center;
-      const scale = 1 + (MAX_SCALE - 1) * Math.exp(-(d * d) / (2 * SIGMA * SIGMA));
+      const scale =
+        1 + (MAX_SCALE - 1) * Math.exp(-(d * d) / (2 * SIGMA * SIGMA));
       const lift = (LIFT * (scale - 1)) / (MAX_SCALE - 1);
 
       el.style.transform = `translateZ(0) scale(${scale.toFixed(3)}) translateY(${-lift.toFixed(2)}px)`;
@@ -92,13 +102,16 @@ function useDockMagnification(containerRef) {
     containerRef.current?.classList.add("dock--interacting");
   }, [measure, containerRef]);
 
-  const onMouseMove = useCallback((e) => {
-    const container = containerRef.current;
-    if (!container) return;
-    const rect = container.getBoundingClientRect();
-    mouseXRef.current = e.clientX - rect.left;
-    scheduleApply();
-  }, [containerRef, scheduleApply]);
+  const onMouseMove = useCallback(
+    (e) => {
+      const container = containerRef.current;
+      if (!container) return;
+      const rect = container.getBoundingClientRect();
+      mouseXRef.current = e.clientX - rect.left;
+      scheduleApply();
+    },
+    [containerRef, scheduleApply],
+  );
 
   const onMouseLeave = useCallback(() => {
     mouseXRef.current = null;
@@ -106,97 +119,118 @@ function useDockMagnification(containerRef) {
     containerRef.current?.classList.remove("dock--interacting");
   }, [containerRef, scheduleApply]);
 
-  const registerItem = useCallback((index) => (el) => {
-    itemsRef.current[index] = el;
-  }, []);
+  const registerItem = useCallback(
+    (index) => (el) => {
+      itemsRef.current[index] = el;
+    },
+    [],
+  );
 
-  useEffect(() => () => {
-    if (rafRef.current != null) cancelAnimationFrame(rafRef.current);
-  }, []);
+  useEffect(
+    () => () => {
+      if (rafRef.current != null) cancelAnimationFrame(rafRef.current);
+    },
+    [],
+  );
 
   return { onMouseEnter, onMouseMove, onMouseLeave, registerItem };
 }
 
 // ─── DOCK ITEM COMPONENT ──────────────────────────────
-const DockItem = memo(forwardRef(function DockItem({
-  app,
-  onOpen,
-  isOpen,
-  isMinimized,
-  isLightTheme
-}, ref) {
-  const isLinkIcon = Boolean(app.isLink);
+const DockItem = memo(
+  forwardRef(function DockItem(
+    { app, onOpen, isOpen, isMinimized, isLightTheme },
+    ref,
+  ) {
+    const isLinkIcon = Boolean(app.isLink);
 
-  const handleClick = useCallback(() => {
-    if (app.isLink) {
-      window.open(app.url, "_blank");
-    } else {
-      onOpen(app.id);
-    }
-  }, [app.isLink, app.url, app.id, onOpen]);
+    const handleClick = useCallback(() => {
+      if (app.isLink) {
+        window.open(app.url, "_blank");
+      } else {
+        onOpen(app.id);
+      }
+    }, [app.isLink, app.url, app.id, onOpen]);
 
-  const handleKeyDown = useCallback((e) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      handleClick();
-    }
-  }, [handleClick]);
+    const handleKeyDown = useCallback(
+      (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          handleClick();
+        }
+      },
+      [handleClick],
+    );
 
-  return (
-    <div className="dock__item-wrapper">
-      <div
-        ref={ref}
-        className="dock__item"
-        onClick={handleClick}
-        onKeyDown={handleKeyDown}
-        role="button"
-        aria-label={`Launch ${app.name} app`}
-        tabIndex={0}
-        style={{ contain: "layout style" }}
-      >
-        <div className="dock__tooltip" role="tooltip">
-          {app.name}
-        </div>
-
-        {isLinkIcon ? (
-          <div className="dock__icon-wrapper dock__icon-wrapper--white-bg">
-            <img
-              src={app.icon}
-              alt={app.name}
-              draggable={false}
-              loading="lazy"
-              decoding="async"
-              style={{ width: `${BASE_ICON_SIZE}px`, height: `${BASE_ICON_SIZE}px` }}
-            />
+    return (
+      <div className="dock__item-wrapper">
+        <div
+          ref={ref}
+          className="dock__item"
+          onClick={handleClick}
+          onKeyDown={handleKeyDown}
+          role="button"
+          aria-label={`Launch ${app.name} app`}
+          tabIndex={0}
+          style={{ contain: "layout style" }}
+        >
+          <div className="dock__tooltip" role="tooltip">
+            {app.name}
           </div>
-        ) : (
-          <AssetIcon
-            path={app.iconPath}
-            pathLight={app.iconPathLight}
-            fallback={app.icon}
-            size={BASE_ICON_SIZE}
-            alt={app.name}
-            isLightTheme={isLightTheme}
-            imgStyle={{ width: `${BASE_ICON_SIZE}px`, height: `${BASE_ICON_SIZE}px` }}
-          />
-        )}
 
-        <div className="dock__indicator">
-          {isOpen && !app.isLink && (
-            <div
-              className={`dock__indicator-dot ${isMinimized ? "dock__indicator-dot--minimized" : ""}`}
+          {isLinkIcon ? (
+            <div className="dock__icon-wrapper dock__icon-wrapper--white-bg">
+              <img
+                src={app.icon}
+                alt={app.name}
+                draggable={false}
+                loading="lazy"
+                decoding="async"
+                style={{
+                  width: `${BASE_ICON_SIZE}px`,
+                  height: `${BASE_ICON_SIZE}px`,
+                }}
+              />
+            </div>
+          ) : (
+            <AssetIcon
+              path={app.iconPath}
+              pathLight={app.iconPathLight}
+              fallback={app.icon}
+              size={BASE_ICON_SIZE}
+              alt={app.name}
+              isLightTheme={isLightTheme}
+              imgStyle={{
+                width: `${BASE_ICON_SIZE}px`,
+                height: `${BASE_ICON_SIZE}px`,
+              }}
             />
           )}
+
+          <div className="dock__indicator">
+            {isOpen && !app.isLink && (
+              <div
+                className={`dock__indicator-dot ${isMinimized ? "dock__indicator-dot--minimized" : ""}`}
+              />
+            )}
+          </div>
         </div>
       </div>
-    </div>
-  );
-}));
+    );
+  }),
+);
 
-const DockSeparator = memo(() => <div className="dock__separator" aria-hidden="true" />);
+const DockSeparator = memo(() => (
+  <div className="dock__separator" aria-hidden="true" />
+));
 
 // ─── MAIN DOCK COMPONENT ──────────────────────────────────────────────
-export default function Dock({ onOpen, openApps, minimizedApps = new Set(), isLightTheme = false }) {
+export default function Dock({
+  onOpen,
+  openApps,
+  minimizedApps = new Set(),
+  isLightTheme = false,
+}) {
   const mainDockRef = useRef(null);
   const linksDockRef = useRef(null);
 
@@ -215,7 +249,10 @@ export default function Dock({ onOpen, openApps, minimizedApps = new Set(), isLi
       if (!app.id) return;
 
       const isOpen = openApps?.includes(app.id);
-      const isMinimized = minimizedApps instanceof Set ? minimizedApps.has(app.id) : minimizedApps?.includes?.(app.id);
+      const isMinimized =
+        minimizedApps instanceof Set
+          ? minimizedApps.has(app.id)
+          : minimizedApps?.includes?.(app.id);
 
       const currentIndex = itemIndex++;
 
@@ -228,7 +265,7 @@ export default function Dock({ onOpen, openApps, minimizedApps = new Set(), isLi
           isOpen={isOpen}
           isMinimized={isMinimized}
           isLightTheme={isLightTheme}
-        />
+        />,
       );
     });
     return items;
