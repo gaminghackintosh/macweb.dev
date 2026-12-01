@@ -475,12 +475,12 @@ $badge-red-l: var(--sys-danger);
 }
 
 .sg-label {
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: $text-tertiary-d;
-  padding: 0 14px 5px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: $text-secondary-d;
+  padding: 0 10px 6px;
 }
 
 .sg-footer {
@@ -802,7 +802,7 @@ $badge-red-l: var(--sys-danger);
   }
 
   .sg-label {
-    color: $text-tertiary-l;
+    color: $text-secondary-l;
   }
   .sg-card {
     background: $card-bg-l;

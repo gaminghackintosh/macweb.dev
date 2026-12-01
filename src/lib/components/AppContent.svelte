@@ -18,7 +18,7 @@
     music: () => import('$features/music/MusicContent.svelte'),
     calendar: () => import('$features/calendar/CalendarContent.svelte'),
     calculator: () => import('$features/calculator/CalculatorContent.svelte'),
-    settings: () => import('$features/settings/SettingsContent.svelte')
+    settings: () => import('$features/settings/SettingsApp.svelte')
   };
 
   let Loaded = $state<any>(null);
