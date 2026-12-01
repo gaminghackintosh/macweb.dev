@@ -1,7 +1,7 @@
 <script lang="ts">
-  import '$styles/features/Classic/Classic.scss';
+  import '$styles/features/classic/Classic.scss';
+  import ClassicDesktop from '$features/classic/ClassicDesktop.svelte';
   import VersionSwitcher from '$components/VersionSwitcher.svelte';
-  import ClassicDesktop from '$lib/features/classic/ClassicDesktop.svelte';
 </script>
 
 <svelte:head>

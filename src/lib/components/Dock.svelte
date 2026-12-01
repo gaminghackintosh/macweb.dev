@@ -18,12 +18,12 @@
     name: 'View Source by GitLab',
     isLink: true,
     url: 'https://gitlab.com/marivessence/macweb.dev',
-    icon: 'https://cdn.simpleicons.org/gitlab/FC6D26'
+    icon: 'https://about.gitlab.com/images/press/press-kit-icon.svg'
   };
 
   const LINK_APPS = [GITHUB_APP, GITLAB_APP];
 
-  const baseIconSize = 58;
+  const baseIconSize = 60;
   const maxScale = 2;
   const sigma = 52;
   const lift = 20;
@@ -317,7 +317,9 @@
               {#if windowManager.openApps.includes(app.id)}
                 <div
                   class="dock__indicator-dot"
-                  class:dock__indicator-dot--minimized={windowManager.minimizedApps.includes(app.id)}
+                  class:dock__indicator-dot--minimized={windowManager.minimizedApps.includes(
+                    app.id
+                  )}
                 ></div>
               {/if}
             </div>
