@@ -12,7 +12,7 @@ _No virtualization. No installation. No Apple hardware required — just open a 
 <br />
 
 [![Live Demo — Svelte 5](<https://img.shields.io/badge/▶_Launch_macweb.dev_(Svelte_5)-007AFF?style=for-the-badge&logo=apple&logoColor=white>)](https://gaminghackintosh.github.io/macweb.dev/)
-[![Live Demo — Classic / System 7](<https://img.shields.io/badge/▶_Classic_Mode_(System_7)-000000?style=for-the-badge&logo=apple&logoColor=white>)](https://gaminghackintosh.github.io/macweb.dev/svelte/classic/)
+[![Live Demo — Classic / System 7](<https://img.shields.io/badge/▶_Classic_Mode_(System_7)-000000?style=for-the-badge&logo=apple&logoColor=white>)](https://gaminghackintosh.github.io/macweb.dev/classic/)
 [![Live Demo — GitLab](https://img.shields.io/badge/GitLab_Mirror-FC6D26?style=for-the-badge&logo=gitlab&logoColor=white)](https://marivessence.gitlab.io/macweb.dev/)
 [![Archived React 19](https://img.shields.io/badge/React_19_Archive-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://gaminghackintosh.github.io/macweb.dev/react/)
 
