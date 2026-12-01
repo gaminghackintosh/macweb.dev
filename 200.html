@@ -83,24 +83,30 @@
           document
             .querySelector('meta[name="color-scheme"]')
             ?.setAttribute('content', isClassic ? 'light' : 'dark light');
+          document.querySelector('meta[name="description"]')?.setAttribute(
+            'content',
+            isClassic
+              ? 'A minimal System 7 style desktop built with Svelte.'
+              : 'macOS-like desktop environment in your browser, rebuilt with Svelte 5 and SvelteKit.'
+          );
         };
 
         window.setEraIcons(path === classicPath || path.startsWith(`${classicPath}/`));
       })();
     </script>
 
-    <link href="/macweb.dev/_app/immutable/entry/start.Cg0T9Gmi.js" rel="modulepreload">
+    <link href="/macweb.dev/_app/immutable/entry/start.BIxKr2js.js" rel="modulepreload">
 		<link href="/macweb.dev/_app/immutable/chunks/wHaDKIfn.js" rel="modulepreload">
-		<link href="/macweb.dev/_app/immutable/chunks/CaLSOuYx.js" rel="modulepreload">
-		<link href="/macweb.dev/_app/immutable/entry/app.B42A_YRK.js" rel="modulepreload">
+		<link href="/macweb.dev/_app/immutable/chunks/C0of7Ebd.js" rel="modulepreload">
+		<link href="/macweb.dev/_app/immutable/entry/app.BjoQn2Uj.js" rel="modulepreload">
 		<link href="/macweb.dev/_app/immutable/chunks/DE6e8PO9.js" rel="modulepreload">
 		<link href="/macweb.dev/_app/immutable/chunks/fAcwjVr7.js" rel="modulepreload">
 		<link href="/macweb.dev/_app/immutable/chunks/CWwXbdWL.js" rel="modulepreload">
 		<link href="/macweb.dev/_app/immutable/chunks/-Ap0051j.js" rel="modulepreload">
 		<link href="/macweb.dev/_app/immutable/chunks/CH5_BNLm.js" rel="modulepreload">
-		<link href="/macweb.dev/_app/immutable/nodes/0.BpbPndFJ.js" rel="modulepreload">
+		<link href="/macweb.dev/_app/immutable/nodes/0.Cs_VjM5u.js" rel="modulepreload">
 		<link href="/macweb.dev/_app/immutable/chunks/BY5PiCCf.js" rel="modulepreload">
-		<link href="/macweb.dev/_app/immutable/chunks/BUfFe9uu.js" rel="modulepreload">
+		<link href="/macweb.dev/_app/immutable/chunks/D62yPhcR.js" rel="modulepreload">
 		
 		<link href="/macweb.dev/_app/immutable/assets/0.BwcJilVj.css" rel="stylesheet">
   </head>
@@ -108,7 +114,7 @@
     <div style="display: contents">
 			<script>
 				{
-					__sveltekit_1lboprw = {
+					__sveltekit_xz3qxc = {
 						base: "/macweb.dev",
 						assets: "/macweb.dev"
 					};
@@ -116,8 +122,8 @@
 					const element = document.currentScript.parentElement;
 
 					Promise.all([
-						import("/macweb.dev/_app/immutable/entry/start.Cg0T9Gmi.js"),
-						import("/macweb.dev/_app/immutable/entry/app.B42A_YRK.js")
+						import("/macweb.dev/_app/immutable/entry/start.BIxKr2js.js"),
+						import("/macweb.dev/_app/immutable/entry/app.BjoQn2Uj.js")
 					]).then(([kit, app]) => {
 						kit.start(app, element);
 					});
