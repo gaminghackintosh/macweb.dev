@@ -46,6 +46,14 @@
   }
 </script>
 
+<svelte:head>
+  <title>macweb.dev — Svelte 5</title>
+  <meta
+    name="description"
+    content="macOS-like desktop environment in your browser, rebuilt with Svelte 5 and SvelteKit."
+  />
+</svelte:head>
+
 <main aria-label="macOS Desktop Environment (Svelte 5)">
   {#if !bootComplete}
     <BootScreen onComplete={() => (bootComplete = true)} />
