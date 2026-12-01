@@ -1,10 +1,18 @@
 <script lang="ts">
   import { base } from '$app/paths';
+  import { page } from '$app/state';
   import { cubicOut } from 'svelte/easing';
   import type { TransitionConfig } from 'svelte/transition';
 
   const reactHref = '/macweb.dev/react/';
   const svelteHref = base ? `${base}/` : '/';
+  const classicHref = base ? `${base}/classic/` : '/classic/';
+  const classicPath = classicHref.replace(/\/$/, '');
+
+  const isClassic = $derived(
+    page.url.pathname.replace(/\/$/, '') === classicPath ||
+      page.url.pathname.startsWith(`${classicPath}/`)
+  );
 
   // Logo Paths
   const svelteLogoPath =
@@ -45,14 +53,27 @@
         </span>
         <span><strong>React 19</strong><small>Archive version</small></span>
       </a>
-      <a href={svelteHref} role="menuitem" aria-current="page">
-        <span class="version-switcher__menu-logo version-switcher__menu-logo--svelte" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path d={svelteLogoPath} />
-          </svg>
-        </span>
-        <span><strong>Svelte 5</strong><small>Current version</small></span>
-      </a>
+      <div class="version-switcher__group">
+        <a href={svelteHref} role="menuitem" aria-current={isClassic ? undefined : 'page'}>
+          <span class="version-switcher__menu-logo version-switcher__menu-logo--svelte" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+              <path d={svelteLogoPath} />
+            </svg>
+          </span>
+          <span><strong>Svelte 5</strong><small>Current version</small></span>
+        </a>
+        <a
+          href={classicHref}
+          role="menuitem"
+          class="version-switcher__subitem"
+          class:is-current={isClassic}
+          aria-current={isClassic ? 'page' : undefined}
+        >
+          <span class="version-switcher__menu-logo version-switcher__menu-logo--classic" aria-hidden="true">7</span>
+          <span><strong>Classic Mode</strong><small>System 7 build</small></span>
+          {#if isClassic}<span class="version-switcher__check" aria-hidden="true">✓</span>{/if}
+        </a>
+      </div>
     </div>
   {/if}
 </div>

@@ -72,15 +72,23 @@
   will-change: transform, opacity;
 }
 
-.version-switcher__menu a {
+.version-switcher__menu a,
+.version-switcher__menu button {
   position: relative;
   display: flex;
   align-items: center;
   gap: 10px;
+  width: 100%;
+  box-sizing: border-box;
   padding: 8px 10px;
+  border: 0;
   border-radius: 7px;
+  background: transparent;
   color: #fff;
+  font: inherit;
+  text-align: left;
   text-decoration: none;
+  cursor: pointer;
   animation: version-switcher-item-in 0.3s cubic-bezier(0.32, 0.72, 0, 1) both;
   transition:
     background 0.18s ease,
@@ -177,6 +185,78 @@
 
 .version-switcher__menu-logo--svelte {
   color: #ff3e00;
+}
+
+.version-switcher__group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.version-switcher__subitem {
+  margin-left: 18px;
+  width: calc(100% - 18px) !important;
+  padding-left: 12px !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 0 7px 7px 0 !important;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: -1px;
+    top: -4px;
+    width: 7px;
+    height: 16px;
+    border-left: 1px solid rgba(255, 255, 255, 0.18);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    border-bottom-left-radius: 5px;
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.09);
+  }
+
+  &.is-current {
+    background: linear-gradient(
+      135deg,
+      rgba(var(--version-accent-rgb), 0.2),
+      rgba(var(--version-accent-rgb), 0.07)
+    );
+    box-shadow:
+      inset 0 0 0 0.5px rgba(var(--version-accent-rgb), 0.42),
+      0 3px 12px rgba(var(--version-accent-rgb), 0.14);
+
+    strong {
+      font-weight: 650;
+      text-shadow: 0 0 12px rgba(var(--version-accent-rgb), 0.35);
+    }
+
+    small {
+      color: var(--version-accent);
+      opacity: 0.9;
+    }
+  }
+}
+
+.version-switcher__menu-logo--classic {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 2px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.version-switcher__check {
+  margin-left: auto;
+  flex: none;
+  color: var(--version-accent);
+  font-size: 12px;
+  font-weight: 700;
 }
 
 @keyframes version-switcher-item-in {

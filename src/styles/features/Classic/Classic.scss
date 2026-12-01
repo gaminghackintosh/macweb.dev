@@ -1,0 +1,815 @@
+// ═══════════════════════════════════════════════════════════════════
+//  System 7 build — standalone minimal Svelte desktop
+//  Scoped to .classic-page so the modern build is never affected.
+// ═══════════════════════════════════════════════════════════════════
+
+$ink: #000;
+$paper: #fff;
+$face: #d8d8d8;
+$face-dark: #a8a8a8;
+
+.classic-page {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  color: $ink;
+  font-family: 'Chicago', 'Geneva', 'Lucida Grande', 'Charleston', system-ui, sans-serif;
+  font-size: 12px;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: unset;
+  text-rendering: geometricPrecision;
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    font-family: inherit;
+  }
+
+  button,
+  input,
+  textarea {
+    color: inherit;
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+// ─── Desktop ───────────────────────────────────────────────────────
+
+.classic-desktop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background-color: $face-dark;
+
+  &[data-pattern='0'] {
+    background-image: repeating-conic-gradient(#c9c9c9 0% 25%, #aaa 0% 50%);
+    background-size: 2px 2px;
+  }
+
+  &[data-pattern='1'] {
+    background-image:
+      linear-gradient(45deg, #bdbdbd 25%, transparent 25%),
+      linear-gradient(-45deg, #bdbdbd 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #bdbdbd 75%),
+      linear-gradient(-45deg, transparent 75%, #bdbdbd 75%);
+    background-size: 8px 8px;
+    background-color: #efefef;
+  }
+
+  &[data-pattern='2'] {
+    background-image: repeating-linear-gradient(
+      45deg,
+      #c4c4c4 0,
+      #c4c4c4 2px,
+      #b0b0b0 2px,
+      #b0b0b0 4px
+    );
+  }
+}
+
+.classic-desktop__drive {
+  position: absolute;
+  top: 38px;
+  left: 18px;
+  z-index: 5;
+  display: flex;
+  width: 110px;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 5px;
+  border: 0;
+  background: transparent;
+
+  > span:last-child {
+    padding: 1px 3px;
+    background: $paper;
+    border: 1px solid $ink;
+    font-size: 10px;
+    font-weight: 700;
+  }
+}
+
+.classic-desktop__drive-icon {
+  position: relative;
+  width: 48px;
+  height: 34px;
+  border: 2px solid $ink;
+  background: $paper;
+  box-shadow:
+    inset 1px 1px 0 $paper,
+    inset -1px -1px 0 $face-dark;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 9px;
+    right: 8px;
+    left: 8px;
+    height: 8px;
+    border-top: 2px solid $ink;
+    border-bottom: 1px solid $ink;
+  }
+}
+
+// ─── Menu bar ──────────────────────────────────────────────────────
+
+.classic-menubar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 100;
+  display: flex;
+  height: 24px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 7px;
+  border-bottom: 2px solid $ink;
+  background: $paper;
+  font-size: 12px;
+}
+
+.classic-menubar__left,
+.classic-menubar__right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 100%;
+}
+
+.classic-menubar__left {
+  position: relative;
+  gap: 13px;
+}
+
+.classic-menubar__apple {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: $ink;
+
+  svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+.classic-menubar__left strong {
+  font-weight: 700;
+}
+
+.classic-menubar__system {
+  padding: 0 5px;
+  border: 1px solid $ink;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.classic-menubar__popup {
+  position: absolute;
+  top: 22px;
+  left: 0;
+  z-index: 120;
+  width: 220px;
+  padding: 3px 0;
+  border: 2px solid $ink;
+  background: $paper;
+  box-shadow: 2px 2px 0 $ink;
+
+  button {
+    display: block;
+    width: 100%;
+    padding: 4px 10px;
+    border: 0;
+    background: transparent;
+    text-align: left;
+
+    &:hover {
+      background: $ink;
+      color: $paper;
+    }
+  }
+}
+
+.classic-menubar__rule {
+  height: 1px;
+  margin: 3px 0;
+  background: $ink;
+}
+
+// ─── Windows ───────────────────────────────────────────────────────
+
+.classic-window {
+  position: absolute;
+  display: flex;
+  min-width: 220px;
+  min-height: 160px;
+  flex-direction: column;
+  overflow: hidden;
+  border: 2px solid $ink;
+  background: $paper;
+  box-shadow: 2px 2px 0 $ink;
+
+  &.is-active {
+    box-shadow: 3px 3px 0 $ink;
+  }
+
+  &.is-dragging {
+    box-shadow: 4px 4px 0 $ink;
+  }
+}
+
+.classic-window__titlebar {
+  display: flex;
+  height: 21px;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  padding: 0 5px;
+  border-bottom: 2px solid $ink;
+  background: repeating-linear-gradient(180deg, $paper 0, $paper 2px, $face 2px, $face 4px);
+  cursor: move;
+  touch-action: none;
+  user-select: none;
+}
+
+.classic-window__box {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  padding: 0;
+  border: 1px solid $ink;
+  background: $paper;
+  box-shadow:
+    inset 1px 1px 0 $paper,
+    inset -1px -1px 0 $face-dark;
+}
+
+.classic-window__box--zoom::after {
+  content: '';
+  display: block;
+  width: 7px;
+  height: 7px;
+  margin: 1px;
+  border: 1px solid $ink;
+}
+
+.classic-window__title {
+  flex: 1;
+  overflow: hidden;
+  font-weight: 700;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.classic-window__body {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: $paper;
+}
+
+.classic-app {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  color: $ink;
+  background: $paper;
+}
+
+// ─── Finder ────────────────────────────────────────────────────────
+
+.classic-finder__toolbar {
+  display: flex;
+  height: 29px;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 7px;
+  border-bottom: 2px solid $ink;
+  background: $face;
+}
+
+.classic-finder__path {
+  font-weight: 700;
+}
+
+.classic-finder__views {
+  display: flex;
+  gap: 3px;
+
+  button {
+    padding: 2px 7px;
+    border: 1px solid $ink;
+    background: $paper;
+
+    &.pressed {
+      background: $ink;
+      color: $paper;
+    }
+  }
+}
+
+.classic-finder__body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.classic-finder__sidebar {
+  width: 142px;
+  flex: none;
+  overflow: auto;
+  border-right: 2px solid $ink;
+  background: $face;
+
+  button {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 7px;
+    border: 0;
+    background: transparent;
+    text-align: left;
+
+    &:hover:not(.selected) {
+      background: $paper;
+    }
+
+    &.selected {
+      background: $ink;
+      color: $paper;
+    }
+  }
+}
+
+.classic-finder__side-title {
+  padding: 6px 7px 3px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.classic-finder__disk {
+  width: 12px;
+  height: 10px;
+  flex: none;
+  border: 1px solid currentColor;
+  background: currentColor;
+  box-shadow: inset 0 0 0 1px $face;
+}
+
+.classic-finder__content {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  background: $paper;
+}
+
+.classic-finder__row {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(110px, 1fr) 68px 84px 76px;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border: 0;
+  border-bottom: 1px solid #bdbdbd;
+  background: transparent;
+  text-align: left;
+
+  &:hover:not(.selected):not(.classic-finder__row--head) {
+    background: $face;
+  }
+
+  &.selected {
+    background: $ink;
+    color: $paper;
+  }
+
+  &--head {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    border-bottom: 2px solid $ink;
+    background: $face;
+    font-weight: 700;
+  }
+}
+
+.classic-finder__content.is-icons {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 8px;
+  padding: 10px;
+
+  .classic-finder__row--head {
+    display: none;
+  }
+
+  .classic-finder__row {
+    display: flex;
+    width: 92px;
+    height: 72px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 4px;
+    border: 1px solid transparent;
+    text-align: center;
+
+    span:first-child {
+      font-weight: 700;
+    }
+
+    span:not(:first-child) {
+      display: none;
+    }
+
+    &.selected {
+      border-color: $ink;
+    }
+  }
+}
+
+.classic-finder__status {
+  display: flex;
+  height: 21px;
+  flex: none;
+  align-items: center;
+  padding: 0 8px;
+  border-top: 2px solid $ink;
+  background: $face;
+  font-size: 10px;
+}
+
+// ─── Calculator ────────────────────────────────────────────────────
+
+.classic-calculator__display {
+  display: flex;
+  height: 58px;
+  flex: none;
+  align-items: flex-end;
+  justify-content: flex-end;
+  margin: 8px;
+  padding: 4px 7px;
+  border: 2px solid $ink;
+  background: $paper;
+  box-shadow: inset 1px 1px 0 $face;
+  overflow: hidden;
+
+  span {
+    line-height: 1;
+  }
+}
+
+.classic-calculator__keys {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  padding: 0 8px 8px;
+
+  button {
+    border: 1px solid $ink;
+    background: $face;
+    box-shadow:
+      inset 1px 1px 0 $paper,
+      inset -1px -1px 0 $face-dark;
+    font-weight: 700;
+
+    &:active {
+      background: $ink;
+      color: $paper;
+    }
+
+    &.op {
+      background: #c4c4c4;
+    }
+
+    &.utility {
+      background: #ececec;
+    }
+  }
+}
+
+.classic-calculator__blank {
+  visibility: hidden;
+}
+
+// ─── Notes ─────────────────────────────────────────────────────────
+
+.classic-notes__list {
+  width: 154px;
+  flex: none;
+  overflow: auto;
+  border-right: 2px solid $ink;
+  background: $face;
+}
+
+.classic-notes__actions {
+  display: flex;
+  gap: 3px;
+  padding: 5px;
+  border-bottom: 1px solid $ink;
+
+  button {
+    flex: 1;
+    padding: 3px 4px;
+    border: 1px solid $ink;
+    background: $paper;
+    font-size: 10px;
+  }
+}
+
+.classic-notes__item {
+  display: block;
+  width: 100%;
+  padding: 6px 7px;
+  border: 0;
+  border-bottom: 1px solid #bdbdbd;
+  background: transparent;
+  text-align: left;
+
+  strong,
+  span {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  span {
+    margin-top: 2px;
+    color: #444;
+    font-size: 10px;
+  }
+
+  &:hover:not(.selected) {
+    background: $paper;
+  }
+
+  &.selected {
+    background: $ink;
+    color: $paper;
+
+    span {
+      color: $paper;
+    }
+  }
+}
+
+.classic-notes__editor {
+  flex: 1;
+  min-width: 0;
+
+  textarea {
+    width: 100%;
+    height: 100%;
+    padding: 10px;
+    border: 0;
+    outline: 0;
+    resize: none;
+    background: $paper;
+    line-height: 1.45;
+  }
+}
+
+// ─── Settings ──────────────────────────────────────────────────────
+
+.classic-settings {
+  overflow: auto;
+  padding: 12px;
+}
+
+.classic-settings__section {
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid $ink;
+
+  h3 {
+    margin: 0 0 8px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 6px 0 0;
+    color: #333;
+    font-size: 11px;
+  }
+}
+
+.classic-settings__swatches {
+  display: flex;
+  gap: 10px;
+}
+
+.classic-settings__swatch {
+  width: 48px;
+  height: 32px;
+  padding: 0;
+  border: 2px solid $ink;
+  background: $face;
+
+  &.selected {
+    box-shadow: 0 0 0 2px $ink;
+  }
+
+  &--0 {
+    background-image: repeating-conic-gradient(#c9c9c9 0% 25%, #aaa 0% 50%);
+    background-size: 2px 2px;
+  }
+
+  &--1 {
+    background-image:
+      linear-gradient(45deg, #bdbdbd 25%, transparent 25%),
+      linear-gradient(-45deg, #bdbdbd 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #bdbdbd 75%),
+      linear-gradient(-45deg, transparent 75%, #bdbdbd 75%);
+    background-size: 8px 8px;
+    background-color: $paper;
+  }
+
+  &--2 {
+    background-image: repeating-linear-gradient(45deg, #c4c4c4 0 2px, #b0b0b0 2px 4px);
+  }
+}
+
+.classic-settings__check {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  input {
+    width: 13px;
+    height: 13px;
+    margin: 0;
+    accent-color: $ink;
+  }
+}
+
+.classic-settings__about p {
+  color: $ink;
+}
+
+// ─── Dock ──────────────────────────────────────────────────────────
+
+.classic-dock {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  z-index: 110;
+  display: flex;
+  gap: 8px;
+  padding: 6px 8px;
+  transform: translateX(-50%);
+  border: 2px solid $ink;
+  background: $face;
+  box-shadow:
+    inset 1px 1px 0 $paper,
+    inset -1px -1px 0 $face-dark;
+}
+
+.classic-dock__item {
+  display: flex;
+  width: 54px;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 2px;
+  border: 1px solid transparent;
+  background: transparent;
+
+  span {
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  &:hover {
+    border-color: $ink;
+    background: $paper;
+  }
+
+  &.is-open:not(.is-active) {
+    box-shadow: inset 0 -3px 0 $ink;
+  }
+
+  &.is-active {
+    border-color: $ink;
+    background: $ink;
+    color: $paper;
+  }
+}
+
+// ─── Version switcher inside the classic build ────────────────────
+
+.classic-page .version-switcher {
+  font-family: inherit;
+}
+
+.classic-page .version-switcher__trigger,
+.classic-page .version-switcher__menu {
+  border: 2px solid $ink;
+  border-radius: 0;
+  background: $paper;
+  box-shadow: 2px 2px 0 $ink;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: $ink;
+}
+
+.classic-page .version-switcher__trigger {
+  padding: 4px 8px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.classic-page .version-switcher__logo svg {
+  filter: none;
+}
+
+.classic-page .version-switcher__menu a {
+  padding: 6px 8px;
+  border-radius: 0;
+  color: $ink;
+  animation: none;
+}
+
+.classic-page .version-switcher__menu a:hover {
+  background: $ink;
+  color: $paper;
+
+  small {
+    color: $paper;
+  }
+}
+
+.classic-page .version-switcher__menu a[aria-current='page'] {
+  background: $ink;
+  color: $paper;
+  box-shadow: none;
+
+  strong {
+    text-shadow: none;
+  }
+
+  small {
+    color: $paper;
+    opacity: 1;
+  }
+
+  &::before,
+  &::after {
+    background: currentColor;
+    border-color: currentColor;
+    box-shadow: none;
+  }
+}
+
+.classic-page .version-switcher__menu strong {
+  font-size: 11px;
+}
+
+.classic-page .version-switcher__menu small {
+  color: #444;
+  font-size: 9px;
+}
+
+.classic-page .version-switcher__subitem {
+  margin-left: 18px;
+  width: calc(100% - 18px) !important;
+  padding-left: 9px !important;
+  border-left: 1px solid $ink !important;
+  border-radius: 0 !important;
+
+  &::before {
+    border-color: $ink;
+  }
+}
+
+.classic-page .version-switcher__menu-logo--classic {
+  border-color: currentColor;
+  color: inherit;
+}
+
+.classic-page .version-switcher__check {
+  color: currentColor;
+}
