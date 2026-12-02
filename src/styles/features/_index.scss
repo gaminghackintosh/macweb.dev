@@ -1,0 +1,19 @@
+// ═══════════════════════════════════════════════════════════════════
+//  FEATURES — applications and system panels
+//  Mirrors src/lib/features
+// ═══════════════════════════════════════════════════════════════════
+
+// System shell
+@use 'menubar';
+
+// System apps
+@use 'finder/finder';
+@use 'settings';
+
+// Applications
+@use 'notes/notes';
+@use 'music/music';
+@use 'terminal/terminal';
+@use 'safari';
+@use 'calendar';
+@use 'calculator/calculator';

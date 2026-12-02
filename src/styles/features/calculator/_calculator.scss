@@ -1,0 +1,215 @@
+// ═══════════════════════════════════════════════════════════════════
+//  CALCULATOR — screen, keypad, traffic lights
+// ═══════════════════════════════════════════════════════════════════
+
+.calculator {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), transparent 42%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  font-family: var(--system-font-family);
+
+  // ─── Title bar ───────────────────────────────────────────────────
+  &__header {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px 4px;
+    cursor: default;
+    -webkit-app-region: drag;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  // ─── Screen ──────────────────────────────────────────────────────
+  &__display {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: flex-end;
+    box-sizing: border-box;
+    min-height: 78px;
+    padding: 2px 18px 10px;
+  }
+
+  &__history {
+    flex-shrink: 0;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-height: 16px;
+    margin-bottom: 2px;
+    overflow: hidden;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 13px;
+    line-height: 1.2;
+    text-align: right;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__value {
+    flex-shrink: 0;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+    color: #ffffff;
+    font-size: 46px;
+    font-weight: 300;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    text-align: right;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  // ─── Keypad ──────────────────────────────────────────────────────
+  &__buttons {
+    display: grid;
+    flex-shrink: 0;
+    grid-template-columns: repeat(4, 1fr);
+    grid-gap: 8px;
+    padding: 0 12px 12px;
+  }
+}
+
+// ─── Keys ──────────────────────────────────────────────────────────
+.calc {
+  &__btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1;
+    border: none;
+    border-radius: 50%;
+    font-size: 20px;
+    font-weight: 400;
+    cursor: default;
+    user-select: none;
+    transition:
+      filter 0.1s ease,
+      background-color 0.1s ease;
+
+    &:active {
+      filter: brightness(1.4);
+    }
+
+    &:not(.calc__btn--function):not(.calc__btn--operator) {
+      background: #333333;
+      color: #ffffff;
+    }
+
+    &--function {
+      background: #a5a5a5;
+      color: #000000;
+      font-size: 18px;
+
+      &:active {
+        filter: brightness(0.8);
+      }
+    }
+
+    &--operator {
+      background: #ff9f0a;
+      color: #ffffff;
+      font-size: 24px;
+      font-weight: 500;
+
+      &.calc__btn--active {
+        background: #ffffff;
+        color: #ff9f0a;
+      }
+    }
+
+    &--large {
+      grid-column: span 2;
+      justify-content: flex-start;
+      aspect-ratio: auto;
+      padding-left: 18px;
+      border-radius: 40px;
+    }
+  }
+}
+
+// ─── Traffic lights (shared shell control) ─────────────────────────
+.traffic-light {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  outline: none;
+  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+
+  &--close {
+    background-color: #ff5f56;
+
+    &:active {
+      background-color: #bf4942;
+    }
+  }
+
+  &--minimize {
+    background-color: #ffbd2e;
+
+    &:active {
+      background-color: #bf8e22;
+    }
+  }
+
+  &--disabled {
+    background-color: #4d4d4d;
+    box-shadow: none;
+    cursor: default;
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════
+//  Light theme
+// ═══════════════════════════════════════════════════════════════════
+
+.light-theme {
+  .calculator {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.6), transparent 42%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  }
+
+  .calculator__value {
+    color: #1d1d1f;
+  }
+
+  .calculator__history {
+    color: rgba(0, 0, 0, 0.45);
+  }
+
+  .traffic-light--disabled {
+    background-color: #dcdcdc;
+  }
+
+  .calc__btn:not(.calc__btn--function):not(.calc__btn--operator) {
+    background: #ffffff;
+    color: #000000;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+
+    &:active {
+      background: #e6e6e6;
+      filter: none;
+    }
+  }
+
+  .calc__btn--function {
+    background: #e0e0e0;
+  }
+}

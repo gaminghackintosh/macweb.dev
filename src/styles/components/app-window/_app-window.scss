@@ -1,0 +1,262 @@
+// ═══════════════════════════════════════════════════════════════════
+//  APP WINDOW — shell, title bar, traffic lights, resize handle
+// ═══════════════════════════════════════════════════════════════════
+
+@use '../../base/variables' as *;
+@use '../../base/mixins' as *;
+
+// ═══════════════════════════════════════════════════════════════════
+//  APP WINDOW — shell, title bar, traffic lights, resize handle
+// ═══════════════════════════════════════════════════════════════════
+
+.app-window {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  background: rgb(28 28 32 / 92%);
+  transition:
+    opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    scale 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    translate 0.08s cubic-bezier(0.16, 1, 0.3, 1);
+
+  // ─── States ──────────────────────────────────────────────────────
+  &--active {
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow:
+      0 20px 60px rgba(0, 0, 0, 0.6),
+      0 0 0 1px rgba(255, 255, 255, 0.05);
+
+    &.app-window--resizing {
+      border-color: rgba(255, 255, 255, 0.18);
+      box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.6),
+        0 0 0 1px rgba(255, 255, 255, 0.25);
+    }
+  }
+
+  &--inactive {
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    background: rgb(28 28 32 / 86%);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+  }
+
+  &--minimized {
+    opacity: 0;
+    scale: 0.6;
+    pointer-events: none;
+
+    .app-window__content {
+      content-visibility: hidden;
+    }
+  }
+
+  &--animating {
+    transition:
+      translate 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+      width 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+      height 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+  }
+
+  &--dragging {
+    transition: none !important;
+  }
+
+  // ─── Content area ────────────────────────────────────────────────
+  &__content {
+    flex: 1;
+    overflow: hidden;
+    contain: layout style paint;
+  }
+
+  // ─── Interaction: drop the backdrop blur while dragging ──────────
+  &--interacting,
+  &--dragging,
+  &--resizing {
+    opacity: 1 !important;
+    background: rgb(28 28 32 / 96%) !important;
+    box-shadow: 0 18px 48px rgb(0 0 0 / 45%) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+
+    .app-window__content,
+    .app-window__content * {
+      animation: none !important;
+      transition: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+
+    .app-window__content {
+      opacity: 1 !important;
+    }
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════
+//  Title bar
+// ═══════════════════════════════════════════════════════════════════
+
+.title-bar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  height: 40px;
+  padding: 0 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(0, 0, 0, 0.25);
+  cursor: move;
+  user-select: none;
+  transition: background 0.2s;
+
+  &__title {
+    position: absolute;
+    left: 0;
+    right: 0;
+    font-family: var(--system-font-family);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.15px;
+    text-align: center;
+    pointer-events: none;
+
+    &--active {
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    &--inactive {
+      color: rgba(255, 255, 255, 0.35);
+    }
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════
+//  Traffic lights
+// ═══════════════════════════════════════════════════════════════════
+
+.traffic-lights {
+  display: flex;
+  gap: 7px;
+  z-index: 1;
+
+  &--inactive .traffic-light {
+    opacity: 0.4;
+    box-shadow: none;
+    pointer-events: none;
+  }
+
+  &--active .traffic-light {
+    opacity: 1;
+    box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.3);
+  }
+}
+
+.traffic-light {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  -webkit-font-smoothing: antialiased;
+  transition:
+    background-color 0.15s ease-out,
+    transform 0.1s ease-out;
+
+  &:hover {
+    transform: scale(1.08);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0);
+    transition: all 0.15s ease-out;
+  }
+
+  &:hover::before {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  // ─── Close ───────────────────────────────────────────────────────
+  &--close {
+    background: #ff5f57;
+    background-image: none;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 8px 8px;
+    cursor: pointer;
+
+    &::before {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='rgba(0,0,0,0.5)' d='M4 0L0 4l4 4 4-4L4 0zm3.2 1.2L1.2 7.2 0 6 4 2l4 4-1.2 1.2L0 6 4 2 8 6 4 0z'/%3E%3C/svg%3E");
+    }
+
+    &:hover {
+      background-color: #ff6b64;
+    }
+  }
+
+  // ─── Minimize ────────────────────────────────────────────────────
+  &--minimize {
+    background: #ffbd2e;
+    background-image: none;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 8px 8px;
+    cursor: pointer;
+
+    &::before {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='rgba(0,0,0,0.5)' d='M0 4h8v1H0z'/%3E%3C/svg%3E");
+    }
+
+    &:hover {
+      background-color: #ffc83d;
+    }
+  }
+
+  // ─── Zoom ────────────────────────────────────────────────────────
+  &--zoom {
+    background: #28c840;
+    background-image: none;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 8px 8px;
+    cursor: pointer;
+
+    &::before {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='rgba(0,0,0,0.5)' d='M2 0h4v1H2zM0 2h8v4H0z'/%3E%3C/svg%3E");
+    }
+
+    &:hover {
+      background-color: #34d052;
+    }
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════
+//  Resize handle
+// ═══════════════════════════════════════════════════════════════════
+
+.resize-handle {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  background: transparent;
+  cursor: nwse-resize;
+}

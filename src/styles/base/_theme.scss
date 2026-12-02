@@ -1,0 +1,168 @@
+// ═══════════════════════════════════════════════════════════════════
+//  THEME — light / dark custom properties
+// ═══════════════════════════════════════════════════════════════════
+
+@use './variables' as *;
+
+// ===== LIGHT THEME MIXINS =====
+
+@mixin light-theme {
+  --text-primary: #{$light-color-text-primary};
+  --text-secondary: #{$light-color-text-secondary};
+  --text-tertiary: #{$light-color-text-tertiary};
+  --text-muted: #{$light-color-text-muted};
+
+  --bg-body: #{$light-color-bg-body};
+
+  --bg-sidebar: #{$light-color-bg-sidebar};
+  --bg-sidebar-hover: #{$light-color-bg-sidebar-hover};
+  --bg-sidebar-active: #{$light-color-bg-sidebar-active};
+
+  --bg-input: #{$light-color-bg-input};
+  --bg-input-focus: #{$light-color-bg-input-focus};
+  --placeholder: #{$light-color-placeholder};
+
+  --border-light: #{$light-color-border-light};
+  --border-lighter: #{$light-color-border-lighter};
+  --divider: #{$light-color-divider};
+
+  --menubar-bg: #{$light-color-menubar-bg};
+  --menubar-border: #{$light-color-menubar-border};
+  --menubar-item: #{$light-color-menubar-item};
+  --menubar-item-hover: #{$light-color-menubar-item-hover};
+  --menubar-item-active: #{$light-color-menubar-item-active};
+  --dropdown-bg: #{$light-color-dropdown-bg};
+  --dropdown-border: #{$light-color-dropdown-border};
+  --dropdown-item-hover: #{$light-color-dropdown-item-hover};
+
+  --cc-bg: #{$light-color-cc-bg};
+  --cc-border: #{$light-color-cc-border};
+  --cc-shadow: #{$light-color-cc-shadow};
+  --cc-card-bg: #{$light-color-cc-card-bg};
+  --cc-card-border: #{$light-color-cc-card-border};
+  --cc-network-item-hover: #{$light-color-cc-network-item-hover};
+  --cc-network-icon-bg: #{$light-color-cc-network-icon-bg};
+  --cc-network-icon-color: #{$light-color-cc-network-icon-color};
+
+  --dock-bg: #{$light-color-dock-bg};
+  --dock-border: #{$light-color-dock-border};
+  --dock-shadow: #{$light-color-dock-shadow};
+  --dock-separator: #{$light-color-dock-separator};
+
+  --window-bg: #{$light-color-window-bg};
+  --window-border: #{$light-color-window-border};
+  --window-header: #{$light-color-window-header};
+
+  --scrollbar-thumb: #{$light-color-scrollbar-thumb};
+  --scrollbar-thumb-hover: #{$light-color-scrollbar-thumb-hover};
+
+  --sys-window: rgba(255, 255, 255, 0.52);
+  --sys-sidebar: rgba(255, 255, 255, 0.42);
+  --sys-toolbar: rgba(255, 255, 255, 0.46);
+  --sys-card: rgba(255, 255, 255, 0.78);
+  --sys-menubar: rgba(20, 60, 95, 0.3);
+  --sys-dock: rgba(255, 255, 255, 0.2);
+  --sys-hover: rgba(0, 0, 0, 0.06);
+  --sys-active: rgba(0, 122, 255, 0.16);
+  --sys-border: rgba(255, 255, 255, 0.7);
+  --sys-border-strong: rgba(255, 255, 255, 0.85);
+  --sys-sheen: rgba(255, 255, 255, 0.85);
+  --sys-highlight: rgba(255, 255, 255, 0.95);
+  --sys-text: #1d1d1f;
+  --sys-text-secondary: rgba(60, 60, 67, 0.6);
+  --sys-text-tertiary: rgba(60, 60, 67, 0.4);
+  --sys-accent: #007aff;
+  --sys-accent-soft: rgba(0, 122, 255, 0.14);
+  --sys-accent-shadow: rgba(10, 132, 255, 0.3);
+  --sys-on-accent: #ffffff;
+  --sys-success: #34c759;
+  --sys-success-soft: rgba(52, 199, 89, 0.15);
+  --sys-warning: #ff9f0a;
+  --sys-warning-soft: rgba(255, 159, 10, 0.15);
+  --sys-danger: #ff3b30;
+  --sys-danger-soft: rgba(255, 59, 48, 0.15);
+  --sys-shadow: 0 18px 48px rgba(6, 24, 44, 0.24), 0 2px 8px rgba(6, 24, 44, 0.1);
+  --sys-blur: 24px;
+  --sys-saturate: 200%;
+}
+
+// ===== DARK THEME (DEFAULT) =====
+@mixin dark-theme {
+  --text-primary: #{$color-text-primary};
+  --text-secondary: #{$color-text-secondary};
+  --text-tertiary: #{$color-text-tertiary};
+  --text-muted: #{$color-text-muted};
+
+  --bg-body: #{$color-bg-body};
+
+  --bg-sidebar: #{$color-bg-sidebar};
+  --bg-sidebar-hover: #{$color-bg-sidebar-hover};
+  --bg-sidebar-active: #{$color-bg-sidebar-active};
+
+  --bg-input: #{$color-bg-input};
+  --bg-input-focus: #{$color-bg-input-focus};
+  --placeholder: #{$color-placeholder};
+
+  --border-light: #{$color-border-light};
+  --border-lighter: #{$color-border-lighter};
+  --divider: #{$color-divider};
+
+  --menubar-bg: #{$color-menubar-bg};
+  --menubar-border: #{$color-menubar-border};
+  --menubar-item: #{$color-menubar-item};
+  --menubar-item-hover: #{$color-menubar-item-hover};
+  --menubar-item-active: #{$color-menubar-item-active};
+  --dropdown-bg: #{$color-dropdown-bg};
+  --dropdown-border: #{$color-dropdown-border};
+  --dropdown-item-hover: #{$color-dropdown-item-hover};
+
+  --cc-bg: #{$color-cc-bg-gradient-start};
+  --cc-border: #{$color-cc-border};
+  --cc-shadow: #{$color-cc-shadow};
+  --cc-card-bg: #{$color-cc-network-group-bg-start};
+  --cc-card-border: #{$color-cc-network-group-border};
+  --cc-network-item-hover: #{$color-cc-network-item-hover};
+  --cc-network-icon-bg: rgba(255, 255, 255, 0.08);
+  --cc-network-icon-color: rgba(255, 255, 255, 0.5);
+
+  --dock-bg: rgba(255, 255, 255, 0.2);
+  --dock-border: rgba(255, 255, 255, 0.25);
+  --dock-shadow: rgba(0, 0, 0, 0.35);
+  --dock-separator: rgba(255, 255, 255, 0.35);
+
+  --window-bg: rgba(30, 30, 34, 0.92);
+  --window-border: rgba(255, 255, 255, 0.08);
+  --window-header: rgba(36, 36, 40, 0.95);
+
+  --scrollbar-thumb: #{$color-scrollbar-thumb};
+  --scrollbar-thumb-hover: #{$color-scrollbar-thumb-hover};
+
+  --sys-window: rgba(30, 40, 54, 0.58);
+  --sys-sidebar: rgba(38, 50, 66, 0.48);
+  --sys-toolbar: rgba(26, 36, 50, 0.52);
+  --sys-card: rgba(64, 80, 102, 0.42);
+  --sys-menubar: rgba(8, 20, 34, 0.08);
+  --sys-dock: rgba(40, 58, 78, 0.28);
+  --sys-hover: rgba(255, 255, 255, 0.1);
+  --sys-active: rgba(10, 132, 255, 0.25);
+  --sys-border: rgba(255, 255, 255, 0.24);
+  --sys-border-strong: rgba(255, 255, 255, 0.34);
+  --sys-sheen: rgba(255, 255, 255, 0.2);
+  --sys-highlight: rgba(255, 255, 255, 0.32);
+  --sys-text: #f5f5f7;
+  --sys-text-secondary: rgba(255, 255, 255, 0.62);
+  --sys-text-tertiary: rgba(255, 255, 255, 0.42);
+  --sys-accent: rgb(20 92 184);
+  --sys-accent-soft: rgba(10, 132, 255, 0.22);
+  --sys-accent-shadow: rgba(10, 132, 255, 0.3);
+  --sys-on-accent: #ffffff;
+  --sys-success: #30d158;
+  --sys-success-soft: rgba(48, 209, 88, 0.2);
+  --sys-warning: #ff9f0a;
+  --sys-warning-soft: rgba(255, 159, 10, 0.2);
+  --sys-danger: #ff453a;
+  --sys-danger-soft: rgba(255, 69, 58, 0.2);
+  --sys-shadow: 0 20px 60px rgba(2, 10, 22, 0.44), 0 2px 10px rgba(2, 10, 22, 0.24);
+  --sys-blur: 22px;
+  --sys-saturate: 190%;
+}

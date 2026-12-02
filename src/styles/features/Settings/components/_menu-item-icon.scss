@@ -1,0 +1,10 @@
+// ═══════════════════════════════════════════════════════════════════
+//  MENU ITEM ICON — image badge tint
+//  (moved from MenuItemIcon.svelte)
+// ═══════════════════════════════════════════════════════════════════
+
+.settings-container {
+  .menu-item-badge-icon {
+    filter: brightness(0) invert(1);
+  }
+}

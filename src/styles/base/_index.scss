@@ -1,0 +1,12 @@
+// ═══════════════════════════════════════════════════════════════════
+//  BASE — design tokens, mixins, reset
+// ═══════════════════════════════════════════════════════════════════
+
+// Tokens and helpers (no CSS output, re-exported for consumers)
+@forward 'variables';
+@forward 'mixins';
+@forward 'theme';
+
+// Document defaults
+@use 'globals';
+@use 'icons';

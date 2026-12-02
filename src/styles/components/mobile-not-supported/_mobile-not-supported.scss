@@ -1,0 +1,537 @@
+// ════════════════════════════════════════════════════════
+//  MobileNotSupported — iOS Companion Mode
+// ════════════════════════════════════════════════════════
+@use '../../base/variables' as *;
+@use '../../base/mixins' as *;
+
+$font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+$font-text: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+$font-mono: 'SF Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+$apple-blue: #0a84ff;
+$apple-blue-hover: #2191ff;
+$apple-green: #30d158;
+$surface-sheet: rgba(28, 28, 30, 0.82);
+$surface-card: rgba(255, 255, 255, 0.06);
+$separator: rgba(255, 255, 255, 0.09);
+$label-primary: rgba(255, 255, 255, 0.95);
+$label-secondary: rgba(235, 235, 245, 0.6);
+$label-tertiary: rgba(235, 235, 245, 0.38);
+
+.mns-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(14px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom));
+  background: #000000;
+  font-family: $font-text;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+.mns-ambient {
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(circle at 22% 15%, rgba(10, 132, 255, 0.16), transparent 48%),
+    radial-gradient(circle at 80% 85%, rgba(94, 92, 230, 0.14), transparent 52%);
+  filter: blur(42px);
+  pointer-events: none;
+}
+
+// ── iOS Sheet Frame ──────────────────────────────────────
+.mns-phone-frame {
+  position: relative;
+  width: 100%;
+  max-width: 392px;
+  padding: 12px 18px 10px;
+  border-radius: 32px;
+  background: $surface-sheet;
+  backdrop-filter: blur(42px) saturate(180%);
+  -webkit-backdrop-filter: blur(42px) saturate(180%);
+  border: 0.5px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.75),
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.24);
+  animation: mns-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes mns-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+// ── iOS Status Bar & Dynamic Pill ────────────────────────
+.mns-statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  padding: 0 4px;
+  user-select: none;
+}
+
+.mns-time {
+  font-size: 12px;
+  font-weight: 600;
+  color: $label-primary;
+  letter-spacing: -0.01em;
+}
+
+.mns-island {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #000000;
+  border: 0.5px solid rgba(255, 255, 255, 0.1);
+  font-size: 11px;
+  font-weight: 500;
+  color: $label-secondary;
+}
+
+.mns-island-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: $apple-green;
+}
+
+.mns-status-badge {
+  font-size: 11px;
+  font-weight: 600;
+  color: $label-tertiary;
+}
+
+// ── View Container ───────────────────────────────────────
+.mns-view {
+  animation: mns-fade 0.22s ease both;
+}
+
+@keyframes mns-fade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// ── Hero ─────────────────────────────────────────────────
+.mns-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.mns-app-icon {
+  margin-bottom: 12px;
+  border-radius: 14px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+.mns-title {
+  font-family: $font-display;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: $label-primary;
+  margin: 0 0 6px;
+}
+
+.mns-subtitle {
+  font-size: 13px;
+  line-height: 1.42;
+  letter-spacing: -0.01em;
+  color: $label-secondary;
+  margin: 0;
+  max-width: 310px;
+}
+
+// ── Sections ─────────────────────────────────────────────
+.mns-section {
+  margin-bottom: 16px;
+}
+
+.mns-section-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: $label-tertiary;
+  padding: 0 6px 6px;
+}
+
+.mns-group {
+  background: $surface-card;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.mns-app-row {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px;
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  font-family: $font-text;
+  transition: background-color 0.15s ease;
+
+  &:active {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  & + &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 52px;
+    right: 0;
+    height: 0.5px;
+    background: $separator;
+  }
+}
+
+.mns-app-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  background: var(--app-tint, $apple-blue);
+}
+
+.mns-app-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.mns-app-name {
+  font-size: 14px;
+  font-weight: 550;
+  color: $label-primary;
+  letter-spacing: -0.01em;
+}
+
+.mns-app-desc {
+  font-size: 11.5px;
+  color: $label-secondary;
+  letter-spacing: -0.005em;
+}
+
+.mns-chevron {
+  color: $label-tertiary;
+  display: flex;
+  align-items: center;
+}
+
+// ── Handoff Buttons ──────────────────────────────────────
+.mns-handoff-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+
+.mns-btn {
+  height: 42px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 12px;
+  font-family: $font-text;
+  font-size: 14px;
+  font-weight: 590;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-decoration: none;
+  transition:
+    background-color 0.15s ease,
+    transform 0.12s ease;
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.mns-btn--primary {
+  background: $apple-blue;
+  color: #ffffff;
+
+  &:hover {
+    background: $apple-blue-hover;
+  }
+
+  &.is-done {
+    background: $apple-green;
+  }
+}
+
+.mns-btn--secondary {
+  background: rgba(255, 255, 255, 0.09);
+  color: $label-primary;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.14);
+  }
+}
+
+.mns-link-btn {
+  width: 90%;
+}
+
+// ── Sub-view Navigation Header ───────────────────────────
+.mns-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  min-height: 28px;
+}
+
+.mns-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0;
+  background: none;
+  border: none;
+  color: $apple-blue;
+  font-family: $font-text;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.mns-nav-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: $label-primary;
+  letter-spacing: -0.015em;
+}
+
+.mns-nav-action {
+  background: none;
+  border: none;
+  padding: 0;
+  color: $apple-blue;
+  font-family: $font-text;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.mns-nav-spacer {
+  width: 44px;
+}
+
+// ── Mini Terminal ────────────────────────────────────────
+.mns-terminal-box {
+  height: 175px;
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.55);
+  border: 0.5px solid rgba(255, 255, 255, 0.1);
+  font-family: $font-mono;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.82);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mns-term-line {
+  word-break: break-word;
+
+  &.is-cmd {
+    color: #ffffff;
+    font-weight: 600;
+  }
+}
+
+.mns-prompt {
+  color: $apple-green;
+  margin-right: 6px;
+}
+
+.mns-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.mns-chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 0.5px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: $label-primary;
+  font-family: $font-mono;
+  font-size: 11px;
+  cursor: pointer;
+
+  &:active {
+    background: rgba(255, 255, 255, 0.14);
+  }
+}
+
+.mns-term-form {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px 6px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.07);
+  margin-bottom: 12px;
+  font-family: $font-mono;
+  font-size: 12px;
+}
+
+.mns-term-input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  font-family: $font-mono;
+  font-size: 12px;
+}
+
+.mns-term-run {
+  padding: 5px 11px;
+  border-radius: 8px;
+  border: none;
+  background: $apple-blue;
+  color: #ffffff;
+  font-family: $font-text;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+// ── Mini Notes ───────────────────────────────────────────
+.mns-notes-area {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 0.5px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: $label-primary;
+  font-family: $font-text;
+  font-size: 13.5px;
+  line-height: 1.48;
+  resize: none;
+  outline: none;
+  margin-bottom: 8px;
+
+  &:focus {
+    border-color: rgba(10, 132, 255, 0.5);
+  }
+}
+
+.mns-saved-pill {
+  font-size: 11px;
+  font-weight: 600;
+  color: $apple-green;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+
+  &.visible {
+    opacity: 1;
+  }
+}
+
+.mns-hint {
+  font-size: 11.5px;
+  color: $label-tertiary;
+  text-align: center;
+  margin: 0 0 12px;
+}
+
+// ── About Card ───────────────────────────────────────────
+.mns-about-card {
+  padding: 18px 16px;
+  border-radius: 16px;
+  background: $surface-card;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.mns-about-name {
+  font-family: $font-display;
+  font-size: 19px;
+  font-weight: 700;
+  color: $label-primary;
+  letter-spacing: -0.02em;
+}
+
+.mns-about-ver {
+  font-size: 12px;
+  color: $label-secondary;
+  margin-bottom: 16px;
+}
+
+.mns-specs-table {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+  font-size: 12.5px;
+}
+
+.mns-spec-item {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 8px;
+  border-top: 0.5px solid $separator;
+
+  span:first-child {
+    color: $label-secondary;
+  }
+
+  span:last-child {
+    color: $label-primary;
+    font-weight: 500;
+  }
+}
+
+// ── iOS Bottom Home Indicator ────────────────────────────
+.mns-home-indicator {
+  width: 116px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.28);
+  margin: 8px auto 0;
+}

@@ -19,7 +19,7 @@ export const APP_ICONS_LIGHT = {
 
   safari: 'icons/apps/Light_Themes/Safari.png',
   notes: 'icons/apps/Light_Themes/Notes.png',
-  terminal: 'icons/apps/Light_Themes/Terminal.ico',
+  terminal: 'icons/apps/Dark_Themes/Terminal_Dark.png',
   music: 'icons/apps/Light_Themes/apple_music.ico',
   settings: 'icons/apps/Light_Themes/settings_1.png',
   calendar: 'icons/apps/Light_Themes/Calendrier.png',

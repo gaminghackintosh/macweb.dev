@@ -1,8 +1,7 @@
 <script lang="ts">
   import { base } from '$app/paths';
   import { page } from '$app/state';
-  import '$styles/features/main.scss';
-  import '$styles/components/VersionSwitcher.scss';
+  import '$styles/main.scss';
   import '$styles/tailwind.css';
   import { onMount, type Snippet } from 'svelte';
 

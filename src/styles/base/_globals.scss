@@ -1,0 +1,80 @@
+// ═══════════════════════════════════════════════════════════════════
+//  GLOBALS — document defaults, typography, scrollbars
+// ═══════════════════════════════════════════════════════════════════
+
+@use './variables' as vars;
+@use './theme' as *;
+
+// ─── Root custom properties ────────────────────────────────────────
+:root {
+  --system-font-family:
+    -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;
+
+  --monospace-font-family:
+    'SF Mono', 'Menlo', 'Monaco', 'Consolas', 'Liberation Mono', 'Courier New', monospace;
+}
+
+// ─── Document ──────────────────────────────────────────────────────
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: vars.$color-bg-body;
+  color: vars.$color-text-primary;
+  font-family: var(--system-font-family);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+
+  @include dark-theme;
+}
+
+body.light-theme {
+  background: vars.$light-color-bg-body;
+
+  @include light-theme;
+}
+
+// ─── Editable content keeps native selection ───────────────────────
+input,
+textarea,
+[contenteditable] {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+// ─── Typography ────────────────────────────────────────────────────
+* {
+  font-family: var(--system-font-family);
+}
+
+code,
+pre,
+[class*='terminal'],
+[class*='code'],
+[class*='Terminal'] {
+  font-family: var(--monospace-font-family);
+}
+
+.system-font {
+  font-family: var(--system-font-family) !important;
+}
+
+.monospace-font {
+  font-family: var(--monospace-font-family) !important;
+}
+
+// ─── Scrollbars (Settings keeps native ones) ───────────────────────
+*:not(.settings-content):not(.settings-sidebar):not(.tabs-list) {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+
+  &::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+}

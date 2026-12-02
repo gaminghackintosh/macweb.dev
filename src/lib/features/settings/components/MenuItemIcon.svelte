@@ -10,10 +10,10 @@
   let { item }: Props = $props();
 </script>
 
-<span class="tab-icon grid size-[22px] shrink-0 place-items-center">
+<span class="tab-icon grid size-5.5 shrink-0 place-items-center">
   {#if item.iconType === 'image-badge'}
     <span
-      class="grid size-[19px] place-items-center rounded-[5px]"
+      class="grid size-4.75 place-items-center rounded-[5px]"
       style={`background:${item.accent ?? '#8e8e93'}`}
     >
       <img
@@ -28,21 +28,15 @@
     <img
       src={item.icon as string}
       alt={item.label}
-      class="size-[22px] object-contain"
+      class="size-5.5 object-contain"
       loading="lazy"
     />
   {:else}
     <span
-      class="grid size-[19px] place-items-center rounded-[5px]"
+      class="grid size-4.75 place-items-center rounded-[5px]"
       style={`background:${item.accent ?? '#8e8e93'};color:#fff`}
     >
       <UiIcon name={item.icon as IconName} size={13} strokeWidth={2} />
     </span>
   {/if}
 </span>
-
-<style>
-  .menu-item-badge-icon {
-    filter: brightness(0) invert(1);
-  }
-</style>

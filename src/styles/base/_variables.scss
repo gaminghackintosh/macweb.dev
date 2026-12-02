@@ -1,0 +1,162 @@
+// ═══════════════════════════════════════════════════════════════════
+//  DESIGN TOKENS — colours, radii, easing, z-index
+// ═══════════════════════════════════════════════════════════════════
+
+// ===== Shared Overlays =====
+$white-06: rgba(255, 255, 255, 0.06);
+$white-08: rgba(255, 255, 255, 0.08);
+$white-10: rgba(255, 255, 255, 0.1);
+$white-15: rgba(255, 255, 255, 0.15);
+$white-18: rgba(255, 255, 255, 0.18);
+$white-92: rgba(255, 255, 255, 0.92);
+
+$black-04: rgba(0, 0, 0, 0.04);
+$black-05: rgba(0, 0, 0, 0.05);
+$black-06: rgba(0, 0, 0, 0.06);
+$black-08: rgba(0, 0, 0, 0.08);
+$black-10: rgba(0, 0, 0, 0.1);
+$black-12: rgba(0, 0, 0, 0.12);
+$black-15: rgba(0, 0, 0, 0.15);
+
+$gray-95: rgba(36, 36, 40, 0.95);
+$accent-dark-25: rgba(10, 132, 255, 0.25);
+
+// ===== Core Colors =====
+$color-white: #ffffff;
+$color-text-primary: #fffffff2;
+$color-text-secondary: #ffffffbf;
+$color-text-tertiary: #ffffff8c;
+$color-text-muted: #ffffff59;
+
+// ===== Semantic UI Colors =====
+$color-bg-body: rgb(5, 7, 15);
+$color-bg-settings-container: rgba(0, 0, 0, 0.7);
+$color-settings-text: #f5f5f7;
+
+$color-bg-sidebar: rgba(30, 30, 34, 0.85);
+$color-bg-sidebar-hover: $white-08;
+$color-bg-sidebar-active: $white-15;
+
+$color-bg-input: rgba(255, 255, 255, 0.12);
+$color-bg-input-focus: $white-18;
+$color-placeholder: rgba(255, 255, 255, 0.45);
+
+$color-accent: #0a84ff;
+$color-wifi-success: #34c759;
+$color-accent-shadow: rgba(10, 132, 255, 0.3);
+$color-badge: #ff3b30;
+
+$color-border-light: $white-08;
+$color-border-lighter: $white-10;
+$color-divider: $white-10;
+
+$color-bg-content: rgba(10, 10, 12, 0.4);
+$color-bg-thumbnail: #1c1c1e;
+$color-text-wallpaper: rgba(255, 255, 255, 0.8);
+
+$color-scrollbar-thumb: rgba(255, 255, 255, 0.2);
+$color-scrollbar-thumb-hover: rgba(255, 255, 255, 0.3);
+
+// ===== MenuBar =====
+$color-menubar-bg: rgba(0, 0, 0, 0.2);
+$color-menubar-border: rgba(255, 255, 255, 0.07);
+$color-menubar-item: rgba(255, 255, 255, 0.88);
+$color-menubar-item-hover: $white-15;
+$color-menubar-item-active: $white-18;
+$color-dropdown-bg: rgba(12, 12, 14, 0.98);
+$color-dropdown-border: $white-10;
+$color-dropdown-item-hover: $white-08;
+
+// ===== Finder =====
+$color-finder-bg: rgba(30, 30, 34, 0.92);
+$color-finder-toolbar-bg: $gray-95;
+$color-finder-sidebar-bg: rgba(28, 28, 30, 0.95);
+$color-finder-sidebar-item-hover: $white-08;
+$color-finder-sidebar-item-active: $accent-dark-25;
+$color-finder-pathbar-bg: rgba(32, 32, 36, 0.9);
+$color-finder-column-headers-bg: rgba(28, 28, 30, 0.9);
+$color-finder-list-item-hover: $white-06;
+$color-finder-list-item-selected: $accent-dark-25;
+$color-finder-grid-item-hover: $white-08;
+$color-finder-grid-item-selected: rgba(10, 132, 255, 0.2);
+$color-finder-preview-bg: rgba(24, 24, 26, 0.95);
+$color-finder-statusbar-bg: $gray-95;
+$color-finder-input-bg: $white-10;
+$color-finder-input-focus: $white-15;
+
+// ===== Shadows & Transitions =====
+$gradient-main: linear-gradient(135deg, #0f172a, #1e293b);
+$radius-md: 12px;
+$transition-slow: 0.4s;
+$transition-smooth: 0.25s;
+$easing-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+$easing-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+$z-mobile: 9999;
+
+// ===== Control Center =====
+$color-cc-bg-gradient-start: rgba(42, 42, 46, 0.72);
+$color-cc-bg-gradient-end: rgba(26, 26, 30, 0.82);
+$color-cc-border: $white-08;
+$color-cc-shadow: rgba(0, 0, 0, 0.55);
+$color-cc-inset-shadow: $white-08;
+
+$color-cc-network-group-bg-start: rgba(255, 255, 255, 0.09);
+$color-cc-network-group-bg-end: rgba(255, 255, 255, 0.04);
+$color-cc-network-group-border: $white-06;
+$color-cc-network-item-hover: $white-08;
+
+$color-cc-network-icon-bg: $color-accent;
+$color-cc-network-icon-shadow: $color-accent-shadow;
+
+$color-cc-toggle-off-bg: transparent;
+$color-cc-toggle-on-gradient-start: $color-accent;
+$color-cc-toggle-on-gradient-end: #0066ff;
+$color-cc-toggle-slider-knob: $color-white;
+
+// ===== LIGHT THEME VARIABLES =====
+$light-color-text-primary: #1d1d1ff2;
+$light-color-text-secondary: #1d1d1fbf;
+$light-color-text-tertiary: #1d1d1f8c;
+$light-color-text-muted: #1d1d1f59;
+
+$light-color-bg-body: rgb(245, 245, 247);
+$light-color-bg-sidebar: rgba(255, 255, 255, 0.85);
+$light-color-bg-sidebar-hover: $black-04;
+$light-color-bg-sidebar-active: rgba(10, 132, 255, 0.15);
+
+$light-color-bg-input: $black-06;
+$light-color-bg-input-focus: $black-10;
+$light-color-placeholder: rgba(0, 0, 0, 0.35);
+
+$light-color-border-light: $black-08;
+$light-color-border-lighter: $black-12;
+$light-color-divider: $black-10;
+
+$light-color-menubar-bg: rgba(255, 255, 255, 0.65);
+$light-color-menubar-border: $black-08;
+$light-color-menubar-item: rgba(0, 0, 0, 0.85);
+$light-color-menubar-item-hover: $black-08;
+$light-color-menubar-item-active: $black-12;
+$light-color-dropdown-bg: $white-92;
+$light-color-dropdown-border: $black-10;
+$light-color-dropdown-item-hover: $black-05;
+
+$light-color-cc-bg: rgba(255, 255, 255, 0.75);
+$light-color-cc-border: $black-10;
+$light-color-cc-shadow: $black-15;
+$light-color-cc-card-bg: $black-04;
+$light-color-cc-card-border: $black-06;
+$light-color-cc-network-item-hover: $black-05;
+$light-color-cc-network-icon-bg: $black-08;
+$light-color-cc-network-icon-color: rgba(0, 0, 0, 0.5);
+
+$light-color-dock-bg: rgba(255, 255, 255, 0.45);
+$light-color-dock-border: rgba(255, 255, 255, 0.4);
+$light-color-dock-shadow: $black-15;
+$light-color-dock-separator: rgba(0, 0, 0, 0.2);
+
+$light-color-window-bg: $white-92;
+$light-color-window-border: $black-10;
+$light-color-window-header: rgba(245, 245, 247, 0.9);
+$light-color-scrollbar-thumb: rgba(0, 0, 0, 0.2);
+$light-color-scrollbar-thumb-hover: rgba(0, 0, 0, 0.3);

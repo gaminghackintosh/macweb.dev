@@ -1,0 +1,15 @@
+// ═══════════════════════════════════════════════════════════════════
+//  SETTINGS — window chrome, sidebar, shared rows and panels
+//  Mirrors src/lib/features/settings
+// ═══════════════════════════════════════════════════════════════════
+
+// Window shell and shared rows
+@use 'settings';
+@use 'about-panel';
+@use 'system-panels';
+
+// Panels
+@use 'network';
+
+// Reusable row / heading components
+@use 'components';

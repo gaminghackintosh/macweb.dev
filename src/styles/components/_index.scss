@@ -1,0 +1,12 @@
+// ═══════════════════════════════════════════════════════════════════
+//  COMPONENTS — reusable shell primitives
+//  Mirrors src/lib/components
+// ═══════════════════════════════════════════════════════════════════
+
+@use 'desktop/desktop';
+@use 'app-window/app-window';
+@use 'context-menu/context-menu';
+@use 'dock/dock';
+@use 'mobile-not-supported/mobile-not-supported';
+@use 'boot-screen/boot-screen';
+@use 'version-switcher/version-switcher';

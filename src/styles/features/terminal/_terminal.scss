@@ -1,0 +1,244 @@
+// ═══════════════════════════════════════════════════════════════════
+//  TERMINAL — window shell, traffic lights, output, prompt
+// ═══════════════════════════════════════════════════════════════════
+
+@use '../../base/variables' as *;
+@use '../../base/mixins' as *;
+
+// ═══════════════════════════════════════════════════════════════════
+//  TERMINAL — window shell, traffic lights, output, prompt
+// ═══════════════════════════════════════════════════════════════════
+
+.terminal-container {
+  // ─── Tokens ──────────────────────────────────────────────────────
+  --terminal-bg: #282a36;
+  --terminal-text: #eff0eb;
+  --terminal-muted: #97979b;
+  --terminal-accent: #9aedff;
+  --terminal-scrollbar: #222430;
+  --terminal-scrollbar-hover: #3a3d4d;
+  --terminal-border: rgba(255, 255, 255, 0.06);
+  --terminal-shadow: 0 28px 80px rgba(0, 0, 0, 0.65), 0 2px 10px rgba(0, 0, 0, 0.4);
+
+  // ─── Layout ──────────────────────────────────────────────────────
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--terminal-border);
+  border-radius: 9px;
+  background: var(--terminal-bg);
+  box-shadow: var(--terminal-shadow);
+  color: var(--terminal-text);
+  font-family: var(--monospace-font-family);
+  isolation: isolate;
+
+  // ─── Light theme ─────────────────────────────────────────────────
+  .light-theme & {
+    --terminal-bg: #f8f8f2;
+    --terminal-text: #282a36;
+    --terminal-muted: #6272a4;
+    --terminal-accent: #0b7fa8;
+    --terminal-scrollbar: #d6d7d0;
+    --terminal-scrollbar-hover: #b9bab3;
+    --terminal-border: rgba(0, 0, 0, 0.12);
+    --terminal-shadow: 0 28px 80px rgba(0, 0, 0, 0.22), 0 2px 10px rgba(0, 0, 0, 0.12);
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════
+//  Title bar
+// ═══════════════════════════════════════════════════════════════════
+
+.terminal-window-header {
+  position: relative;
+  flex: 0 0 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  background: var(--terminal-bg);
+  cursor: move;
+  user-select: none;
+
+  &:hover .terminal-btn::after {
+    opacity: 0.85;
+  }
+}
+
+.terminal-window-title {
+  display: none;
+}
+
+// ─── Traffic lights ────────────────────────────────────────────────
+.terminal-traffic-lights {
+  position: absolute;
+  left: 13px;
+  z-index: 2;
+  display: flex;
+  gap: 8px;
+}
+
+.terminal-btn {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: 0.5px solid rgba(0, 0, 0, 0.25);
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.2);
+  transition:
+    filter 0.15s ease,
+    transform 0.15s ease;
+
+  &::after {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-family: var(--system-font-family);
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 1;
+    color: rgba(0, 0, 0, 0.6);
+    opacity: 0;
+    transition: opacity 0.15s ease;
+  }
+
+  &:hover {
+    filter: brightness(1.08);
+  }
+
+  &:active {
+    transform: scale(0.94);
+  }
+
+  &--close {
+    background: #ff5f57;
+
+    &::after {
+      content: '×';
+    }
+  }
+
+  &--minimize {
+    background: #febc2e;
+
+    &::after {
+      content: '−';
+    }
+  }
+
+  &--zoom {
+    background: #28c840;
+
+    &::after {
+      content: '+';
+    }
+  }
+
+  .light-theme & {
+    border-color: rgba(0, 0, 0, 0.2);
+    box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.7);
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════
+//  Output area
+// ═══════════════════════════════════════════════════════════════════
+
+.terminal-window-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 18px 16px 14px;
+  background: var(--terminal-bg);
+  color: var(--terminal-text);
+  font-family: var(--monospace-font-family);
+  font-size: 13px;
+  line-height: 1.35;
+  scrollbar-width: thin !important;
+  scrollbar-color: var(--terminal-scrollbar) transparent;
+
+  span {
+    font-family: inherit;
+  }
+
+  &::-webkit-scrollbar {
+    display: block !important;
+    width: 8px !important;
+    height: 8px !important;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: 8px;
+    background: var(--terminal-scrollbar);
+    background-clip: padding-box;
+
+    &:hover {
+      background: var(--terminal-scrollbar-hover);
+      background-clip: padding-box;
+    }
+  }
+}
+
+.terminal-history-area {
+  min-height: 100%;
+}
+
+.terminal-output-line {
+  min-height: 1.35em;
+  white-space: pre;
+}
+
+// ═══════════════════════════════════════════════════════════════════
+//  Prompt
+// ═══════════════════════════════════════════════════════════════════
+
+.prompt-user,
+.prompt-host {
+  color: var(--terminal-accent);
+  font-weight: 600;
+}
+
+.prompt-divider,
+.prompt-sign {
+  color: var(--terminal-muted);
+  white-space: pre;
+}
+
+.prompt-text {
+  color: var(--terminal-text);
+}
+
+// ═══════════════════════════════════════════════════════════════════
+//  Input
+// ═══════════════════════════════════════════════════════════════════
+
+.terminal-input-wrapper {
+  display: flex;
+  align-items: baseline;
+  gap: 0;
+  white-space: pre;
+}
+
+.terminal-interactive-input {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--terminal-text);
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  caret-color: var(--terminal-text);
+}

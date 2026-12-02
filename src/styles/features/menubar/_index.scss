@@ -1,0 +1,8 @@
+// ═══════════════════════════════════════════════════════════════════
+//  MENU BAR — top bar, its popovers and About This Mac
+//  Mirrors src/lib/features/menubar
+// ═══════════════════════════════════════════════════════════════════
+
+@use 'menubar';
+@use 'control-center';
+@use 'about-this-mac/about-this-mac';

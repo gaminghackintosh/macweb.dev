@@ -1,0 +1,15 @@
+// ═══════════════════════════════════════════════════════════════════
+//  macweb.dev — Svelte 5 stylesheet entry
+//z
+//
+//    1. base          — tokens, mixins, reset, document defaults
+//    2. components    — reusable shell primitives (window, dock, …)
+//    3. features      — system apps and applications
+//    4. system-theme  — cross-cutting glass / theme overrides (last)
+// ═══════════════════════════════════════════════════════════════════
+
+@use 'base';
+@use 'components';
+@use 'features';
+
+@use 'base/system-theme';

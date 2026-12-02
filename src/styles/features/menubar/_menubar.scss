@@ -1,0 +1,473 @@
+// ═══════════════════════════════════════════════════════════════════
+//  MENU BAR — top bar, dropdowns, apple menu
+// ═══════════════════════════════════════════════════════════════════
+
+@use '../../base/mixins' as *;
+@use '../../base/variables' as vars;
+
+// ═══════════════════════════════════════════════════════════════════
+//  MENU BAR — macOS Tahoe style
+// ═══════════════════════════════════════════════════════════════════
+
+// ─── Local tokens ──────────────────────────────────────────────────
+$menubar-bg: rgba(0, 0, 0, 0.12);
+$menubar-border: rgba(255, 255, 255, 0.08);
+$item-hover-bg: rgba(255, 255, 255, 0.12);
+$item-active-bg: rgba(255, 255, 255, 0.16);
+$text-primary: rgba(255, 255, 255, 0.92);
+$text-secondary: rgba(255, 255, 255, 0.6);
+$dropdown-bg: rgb(20 20 25 / 50%);
+$dropdown-border: rgba(255, 255, 255, 0.08);
+$dropdown-shadow: rgba(0, 0, 0, 0.5);
+$dropdown-divider: rgba(255, 255, 255, 0.06);
+
+// ─── Block ─────────────────────────────────────────────────────────
+.menuBar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 10px 2px 2px;
+  color: $text-primary;
+  font-family: var(--system-font-family);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: -0.2px;
+  background: $menubar-bg;
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  border-bottom: 1px solid $menubar-border;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.05) inset,
+    0 8px 32px rgba(0, 0, 0, 0.35);
+  transition: background-color 0.2s ease;
+  user-select: none;
+
+  // ─── Left / right groups ─────────────────────────────────────────
+  &__left,
+  &__right {
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+
+  &__left {
+    gap: 1px;
+  }
+
+  &__right {
+    gap: 14px;
+    font-feature-settings: 'tnum';
+    font-variant-numeric: tabular-nums;
+  }
+
+  // ─── Menu items ──────────────────────────────────────────────────
+  &__itemWrapper {
+    position: relative;
+  }
+
+  &__item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 30px;
+    padding: 0 10px;
+    border-radius: 6px;
+    color: $text-primary;
+    font-size: 13.5px;
+    font-weight: 400;
+    letter-spacing: -0.1px;
+    pointer-events: none;
+    transition:
+      background-color 0.1s ease,
+      color 0.1s ease;
+
+    &.isClickable {
+      cursor: default;
+
+      &:hover {
+        background: $item-hover-bg;
+        color: #fff;
+      }
+    }
+
+    &.isActive {
+      background: $item-active-bg;
+      color: #fff;
+    }
+
+    &.isBold {
+      font-weight: 600;
+    }
+
+    &.isApple {
+      padding: 0 15px;
+      color: white;
+      font-size: 17px;
+
+      svg {
+        opacity: 0.95;
+      }
+    }
+  }
+
+  &__item-click-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: 6px;
+    cursor: default;
+  }
+
+  // ─── Dropdown ────────────────────────────────────────────────────
+  &__dropdown {
+    position: absolute;
+    top: 32px;
+    left: 0;
+    z-index: 10000;
+    min-width: 230px;
+    padding: 5px 0;
+    overflow: hidden;
+    border: 1px solid $dropdown-border;
+    border-radius: 10px;
+    background: $dropdown-bg;
+    backdrop-filter: blur(12px) saturate(2);
+    -webkit-backdrop-filter: blur(12px) saturate(2);
+    box-shadow:
+      0 16px 48px $dropdown-shadow,
+      0 0 0 0.5px rgba(255, 255, 255, 0.05);
+    color: rgba(255, 255, 255, 0.9);
+    font-family: var(--system-font-family);
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    animation: menuFade 0.13s cubic-bezier(0.16, 1, 0.3, 1);
+    transform-origin: top left;
+  }
+
+  // ─── Dropdown items ──────────────────────────────────────────────
+  &__dropdownItem {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 12px;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 13px;
+    font-weight: 425;
+    letter-spacing: -0.01em;
+    font-feature-settings: 'ss01', 'ss03', 'cv05';
+    white-space: nowrap;
+    cursor: default;
+    transition:
+      background-color 0.05s ease,
+      color 0.05s ease;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: white;
+
+      .menuBar__dropdownShortcut,
+      .menuBar__dropdownIcon {
+        color: rgba(255, 255, 255, 0.9);
+        opacity: 1;
+      }
+
+      .menuBar__dropdownBadge {
+        background: rgba(255, 255, 255, 0.12);
+        color: white;
+      }
+    }
+
+    &:active {
+      background: rgba(255, 255, 255, 0.14);
+    }
+  }
+
+  &__dropdownLabel {
+    flex: 1;
+    letter-spacing: -0.01em;
+  }
+
+  &__dropdownShortcut {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    margin-left: 14px;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    font-feature-settings: 'ss01';
+    transition: color 0.05s ease;
+
+    &:hover {
+      color: rgba(255, 255, 255, 0.7);
+    }
+  }
+
+  &__dropdownIcon {
+    margin-left: 8px;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 12px;
+    line-height: 1;
+    opacity: 0.7;
+    transition:
+      color 0.05s ease,
+      opacity 0.05s ease;
+
+    &:hover {
+      color: rgba(255, 255, 255, 0.7);
+      opacity: 1;
+    }
+  }
+
+  &__dropdownBadge {
+    min-width: 55px;
+    margin-left: 8px;
+    padding: 2px 8px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    text-align: center;
+    transition:
+      background-color 0.05s ease,
+      color 0.05s ease;
+  }
+
+  &__dropdownDivider {
+    height: 1px;
+    margin: 5px 10px;
+    background: $dropdown-divider;
+  }
+
+  // ─── Apple menu ──────────────────────────────────────────────────
+  &__dropdown.apple-menu {
+    min-width: 260px;
+    padding: 6px 0;
+    border-radius: 10px;
+
+    .menuBar__dropdownItem {
+      &:nth-child(2),
+      &:nth-child(4),
+      &:nth-child(6),
+      &:nth-child(10) {
+        margin-bottom: 5px;
+        padding-bottom: 7px;
+        border-bottom: 1px solid $dropdown-divider;
+      }
+    }
+
+    .menuBar__dropdownBadge {
+      min-width: 65px;
+      padding: 2px 8px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      text-align: center;
+    }
+
+    .menuBar__dropdownIcon {
+      font-size: 11px;
+      opacity: 0.6;
+    }
+
+    .menuBar__dropdownShortcut {
+      font-size: 10.5px;
+      opacity: 0.45;
+      font-feature-settings: 'ss01';
+    }
+  }
+
+  // ─── Icons ───────────────────────────────────────────────────────
+  &__iconImg {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    opacity: 0.95;
+    filter: brightness(1.05) invert(1);
+    transition: opacity 0.15s ease;
+
+    .menuBar__controlCenterBtn:hover & {
+      opacity: 1;
+    }
+  }
+
+  // ─── Control Center button ───────────────────────────────────────
+  &__controlCenterBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: -4px;
+    padding: 4px;
+    border-radius: 6px;
+    transition: background-color 0.1s ease;
+
+    .menuBar__iconImg {
+      width: 17px;
+      height: 17px;
+    }
+
+    &:hover {
+      background: $item-hover-bg;
+    }
+
+    &:active {
+      background: $item-active-bg;
+    }
+  }
+
+  // ─── Date & time ─────────────────────────────────────────────────
+  &__date,
+  &__time {
+    color: $text-primary;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  // ─── Responsive ──────────────────────────────────────────────────
+  @media (max-width: 768px) {
+    padding: 0 6px;
+
+    &__right {
+      gap: 10px;
+    }
+
+    &__date {
+      display: none;
+    }
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════
+//  Theme hooks
+// ═══════════════════════════════════════════════════════════════════
+
+// Glass surface is applied while the dropdown is animating in.
+body:is(.light-theme, .dark-theme) .menuBar__dropdown:not(.menuBar__dropdown--settled) {
+  background:
+    linear-gradient(180deg, var(--sys-sheen) 0%, transparent 46%), var(--sys-sidebar, $dropdown-bg) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  .menuBar {
+    background: rgba(20, 20, 25, 0.75);
+    border-bottom-color: rgba(255, 255, 255, 0.06);
+
+    .menuBar__dropdown {
+      border-color: rgba(255, 255, 255, 0.06);
+    }
+  }
+}
+
+// ─── Light theme ───────────────────────────────────────────────────
+.light-theme {
+  .menuBar {
+    color: rgba(0, 0, 0, 0.85);
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(12px) saturate(180%);
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+    border-bottom-color: rgba(0, 0, 0, 0.08);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.5) inset,
+      0 8px 32px rgba(0, 0, 0, 0.12);
+  }
+
+  .menuBar__item {
+    color: rgba(0, 0, 0, 0.85);
+
+    &.isClickable:hover {
+      background: rgba(0, 0, 0, 0.08);
+      color: rgba(0, 0, 0, 0.95);
+    }
+
+    &.isActive {
+      background: rgba(0, 0, 0, 0.12);
+      color: rgba(0, 0, 0, 0.95);
+    }
+  }
+
+  .menuBar__dropdown {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(14px) saturate(200%);
+    -webkit-backdrop-filter: blur(14px) saturate(200%);
+    border-color: rgba(0, 0, 0, 0.1);
+    box-shadow:
+      0 16px 48px rgba(0, 0, 0, 0.15),
+      0 0 0 0.5px rgba(0, 0, 0, 0.05);
+
+    .menuBar__dropdownItem {
+      color: rgba(0, 0, 0, 0.9);
+
+      &:hover {
+        background: rgba(0, 0, 0, 0.05);
+        color: rgba(0, 0, 0, 0.95);
+
+        .menuBar__dropdownShortcut,
+        .menuBar__dropdownIcon {
+          color: rgba(0, 0, 0, 0.7);
+        }
+
+        .menuBar__dropdownBadge {
+          background: rgba(0, 0, 0, 0.08);
+          color: rgba(0, 0, 0, 0.8);
+        }
+      }
+
+      &:active {
+        background: rgba(0, 0, 0, 0.1);
+      }
+    }
+
+    .menuBar__dropdownShortcut,
+    .menuBar__dropdownIcon {
+      color: rgba(0, 0, 0, 0.4);
+    }
+
+    .menuBar__dropdownBadge {
+      background: rgba(0, 0, 0, 0.06);
+      color: rgba(0, 0, 0, 0.7);
+    }
+
+    .menuBar__dropdownDivider {
+      background: rgba(0, 0, 0, 0.06);
+    }
+  }
+
+  .menuBar__controlCenterBtn:hover {
+    background: rgba(0, 0, 0, 0.08);
+  }
+
+  .menuBar__iconImg {
+    filter: brightness(1.05) invert(1) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
+  }
+
+  .menuBar__date,
+  .menuBar__time {
+    color: rgba(0, 0, 0, 0.85);
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════
+//  Animations
+// ═══════════════════════════════════════════════════════════════════
+
+@keyframes menuFade {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

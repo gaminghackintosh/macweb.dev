@@ -1,0 +1,24 @@
+// ═══════════════════════════════════════════════════════════════════
+//  CALENDAR — colour scheme overrides
+// ═══════════════════════════════════════════════════════════════════
+
+body.dark-theme .calendar {
+  color-scheme: dark;
+}
+
+body.light-theme .calendar {
+  color-scheme: light;
+
+  .calendar-titlebar {
+    box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.72);
+  }
+
+  .cal-event-pill,
+  .cal-timed-event {
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+  }
+
+  .cal-day.selected {
+    box-shadow: inset 0 0 0 1px rgba(0, 122, 255, 0.35);
+  }
+}

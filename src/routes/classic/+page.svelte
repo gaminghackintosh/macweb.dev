@@ -1,5 +1,5 @@
 <script lang="ts">
-  import '$styles/features/classic/Classic.scss';
+  import '$styles/features/classic/classic.scss';
   import ClassicDesktop from '$features/classic/ClassicDesktop.svelte';
   import VersionSwitcher from '$components/VersionSwitcher.svelte';
 </script>
