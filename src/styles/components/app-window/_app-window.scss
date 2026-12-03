@@ -123,11 +123,11 @@
     pointer-events: none;
 
     &--active {
-      color: rgba(255, 255, 255, 0.82);
+      color: var(--sys-text);
     }
 
     &--inactive {
-      color: rgba(255, 255, 255, 0.35);
+      color: var(--sys-text-tertiary);
     }
   }
 }

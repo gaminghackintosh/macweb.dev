@@ -82,6 +82,8 @@
 .light-theme .settings-container {
   .page-heading__navigation-button {
     border-color: $light-color-border-lighter;
+    border: 1px solid rgb(0 0 0 / 17%);
+    background-color: var(--bg-sidebar);
   }
 
   .page-heading__divider {

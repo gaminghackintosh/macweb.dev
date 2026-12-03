@@ -73,6 +73,7 @@ body.dark-theme {
 
   :is(.settings-content, .notes-editor, .calendar-main, .sf__body) {
     background: var(--sys-window);
+    scrollbar-width: none;
   }
 
   :is(
@@ -117,7 +118,10 @@ body.dark-theme {
 }
 
 body.light-theme {
-  .menuBar,
+  .menuBar {
+    color: #ffffff;
+  }
+
   .menuBar__item,
   .menuBar__date,
   .menuBar__time {
