@@ -59,6 +59,7 @@ $badge-red-l: var(--sys-danger);
 
 .settings-sidebar {
   width: $sidebar-w;
+  min-width: 0;
   flex-shrink: 0;
   background: $sidebar-bg-d;
   border-right: 0.5px solid $divider-d;
@@ -401,7 +402,9 @@ $badge-red-l: var(--sys-danger);
 }
 
 .settings-panel {
+  width: 100%;
   max-width: 580px;
+  box-sizing: border-box;
   margin: 0 auto;
   animation: panel-enter 0.15s cubic-bezier(0.16, 1, 0.3, 1);
 }
