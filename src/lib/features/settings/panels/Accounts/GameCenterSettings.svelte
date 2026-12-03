@@ -1,16 +1,30 @@
 <script lang="ts">
-  import SettingsPanel from '../../components/SettingsPanel.svelte';
-  import SettingsGroup from '../../components/SettingsGroup.svelte';
-  import ToggleSwitch from '../../components/ToggleSwitch.svelte';
+  import SettingsPlaceholderPanel from '../../components/SettingsPlaceholderPanel.svelte';
 </script>
 
-<SettingsPanel title="Game Center" icon="gamecenter">
-  <SettingsGroup label="Game Center">
-    <ToggleSwitch label="Enable Game Center" checked={true} onChange={() => {}} />
-    <div class="sg-divider"></div>
-    <div class="settings-info" style="padding: 20px; text-align: center">
-      <div style="font-size: 48px; margin-bottom: 10px">🎮</div>
-      <p style="color: #666">Sign in to Game Center to play games with friends</p>
-    </div>
-  </SettingsGroup>
-</SettingsPanel>
+<SettingsPlaceholderPanel
+  title="Game Center"
+  icon="gamecenter"
+  description="Sign in with your Apple Account to play with friends and track achievements."
+  groups={[
+    {
+      rows: [
+        { label: 'Sign In', description: 'Use your Apple Account for Game Center', chevron: true }
+      ]
+    },
+    {
+      label: 'Profile',
+      rows: [
+        { label: 'Nickname', value: 'Player', chevron: true },
+        { label: 'Avatar', value: 'Default', chevron: true }
+      ]
+    },
+    {
+      label: 'Friends',
+      rows: [
+        { label: 'Nearby Players', value: 'On', chevron: true },
+        { label: 'Friend Requests', value: 'Contacts Only', chevron: true }
+      ]
+    }
+  ]}
+/>

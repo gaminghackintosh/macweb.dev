@@ -13,7 +13,7 @@
   description="Manage sound, controls, and battery for your AirPods Pro."
   icon="airpods"
 >
-  <SettingsGroup label="AirPods Pro">
+  <SettingsGroup label="AirPods Pro" class="ms-group">
     <SettingsRow label="Battery" value="84%" />
     <div class="sg-divider"></div>
     <ToggleSwitch
@@ -29,7 +29,7 @@
     />
   </SettingsGroup>
 
-  <SettingsGroup label="Microphone">
+  <SettingsGroup label="Microphone" class="ms-group">
     <SettingsRow label="Microphone" value="Automatic" chevron onClick={() => {}} />
   </SettingsGroup>
 </SettingsPanel>

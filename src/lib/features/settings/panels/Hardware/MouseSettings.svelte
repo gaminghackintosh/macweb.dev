@@ -15,7 +15,7 @@
   description="Adjust tracking speed, scrolling, and click options"
   icon="mouse"
 >
-  <SettingsGroup label="Tracking">
+  <SettingsGroup label="Tracking" class="ms-group">
     <SettingsRow label="Tracking Speed">
       <input type="range" min="1" max="100" bind:value={speed} class="ctrl-slider" />
     </SettingsRow>
@@ -26,7 +26,7 @@
       onChange={() => (acceleration = !acceleration)}
     />
   </SettingsGroup>
-  <SettingsGroup label="Scrolling">
+  <SettingsGroup label="Scrolling" class="ms-group">
     <ToggleSwitch
       label="Natural Scroll Direction"
       description="Scroll content in the direction of finger movement"

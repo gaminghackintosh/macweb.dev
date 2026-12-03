@@ -6,7 +6,7 @@
 </script>
 
 <SettingsPanel title="Login Password" icon="loginpassword">
-  <SettingsGroup label="Password">
+  <SettingsGroup label="Password" class="ms-group">
     <SettingsRow label="Change Password..." chevron onClick={() => {}} />
     <div class="sg-divider"></div>
     <SettingsRow label="Password Hint" chevron onClick={() => {}} />

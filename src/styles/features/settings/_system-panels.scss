@@ -43,6 +43,18 @@
   padding: 9px 14px;
 }
 
+// Compact macOS-style density for the General, Information, and
+// Apple Account panes. Keeps the 42px minimum inclusive of padding.
+.settings-pane--compact .sr-row,
+.about-panel .sr-row,
+.apple-account .sr-row {
+  box-sizing: border-box;
+}
+
+.settings-pane--compact .panel-body {
+  gap: 14px;
+}
+
 .ms-group .sr-label {
   font-size: 13px;
 }
@@ -411,4 +423,111 @@
 
 .light-theme .ms-device-option + .ms-device-option {
   border-top-color: rgba(0, 0, 0, 0.07);
+}
+
+// ─── Appearance controls ────────────────────────────────────────────
+.ms-field-row--stacked {
+  align-items: flex-start;
+  flex-direction: column;
+}
+
+.appearance-mode-picker {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+
+.mode-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--sys-text);
+  cursor: pointer;
+}
+
+.mode-btn:hover {
+  background: var(--sys-hover);
+}
+
+.mode-btn--active .mode-icon {
+  box-shadow: 0 0 0 2px var(--sys-accent);
+}
+
+.mode-icon {
+  width: 100%;
+  max-width: 92px;
+  aspect-ratio: 16 / 10;
+  border-radius: 6px;
+  border: 0.5px solid var(--sys-border);
+}
+
+.mode-icon--light {
+  background: linear-gradient(180deg, #f5f5f7, #d9d9de);
+}
+
+.mode-icon--dark {
+  background: linear-gradient(180deg, #505055, #242428);
+}
+
+.mode-icon--auto {
+  background: linear-gradient(90deg, #f5f5f7 0 50%, #242428 50% 100%);
+}
+
+.mode-label {
+  font-size: 11px;
+  color: var(--sys-text-secondary);
+}
+
+.accent-palette {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.accent-swatch {
+  width: 18px;
+  height: 18px;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.12);
+}
+
+.accent-swatch--active {
+  box-shadow: 0 0 0 2px var(--sys-window), 0 0 0 4px var(--sys-accent);
+}
+
+.ms-slider--inline {
+  width: 180px;
+  flex: 0 0 180px;
+}
+
+.user-avatar-pill {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #5ac8fa, #007aff);
+}
+
+.settings-info-card {
+  padding: 24px 16px;
+  text-align: center;
+  color: var(--sys-text-secondary);
+}
+
+.settings-info-card__icon {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.settings-info-card p {
+  margin: 0;
+  font-size: 12.5px;
 }

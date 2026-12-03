@@ -2,6 +2,7 @@
   import { onMount } from 'svelte';
   import UiIcon from '$lib/components/UiIcon.svelte';
   import { useWindowContext } from '$lib/context/window';
+  import { githubStatus } from '$lib/stores/githubStatus.svelte';
   import { windowManager } from '$lib/stores/windowManager.svelte';
 
   interface Props {
@@ -180,13 +181,18 @@
   });
 
   let history = $state<TerminalEntry[]>(
-    ([
-      { type: 'output', text: `\x1b[33mLast login:\x1b[0m ${new Date().toDateString()} on ttys001` },
-      { type: 'output', text: '' },
-      { type: 'output', text: '\x1b[32mWelcome to macweb.dev terminal!\x1b[0m' },
-      { type: 'output', text: 'Type "help" for available commands.' },
-      { type: 'output', text: '' }
-    ] as TerminalEntryInput[]).map(createEntry)
+    (
+      [
+        {
+          type: 'output',
+          text: `\x1b[33mLast login:\x1b[0m ${new Date().toDateString()} on ttys001`
+        },
+        { type: 'output', text: '' },
+        { type: 'output', text: '\x1b[32mWelcome to macweb.dev terminal!\x1b[0m' },
+        { type: 'output', text: 'Type "help" for available commands.' },
+        { type: 'output', text: '' }
+      ] as TerminalEntryInput[]
+    ).map(createEntry)
   );
 
   const MAX_HISTORY = 200;
@@ -308,19 +314,15 @@
           '  clear       – clear the terminal',
           '  open <app>  – open an application (e.g., open finder)',
           '  git log     – repository commit history',
+          '  gh status   – GitHub repository status',
           '  history     – show command history',
           '  fortune     – show a random quote',
           '  cowsay      – display a cow saying something',
           '  matrix      – matrix rain effect (ctrl+c to stop)',
-          '  weather     – show weather forecast (mock)',
           '  hi          – say hello',
           '  figlet <text> – display ASCII art text',
           '  sl          – display a steam locomotive animation',
           '  tree        – display directory tree',
-          '  ping <host> – ping a host (mock)',
-          '  wget <url>  – download a file (mock)',
-          '  curl <url>  – fetch a URL (mock)',
-          '  top         – display process list (mock)',
           '  df          – display disk space',
           '  du          – display disk usage',
           '  uname -a    – display all system info',
@@ -540,18 +542,6 @@
       };
     }
 
-    if (cmd === 'weather') {
-      return {
-        clear: false,
-        lines: [
-          '\x1b[36mWeather for macweb.dev:\x1b[0m',
-          '  ☀️  Temperature: 24°C',
-          '  🌬️  Wind: 12 km/h',
-          '  💧  Humidity: 45%'
-        ]
-      };
-    }
-
     if (cmd === 'hi') {
       return {
         clear: false,
@@ -612,21 +602,6 @@
     }
 
     // === NETWORK COMMANDS ===
-    if (cmd === 'ping') {
-      const host = args[0] || 'localhost';
-      return {
-        clear: false,
-        lines: [
-          `PING ${host} (127.0.0.1): 56 data bytes`,
-          '64 bytes from 127.0.0.1: icmp_seq=0 ttl=64 time=0.123 ms',
-          '64 bytes from 127.0.0.1: icmp_seq=1 ttl=64 time=0.045 ms',
-          '64 bytes from 127.0.0.1: icmp_seq=2 ttl=64 time=0.089 ms',
-          `--- ${host} ping statistics ---`,
-          '3 packets transmitted, 3 packets received, 0% packet loss'
-        ]
-      };
-    }
-
     if (cmd === 'wget') {
       const url = args[0] || 'https://example.com';
       return {
@@ -742,6 +717,51 @@
     const cmd = input.trim();
     if (!cmd) return;
 
+    if (cmd.split(/\s+/)[0] === 'gh' && cmd.split(/\s+/)[1] === 'status') {
+      appendHistory([
+        { type: 'prompt', text: cmd },
+        { type: 'output', text: '\x1b[33mFetching GitHub status...\x1b[0m' }
+      ]);
+      cmdHistory = [cmd, ...cmdHistory].slice(0, 100);
+      cmdIdx = -1;
+      input = '';
+      void githubStatus.load(true).then((status) => {
+        const commit = status.latestCommit.sha ? `${status.latestCommit.sha} ` : '';
+        const release = status.latestRelease ?? 'none';
+        const updated = status.updatedAt
+          ? new Date(status.updatedAt).toLocaleString()
+          : 'waiting for first sync';
+        if (githubStatus.error) {
+          appendHistory([
+            {
+              type: 'output',
+              text: `\x1b[31mGitHub sync unavailable:\x1b[0m ${githubStatus.error}`
+            }
+          ]);
+        }
+        appendHistory([
+          { type: 'output', text: '\x1b[36mgaminghackintosh/macweb.dev — GitHub Status\x1b[0m' },
+          { type: 'output', text: '' },
+          { type: 'output', text: `Repository:     ${status.repository}` },
+          { type: 'output', text: `Stars:          ${status.stars}    Forks: ${status.forks}` },
+          {
+            type: 'output',
+            text: `Open issues:    ${status.openIssues}    Contributors: ${status.contributors}`
+          },
+          {
+            type: 'output',
+            text: `Latest commit:  \x1b[33m${commit}\x1b[0m${status.latestCommit.message}`
+          },
+          { type: 'output', text: `Latest release: ${release}` },
+          { type: 'output', text: `CI:             ${status.ciStatus}` },
+          { type: 'output', text: `Updated:        ${updated}` },
+          { type: 'output', text: '' },
+          { type: 'output', text: `Source: ${status.url}` }
+        ]);
+      });
+      return;
+    }
+
     const result = runCommand(cmd);
 
     if (result.clear) {
@@ -803,12 +823,16 @@
       {#each history as entry (entry.id)}
         <div class="terminal-output-line">
           {#if entry.type === 'prompt'}
-            <span><span class="prompt-user">marivessence</span><span class="prompt-divider">@</span><span class="prompt-host">macweb.dev</span><span class="prompt-sign">{' ~ % '}</span><span class="prompt-text">{entry.text}</span></span>
+            <span>
+              <span class="prompt-user">marivessence</span><span class="prompt-divider">
+                @
+              </span><span class="prompt-host">macweb.dev</span><span class="prompt-sign">
+                {' ~ % '}
+              </span><span class="prompt-text">{entry.text}</span>
+            </span>
           {:else}
             <span style="white-space: pre">
-              {#each entry.segments as seg, idx (idx)}<span
-                  style={segmentStyle(seg) || undefined}
-                >
+              {#each entry.segments as seg, idx (idx)}<span style={segmentStyle(seg) || undefined}>
                   {seg.text}
                 </span>{/each}
             </span>
@@ -818,7 +842,11 @@
       <div bind:this={bottomEl}></div>
 
       <div class="terminal-input-wrapper">
-        <span class="prompt-user">marivessence</span><span class="prompt-divider">@</span><span class="prompt-host">macweb.dev</span><span class="prompt-sign">{' ~ % '}</span>
+        <span class="prompt-user">marivessence</span><span class="prompt-divider">@</span><span
+          class="prompt-host"
+        >
+          macweb.dev
+        </span><span class="prompt-sign">{' ~ % '}</span>
         <input
           bind:this={inputEl}
           value={input}

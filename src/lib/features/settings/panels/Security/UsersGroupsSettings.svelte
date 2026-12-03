@@ -4,24 +4,16 @@
   import SettingsRow from '../../components/SettingsRow.svelte';
 </script>
 
-<SettingsPanel title="Users & Groups" icon="users">
-  <SettingsGroup label="Current User">
-    <div class="user-info" style="display: flex; align-items: center; gap: 12px; padding: 12px">
-      <div
-        class="user-avatar"
-        style="width: 50px; height: 50px; border-radius: 50%; background: #007AFF"
-      ></div>
-      <div>
-        <div style="font-weight: 600">User</div>
-        <div style="font-size: 12px; color: #666">Administrator</div>
-      </div>
-    </div>
-    <div class="sg-divider"></div>
-    <SettingsRow label="Change Account Type..." chevron onClick={() => {}} />
-    <div class="sg-divider"></div>
-    <SettingsRow label="Delete Account..." chevron onClick={() => {}} />
+<SettingsPanel title="Users & Groups" icon="users" description="Manage user accounts and login options.">
+  <SettingsGroup label="Current User" class="ms-group">
+    <SettingsRow label="User" description="Administrator" chevron onClick={() => {}}>
+      <div class="user-avatar-pill" aria-hidden="true"></div>
+    </SettingsRow>
   </SettingsGroup>
-  <SettingsGroup label="Other Users">
-    <SettingsRow label="Guest User" chevron onClick={() => {}} />
+
+  <SettingsGroup label="Login Options" class="ms-group">
+    <SettingsRow label="Automatic Login" value="Off" chevron onClick={() => {}} />
+    <div class="sg-divider"></div>
+    <SettingsRow label="Add User" chevron onClick={() => {}} />
   </SettingsGroup>
 </SettingsPanel>

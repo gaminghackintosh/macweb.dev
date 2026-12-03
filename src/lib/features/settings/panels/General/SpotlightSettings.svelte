@@ -13,7 +13,7 @@
   description="Spotlight searches your Mac and the web. Choose what appears in search results."
   icon="spotlight"
 >
-  <SettingsGroup label="Search Results">
+  <SettingsGroup label="Search Results" class="ms-group">
     <SettingsRow label="Applications" chevron onClick={() => {}} />
     <div class="sg-divider"></div>
     <SettingsRow label="Documents" chevron onClick={() => {}} />

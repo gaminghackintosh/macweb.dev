@@ -1,0 +1,17 @@
+{
+  "repository": "gaminghackintosh/macweb.dev",
+  "url": "https://github.com/gaminghackintosh/macweb.dev",
+  "stars": 5,
+  "forks": 3,
+  "openIssues": 0,
+  "contributors": 1,
+  "latestCommit": {
+    "sha": "05cacf6",
+    "message": "fix(styles): lowercase features/settings",
+    "url": "https://github.com/gaminghackintosh/macweb.dev/commit/05cacf6451688068b3c353076bf5cd7c8965edd8"
+  },
+  "latestRelease": null,
+  "ciStatus": "success",
+  "ciUrl": "https://github.com/gaminghackintosh/macweb.dev/actions/runs/46817133687",
+  "updatedAt": "2026-12-02T06:21:35Z"
+}

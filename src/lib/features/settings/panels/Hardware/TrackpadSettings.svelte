@@ -14,7 +14,7 @@
   description="Configure gestures, tapping, and scrolling for your trackpad."
   icon="trackpad"
 >
-  <SettingsGroup label="Point & Click">
+  <SettingsGroup label="Point & Click" class="ms-group">
     <ToggleSwitch
       label="Tap to click"
       checked={tapToClick}
@@ -28,7 +28,7 @@
     />
   </SettingsGroup>
 
-  <SettingsGroup label="Scroll & Zoom">
+  <SettingsGroup label="Scroll & Zoom" class="ms-group">
     <ToggleSwitch
       label="Natural scrolling"
       description="Content moves in the direction of your fingers"

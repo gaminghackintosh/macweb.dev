@@ -1,0 +1,97 @@
+name: Update GitHub status data
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: github-status
+  cancel-in-progress: false
+
+jobs:
+  update-status:
+    if: github.ref == 'refs/heads/svelte-new' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout svelte-new
+        uses: actions/checkout@v4
+        with:
+          ref: svelte-new
+
+      - name: Fetch GitHub repository status
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: gaminghackintosh/macweb.dev
+        run: |
+          set -euo pipefail
+          mkdir -p static/data
+          api() { curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com$1"; }
+
+          repo_json=$(api "/repos/$REPO")
+          commit_json=$(api "/repos/$REPO/commits?sha=svelte-new&per_page=1")
+          release_json=$(curl -sSL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/$REPO/releases/latest")
+          contributors_headers=$(curl -sSL -D - -o /tmp/contributors.json -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/$REPO/contributors?per_page=1&anon=1")
+          runs_json=$(api "/repos/$REPO/actions/runs?branch=svelte-new&per_page=1")
+
+          contributors=0
+          link=$(printf '%s' "$contributors_headers" | tr -d '\r' | awk -F': ' 'tolower($1)=="link"{print $2}')
+          if [ -n "$link" ] && printf '%s' "$link" | grep -q 'rel="last"'; then
+            contributors=$(printf '%s' "$link" | sed -n 's/.*[?&]page=\([0-9][0-9]*\)>; rel="last".*/\1/p')
+          else
+            contributors=$(jq 'length' /tmp/contributors.json)
+          fi
+
+          release_tag=$(printf '%s' "$release_json" | jq -r '.tag_name // empty')
+          if [ -z "$release_tag" ] || [ "$release_tag" = "null" ]; then
+            release_tag=null
+          else
+            release_tag=$(printf '%s' "$release_tag" | jq -R .)
+          fi
+
+          ci_status=$(printf '%s' "$runs_json" | jq -r '.workflow_runs[0] | if . == null then "unknown" elif .status != "completed" then "pending" elif .conclusion == "success" then "success" else "failure" end')
+          ci_url=$(printf '%s' "$runs_json" | jq -r '.workflow_runs[0].html_url // "https://github.com/'"$REPO"'/actions"')
+          updated_at=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+
+          jq -n \
+            --arg repository "$REPO" \
+            --arg url "https://github.com/$REPO" \
+            --argjson stars "$(printf '%s' "$repo_json" | jq '.stargazers_count // 0')" \
+            --argjson forks "$(printf '%s' "$repo_json" | jq '.forks_count // 0')" \
+            --argjson openIssues "$(printf '%s' "$repo_json" | jq '.open_issues_count // 0')" \
+            --argjson contributors "${contributors:-0}" \
+            --arg sha "$(printf '%s' "$commit_json" | jq -r '.[0].sha[0:7] // ""')" \
+            --arg message "$(printf '%s' "$commit_json" | jq -r '.[0].commit.message | split("\n")[0] // "No data yet"')" \
+            --arg commitUrl "$(printf '%s' "$commit_json" | jq -r '.[0].html_url // "https://github.com/'"$REPO"'/commits/svelte-new"')" \
+            --argjson latestRelease "$release_tag" \
+            --arg ciStatus "$ci_status" \
+            --arg ciUrl "$ci_url" \
+            --arg updatedAt "$updated_at" \
+            '{
+              repository: $repository,
+              url: $url,
+              stars: $stars,
+              forks: $forks,
+              openIssues: $openIssues,
+              contributors: $contributors,
+              latestCommit: { sha: $sha, message: $message, url: $commitUrl },
+              latestRelease: $latestRelease,
+              ciStatus: $ciStatus,
+              ciUrl: $ciUrl,
+              updatedAt: $updatedAt
+            }' > static/data/github-status.json
+
+      - name: Commit status data
+        run: |
+          if git diff --quiet -- static/data/github-status.json; then
+            echo "No status changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add static/data/github-status.json
+          git commit -m "chore: update GitHub status data"
+          git push origin HEAD:svelte-new

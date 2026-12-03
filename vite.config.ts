@@ -17,7 +17,12 @@ export default defineConfig(({ command }) => {
         configureServer(server) {
           server.middlewares.use((req, res, next) => {
             const url = req.originalUrl ?? '';
-            if (url === '/' || url === '/index.html' || url === '/macweb.dev' || url === '/macweb.dev/') {
+            if (
+              url === '/' ||
+              url === '/index.html' ||
+              url === '/macweb.dev' ||
+              url === '/macweb.dev/'
+            ) {
               res.statusCode = 302;
               res.setHeader('Location', `${SVELTE_BASE}/`);
               res.end();

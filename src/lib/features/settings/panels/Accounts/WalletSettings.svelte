@@ -1,18 +1,24 @@
 <script lang="ts">
-  import SettingsPanel from '../../components/SettingsPanel.svelte';
-  import SettingsGroup from '../../components/SettingsGroup.svelte';
-  import SettingsRow from '../../components/SettingsRow.svelte';
-  import ToggleSwitch from '../../components/ToggleSwitch.svelte';
+  import SettingsPlaceholderPanel from '../../components/SettingsPlaceholderPanel.svelte';
 </script>
 
-<SettingsPanel title="Wallet & Apple Pay" icon="wallet">
-  <SettingsGroup label="Apple Pay">
-    <SettingsRow label="Cards" chevron onClick={() => {}} />
-    <div class="sg-divider"></div>
-    <div class="settings-info" style="padding: 20px; text-align: center; color: #666">
-      <p>No cards added yet</p>
-    </div>
-    <div class="sg-divider"></div>
-    <ToggleSwitch label="Allow Handoff" checked={true} onChange={() => {}} />
-  </SettingsGroup>
-</SettingsPanel>
+<SettingsPlaceholderPanel
+  title="Wallet & Apple Pay"
+  icon="wallet"
+  description="Manage cards and payment settings for Apple Pay."
+  groups={[
+    {
+      rows: [
+        { label: 'Add Card', description: 'Set up a card for Apple Pay', chevron: true }
+      ]
+    },
+    {
+      label: 'Payment Details',
+      rows: [
+        { label: 'Shipping Address', value: 'Not Set', chevron: true },
+        { label: 'Email', value: 'Not Set', chevron: true },
+        { label: 'Phone', value: 'Not Set', chevron: true }
+      ]
+    }
+  ]}
+/>

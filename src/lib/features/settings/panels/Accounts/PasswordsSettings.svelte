@@ -15,12 +15,12 @@
   description="Manage saved passwords and password security settings"
   icon="passwords"
 >
-  <SettingsGroup>
+  <SettingsGroup class="ms-group">
     <SettingsRow label="Saved Passwords" chevron onClick={() => {}}>
       <span class="sr-badge sr-badge--gray">View All</span>
     </SettingsRow>
   </SettingsGroup>
-  <SettingsGroup label="AutoFill & Security">
+  <SettingsGroup label="AutoFill & Security" class="ms-group">
     <ToggleSwitch
       label="AutoFill Passwords"
       checked={autoFill}

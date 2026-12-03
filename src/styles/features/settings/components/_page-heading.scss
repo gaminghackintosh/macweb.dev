@@ -1,7 +1,8 @@
 // ═══════════════════════════════════════════════════════════════════
 //  PAGE HEADING — centred title with navigation chevrons
-//  (moved from PageHeading.svelte)
 // ═══════════════════════════════════════════════════════════════════
+
+@use './../../../../styles/base/variables' as *;
 
 .settings-container {
   .page-heading {
@@ -22,6 +23,23 @@
     gap: 18px;
   }
 
+  .page-heading__navigation-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 6px;
+    border-radius: 30px;
+    border: 1px solid $color-border-lighter;
+    background-color: var(--bg-sidebar);
+  }
+
+  .page-heading__divider {
+    width: 1px;
+    height: 14px;
+    flex-shrink: 0;
+    background-color: $color-divider;
+  }
+
   .page-heading__chevron {
     display: flex;
     align-items: center;
@@ -38,6 +56,15 @@
     &--forward {
       opacity: 0.24;
     }
+
+    &--active {
+      cursor: pointer;
+      opacity: 0.92;
+
+      &:hover {
+        opacity: 1;
+      }
+    }
   }
 
   .page-heading__title {
@@ -51,8 +78,17 @@
 }
 
 // ─── Light theme ───────────────────────────────────────────────────
-.light-theme {
+:global(.light-theme) .settings-container,
+.light-theme .settings-container {
+  .page-heading__navigation-button {
+    border-color: $light-color-border-lighter;
+  }
+
+  .page-heading__divider {
+    background-color: $light-color-divider;
+  }
+
   .page-heading__chevron {
-    color: #1d1d1f;
+    color: $light-color-text-primary;
   }
 }

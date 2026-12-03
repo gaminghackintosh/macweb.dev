@@ -5,6 +5,7 @@
   import SpinnerIcon from '../../components/SettingsIcons/SpinnerIcon.svelte';
   import DeviceRow, { type BluetoothDevice } from './DeviceRow.svelte';
   import bluetoothIcon from '$lib/assets/icons/Settings_menuSections/Network/Bluetooth.png';
+  import { bluetoothState } from '$lib/stores/bluetooth.svelte';
 
   interface NearbyDevice {
     id: number;
@@ -13,7 +14,7 @@
     battery?: number;
   }
 
-  let enabled = $state(true);
+  let enabled = $derived(bluetoothState.enabled);
   let devices = $state<BluetoothDevice[]>([
     { id: 1, name: 'AirPods Pro', type: 'headphones', connected: false, battery: 40 },
     { id: 2, name: 'UGREEN KB 3.0', type: 'keyboard', connected: true }
@@ -70,7 +71,7 @@
   icon="bluetooth"
 >
   <div class="bluetooth-settings-wrapper">
-    <SettingsGroup>
+    <SettingsGroup class="ms-group">
       <div class="bt-header-card">
         <div class="bt-header-left">
           <div class="bt-icon-square">
@@ -86,8 +87,8 @@
         <ToggleSwitch
           checked={enabled}
           onChange={() => {
-            enabled = !enabled;
-            if (!enabled) selectedDevice = null;
+            bluetoothState.toggle();
+            if (!bluetoothState.enabled) selectedDevice = null;
           }}
         />
       </div>
@@ -95,7 +96,7 @@
 
     {#if enabled}
       <div class="bt-section-header">My Devices</div>
-      <SettingsGroup>
+      <SettingsGroup class="ms-group">
         {#if devices.length === 0}
           <div class="bt-searching-row">
             <span class="bt-searching-text">No Paired Devices</span>
@@ -143,7 +144,7 @@
         </div>
       </div>
 
-      <SettingsGroup>
+      <SettingsGroup class="ms-group">
         {#each nearbyDevices as nearby, idx (nearby.id)}
           <div class="bt-device-row">
             <div class="bt-device-left">

@@ -14,10 +14,10 @@
   description="Configure connected game controllers and settings"
   icon="trackpad"
 >
-  <SettingsGroup label="Connected Controllers">
+  <SettingsGroup label="Connected Controllers" class="ms-group">
     <SettingsRow label="No controllers detected" value="—" />
   </SettingsGroup>
-  <SettingsGroup label="Settings">
+  <SettingsGroup label="Settings" class="ms-group">
     <ToggleSwitch
       label="Bluetooth Gaming Mode"
       checked={btMode}

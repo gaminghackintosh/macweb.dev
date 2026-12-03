@@ -291,7 +291,7 @@
 >
   <div class="wifi-settings-wrapper">
     <div class="apple-settings-block">
-      <SettingsGroup>
+      <SettingsGroup class="ms-group">
         <div class="apple-wifi-header-row">
           <div class="wifi-title-wrapper">
             <div class="wifi-status-icon-blue{!wifiEnabled ? ' disabled' : ''}">
@@ -343,7 +343,7 @@
     {#if wifiEnabled}
       <div class="apple-section-container">
         <div class="apple-section-header">Personal Hotspots</div>
-        <SettingsGroup>
+        <SettingsGroup class="ms-group">
           {#each hotspots as spot, index (spot.id)}
             {#if index > 0}<div class="sg-divider"></div>{/if}
             <NetworkRow
@@ -362,7 +362,7 @@
 
       <div class="apple-section-container">
         <div class="apple-section-header">Known Networks</div>
-        <SettingsGroup>
+        <SettingsGroup class="ms-group">
           {#if networks.length === 0}
             <div class="apple-other-empty-row">
               <span class="searching-text">No Known Networks</span>
@@ -475,7 +475,7 @@
 
       <div class="apple-section-container">
         <div class="apple-section-header">Other Networks</div>
-        <SettingsGroup>
+        <SettingsGroup class="ms-group">
           <div class="apple-other-empty-row">
             <span class="searching-text">No Networks</span>
           </div>
@@ -498,7 +498,7 @@
       </div>
 
       <div class="apple-section-container">
-        <SettingsGroup>
+        <SettingsGroup class="ms-group">
           <ToggleRow
             label="Ask to join networks"
             description="Known networks will be joined automatically. If no known networks are available, you will have to manually select a network."

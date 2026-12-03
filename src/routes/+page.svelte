@@ -75,5 +75,7 @@
       />
     {/if}
   {/if}
-  <VersionSwitcher />
+  {#if !isMobile}
+    <VersionSwitcher />
+  {/if}
 </main>

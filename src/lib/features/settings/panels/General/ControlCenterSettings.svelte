@@ -4,11 +4,8 @@
   import ToggleSwitch from '../../components/ToggleSwitch.svelte';
 </script>
 
-<SettingsPanel title="Control Center" icon="controlcenter">
-  <SettingsGroup label="Menu Bar Only">
-    <ToggleSwitch label="Show in Menu Bar" checked={true} onChange={() => {}} />
-  </SettingsGroup>
-  <SettingsGroup label="Controls">
+<SettingsPanel title="Control Center" icon="controlcenter" description="Choose which controls appear in Control Center and the menu bar.">
+  <SettingsGroup label="Control Center Modules" class="ms-group">
     <ToggleSwitch label="Wi-Fi" checked={true} onChange={() => {}} />
     <div class="sg-divider"></div>
     <ToggleSwitch label="Bluetooth" checked={true} onChange={() => {}} />
@@ -16,5 +13,10 @@
     <ToggleSwitch label="AirDrop" checked={true} onChange={() => {}} />
     <div class="sg-divider"></div>
     <ToggleSwitch label="Focus" checked={true} onChange={() => {}} />
+  </SettingsGroup>
+  <SettingsGroup label="Menu Bar Only" class="ms-group">
+    <ToggleSwitch label="Clock" checked={true} onChange={() => {}} />
+    <div class="sg-divider"></div>
+    <ToggleSwitch label="Spotlight" checked={true} onChange={() => {}} />
   </SettingsGroup>
 </SettingsPanel>

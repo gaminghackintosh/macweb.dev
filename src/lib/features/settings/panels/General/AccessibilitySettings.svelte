@@ -1,21 +1,24 @@
 <script lang="ts">
   import SettingsPanel from '../../components/SettingsPanel.svelte';
   import SettingsGroup from '../../components/SettingsGroup.svelte';
+  import SettingsRow from '../../components/SettingsRow.svelte';
   import ToggleSwitch from '../../components/ToggleSwitch.svelte';
 </script>
 
-<SettingsPanel title="Accessibility" icon="accessibility">
-  <SettingsGroup label="Vision">
-    <ToggleSwitch label="VoiceOver" checked={false} onChange={() => {}} />
+<SettingsPanel title="Accessibility" icon="accessibility" description="Personalize how you interact with your Mac.">
+  <SettingsGroup label="Vision" class="ms-group">
+    <SettingsRow label="VoiceOver" chevron onClick={() => {}} />
     <div class="sg-divider"></div>
-    <ToggleSwitch label="Zoom" checked={false} onChange={() => {}} />
+    <SettingsRow label="Zoom" chevron onClick={() => {}} />
     <div class="sg-divider"></div>
-    <ToggleSwitch label="Display" checked={false} onChange={() => {}} />
+    <SettingsRow label="Display" chevron onClick={() => {}} />
   </SettingsGroup>
-  <SettingsGroup label="Hearing">
-    <ToggleSwitch label="Sound Recognition" checked={false} onChange={() => {}} />
+  <SettingsGroup label="Hearing" class="ms-group">
+    <SettingsRow label="Audio" chevron onClick={() => {}} />
   </SettingsGroup>
-  <SettingsGroup label="Motor">
-    <ToggleSwitch label="Pointer Control" checked={false} onChange={() => {}} />
+  <SettingsGroup label="Motor" class="ms-group">
+    <SettingsRow label="Pointer Control" chevron onClick={() => {}} />
+    <div class="sg-divider"></div>
+    <ToggleSwitch label="Full Keyboard Access" checked={false} onChange={() => {}} />
   </SettingsGroup>
 </SettingsPanel>

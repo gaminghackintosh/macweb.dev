@@ -3,9 +3,7 @@
 // ═══════════════════════════════════════════════════════════════════
 
 @mixin glass-surface($fill, $angle: 180deg) {
-  background:
-    linear-gradient($angle, var(--sys-sheen) 0%, transparent 46%),
-    $fill;
+  background: linear-gradient($angle, var(--sys-sheen) 0%, transparent 46%), $fill;
   backdrop-filter: blur(var(--sys-blur)) saturate(var(--sys-saturate));
   -webkit-backdrop-filter: blur(var(--sys-blur)) saturate(var(--sys-saturate));
   border: 1px solid var(--sys-border);
@@ -53,16 +51,14 @@ body.dark-theme {
   }
 
   :is(
-      .title-bar,
-      .notes-titlebar,
-      .about-mac-titlebar,
-      .mns-titlebar,
-      .sf__toolbar,
-      .sf__tabs-bar
-    ) {
-    background:
-      linear-gradient(180deg, var(--sys-sheen) 0%, transparent 50%),
-      var(--sys-toolbar);
+    .title-bar,
+    .notes-titlebar,
+    .about-mac-titlebar,
+    .mns-titlebar,
+    .sf__toolbar,
+    .sf__tabs-bar
+  ) {
+    background: linear-gradient(180deg, var(--sys-sheen) 0%, transparent 50%), var(--sys-toolbar);
     border-bottom: 1px solid var(--sys-border);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
@@ -80,16 +76,16 @@ body.dark-theme {
   }
 
   :is(
-      .sg-card,
-      .sf__address,
-      .about-mac-specs,
-      .calendar-event-popup,
-      .wifi-dialog,
-      .sf__privacy-card,
-      .sf__iphone-tab,
-      .sf-local-card,
-      .sf-glass-card
-    ) {
+    .sg-card,
+    .sf__address,
+    .about-mac-specs,
+    .calendar-event-popup,
+    .wifi-dialog,
+    .sf__privacy-card,
+    .sf__iphone-tab,
+    .sf-local-card,
+    .sf-glass-card
+  ) {
     background: var(--sys-card);
     border: 1px solid var(--sys-border);
     box-shadow: none;
@@ -102,7 +98,7 @@ body.dark-theme {
   }
 
   .settings-sidebar .tab-item.active {
-    background: var(--sys-accent);
+    background: var(--sys-sidebar-active);
     color: var(--sys-on-accent);
   }
 
@@ -130,8 +126,6 @@ body.light-theme {
   }
 }
 
-// The class is present only while the theme flips, so regular hover and
-// interaction transitions are not slowed down for the rest of the session.
 html.theme-transition,
 html.theme-transition *,
 html.theme-transition *::before,

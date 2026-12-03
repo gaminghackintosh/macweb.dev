@@ -1,18 +1,18 @@
 <script lang="ts">
-  import SettingsPanel from '../../components/SettingsPanel.svelte';
-  import SettingsGroup from '../../components/SettingsGroup.svelte';
-  import SettingsRow from '../../components/SettingsRow.svelte';
+  import SettingsPlaceholderPanel from '../../components/SettingsPlaceholderPanel.svelte';
 </script>
 
-<SettingsPanel title="Internet Accounts" icon="internetaccounts">
-  <SettingsGroup label="Accounts">
-    <SettingsRow label="Add Account..." chevron onClick={() => {}} />
-    <div class="sg-divider"></div>
-    <div class="accounts-list" style="padding: 10px">
-      <div class="account-item" style="padding: 12px; border-bottom: 1px solid rgba(0,0,0,0.1)">
-        <div style="font-weight: 600">iCloud</div>
-        <div style="font-size: 12px; color: #666">user@example.com</div>
-      </div>
-    </div>
-  </SettingsGroup>
-</SettingsPanel>
+<SettingsPlaceholderPanel
+  title="Internet Accounts"
+  icon="internetaccounts"
+  description="Add accounts to use with Mail, Contacts, Calendar, and other apps."
+  groups={[
+    {
+      label: 'Accounts',
+      rows: [
+        { label: 'iCloud', description: 'user@example.com', chevron: true },
+        { label: 'Add Account', description: 'Google, Exchange, or other account', chevron: true }
+      ]
+    }
+  ]}
+/>

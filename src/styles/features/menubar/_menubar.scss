@@ -300,6 +300,38 @@ $dropdown-divider: rgba(255, 255, 255, 0.06);
     }
   }
 
+  // ─── Connectivity status icons ───────────────────────────────────
+  &__statusIcon {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    color: $text-primary;
+    line-height: 0;
+    transition: color 0.15s ease;
+
+    .menuBar__iconImg {
+      display: block;
+    }
+
+    // Fallback artwork for the off state until a dedicated icon is supplied.
+    &.is-off.is-fallback {
+      color: $text-secondary;
+
+      &::after {
+        content: '';
+        position: absolute;
+        width: 20px;
+        height: 1.5px;
+        border-radius: 1px;
+        background: currentColor;
+        transform: rotate(-45deg);
+      }
+    }
+  }
+
   // ─── Control Center button ───────────────────────────────────────
   &__controlCenterBtn {
     display: flex;
@@ -449,6 +481,14 @@ body:is(.light-theme, .dark-theme) .menuBar__dropdown:not(.menuBar__dropdown--se
 
   .menuBar__iconImg {
     filter: brightness(1.05) invert(1) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
+  }
+
+  .menuBar__statusIcon {
+    color: rgba(0, 0, 0, 0.85);
+
+    &.is-off.is-fallback {
+      color: rgba(0, 0, 0, 0.45);
+    }
   }
 
   .menuBar__date,

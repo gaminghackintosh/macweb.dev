@@ -3,10 +3,10 @@
 
   import { theme } from '$lib/stores/theme.svelte';
   import { wifiState } from '$lib/stores/wifi.svelte';
+  import { bluetoothState } from '$lib/stores/bluetooth.svelte';
   import VerticalSlider from './VerticalSlider.svelte';
 
   interface Props {
-    bluetooth?: boolean;
     airdrop?: boolean;
     focus?: boolean;
     stageManager?: boolean;
@@ -18,7 +18,6 @@
   }
 
   let {
-    bluetooth = $bindable(true),
     airdrop = $bindable(false),
     focus = $bindable(false),
     stageManager = $bindable(false),
@@ -105,16 +104,16 @@
 
       <button
         class="cc-connectivity__item"
-        class:is-active={bluetooth}
+        class:is-active={bluetoothState.enabled}
         type="button"
-        onclick={() => (bluetooth = !bluetooth)}
+        onclick={bluetoothState.toggle}
       >
-        <span class="cc-connectivity__icon" class:is-active={bluetooth}>
+        <span class="cc-connectivity__icon" class:is-active={bluetoothState.enabled}>
           <UiIcon name="Bluetooth" size={14} />
         </span>
         <span class="cc-connectivity__text">
           <span class="cc-connectivity__title">Bluetooth</span>
-          <span class="cc-connectivity__subtitle">{bluetooth ? 'On' : 'Off'}</span>
+          <span class="cc-connectivity__subtitle">{bluetoothState.enabled ? 'On' : 'Off'}</span>
         </span>
       </button>
 

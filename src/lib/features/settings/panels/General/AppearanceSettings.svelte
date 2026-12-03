@@ -29,16 +29,14 @@
   }
 </script>
 
-<SettingsPanel
-  title="Appearance"
-  description="Customize your Mac's visual style and accent color"
-  icon="appearance"
->
-  <SettingsGroup label="Appearance">
-    <SettingsRow label="Mode">
+<SettingsPanel title="Appearance" description="Customize how your Mac looks." icon="appearance">
+  <SettingsGroup label="Appearance" class="ms-group">
+    <div class="ms-field-row ms-field-row--stacked">
+      <span class="ms-field-row__label">Mode</span>
       <div class="appearance-mode-picker">
         {#each ['light', 'dark', 'auto'] as mode (mode)}
           <button
+            type="button"
             class="mode-btn{appearance === mode ? ' mode-btn--active' : ''}"
             onclick={() => selectMode(mode)}
           >
@@ -47,7 +45,7 @@
           </button>
         {/each}
       </div>
-    </SettingsRow>
+    </div>
     <div class="sg-divider"></div>
     <ToggleSwitch
       label="Auto Switch"
@@ -57,31 +55,34 @@
     />
   </SettingsGroup>
 
-  <SettingsGroup label="Accent Color">
-    <SettingsRow label="Highlight Color">
+  <SettingsGroup label="Accent Color" class="ms-group">
+    <div class="ms-field-row">
+      <span class="ms-field-row__label">Highlight Color</span>
       <div class="accent-palette">
         {#each ACCENT_COLORS as c (c.id)}
           <button
+            type="button"
             title={c.label}
+            aria-label={c.label}
             class="accent-swatch{accent === c.id ? ' accent-swatch--active' : ''}"
-            style="background: {c.hex}"
+            style={`background:${c.hex}`}
             onclick={() => (accent = c.id)}
           ></button>
         {/each}
       </div>
-    </SettingsRow>
+    </div>
   </SettingsGroup>
 
-  <SettingsGroup label="Accessibility">
+  <SettingsGroup label="Accessibility" class="ms-group">
     <ToggleSwitch
       label="Reduce Motion"
-      description="Limits the use of motion effects"
+      description="Limit the use of motion effects"
       checked={reduceMotion}
       onChange={() => (reduceMotion = !reduceMotion)}
     />
     <div class="sg-divider"></div>
     <SettingsRow label="Show Scroll Bars">
-      <select class="ctrl-select" bind:value={showScrollbars}>
+      <select class="ctrl-select ms-select" bind:value={showScrollbars}>
         <option value="automatic">Automatically</option>
         <option value="scrolling">When Scrolling</option>
         <option value="always">Always</option>

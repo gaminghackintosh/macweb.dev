@@ -13,7 +13,7 @@
   description="Ask Siri to open apps, find files, send messages, and more. Use Apple Intelligence to write and edit."
   icon="appleintelligence"
 >
-  <SettingsGroup label="Siri">
+  <SettingsGroup label="Siri" class="ms-group">
     <ToggleSwitch
       label="Ask Siri"
       description="Enable Siri assistant"
@@ -22,7 +22,7 @@
     />
     <div class="sg-divider"></div>
     <SettingsRow label="Language">
-      <select class="ctrl-select" bind:value={language}>
+      <select class="ctrl-select ms-select" bind:value={language}>
         <option>English</option>
         <option>Русский</option>
         <option>Español</option>
@@ -32,7 +32,7 @@
     </SettingsRow>
     <div class="sg-divider"></div>
     <SettingsRow label="Siri Voice">
-      <select class="ctrl-select">
+      <select class="ctrl-select ms-select">
         <option>Voice 1</option>
         <option>Voice 2</option>
         <option>Voice 3</option>
@@ -41,7 +41,7 @@
     </SettingsRow>
   </SettingsGroup>
 
-  <SettingsGroup label="Spotlight">
+  <SettingsGroup label="Spotlight" class="ms-group">
     <SettingsRow label="Spotlight Suggestions" chevron onClick={() => {}} />
     <div class="sg-divider"></div>
     <SettingsRow label="Search Results" chevron onClick={() => {}} />

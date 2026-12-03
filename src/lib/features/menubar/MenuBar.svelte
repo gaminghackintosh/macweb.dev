@@ -1,8 +1,11 @@
 <script lang="ts">
   import AppleIcon from '$components/AppleIcon.svelte';
   import { windowManager } from '$lib/stores/windowManager.svelte';
+  import { wifiState } from '$lib/stores/wifi.svelte';
+  import { bluetoothState } from '$lib/stores/bluetooth.svelte';
 
   import MenuBarClock from './MenuBar/MenuBarClock.svelte';
+  import MenuBarStatusIcon from './MenuBar/MenuBarStatusIcon.svelte';
   import ControlCenter from './MenuBar/ControlCenter.svelte';
   import DisplayPanel from './MenuBar/DisplayPanel.svelte';
   import { APPLE_MENU_OPTIONS, MENU_OPTIONS, type AppleMenuOption } from './MenuBar/constants';
@@ -12,6 +15,11 @@
   import controlCenterIcon from '$lib/assets/icons/menuBar/control_center.svg';
 
   import AboutThisMac from './AboutThisMac/ATM.svelte';
+
+  // ─── Menu-bar status artwork ──────────────────────────────────────
+  const wifiIconOff = ''; // TODO: disabled Wi-Fi icon
+  const bluetoothIcon = ''; // TODO: Bluetooth menu-bar icon
+  const bluetoothIconOff = ''; // TODO: disabled Bluetooth icon
 
   interface Props {
     activeApp?: string | null;
@@ -40,7 +48,6 @@
   }
 
   // ─── Connectivity states ──────────────────────────────────────────
-  let bluetooth = $state(true);
   let airdrop = $state(false);
 
   // ─── Quick actions ────────────────────────────────────────────────
@@ -242,14 +249,26 @@
       <img src={controlCenterIcon} alt="Control Center" class="menuBar__iconImg" />
     </div>
     <img src={batteryIcon} alt="Battery" class="menuBar__iconImg" />
-    <img src={wifiIcon} alt="Wi-Fi" class="menuBar__iconImg" />
+    <MenuBarStatusIcon
+      name="Wifi"
+      label="Wi-Fi"
+      enabled={wifiState.enabled}
+      onSrc={wifiIcon}
+      offSrc={wifiIconOff}
+    />
+    <MenuBarStatusIcon
+      name="Bluetooth"
+      label="Bluetooth"
+      enabled={bluetoothState.enabled}
+      onSrc={bluetoothIcon}
+      offSrc={bluetoothIconOff}
+    />
     <MenuBarClock />
   </div>
 </div>
 
 {#if showCC}
   <ControlCenter
-    bind:bluetooth
     bind:airdrop
     bind:focus
     bind:stageManager

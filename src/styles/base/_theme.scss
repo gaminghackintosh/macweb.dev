@@ -64,6 +64,7 @@
   --sys-dock: rgba(255, 255, 255, 0.2);
   --sys-hover: rgba(0, 0, 0, 0.06);
   --sys-active: rgba(0, 122, 255, 0.16);
+  --sys-sidebar-active: var(--sys-accent);
   --sys-border: rgba(255, 255, 255, 0.7);
   --sys-border-strong: rgba(255, 255, 255, 0.85);
   --sys-sheen: rgba(255, 255, 255, 0.85);
@@ -137,22 +138,23 @@
   --scrollbar-thumb: #{$color-scrollbar-thumb};
   --scrollbar-thumb-hover: #{$color-scrollbar-thumb-hover};
 
-  --sys-window: rgba(30, 40, 54, 0.58);
-  --sys-sidebar: rgba(38, 50, 66, 0.48);
-  --sys-toolbar: rgba(26, 36, 50, 0.52);
-  --sys-card: rgba(64, 80, 102, 0.42);
-  --sys-menubar: rgba(8, 20, 34, 0.08);
-  --sys-dock: rgba(40, 58, 78, 0.28);
-  --sys-hover: rgba(255, 255, 255, 0.1);
-  --sys-active: rgba(10, 132, 255, 0.25);
-  --sys-border: rgba(255, 255, 255, 0.24);
-  --sys-border-strong: rgba(255, 255, 255, 0.34);
-  --sys-sheen: rgba(255, 255, 255, 0.2);
-  --sys-highlight: rgba(255, 255, 255, 0.32);
+  --sys-window: rgba(24, 28, 28, 0.96);
+  --sys-sidebar: rgba(24, 28, 28, 0.95);
+  --sys-toolbar: rgba(28, 32, 32, 0.94);
+  --sys-card: rgba(255, 255, 255, 0.02);
+  --sys-menubar: rgba(18, 22, 22, 0.72);
+  --sys-dock: rgba(28, 32, 32, 0.42);
+  --sys-hover: rgba(255, 255, 255, 0.04);
+  --sys-active: rgba(10, 132, 255, 0.22);
+  --sys-sidebar-active: #0059d1;
+  --sys-border: rgba(255, 255, 255, 0.08);
+  --sys-border-strong: rgba(255, 255, 255, 0.12);
+  --sys-sheen: rgba(255, 255, 255, 0.045);
+  --sys-highlight: rgba(255, 255, 255, 0.06);
   --sys-text: #f5f5f7;
-  --sys-text-secondary: rgba(255, 255, 255, 0.62);
-  --sys-text-tertiary: rgba(255, 255, 255, 0.42);
-  --sys-accent: rgb(20 92 184);
+  --sys-text-secondary: rgba(255, 255, 255, 0.56);
+  --sys-text-tertiary: rgba(255, 255, 255, 0.36);
+  --sys-accent: #0a84ff;
   --sys-accent-soft: rgba(10, 132, 255, 0.22);
   --sys-accent-shadow: rgba(10, 132, 255, 0.3);
   --sys-on-accent: #ffffff;
@@ -162,7 +164,7 @@
   --sys-warning-soft: rgba(255, 159, 10, 0.2);
   --sys-danger: #ff453a;
   --sys-danger-soft: rgba(255, 69, 58, 0.2);
-  --sys-shadow: 0 20px 60px rgba(2, 10, 22, 0.44), 0 2px 10px rgba(2, 10, 22, 0.24);
+  --sys-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 2px 10px rgba(0, 0, 0, 0.28);
   --sys-blur: 22px;
-  --sys-saturate: 190%;
+  --sys-saturate: 150%;
 }

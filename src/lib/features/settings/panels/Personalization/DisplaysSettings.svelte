@@ -4,29 +4,16 @@
   import SettingsRow from '../../components/SettingsRow.svelte';
 
   let brightness = $state(75);
-  let resolution = $state('default');
 </script>
 
-<SettingsPanel title="Displays" icon="display">
-  <SettingsGroup label="Settings">
+<SettingsPanel title="Displays" icon="display" description="Adjust display brightness, resolution, and refresh rate.">
+  <SettingsGroup label="Display" class="ms-group">
     <SettingsRow label="Brightness">
-      <input type="range" class="ctrl-range" min="0" max="100" bind:value={brightness} />
+      <input type="range" class="ms-slider ms-slider--inline" min="0" max="100" bind:value={brightness} style={`--ms-volume:${brightness}%`} />
     </SettingsRow>
     <div class="sg-divider"></div>
-    <SettingsRow label="Resolution">
-      <select class="ctrl-select" bind:value={resolution}>
-        <option value="default">Default</option>
-        <option value="scaled">Scaled</option>
-        <option value="low">Low Resolution</option>
-      </select>
-    </SettingsRow>
+    <SettingsRow label="Resolution" value="Default" chevron onClick={() => {}} />
     <div class="sg-divider"></div>
-    <SettingsRow label="Refresh Rate">
-      <select class="ctrl-select">
-        <option>60Hz</option>
-        <option>120Hz</option>
-        <option>144Hz</option>
-      </select>
-    </SettingsRow>
+    <SettingsRow label="Refresh Rate" value="60 Hz" chevron onClick={() => {}} />
   </SettingsGroup>
 </SettingsPanel>
