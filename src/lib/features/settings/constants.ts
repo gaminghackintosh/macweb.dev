@@ -25,6 +25,8 @@ import Pass_Icon from '$lib/assets/icons/Settings_menuSections/OtherPart/Passwor
 import Mail_Icon from '$lib/assets/icons/Settings_menuSections/OtherPart/mail.png';
 import GameCenter_Icon from '$lib/assets/icons/Settings_menuSections/OtherPart/Game_Center.png';
 import Wallet_Icon from '$lib/assets/icons/Settings_menuSections/OtherPart/Wallet.png';
+import AppleIntelligence_Icon from '$lib/assets/icons/Settings_menuSections/General/Apple_Intelligence_AI.webp';
+import SpotlightSettings_Icon from '$lib/assets/icons/Settings_menuSections/General/spotlight-tahoe-icon.png';
 
 import {
   AccessibilitySettings,
@@ -207,11 +209,17 @@ export const MENU_SECTIONS: MenuSection[] = [
       {
         id: 'appleintelligence',
         label: 'Apple Intelligence & Siri',
-        icon: 'Sparkles',
-        iconType: 'ui',
+        icon: AppleIntelligence_Icon,
+        iconType: 'image',
         accent: '#5e5ce6'
       },
-      { id: 'spotlight', label: 'Spotlight', icon: 'Search', iconType: 'ui', accent: '#0a84ff' },
+      {
+        id: 'spotlight',
+        label: 'Spotlight',
+        icon: SpotlightSettings_Icon,
+        iconType: 'image',
+        accent: '#0a84ff'
+      },
       {
         id: 'privacy',
         label: 'Privacy & Security',
