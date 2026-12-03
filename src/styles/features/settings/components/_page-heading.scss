@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════════
-//  PAGE HEADING — centred title with navigation chevrons
+//  PAGE HEADING
 // ═══════════════════════════════════════════════════════════════════
 
 @use './../../../../styles/base/variables' as *;
@@ -78,7 +78,6 @@
 }
 
 // ─── Light theme ───────────────────────────────────────────────────
-:global(.light-theme) .settings-container,
 .light-theme .settings-container {
   .page-heading__navigation-button {
     border-color: $light-color-border-lighter;

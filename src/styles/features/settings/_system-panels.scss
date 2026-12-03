@@ -43,8 +43,8 @@
   padding: 9px 14px;
 }
 
-// Compact macOS-style density for the General, Information, and
-// Apple Account panes. Keeps the 42px minimum inclusive of padding.
+// Compact macOS-style
+// Apple Account panes.
 .settings-pane--compact .sr-row,
 .about-panel .sr-row,
 .apple-account .sr-row {
@@ -501,7 +501,9 @@
 }
 
 .accent-swatch--active {
-  box-shadow: 0 0 0 2px var(--sys-window), 0 0 0 4px var(--sys-accent);
+  box-shadow:
+    0 0 0 2px var(--sys-window),
+    0 0 0 4px var(--sys-accent);
 }
 
 .ms-slider--inline {
