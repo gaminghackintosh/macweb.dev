@@ -38,7 +38,7 @@
     {
       emoji: '🧠',
       title: 'Knowledge',
-      text: "Apple M3 Max in a browser? That's React magic, not silicon."
+      text: "Apple M5 in a browser? That's Svelte magic, not silicon."
     }
   ];
 

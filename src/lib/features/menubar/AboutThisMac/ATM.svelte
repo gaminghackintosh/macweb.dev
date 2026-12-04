@@ -1,6 +1,9 @@
 <script lang="ts">
-  import AssetIcon from '$components/AssetIcon.svelte';
-  import { APP_ICONS } from '$lib/constants/paths';
+  import MacMiniM5Pro_img from '$lib/assets/images/About_This_Mac/MacMiniM5Pro.png';
+
+  import { windowManager } from '$lib/stores/windowManager.svelte';
+
+  import { settingsNavigation } from '$lib/stores/settingsNavigation.svelte';
 
   interface Props {
     onClose: () => void;
@@ -13,6 +16,14 @@
       onClose();
     }
   }
+
+  function openSystemInformation() {
+    onClose();
+
+    windowManager.openApp('settings');
+
+    settingsNavigation.openInformation();
+  }
 </script>
 
 <div class="about-mac-backdrop" onclick={handleBackdropClick} role="presentation">
@@ -20,55 +31,61 @@
     <div class="about-mac-titlebar">
       <div class="about-mac-traffic">
         <div class="tl tl-close" onclick={onClose} role="presentation"></div>
+
         <div class="tl tl-min"></div>
+
         <div class="tl tl-max"></div>
       </div>
-      <span class="about-mac-title">About This Mac</span>
     </div>
 
     <div class="about-mac-content">
-      <div class="about-mac-left">
-        <div class="about-mac-icon">
-          <AssetIcon path={APP_ICONS.logotype} size={80} />
-        </div>
-        <div class="about-mac-version">
-          <span class="about-mac-os-name">macOS</span>
-          <span class="about-mac-os-version">Tahoe</span>
-          <span class="about-mac-os-build">Version 26.0.1</span>
-        </div>
-        <div class="about-mac-disclaimer">
-          <span>™ &amp; © 1983–2026 Apple Inc.</span>
-          <span>All rights reserved.</span>
-        </div>
+      <div class="about-mac-device" aria-hidden="true">
+        <img src={MacMiniM5Pro_img} alt="Mac mini M5 Pro" />
       </div>
 
-      <div class="about-mac-right">
+      <div class="about-mac--content">
+        <div class="about-mac-identity">
+          <h1>Mac mini</h1>
+
+          <p>M5 Pro, 2026</p>
+        </div>
+
         <div class="about-mac-specs">
           <div class="about-mac-spec-row">
             <span class="spec-label">Chip</span>
-            <span class="spec-value">Apple M3 Max</span>
+
+            <span class="spec-value">Apple M5</span>
           </div>
+
           <div class="about-mac-spec-row">
             <span class="spec-label">Memory</span>
-            <span class="spec-value">16 GB LPDDR5X</span>
+
+            <span class="spec-value">16 GB</span>
           </div>
+
           <div class="about-mac-spec-row">
-            <span class="spec-label">Storage</span>
-            <span class="spec-value">512 GB SSD</span>
-          </div>
-          <div class="about-mac-spec-row">
-            <span class="spec-label">Serial</span>
+            <span class="spec-label">Serial Number</span>
+
             <span class="spec-value">HACKW192K98X</span>
           </div>
+
           <div class="about-mac-spec-row">
-            <span class="spec-label">Graphics</span>
-            <span class="spec-value">Integrated 16-core</span>
+            <span class="spec-label">macOS</span>
+
+            <span class="spec-value">Tahoe 26.0.1</span>
           </div>
         </div>
 
         <div class="about-mac-actions">
-          <button class="about-mac-btn">More Info...</button>
-          <button class="about-mac-btn">Service</button>
+          <button class="about-mac-btn" onclick={openSystemInformation}>More Info...</button>
+        </div>
+
+        <div class="about-mac-footer">
+          <button class="about-mac-regulatory">Regulatory Certification</button>
+
+          <span>™ and © 1983–2026 Apple Inc.</span>
+
+          <span>All rights reserved.</span>
         </div>
       </div>
     </div>

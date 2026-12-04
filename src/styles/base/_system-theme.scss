@@ -79,7 +79,6 @@ body.dark-theme {
   :is(
     .sg-card,
     .sf__address,
-    .about-mac-specs,
     .calendar-event-popup,
     .wifi-dialog,
     .sf__privacy-card,
@@ -109,7 +108,6 @@ body.dark-theme {
     color: var(--sys-text);
   }
 
-  .about-mac-btn,
   .ctrl-button {
     background: var(--sys-card);
     border: 1px solid var(--sys-border);

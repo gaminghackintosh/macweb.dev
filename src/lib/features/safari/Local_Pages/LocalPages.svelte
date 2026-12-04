@@ -56,7 +56,7 @@
         </div>
         <div class="sf-spec-row">
           <span class="sf-spec-label">Processor</span>
-          <span class="sf-spec-value">Apple M3 Max (Virtual)</span>
+          <span class="sf-spec-value">Apple M5 (Virtual)</span>
         </div>
         <div class="sf-spec-row">
           <span class="sf-spec-label">Memory</span>

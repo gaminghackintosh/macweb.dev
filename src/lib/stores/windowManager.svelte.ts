@@ -112,13 +112,29 @@ class WindowManager {
     this.activeWin = appId;
   };
 
+  isWindowMaximized = (win: WindowState) => {
+    if (!browser) return false;
+
+    const safeBottom = window.innerHeight - getDockReserve();
+    const maxHeight = Math.max(MIN_WINDOW_HEIGHT, safeBottom - MENU_BAR_HEIGHT);
+
+    return (
+      (win.x === 0 &&
+        win.y === MENU_BAR_HEIGHT &&
+        win.width >= window.innerWidth - 2) ||
+      (win.id === 'settings' &&
+        win.y === MENU_BAR_HEIGHT &&
+        win.height >= maxHeight - 2)
+    );
+  };
+
   maximizeWindow = (appId: string) => {
     const win = this.windows.find((item) => item.id === appId);
     if (!win || !browser) return;
 
     const menuBarHeight = MENU_BAR_HEIGHT;
     const safeBottom = window.innerHeight - getDockReserve();
-    const isMaximized = win.x === 0 && win.y === menuBarHeight;
+    const isMaximized = this.isWindowMaximized(win);
 
     if (isMaximized) {
       const saved = this.windowStates[appId];
@@ -132,6 +148,14 @@ class WindowManager {
     }
 
     this.windowStates[appId] = { x: win.x, y: win.y, w: win.width, h: win.height };
+
+    if (appId === 'settings') {
+      win.y = menuBarHeight;
+      win.height = Math.max(MIN_WINDOW_HEIGHT, safeBottom - menuBarHeight);
+      this.focusWindow(appId);
+      return;
+    }
+
     win.x = 0;
     win.y = menuBarHeight;
     win.width = window.innerWidth;

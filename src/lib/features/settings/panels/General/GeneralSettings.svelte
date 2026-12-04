@@ -4,11 +4,20 @@
   import SettingsRow from '../../components/SettingsRow.svelte';
   import ToggleSwitch from '../../components/ToggleSwitch.svelte';
   import InformationSettings from './InformationSettings.svelte';
+  import { settingsNavigation } from '$lib/stores/settingsNavigation.svelte';
 
   let language = $state('English');
   let timezone = $state('UTC');
   let autoTZ = $state(true);
   let view = $state<'overview' | 'information' | 'language' | 'system'>('overview');
+
+  $effect(() => {
+    const request = settingsNavigation.request;
+    if (request?.section === 'general') {
+      view = request.page;
+      settingsNavigation.consume(request.id);
+    }
+  });
 
   function backToOverview() {
     view = 'overview';

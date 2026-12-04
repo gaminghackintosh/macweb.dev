@@ -64,6 +64,8 @@ $badge-red-l: var(--sys-danger);
   width: $sidebar-w;
   min-width: 0;
   flex-shrink: 0;
+  margin: 3px;
+  box-sizing: border-box;
   background: $sidebar-bg-d;
   border: 1px solid $card-border-d;
   border-radius: $surface-radius;
@@ -394,6 +396,8 @@ $badge-red-l: var(--sys-danger);
 .settings-content {
   flex: 1;
   overflow-y: auto;
+  margin: 3px;
+  box-sizing: border-box;
   background: $content-bg-d;
   border: 1px solid $card-border-d;
   border-radius: $surface-radius;
@@ -415,7 +419,6 @@ $badge-red-l: var(--sys-danger);
   min-height: 100%;
   box-sizing: border-box;
   margin: 0 auto;
-  background: $content-bg-d;
   border-radius: $surface-radius;
   animation: panel-enter 0.15s cubic-bezier(0.16, 1, 0.3, 1);
 }

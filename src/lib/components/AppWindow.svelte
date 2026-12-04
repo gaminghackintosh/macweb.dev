@@ -50,12 +50,7 @@
   let cleanup: (() => void) | null = null;
   let frame: number | null = null;
 
-  const isMaximized = $derived(
-    win.x === 0 &&
-      win.y === MENU_BAR_HEIGHT &&
-      typeof window !== 'undefined' &&
-      win.width >= window.innerWidth - 2
-  );
+  const isMaximized = $derived(windowManager.isWindowMaximized(win));
 
   $effect(() => {
     const geometry = {

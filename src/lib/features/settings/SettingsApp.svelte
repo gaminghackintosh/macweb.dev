@@ -5,6 +5,7 @@
   import SettingsSidebar from './components/SettingsSidebar.svelte';
   import AboutPanel from './panels/AboutSettings.svelte';
   import WallpaperPanel from './panels/Personalization/WallpaperSettings.svelte';
+  import { settingsNavigation } from '$lib/stores/settingsNavigation.svelte';
 
   interface Props {
     currentWallpaper?: string;
@@ -16,6 +17,11 @@
   let activeTab = $state('general');
   let searchQuery = $state('');
   let isExpanded = $state(false);
+
+  $effect(() => {
+    const request = settingsNavigation.request;
+    if (request) activeTab = request.section;
+  });
 
   const ctx = useWindowContext();
 

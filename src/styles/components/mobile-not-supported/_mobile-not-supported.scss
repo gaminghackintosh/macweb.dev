@@ -5,8 +5,10 @@
 $font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', sans-serif;
 $font-mono: 'SF Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-$bg-canvas: linear-gradient(280deg, black, #ec8000);
-$bg-canvas-inverse: linear-gradient(280deg, #ec8000, black);
+$bg-canvas:
+  radial-gradient(circle at 75% 35%, rgba(236, 128, 0, 0.45) 0%, transparent 55%),
+  radial-gradient(circle at 40% 80%, rgba(236, 128, 0, 0.25) 0%, transparent 50%),
+  linear-gradient(280deg, #000000 10%, #4a2200 65%, #ec8000 100%);
 $bg-panel: #0d0f13;
 $bg-input: #13161c;
 $border-hairline: rgba(255, 255, 255, 0.08);

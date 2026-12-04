@@ -26,11 +26,25 @@
     <div class="info-device" aria-hidden="true">
       <svg viewBox="0 0 120 84" fill="none" role="presentation">
         <defs>
-          <linearGradient id="info-mini-body" x1="60" y1="24" x2="60" y2="72" gradientUnits="userSpaceOnUse">
+          <linearGradient
+            id="info-mini-body"
+            x1="60"
+            y1="24"
+            x2="60"
+            y2="72"
+            gradientUnits="userSpaceOnUse"
+          >
             <stop stop-color="currentColor" stop-opacity="0.2" />
             <stop offset="1" stop-color="currentColor" stop-opacity="0.07" />
           </linearGradient>
-          <linearGradient id="info-mini-top" x1="60" y1="22" x2="60" y2="33" gradientUnits="userSpaceOnUse">
+          <linearGradient
+            id="info-mini-top"
+            x1="60"
+            y1="22"
+            x2="60"
+            y2="33"
+            gradientUnits="userSpaceOnUse"
+          >
             <stop stop-color="currentColor" stop-opacity="0.16" />
             <stop offset="1" stop-color="currentColor" stop-opacity="0.04" />
           </linearGradient>
@@ -58,14 +72,14 @@
       </svg>
     </div>
     <h2 class="info-device-name">Mac mini</h2>
-    <p class="info-device-model">M3 Max, 2026</p>
+    <p class="info-device-model">M5, 2026</p>
   </header>
 
   <!-- ── Hardware ── -->
   <SettingsGroup class="ms-group">
     <SettingsRow label="Name" value="Mac mini" />
     <div class="sg-divider"></div>
-    <SettingsRow label="Chip" value="Apple M3 Max" />
+    <SettingsRow label="Chip" value="Apple M5" />
     <div class="sg-divider"></div>
     <SettingsRow label="Memory" value="16 GB" />
     <div class="sg-divider"></div>
