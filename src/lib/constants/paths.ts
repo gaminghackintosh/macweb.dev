@@ -1,6 +1,7 @@
 /**===== App Icons (Dock, Windows) =====**/
 export const APP_ICONS = {
   finder: 'icons/apps/Dark_Themes/Finder_Dark.png',
+  macintoshHD: 'icons/apps/Light_Themes/MacintoshHD.png',
 
   safari: 'icons/apps/Dark_Themes/Safari_Dark.png',
   notes: 'icons/apps/Dark_Themes/Notes_Dark.png',
@@ -16,10 +17,10 @@ export const APP_ICONS = {
 /**===== Light App Icons =====**/
 export const APP_ICONS_LIGHT = {
   finder: 'icons/apps/Light_Themes/Finder.png',
+  macintoshHD: 'icons/apps/Light_Themes/MacintoshHD.png',
 
   safari: 'icons/apps/Light_Themes/Safari.png',
   notes: 'icons/apps/Light_Themes/Notes.png',
-  terminal: 'icons/apps/Dark_Themes/Terminal_Dark.png',
   music: 'icons/apps/Light_Themes/apple_music.ico',
   settings: 'icons/apps/Light_Themes/settings_1.png',
   calendar: 'icons/apps/Light_Themes/Calendrier.png',
@@ -29,6 +30,8 @@ export const APP_ICONS_LIGHT = {
 /**===== Emoji Fallback for App Icons =====**/
 export const APP_ICON_FALLBACK = {
   finder: '🗂',
+  macintoshHD: '💾',
+
   safari: '🧭',
   notes: '📒',
   terminal: '🖥',

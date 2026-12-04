@@ -37,7 +37,7 @@
       { name: 'Shared', action: 'shared' }
     ],
     locations: [
-      { name: 'Macintosh HD', action: 'macos' },
+      { name: 'Macintosh HD', action: 'macintoshHD' },
       { name: 'iPhone', action: 'iphone' },
       { name: 'Network', action: 'network' }
     ],
@@ -232,7 +232,7 @@
     ],
     downloads: [
       {
-        name: 'hackintosh-web.zip',
+        name: 'macweb-dev.zip',
         type: 'archive',
         iconType: 'archive',
         size: '8.2 MB',
@@ -333,7 +333,7 @@
   };
 
   const folderMap: Record<string, string> = {
-    'Macintosh HD': 'macos',
+    'macintosh HD': 'macos',
     macOS: 'macos',
     Applications: 'applications',
     Documents: 'documents',
@@ -435,10 +435,12 @@
       fileRectIndexByName = new Map();
       return;
     }
-    fileRects = Array.from(fileArea.querySelectorAll<HTMLElement>('[data-filename]')).map((item) => ({
-      name: item.dataset.filename ?? '',
-      rect: item.getBoundingClientRect()
-    }));
+    fileRects = Array.from(fileArea.querySelectorAll<HTMLElement>('[data-filename]')).map(
+      (item) => ({
+        name: item.dataset.filename ?? '',
+        rect: item.getBoundingClientRect()
+      })
+    );
     fileRectIndexByName = new Map(fileRects.map((item, index) => [item.name, index]));
   }
 
@@ -753,7 +755,10 @@
           <div class="finder-sidebar-title">Favorites</div>
           {#each sidebar.favorites as item (item.name)}
             <div
-              class="finder-sidebar-item finder-sidebar-item--favorites finder-sidebar-item--{item.action} {currentFolder === item.action ? 'active' : ''}"
+              class="finder-sidebar-item finder-sidebar-item--favorites finder-sidebar-item--{item.action} {currentFolder ===
+              item.action
+                ? 'active'
+                : ''}"
               data-sidebar-section="favorites"
               data-sidebar-item={item.action}
               onclick={() => navigateToFolder(item.name)}
@@ -771,7 +776,10 @@
           <div class="finder-sidebar-title">iCloud</div>
           {#each sidebar.icloud as item (item.name)}
             <div
-              class="finder-sidebar-item finder-sidebar-item--icloud finder-sidebar-item--{item.action} {currentFolder === item.action ? 'active' : ''}"
+              class="finder-sidebar-item finder-sidebar-item--icloud finder-sidebar-item--{item.action} {currentFolder ===
+              item.action
+                ? 'active'
+                : ''}"
               data-sidebar-section="icloud"
               data-sidebar-item={item.action}
               onclick={() => navigateToFolder(item.name)}
@@ -789,7 +797,10 @@
           <div class="finder-sidebar-title">Locations</div>
           {#each sidebar.locations as item (item.name)}
             <div
-              class="finder-sidebar-item finder-sidebar-item--locations finder-sidebar-item--{item.action} {currentFolder === item.action ? 'active' : ''}"
+              class="finder-sidebar-item finder-sidebar-item--locations finder-sidebar-item--{item.action} {currentFolder ===
+              item.action
+                ? 'active'
+                : ''}"
               data-sidebar-section="locations"
               data-sidebar-item={item.action}
               onclick={() => navigateToFolder(item.name)}
@@ -942,9 +953,6 @@
                     <FinderIcon {file} {isGridView} isLightTheme={theme.isLightTheme} />
                   </div>
                   <span class="finder-grid-name">{file.name}</span>
-                  {#if file.type !== 'folder'}
-                    <span class="finder-grid-info">{formatDate(file.modified)}</span>
-                  {/if}
                 </div>
               {/each}
             {/if}

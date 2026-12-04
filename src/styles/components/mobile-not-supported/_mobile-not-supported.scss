@@ -5,7 +5,8 @@
 $font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', sans-serif;
 $font-mono: 'SF Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-$bg-canvas: #060709;
+$bg-canvas: linear-gradient(280deg, black, #ec8000);
+$bg-canvas-inverse: linear-gradient(280deg, #ec8000, black);
 $bg-panel: #0d0f13;
 $bg-input: #13161c;
 $border-hairline: rgba(255, 255, 255, 0.08);

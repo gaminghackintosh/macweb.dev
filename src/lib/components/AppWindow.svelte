@@ -10,6 +10,7 @@
     isActive: boolean;
     isMinimized?: boolean;
     allowResize?: boolean;
+    resizeAxis?: 'both' | 'y';
     onClose: () => void;
     onMinimize: () => void;
     onFocus: () => void;
@@ -22,6 +23,7 @@
     isActive,
     isMinimized = false,
     allowResize = true,
+    resizeAxis = 'both',
     onClose,
     onMinimize,
     onFocus,
@@ -172,7 +174,8 @@
     const onMove = (ev: MouseEvent) => {
       if (!resizing) return;
       pendingSize = {
-        width: Math.max(250, startSize.width + ev.clientX - startX),
+        width:
+          resizeAxis === 'y' ? startSize.width : Math.max(250, startSize.width + ev.clientX - startX),
         height: Math.max(200, startSize.height + ev.clientY - startY)
       };
       if (frame == null) frame = requestAnimationFrame(applyResize);
@@ -235,6 +238,7 @@
   class:app-window--active={isActive}
   class:app-window--inactive={!isActive}
   class:app-window--minimized={isMinimized}
+  class:app-window--resize-y={allowResize && resizeAxis === 'y'}
   class:app-window--fixed-size={!allowResize}
   data-drag-state="idle"
   oncontextmenu={(event) => event.stopPropagation()}

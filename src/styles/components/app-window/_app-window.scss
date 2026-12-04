@@ -260,3 +260,17 @@
   background: transparent;
   cursor: nwse-resize;
 }
+
+.app-window--resize-y .resize-handle {
+  right: 0;
+  left: 0;
+  width: auto;
+  height: 14px;
+  cursor: ns-resize;
+  pointer-events: auto;
+  user-select: none;
+
+  svg {
+    display: none;
+  }
+}

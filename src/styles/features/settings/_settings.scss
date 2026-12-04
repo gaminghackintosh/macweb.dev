@@ -37,6 +37,9 @@ $search-border-l: rgba(0, 0, 0, 0.1);
 $content-bg-l: rgba(246, 246, 248, 0.99);
 $card-bg-l: rgba(255, 255, 255, 0.82);
 $card-border-l: rgba(0, 0, 0, 0.07);
+$surface-radius: 14px;
+$surface-shadow-d: 0 1px 3px rgba(0, 0, 0, 0.16);
+$surface-shadow-l: 0 1px 3px rgba(0, 0, 0, 0.08);
 $badge-red-l: var(--sys-danger);
 
 // ═══════════════════════════════════════════════════════════════════
@@ -62,7 +65,9 @@ $badge-red-l: var(--sys-danger);
   min-width: 0;
   flex-shrink: 0;
   background: $sidebar-bg-d;
-  border-right: 0.5px solid $divider-d;
+  border: 1px solid $card-border-d;
+  border-radius: $surface-radius;
+  box-shadow: $surface-shadow-d;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -390,6 +395,9 @@ $badge-red-l: var(--sys-danger);
   flex: 1;
   overflow-y: auto;
   background: $content-bg-d;
+  border: 1px solid $card-border-d;
+  border-radius: $surface-radius;
+  box-shadow: $surface-shadow-d;
   -webkit-overflow-scrolling: touch;
 
   &::-webkit-scrollbar {
@@ -404,8 +412,11 @@ $badge-red-l: var(--sys-danger);
 .settings-panel {
   width: 100%;
   max-width: 580px;
+  min-height: 100%;
   box-sizing: border-box;
   margin: 0 auto;
+  background: $content-bg-d;
+  border-radius: $surface-radius;
   animation: panel-enter 0.15s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -712,10 +723,17 @@ $badge-red-l: var(--sys-danger);
 
   .settings-sidebar {
     background: $sidebar-bg-l;
-    border-right-color: $divider-l;
+    border-color: $card-border-l;
+    box-shadow: $surface-shadow-l;
   }
 
   .settings-content {
+    background: $content-bg-l;
+    border-color: $card-border-l;
+    box-shadow: $surface-shadow-l;
+  }
+
+  .settings-panel {
     background: $content-bg-l;
   }
 

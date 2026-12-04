@@ -1,6 +1,7 @@
 <script lang="ts">
   import AssetIcon from '$components/AssetIcon.svelte';
   import { FINDER_ICON_PATHS } from '$lib/constants/finderIcons';
+import { APP_ICONS, APP_ICONS_LIGHT } from '$lib/constants/paths';
 
   interface FinderFileIconData {
     name: string;
@@ -93,23 +94,16 @@
         {isLightTheme}
       />
     {:else if file?.iconType === 'drive'}
-      <svg
-        width="100%"
-        height="100%"
-        viewBox="0 0 24 24"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <rect x="3" y="14" width="18" height="6" rx="1.5" fill="#a2a2a7" />
-        <circle cx="17.5" cy="17" r="1" fill="#34c759" />
-        <path
-          d="M5 14L7.5 5.5C7.75 4.5 8.5 4 9.5 4H14.5C15.5 4 16.25 4.5 16.5 5.5L19 14H5Z"
-          fill="currentColor"
-          opacity="0.25"
-          stroke="#a2a2a7"
-          stroke-width="1"
-        />
-      </svg>
+      <AssetIcon
+        path={APP_ICONS.macintoshHD}
+        pathLight={APP_ICONS_LIGHT.macintoshHD}
+        fallback="💾"
+        size={iconSize}
+        alt={file?.name || 'Macintosh HD'}
+        style="border-radius:{isGridView ? 10 : 4}px"
+        imgStyle="object-fit:contain"
+        {isLightTheme}
+      />
     {:else if file?.iconType === 'archive'}
       <svg
         width="100%"

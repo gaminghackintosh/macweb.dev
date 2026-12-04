@@ -28,7 +28,6 @@ export const APPS = [
     id: 'terminal',
     name: 'Terminal',
     iconPath: APP_ICONS.terminal,
-    iconPathLight: APP_ICONS_LIGHT.terminal,
     icon: APP_ICON_FALLBACK.terminal,
     color: '#1C1C1E'
   },
@@ -63,5 +62,13 @@ export const APPS = [
     iconPathLight: APP_ICONS_LIGHT.calculator,
     icon: APP_ICON_FALLBACK.calculator,
     color: '#FF9500'
+  },
+  {
+    id: 'macintoshHD',
+    name: 'MacintoshHD',
+    iconPath: APP_ICONS.macintoshHD,
+    iconPathLight: APP_ICONS_LIGHT.macintoshHD,
+    icon: APP_ICON_FALLBACK.macintoshHD,
+    color: '#FF3B30'
   }
 ];

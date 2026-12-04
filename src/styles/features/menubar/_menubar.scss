@@ -483,14 +483,6 @@ body:is(.light-theme, .dark-theme) .menuBar__dropdown:not(.menuBar__dropdown--se
     filter: brightness(1.05) invert(1) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
   }
 
-  .menuBar__statusIcon {
-    color: rgba(0, 0, 0, 0.85);
-
-    &.is-off.is-fallback {
-      color: rgba(0, 0, 0, 0.45);
-    }
-  }
-
   .menuBar__date,
   .menuBar__time {
     color: rgba(0, 0, 0, 0.85);

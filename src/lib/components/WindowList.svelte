@@ -3,7 +3,8 @@
   import AppContent from './AppContent.svelte';
   import { windowManager } from '$lib/stores/windowManager.svelte';
 
-  const fixedSizeApps = ['calculator', 'settings'];
+  const fixedSizeApps = ['calculator'];
+  const verticalResizeApps = ['settings'];
 
   interface WindowCallbacks {
     onClose: () => void;
@@ -35,6 +36,7 @@
     isActive={windowManager.activeWin === win.id}
     isMinimized={windowManager.minimizedApps.includes(win.id)}
     allowResize={!fixedSizeApps.includes(win.id)}
+    resizeAxis={verticalResizeApps.includes(win.id) ? 'y' : 'both'}
     {...actions}
   >
     <AppContent
