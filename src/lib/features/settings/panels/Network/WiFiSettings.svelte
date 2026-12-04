@@ -38,7 +38,7 @@
   let hotspots = $state<Network[]>([
     {
       id: 101,
-      name: 'iPhone',
+      name: 'AirDrop Overdrive',
       secured: true,
       signal: 3,
       connected: false,
@@ -55,7 +55,7 @@
   let networks = $state<Network[]>([
     {
       id: 1,
-      name: 'Keenetic-3620',
+      name: 'Think Different LAN',
       secured: true,
       signal: 3,
       connected: false,
@@ -65,7 +65,7 @@
       securityType: 'WPA2 Personal',
       ipAddress: '192.168.1.24',
       router: '192.168.1.1',
-      password: 'keenetic-demo-password'
+      password: 'Think-Different-LAN-password'
     },
     {
       id: 2,
@@ -83,7 +83,7 @@
     },
     {
       id: 3,
-      name: 'MERCUSYS_B939',
+      name: 'There Is No Wi-Fi',
       secured: true,
       signal: 2,
       connected: false,
@@ -93,21 +93,34 @@
       securityType: 'WPA2 Personal',
       ipAddress: '192.168.1.88',
       router: '192.168.1.1',
-      password: 'mercusys-b939-password'
+      password: 'There-Is-No-Wi-Fi-password'
     }
   ]);
 
   let connectingId = $state<number | null>(null);
   let activeMenuId = $state<number | null>(null);
+  let menuPos = $state<{ top: number; right: number } | null>(null);
   let dialog = $state<'details' | 'other' | 'advanced' | 'help' | null>(null);
   let inspectedNetworkId = $state<number | null>(null);
 
   let customNetwork = $state('');
   let customSecurity = $state<SecurityType>('WPA2 Personal');
   let customPassword = $state('');
+  let showCustomPassword = $state(false);
   let message = $state('');
 
   const connectTimers = new Set<ReturnType<typeof setTimeout>>();
+
+  // The Wi-Fi panel may live inside transformed/overflow-clipped containers.
+  // Mount the popover under body so fixed viewport coordinates stay accurate.
+  function portal(node: HTMLElement) {
+    document.body.appendChild(node);
+    return {
+      destroy() {
+        node.remove();
+      }
+    };
+  }
 
   onDestroy(() => {
     for (const timer of connectTimers) clearTimeout(timer);
@@ -382,96 +395,140 @@
                   onDisconnect={() => disconnectFrom(net.id, false)}
                   onMore={(event) => {
                     event.stopPropagation();
-                    activeMenuId = activeMenuId === net.id ? null : net.id;
+                    if (activeMenuId === net.id) {
+                      activeMenuId = null;
+                      menuPos = null;
+                    } else {
+                      const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
+                      menuPos = {
+                        top: Math.min(rect.bottom + 4, window.innerHeight - 210),
+                        right: Math.max(12, window.innerWidth - rect.right)
+                      };
+                      activeMenuId = net.id;
+                    }
                   }}
                 />
-
-                {#if activeMenuId === net.id}
-                  <div
-                    class="mac-context-menu"
-                    role="menu"
-                    tabindex="-1"
-                    onclick={(event) => event.stopPropagation()}
-                    onkeydown={(event) => {
-                      if (event.key === 'Escape') activeMenuId = null;
-                    }}
-                  >
-                    {#if net.connected}
-                      <button
-                        type="button"
-                        class="mac-menu-item"
-                        role="menuitem"
-                        onclick={() => disconnectFrom(net.id, false)}
-                      >
-                        <span class="menu-check-slot"></span>
-                        <span>Disconnect</span>
-                      </button>
-                    {:else}
-                      <button
-                        type="button"
-                        class="mac-menu-item"
-                        role="menuitem"
-                        onclick={() => connectTo(net.id, false)}
-                      >
-                        <span class="menu-check-slot"></span>
-                        <span>Connect</span>
-                      </button>
-                    {/if}
-
-                    <button
-                      type="button"
-                      class="mac-menu-item"
-                      role="menuitemcheckbox"
-                      aria-checked={net.autoJoin}
-                      onclick={() => {
-                        updateNetworkField(net.id, 'autoJoin', !net.autoJoin);
-                        activeMenuId = null;
-                      }}
-                    >
-                      <span class="menu-check-slot">
-                        {#if net.autoJoin}<UiIcon name="Check" size={12} strokeWidth={2.5} />{/if}
-                      </span>
-                      <span>Auto-Join</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      class="mac-menu-item"
-                      role="menuitem"
-                      onclick={() => copyPassword(net)}
-                    >
-                      <span class="menu-check-slot"></span>
-                      <span>Copy Password</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      class="mac-menu-item"
-                      role="menuitem"
-                      onclick={() => openDetails(net.id)}
-                    >
-                      <span class="menu-check-slot"></span>
-                      <span>Network Settings…</span>
-                    </button>
-
-                    <div class="mac-menu-divider"></div>
-
-                    <button
-                      type="button"
-                      class="mac-menu-item destructive"
-                      role="menuitem"
-                      onclick={() => forgetNetwork(net.id)}
-                    >
-                      <span class="menu-check-slot"></span>
-                      <span>Forget This Network</span>
-                    </button>
-                  </div>
-                {/if}
               </div>
             {/each}
           {/if}
         </SettingsGroup>
       </div>
+
+      {#if activeMenuId !== null}
+        {#each networks as net (net.id)}
+          {#if net.id === activeMenuId}
+            <div
+              class="mac-context-menu"
+              use:portal
+              role="menu"
+              tabindex="-1"
+              style="position: fixed; top: {menuPos ? menuPos.top : 0}px; right: {menuPos
+                ? menuPos.right
+                : 0}px;"
+              onclick={(event) => event.stopPropagation()}
+              onkeydown={(event) => {
+                if (event.key === 'Escape') {
+                  activeMenuId = null;
+                  menuPos = null;
+                }
+              }}
+            >
+              {#if net.connected}
+                <button
+                  type="button"
+                  class="mac-menu-item"
+                  role="menuitem"
+                  onclick={() => {
+                    disconnectFrom(net.id, false);
+                    activeMenuId = null;
+                    menuPos = null;
+                  }}
+                >
+                  <span class="menu-check-slot"></span>
+                  <span>Disconnect</span>
+                </button>
+              {:else}
+                <button
+                  type="button"
+                  class="mac-menu-item"
+                  role="menuitem"
+                  onclick={() => {
+                    connectTo(net.id, false);
+                    activeMenuId = null;
+                    menuPos = null;
+                  }}
+                >
+                  <span class="menu-check-slot"></span>
+                  <span>Connect</span>
+                </button>
+              {/if}
+
+              <div class="mac-menu-divider"></div>
+
+              <button
+                type="button"
+                class="mac-menu-item"
+                role="menuitemcheckbox"
+                aria-checked={net.autoJoin}
+                onclick={() => {
+                  updateNetworkField(net.id, 'autoJoin', !net.autoJoin);
+                  activeMenuId = null;
+                  menuPos = null;
+                }}
+              >
+                <span class="menu-check-slot">
+                  {#if net.autoJoin}<UiIcon name="Check" size={12} strokeWidth={2.5} />{/if}
+                </span>
+                <span>Auto-Join</span>
+              </button>
+
+              <button
+                type="button"
+                class="mac-menu-item"
+                role="menuitem"
+                onclick={() => {
+                  copyPassword(net);
+                  activeMenuId = null;
+                  menuPos = null;
+                }}
+              >
+                <span class="menu-check-slot"></span>
+                <span>Copy Password</span>
+              </button>
+
+              <button
+                type="button"
+                class="mac-menu-item"
+                role="menuitem"
+                onclick={() => {
+                  openDetails(net.id);
+                  activeMenuId = null;
+                  menuPos = null;
+                }}
+              >
+                <span class="menu-check-slot"></span>
+                <span>Network Settings…</span>
+              </button>
+
+              <div class="mac-menu-divider"></div>
+
+              <button
+                type="button"
+                class="mac-menu-item destructive"
+                role="menuitem"
+                onclick={() => {
+                  forgetNetwork(net.id);
+                  activeMenuId = null;
+                  menuPos = null;
+                }}
+              >
+                <span class="menu-check-slot"></span>
+                <span>Forget This Network</span>
+              </button>
+            </div>
+          {/if}
+        {/each}
+      {/if}
 
       <div class="apple-section-container">
         <div class="apple-section-header">Other Networks</div>
@@ -545,7 +602,7 @@
     }}
   >
     <div
-      class="wifi-dialog"
+      class="wifi-dialog{dialog === 'other' ? ' add-network-dialog' : ''}"
       role="dialog"
       aria-modal="true"
       aria-labelledby="wifi-dialog-title"
@@ -553,10 +610,10 @@
     >
       {#if dialog === 'details' && inspectedNetwork}
         <div class="wifi-dialog-header">
-          <div class="wifi-status-icon-blue">
-            <UiIcon name="Wifi" size={18} strokeWidth={2.3} />
+          <div class="wifi-dialog-icon">
+            <UiIcon name="Wifi" size={20} strokeWidth={2.3} />
           </div>
-          <div>
+          <div class="wifi-dialog-heading">
             <h2 id="wifi-dialog-title">{inspectedNetwork.name}</h2>
             <p class="wifi-dialog-subtitle">
               {inspectedNetwork.connected ? 'Connected' : 'Known Network'}
@@ -573,26 +630,28 @@
                 updateNetworkField(inspectedNetwork.id, 'autoJoin', !inspectedNetwork.autoJoin)}
             />
           </div>
-          <div class="sg-divider"></div>
+          <div class="wifi-sheet-divider"></div>
           <div class="wifi-sheet-row">
             <label for="private-wifi-mode">Private Wi-Fi address</label>
-            <select
-              id="private-wifi-mode"
-              class="mac-select"
-              value={inspectedNetwork.privateAddress}
-              onchange={(event) =>
-                updateNetworkField(
-                  inspectedNetwork.id,
-                  'privateAddress',
-                  (event.currentTarget as HTMLSelectElement).value as PrivateAddressMode
-                )}
-            >
-              <option value="Off">Off</option>
-              <option value="Fixed">Fixed</option>
-              <option value="Rotating">Rotating</option>
-            </select>
+            <div class="mac-select-wrap">
+              <select
+                id="private-wifi-mode"
+                class="mac-select"
+                value={inspectedNetwork.privateAddress}
+                onchange={(event) =>
+                  updateNetworkField(
+                    inspectedNetwork.id,
+                    'privateAddress',
+                    (event.currentTarget as HTMLSelectElement).value as PrivateAddressMode
+                  )}
+              >
+                <option value="Off">Off</option>
+                <option value="Fixed">Fixed</option>
+                <option value="Rotating">Rotating</option>
+              </select>
+            </div>
           </div>
-          <div class="sg-divider"></div>
+          <div class="wifi-sheet-divider"></div>
           <div class="wifi-sheet-row">
             <span>Limit IP address tracking</span>
             <ToggleSwitch
@@ -626,7 +685,7 @@
           {#if !inspectedNetwork.isHotspot}
             <button
               type="button"
-              class="apple-btn-secondary danger-text"
+              class="wifi-sheet-btn secondary danger-text"
               onclick={() => forgetNetwork(inspectedNetwork.id)}
             >
               Forget This Network…
@@ -634,52 +693,84 @@
           {:else}
             <span></span>
           {/if}
-          <button type="button" class="apple-btn-primary" onclick={() => (dialog = null)}>
+          <button type="button" class="wifi-sheet-btn primary" onclick={() => (dialog = null)}>
             OK
           </button>
         </div>
       {:else if dialog === 'other'}
-        <h2 id="wifi-dialog-title">Find and join a Wi-Fi network</h2>
-        <p class="wifi-dialog-subtitle">
-          Enter the name and security type of the network you want to join.
-        </p>
+        <div class="wifi-dialog-header">
+          <div class="wifi-dialog-icon">
+            <UiIcon name="Wifi" size={20} strokeWidth={2.3} aria-label="Wi-Fi" />
+          </div>
+          <div class="wifi-dialog-heading">
+            <h2 id="wifi-dialog-title">Add a Wi-Fi network profile</h2>
+            <p class="wifi-dialog-subtitle">
+              Enter the name and security type of the profile you want to add.
+            </p>
+          </div>
+        </div>
 
-        <div class="wifi-form-grid">
-          <label for="network-name">Network Name</label>
-          <input
-            id="network-name"
-            class="mac-input"
-            type="text"
-            bind:value={customNetwork}
-            onkeydown={(event) => event.key === 'Enter' && addNetwork()}
-          />
-
-          <label for="network-security">Security</label>
-          <select id="network-security" class="mac-select" bind:value={customSecurity}>
-            <option value="WPA2 Personal">WPA2 Personal</option>
-            <option value="WPA3 Personal">WPA3 Personal</option>
-            <option value="None">None</option>
-          </select>
-
-          {#if customSecurity !== 'None'}
-            <label for="network-password">Password</label>
+        <div class="wifi-sheet-group">
+          <div class="wifi-sheet-row">
+            <label for="network-name">Network Name</label>
             <input
-              id="network-password"
+              id="network-name"
               class="mac-input"
-              type="password"
-              bind:value={customPassword}
+              type="text"
+              placeholder="Required"
+              autocomplete="off"
+              bind:value={customNetwork}
               onkeydown={(event) => event.key === 'Enter' && addNetwork()}
             />
+          </div>
+
+          <div class="wifi-sheet-divider"></div>
+
+          <div class="wifi-sheet-row">
+            <label for="network-security">Security</label>
+            <div class="mac-select-wrap">
+              <select id="network-security" class="mac-select" bind:value={customSecurity}>
+                <option value="WPA2 Personal">WPA2/WPA3 Personal</option>
+                <option value="WPA3 Personal">WPA3 Personal</option>
+                <option value="None">None</option>
+              </select>
+            </div>
+          </div>
+
+          {#if customSecurity !== 'None'}
+            <div class="wifi-sheet-divider"></div>
+
+            <div class="wifi-sheet-row">
+              <label for="network-password">Password</label>
+              <input
+                id="network-password"
+                class="mac-input"
+                type={showCustomPassword ? 'text' : 'password'}
+                placeholder="Enter password"
+                bind:value={customPassword}
+                onkeydown={(event) => event.key === 'Enter' && addNetwork()}
+              />
+            </div>
+
+            <div class="wifi-sheet-divider"></div>
+
+            <div class="wifi-sheet-row">
+              <span>Show password</span>
+              <ToggleSwitch
+                checked={showCustomPassword}
+                onChange={() => (showCustomPassword = !showCustomPassword)}
+              />
+            </div>
           {/if}
         </div>
 
         <div class="wifi-dialog-actions">
-          <button type="button" class="apple-btn-secondary" onclick={() => (dialog = null)}>
+          <button type="button" class="wifi-sheet-btn secondary" onclick={() => (dialog = null)}>
             Cancel
           </button>
           <button
             type="button"
-            class="apple-btn-primary"
+            class="wifi-sheet-btn primary"
             onclick={addNetwork}
             disabled={!customNetwork.trim()}
           >
@@ -687,7 +778,12 @@
           </button>
         </div>
       {:else if dialog === 'advanced'}
-        <h2 id="wifi-dialog-title">Advanced Wi-Fi Settings</h2>
+        <div class="wifi-dialog-header compact">
+          <div class="wifi-dialog-heading">
+            <h2 id="wifi-dialog-title">Advanced Wi-Fi Settings</h2>
+            <p class="wifi-dialog-subtitle">Manage authorization and preferred networks.</p>
+          </div>
+        </div>
 
         <div class="wifi-sheet-group">
           <div class="wifi-sheet-row">
@@ -697,7 +793,7 @@
               onChange={() => (requireAdminChange = !requireAdminChange)}
             />
           </div>
-          <div class="sg-divider"></div>
+          <div class="wifi-sheet-divider"></div>
           <div class="wifi-sheet-row">
             <span>Require admin authorization to turn Wi-Fi on or off</span>
             <ToggleSwitch
@@ -705,7 +801,7 @@
               onChange={() => (requireAdminToggle = !requireAdminToggle)}
             />
           </div>
-          <div class="sg-divider"></div>
+          <div class="wifi-sheet-divider"></div>
           <div class="wifi-sheet-row">
             <span>Show legacy networks and options</span>
             <ToggleSwitch
@@ -720,35 +816,45 @@
           <code>3C:22:FB:90:14:D8</code>
         </div>
 
-        <div class="wifi-advanced-header">Known Networks</div>
-        <div class="wifi-advanced-list">
-          {#each networks as net (net.id)}
-            <div class="wifi-advanced-item">
-              <span>{net.name}</span>
-              <button
-                type="button"
-                class="apple-btn-secondary"
-                onclick={() => forgetNetwork(net.id)}
-              >
-                Forget
-              </button>
-            </div>
-          {/each}
+        <div class="wifi-advanced-section">
+          <div class="wifi-advanced-header">Known Networks</div>
+          <div class="wifi-advanced-list">
+            {#each networks as net (net.id)}
+              <div class="wifi-advanced-item">
+                <span>{net.name}</span>
+                <button
+                  type="button"
+                  class="wifi-sheet-btn secondary small"
+                  onclick={() => forgetNetwork(net.id)}
+                >
+                  Forget
+                </button>
+              </div>
+            {/each}
+          </div>
         </div>
 
         <div class="wifi-dialog-actions">
-          <button type="button" class="apple-btn-primary" onclick={() => (dialog = null)}>
+          <button type="button" class="wifi-sheet-btn primary" onclick={() => (dialog = null)}>
             OK
           </button>
         </div>
       {:else if dialog === 'help'}
-        <h2 id="wifi-dialog-title">Wi-Fi Settings Help</h2>
-        <p class="wifi-dialog-subtitle">
-          Hover over a network in Known Networks or Personal Hotspots to connect, or click the
-          ellipsis button for Auto-Join, Copy Password, and Forget options.
-        </p>
+        <div class="wifi-dialog-header">
+          <div class="wifi-dialog-icon">
+            <UiIcon name="Wifi" size={20} strokeWidth={2.3} />
+          </div>
+          <div class="wifi-dialog-heading">
+            <h2 id="wifi-dialog-title">Wi-Fi Settings Help</h2>
+            <p class="wifi-dialog-subtitle">
+              Hover over a network in Known Networks or Personal Hotspots to connect, or click the
+              ellipsis button for Auto-Join, Copy Password, and Forget options.
+            </p>
+          </div>
+        </div>
+
         <div class="wifi-dialog-actions">
-          <button type="button" class="apple-btn-primary" onclick={() => (dialog = null)}>
+          <button type="button" class="wifi-sheet-btn primary" onclick={() => (dialog = null)}>
             Done
           </button>
         </div>
@@ -756,4 +862,3 @@
     </div>
   </div>
 {/if}
-

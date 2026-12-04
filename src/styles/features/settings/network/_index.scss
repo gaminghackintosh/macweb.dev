@@ -5,6 +5,7 @@
 @use 'wifi-settings';
 @use 'bluetooth-settings';
 @use 'network-settings';
+@use 'network-row';
 
 // Panel-level refinements moved out of the Svelte components.
 @use 'wifi-panel';

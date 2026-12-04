@@ -80,7 +80,6 @@ body.dark-theme {
     .sg-card,
     .sf__address,
     .calendar-event-popup,
-    .wifi-dialog,
     .sf__privacy-card,
     .sf__iphone-tab,
     .sf-local-card,
@@ -91,6 +90,15 @@ body.dark-theme {
     box-shadow: none;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
+  }
+
+  // Modal dialogs float over the whole desktop instead of sitting inside the
+  // window glass, so the translucent card fill above would let the panel behind
+  // them show straight through. They get the same floating surface as the
+  // dropdowns and Control Center.
+  .wifi-dialog {
+    @include glass-surface(var(--sys-sidebar));
+    color: var(--sys-text);
   }
 
   .settings-sidebar .tab-item:hover:not(.active) {

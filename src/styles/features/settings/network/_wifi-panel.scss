@@ -235,10 +235,6 @@
 
   // ─── Row context menu ────────────────────────────────────────────
   .mac-context-menu {
-    position: absolute;
-    top: calc(100% - 4px);
-    right: 12px;
-    z-index: 30;
     display: flex;
     flex-direction: column;
     gap: 1px;
@@ -246,9 +242,9 @@
     padding: 5px;
     border: 1px solid rgba(255, 255, 255, 0.16);
     border-radius: 8px;
-    background: rgba(40, 40, 44, 0.96);
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
     backdrop-filter: blur(20px);
+    z-index: 10000;
   }
 
   .mac-menu-item {
@@ -297,81 +293,454 @@
     text-align: right;
   }
 
-  // ─── Dialog ──────────────────────────────────────────────────────
+  // ═══════════════════════════════════════════════════════════════════
+  //  WIFI DIALOG — native macOS System Settings sheet
+  // ═══════════════════════════════════════════════════════════════════
+
   .wifi-dialog-backdrop {
     position: fixed;
     inset: 0;
-    z-index: 50;
+    z-index: 9500;
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 16px;
-    background: rgba(0, 0, 0, 0.45);
+    background: rgba(0, 0, 0, 0.36);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    animation: wifiBackdropFade 160ms ease;
   }
 
-  .wifi-dialog {
+  .wifi-dialog-backdrop .wifi-dialog {
+    --dlg-bg: rgb(24 28 28 / 82%);
+    --dlg-border: rgba(255, 255, 255, 0.16);
+    --dlg-highlight: rgba(255, 255, 255, 0.12);
+    --dlg-group-bg: rgba(255, 255, 255, 0.045);
+    --dlg-group-border: rgba(255, 255, 255, 0.08);
+    --dlg-divider: rgba(255, 255, 255, 0.08);
+    --dlg-text: rgba(255, 255, 255, 0.94);
+    --dlg-muted: rgba(255, 255, 255, 0.56);
+    --dlg-input-bg: rgba(0, 0, 0, 0.28);
+    --dlg-input-border: rgba(255, 255, 255, 0.12);
+    --dlg-select-bg: rgba(255, 255, 255, 0.1);
+    --dlg-btn-bg: rgba(255, 255, 255, 0.14);
+    --dlg-btn-hover: rgba(255, 255, 255, 0.22);
+    --dlg-shadow:
+      0 28px 64px rgba(0, 0, 0, 0.58), 0 6px 18px rgba(0, 0, 0, 0.28),
+      0 0 0 0.5px rgba(0, 0, 0, 0.5);
+
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 16px;
     width: 100%;
-    max-width: 420px;
-    padding: 18px 20px;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 12px;
-    background: #2b2b2e;
-    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55);
-    color: rgba(255, 255, 255, 0.92);
+    max-width: 440px;
+    padding: 20px;
+    border: 1px solid var(--dlg-border);
+    border-radius: 14px;
+    background: var(--dlg-bg) !important;
+    box-shadow:
+      inset 0 1px 0 var(--dlg-highlight),
+      var(--dlg-shadow) !important;
+    backdrop-filter: blur(32px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(32px) saturate(180%) !important;
+    color: var(--dlg-text);
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+    animation: wifiDialogPop 200ms cubic-bezier(0.16, 1, 0.3, 1);
 
     h2 {
       margin: 0;
-      font-size: 14px;
+      color: var(--dlg-text);
+      font-size: 13.5px;
       font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
     }
   }
 
+  // ─── Header ────────────────────────────────────────────────────────
   .wifi-dialog-header {
     display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .wifi-dialog-icon {
+    display: inline-flex;
+    flex: 0 0 36px;
     align-items: center;
-    gap: 12px;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background: linear-gradient(180deg, #3597ff 0%, #007aff 100%);
+    box-shadow:
+      0 3px 10px rgba(0, 122, 255, 0.32),
+      inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    color: #fff;
+  }
+
+  .wifi-dialog-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
   }
 
   .wifi-dialog-subtitle {
-    margin: 2px 0 0;
-    color: rgba(255, 255, 255, 0.58);
+    margin: 0;
+    color: var(--dlg-muted);
     font-size: 12px;
+    line-height: 1.4;
   }
 
-  .wifi-sheet-group {
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.05);
+  // ─── Grouped rows (macOS Inset Grouped List) ───────────────────────
+  .wifi-dialog .wifi-sheet-group {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--dlg-group-border);
+    border-radius: 10px;
+    background: var(--dlg-group-bg);
   }
 
-  .wifi-sheet-row {
+  .wifi-dialog .wifi-sheet-divider {
+    height: 1px;
+    margin: 0 12px;
+    background: var(--dlg-divider);
+  }
+
+  .wifi-dialog .wifi-sheet-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    padding: 9px 12px;
+    gap: 14px;
+    min-height: 40px;
+    padding: 7px 12px;
+    color: var(--dlg-text);
     font-size: 12.5px;
+
+    > label,
+    > span:first-child {
+      flex-shrink: 0;
+      color: var(--dlg-text);
+      font-weight: 400;
+    }
   }
 
-  .wifi-details-dl {
+  // ─── Inputs & Select ───────────────────────────────────────────────
+  .wifi-dialog .mac-input {
+    flex: 1;
+    min-width: 0;
+    max-width: 230px;
+    height: 26px;
+    padding: 0 9px;
+    border: 1px solid var(--dlg-input-border);
+    border-radius: 6px;
+    background: var(--dlg-input-bg);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.18);
+    color: var(--dlg-text);
+    font: inherit;
+    font-size: 12.5px;
+    transition:
+      border-color 120ms ease,
+      box-shadow 120ms ease,
+      background-color 120ms ease;
+
+    &::placeholder {
+      color: var(--dlg-muted);
+      opacity: 0.72;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: var(--sys-accent, #0a84ff);
+      box-shadow:
+        0 0 0 3px rgba(10, 132, 255, 0.28),
+        inset 0 1px 2px rgba(0, 0, 0, 0.14);
+    }
+  }
+
+  .wifi-dialog .mac-select-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+
+    &::after {
+      content: '';
+      position: absolute;
+      right: 8px;
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      background: var(--sys-accent, #0a84ff);
+      pointer-events: none;
+    }
+
+    &::before {
+      content: '';
+      position: absolute;
+      right: 12px;
+      z-index: 1;
+      width: 4px;
+      height: 4px;
+      border-right: 1.5px solid #fff;
+      border-bottom: 1.5px solid #fff;
+      transform: translateY(-1px) rotate(45deg);
+      pointer-events: none;
+    }
+  }
+
+  .wifi-dialog .mac-select {
+    appearance: none;
+    -webkit-appearance: none;
+    height: 24px;
+    padding: 0 28px 0 9px;
+    border: 1px solid var(--dlg-input-border);
+    border-radius: 6px;
+    background: var(--dlg-select-bg);
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.14),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    color: var(--dlg-text);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+
+    &:focus {
+      outline: none;
+      border-color: var(--sys-accent, #0a84ff);
+      box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.28);
+    }
+
+    option {
+      background: #2b2d32;
+      color: #fff;
+    }
+  }
+
+  // ─── Details & Advanced extras ─────────────────────────────────────
+  .wifi-dialog .wifi-details-dl {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 10px 12px;
+    border: 1px solid var(--dlg-group-border);
+    border-radius: 10px;
+    background: var(--dlg-group-bg);
+    font-size: 12px;
+
+    > div {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    dt {
+      color: var(--dlg-muted);
+    }
+
+    dd {
+      margin: 0;
+      color: var(--dlg-text);
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  .wifi-dialog .wifi-mac-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 4px;
+    color: var(--dlg-muted);
+    font-size: 12px;
+
+    code {
+      color: var(--dlg-text);
+      font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+      font-size: 11.5px;
+    }
+  }
+
+  .wifi-dialog .wifi-advanced-section {
     display: flex;
     flex-direction: column;
     gap: 6px;
+  }
+
+  .wifi-dialog .wifi-advanced-header {
+    padding-left: 4px;
+    color: var(--dlg-muted);
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+
+  .wifi-dialog .wifi-advanced-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 140px;
+    overflow-y: auto;
+    padding: 8px 10px;
+    border: 1px solid var(--dlg-group-border);
+    border-radius: 10px;
+    background: var(--dlg-group-bg);
+  }
+
+  .wifi-dialog .wifi-advanced-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12.5px;
+  }
+
+  // ─── Footer Buttons ────────────────────────────────────────────────
+  .wifi-dialog .wifi-dialog-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 2px;
+
+    &.between {
+      justify-content: space-between;
+    }
+  }
+
+  .wifi-dialog .wifi-sheet-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 72px;
+    height: 24px;
+    padding: 0 12px;
+    border-radius: 6px;
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      background-color 120ms ease,
+      filter 120ms ease,
+      transform 100ms ease;
+
+    &:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    &:disabled {
+      opacity: 0.42;
+      cursor: default;
+    }
+
+    &.small {
+      min-width: auto;
+      height: 21px;
+      padding: 0 9px;
+      font-size: 11.5px;
+    }
+
+    &.secondary {
+      border: 1px solid var(--dlg-input-border);
+      background: var(--dlg-btn-bg);
+      box-shadow:
+        0 1px 2px rgba(0, 0, 0, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      color: var(--dlg-text);
+
+      &:hover:not(:disabled) {
+        background: var(--dlg-btn-hover);
+      }
+
+      &.danger-text {
+        color: #ff6961;
+      }
+    }
+
+    &.primary {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: linear-gradient(180deg, #1a8cff 0%, #007aff 100%);
+      box-shadow:
+        0 1px 3px rgba(0, 122, 255, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      color: #fff;
+
+      &:hover:not(:disabled) {
+        filter: brightness(1.08);
+      }
+    }
+  }
+
+  // ─── Light Theme ───────────────────────────────────────────────────
+  body.light-theme .wifi-dialog-backdrop .wifi-dialog {
+    --dlg-bg: rgba(245, 245, 247, 0.86);
+    --dlg-border: rgba(0, 0, 0, 0.12);
+    --dlg-highlight: rgba(255, 255, 255, 0.8);
+    --dlg-group-bg: rgba(0, 0, 0, 0.03);
+    --dlg-group-border: rgba(0, 0, 0, 0.08);
+    --dlg-divider: rgba(0, 0, 0, 0.08);
+    --dlg-text: rgba(29, 29, 31, 0.92);
+    --dlg-muted: rgba(29, 29, 31, 0.56);
+    --dlg-input-bg: rgba(255, 255, 255, 0.88);
+    --dlg-input-border: rgba(0, 0, 0, 0.14);
+    --dlg-select-bg: rgba(255, 255, 255, 0.9);
+    --dlg-btn-bg: rgba(255, 255, 255, 0.85);
+    --dlg-btn-hover: #ffffff;
+    --dlg-shadow:
+      0 24px 54px rgba(0, 0, 0, 0.2), 0 4px 14px rgba(0, 0, 0, 0.08),
+      0 0 0 0.5px rgba(0, 0, 0, 0.08);
+
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, transparent 45%), var(--dlg-bg) !important;
+
+    .mac-input {
+      box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.05);
+    }
+
+    .mac-select option {
+      background: #ffffff;
+      color: #1d1d1f;
+    }
+
+    .wifi-sheet-btn.secondary.danger-text {
+      color: #d70015;
+    }
+  }
+
+  @keyframes wifiBackdropFade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes wifiDialogPop {
+    from {
+      opacity: 0;
+      transform: scale(0.96) translateY(-6px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+
+  // Bluetooth dialog
+  .wifi-details-grid {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px 12px;
     margin: 0;
     padding: 8px 12px;
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 8px;
     background: rgba(255, 255, 255, 0.04);
     font-size: 12.5px;
-
-    > div {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-    }
 
     dt {
       color: rgba(255, 255, 255, 0.55);
@@ -393,11 +762,12 @@
 
   .mac-input,
   .mac-select {
+    box-sizing: border-box;
     height: 26px;
     padding: 0 8px;
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 6px;
-    background: rgba(255, 255, 255, 0.08);
+    background: rgba(0, 0, 0, 0.22);
     color: #fff;
     font-size: 12.5px;
   }
@@ -446,6 +816,15 @@
     &.between {
       justify-content: space-between;
     }
+
+    .wifi-dialog.add-network-dialog {
+      box-sizing: border-box;
+      width: min(460px, calc(100vw - 28px));
+      max-width: 460px;
+      max-height: calc(100vh - 28px);
+      overflow: auto;
+      background: rgb(24 28 28 / 82%);
+    }
   }
 
   .danger-text {
@@ -469,7 +848,8 @@
     .wifi-feedback,
     .wifi-dialog-subtitle,
     .wifi-mac-row,
-    .wifi-details-dl dt {
+    .wifi-details-dl dt,
+    .wifi-details-grid dt {
       color: rgba(29, 29, 31, 0.58);
     }
 
@@ -486,8 +866,36 @@
     .wifi-sheet-row,
     .wifi-advanced-header,
     .wifi-advanced-item,
-    .wifi-details-dl dd {
+    .wifi-details-dl dd,
+    .wifi-details-grid dd {
       color: rgba(29, 29, 31, 0.92);
+    }
+
+    .wifi-sheet-group,
+    .wifi-details-dl,
+    .wifi-details-grid {
+      border-color: rgba(0, 0, 0, 0.08);
+      background: rgba(0, 0, 0, 0.03);
+    }
+
+    .mac-input,
+    .mac-select {
+      border-color: rgba(0, 0, 0, 0.14);
+      background: rgba(0, 0, 0, 0.06);
+      color: rgba(29, 29, 31, 0.92);
+    }
+
+    .mac-select option {
+      background: #fff;
+      color: rgba(29, 29, 31, 0.92);
+    }
+
+    .wifi-dialog-close {
+      color: rgba(29, 29, 31, 0.55);
+
+      &:hover {
+        color: rgba(29, 29, 31, 0.9);
+      }
     }
 
     .toggle-hint-desc {
@@ -521,6 +929,147 @@
       &:hover {
         background: rgba(0, 0, 0, 0.1);
       }
+    }
+  }
+}
+
+// The dialog
+:is(html, body).light-theme .wifi-dialog-backdrop {
+  background: rgba(22, 24, 28, 0.22);
+}
+
+:is(html, body).light-theme .wifi-dialog-backdrop .wifi-dialog {
+  --dlg-bg: rgba(248, 248, 250, 0.96);
+  --dlg-border: rgba(0, 0, 0, 0.16);
+  --dlg-highlight: rgba(255, 255, 255, 0.9);
+  --dlg-group-bg: rgba(0, 0, 0, 0.025);
+  --dlg-group-border: rgba(0, 0, 0, 0.1);
+  --dlg-divider: rgba(0, 0, 0, 0.09);
+  --dlg-text: rgba(29, 29, 31, 0.94);
+  --dlg-muted: rgba(29, 29, 31, 0.58);
+  --dlg-input-bg: rgba(255, 255, 255, 0.88);
+  --dlg-input-border: rgba(0, 0, 0, 0.14);
+  --dlg-select-bg: rgba(255, 255, 255, 0.9);
+  --dlg-btn-bg: rgba(0, 0, 0, 0.06);
+  --dlg-btn-hover: rgba(0, 0, 0, 0.1);
+  --dlg-shadow: 0 22px 54px rgba(0, 0, 0, 0.22), 0 4px 14px rgba(0, 0, 0, 0.1);
+
+  background: var(--dlg-bg) !important;
+  color: var(--dlg-text);
+
+  h2 {
+    color: var(--dlg-text);
+  }
+
+  .wifi-dialog-subtitle {
+    color: var(--dlg-muted);
+  }
+
+  .mac-input,
+  .mac-select {
+    border-color: var(--dlg-input-border);
+    background-color: var(--dlg-input-bg);
+    color: var(--dlg-text);
+  }
+
+  .mac-select option {
+    background: #fff;
+    color: #1d1d1f;
+  }
+
+  .wifi-sheet-group,
+  .wifi-details-dl,
+  .wifi-advanced-list {
+    border-color: var(--dlg-group-border);
+    background: var(--dlg-group-bg);
+  }
+
+  .wifi-sheet-divider {
+    background: var(--dlg-divider);
+  }
+
+  .wifi-sheet-row,
+  .wifi-details-dl dd {
+    color: var(--dlg-text);
+  }
+
+  .wifi-details-dl dt,
+  .wifi-advanced-header {
+    color: var(--dlg-muted);
+  }
+}
+
+:is(html, body).light-theme .wifi-dialog-backdrop .wifi-dialog.add-network-dialog {
+  border-color: rgba(0, 0, 0, 0.15);
+  background: rgba(248, 248, 250, 0.97) !important;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.24),
+    0 0 0 1px rgba(0, 0, 0, 0.08) !important;
+  color: #1d1d1f;
+
+  .add-network-header {
+    border-bottom-color: rgba(0, 0, 0, 0.1);
+
+    h2 {
+      color: #1d1d1f;
+    }
+
+    .wifi-dialog-subtitle {
+      color: rgba(29, 29, 31, 0.62);
+    }
+  }
+
+  .wifi-profile-form {
+    border-color: rgba(0, 0, 0, 0.12);
+    background: rgba(0, 0, 0, 0.025);
+  }
+
+  .wifi-profile-row {
+    border-bottom-color: rgba(0, 0, 0, 0.1);
+
+    label {
+      color: rgba(29, 29, 31, 0.92);
+    }
+
+    .mac-input,
+    .mac-select {
+      color: #1d1d1f;
+    }
+
+    .mac-input::placeholder {
+      color: rgba(29, 29, 31, 0.42);
+    }
+  }
+
+  .wifi-password-reveal {
+    color: rgba(29, 29, 31, 0.92);
+
+    .wifi-password-switch {
+      border-color: rgba(0, 0, 0, 0.12);
+      background: rgba(120, 120, 128, 0.3);
+
+      &::after {
+        background: #fff;
+      }
+    }
+  }
+
+  .add-network-actions {
+    border-top-color: rgba(0, 0, 0, 0.12);
+
+    .apple-btn-secondary {
+      border-color: rgba(0, 0, 0, 0.1);
+      background: rgba(0, 0, 0, 0.07);
+      color: #1d1d1f;
+
+      &:hover {
+        background: rgba(0, 0, 0, 0.12);
+      }
+    }
+
+    .apple-btn-primary:disabled {
+      background: rgba(120, 120, 128, 0.2);
+      color: rgba(29, 29, 31, 0.36);
     }
   }
 }

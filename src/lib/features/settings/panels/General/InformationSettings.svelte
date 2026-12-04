@@ -5,6 +5,8 @@
   import SpecRow from '../SpecRow.svelte';
   import { githubStatus } from '$lib/stores/githubStatus.svelte';
 
+  import MacMiniM5Pro_img from '$lib/assets/images/About_This_Mac/MacMiniM5Pro.png';
+
   let copiedSerial = $state(false);
 
   onMount(() => {
@@ -24,53 +26,9 @@
   <!-- ── Centered Mac mini hero ── -->
   <header class="info-hero">
     <div class="info-device" aria-hidden="true">
-      <svg viewBox="0 0 120 84" fill="none" role="presentation">
-        <defs>
-          <linearGradient
-            id="info-mini-body"
-            x1="60"
-            y1="24"
-            x2="60"
-            y2="72"
-            gradientUnits="userSpaceOnUse"
-          >
-            <stop stop-color="currentColor" stop-opacity="0.2" />
-            <stop offset="1" stop-color="currentColor" stop-opacity="0.07" />
-          </linearGradient>
-          <linearGradient
-            id="info-mini-top"
-            x1="60"
-            y1="22"
-            x2="60"
-            y2="33"
-            gradientUnits="userSpaceOnUse"
-          >
-            <stop stop-color="currentColor" stop-opacity="0.16" />
-            <stop offset="1" stop-color="currentColor" stop-opacity="0.04" />
-          </linearGradient>
-        </defs>
-        <ellipse cx="60" cy="75" rx="32" ry="4" fill="currentColor" opacity="0.1" />
-        <rect
-          x="24"
-          y="24"
-          width="72"
-          height="46"
-          rx="9"
-          fill="url(#info-mini-body)"
-          stroke="currentColor"
-          stroke-opacity="0.32"
-        />
-        <path d="M24 33h72" stroke="currentColor" stroke-opacity="0.12" />
-        <rect x="24" y="24" width="72" height="9" rx="4.5" fill="url(#info-mini-top)" />
-        <g transform="translate(53.5 39) scale(0.54)" fill="currentColor" opacity="0.58">
-          <path
-            d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-.8 1.94-.8s.16 1.06-.59 1.91c-.7.81-1.87.76-1.87.76s-.21-1.02.52-1.87z"
-          />
-        </g>
-        <circle cx="34" cy="62" r="1.8" fill="currentColor" opacity="0.24" />
-        <rect x="40" y="61" width="26" height="2" rx="1" fill="currentColor" opacity="0.18" />
-      </svg>
+      <img src={MacMiniM5Pro_img} alt="Mac mini M5 Pro" />
     </div>
+
     <h2 class="info-device-name">Mac mini</h2>
     <p class="info-device-model">M5, 2026</p>
   </header>
