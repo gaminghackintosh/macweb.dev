@@ -1,0 +1,1 @@
+import{av as d,b$ as n,br as u,am as c,bw as p}from"./QMgYcSo9.js";function b(s,o,e){d(()=>{var a=n(()=>o(s,e?.())||{});if(e&&a?.update){var t=!1,f={};u(()=>{var r=e();c(r),t&&p(f,r)&&(f=r,a.update(r))}),t=!0}if(a?.destroy)return()=>a.destroy()})}export{b as a};

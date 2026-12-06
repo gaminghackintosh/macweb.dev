@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
 
-    <title>macweb.dev — Svelte 5</title>
+    <title>macweb.dev · Svelte 5</title>
     <meta
       name="description"
       content="macOS-like desktop environment in your browser, rebuilt with Svelte 5 and SvelteKit."
@@ -27,12 +27,15 @@
       (() => {
         const configuredAssets = '.';
         const path = location.pathname.replace(/\/$/, '');
+        const knownBase = path.startsWith('/macweb.dev/svelte')
+          ? '/macweb.dev/svelte'
+          : path.startsWith('/macweb.dev')
+            ? '/macweb.dev'
+            : '';
         const assets =
           configuredAssets && configuredAssets !== '.'
             ? configuredAssets.replace(/\/$/, '')
-            : path.endsWith('/classic')
-              ? path.slice(0, -'/classic'.length)
-              : path;
+            : knownBase;
         const marker = 'data-era-head';
         const classicPath = `${assets}/classic`;
 
@@ -51,8 +54,10 @@
           document.head.appendChild(meta);
         };
 
-        window.setEraIcons = (isClassic) => {
+        window.setEraIcons = (isClassic, isError = false) => {
           document.querySelectorAll(`[${marker}]`).forEach((element) => element.remove());
+
+          if (isError) return;
 
           const folder = isClassic ? 'favicons-classic' : 'favicons';
           createLink({ rel: 'icon', href: `${assets}/${folder}/favicon.ico` });
@@ -109,33 +114,36 @@
             );
         };
 
-        window.setEraIcons(path === classicPath || path.startsWith(`${classicPath}/`));
+        const isClassicPath = path === classicPath || path.startsWith(`${classicPath}/`);
+        const isErrorPath = path !== assets && !isClassicPath;
+        window.setEraIcons(isClassicPath, isErrorPath);
       })();
     </script>
 
-    <link href="./_app/immutable/entry/start.BBvovEoR.js" rel="modulepreload">
-		<link href="./_app/immutable/chunks/wHaDKIfn.js" rel="modulepreload">
-		<link href="./_app/immutable/chunks/gsBYv3Hi.js" rel="modulepreload">
-		<link href="./_app/immutable/entry/app.DNwZK3TM.js" rel="modulepreload">
-		<link href="./_app/immutable/chunks/DE6e8PO9.js" rel="modulepreload">
-		<link href="./_app/immutable/chunks/fAcwjVr7.js" rel="modulepreload">
-		<link href="./_app/immutable/chunks/CWwXbdWL.js" rel="modulepreload">
-		<link href="./_app/immutable/chunks/-Ap0051j.js" rel="modulepreload">
-		<link href="./_app/immutable/chunks/CH5_BNLm.js" rel="modulepreload">
-		<link href="./_app/immutable/nodes/0.DjXCxkY4.js" rel="modulepreload">
-		<link href="./_app/immutable/chunks/BY5PiCCf.js" rel="modulepreload">
-		<link href="./_app/immutable/chunks/DjPnlnrF.js" rel="modulepreload">
-		<link href="./_app/immutable/nodes/3.BJBYnUAx.js" rel="modulepreload">
-		<link href="./_app/immutable/chunks/C2o6iN6-.js" rel="modulepreload">
+    <link href="./_app/immutable/entry/start.CQz8mUEn.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/QMgYcSo9.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CJYR4xT9.js" rel="modulepreload">
+		<link href="./_app/immutable/entry/app.Cq5aletp.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BPByPBhp.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BQRP0BK6.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/6TrGLA7j.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CS_JT1HT.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BWY-SA0V.js" rel="modulepreload">
+		<link href="./_app/immutable/nodes/0.CV-2XL-1.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/2WCy8Dzg.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/D7HhNMW0.js" rel="modulepreload">
+		<link href="./_app/immutable/nodes/3.CPoHWWth.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/Dgee_zCD.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DdQTqrHo.js" rel="modulepreload">
 		
-		<link href="./_app/immutable/assets/0.Ddy2xsmY.css" rel="stylesheet">
+		<link href="./_app/immutable/assets/0.0HH_jCJe.css" rel="stylesheet">
 		<link href="./_app/immutable/assets/3.sRIq79wr.css" rel="stylesheet">
   </head>
   <body data-sveltekit-preload-data="hover">
     <div style="display: contents">
 			<script>
 				{
-					__sveltekit_n9udli = {
+					__sveltekit_x1hfo7 = {
 						base: new URL(".", location).pathname.slice(0, -1),
 						assets: "/macweb.dev"
 					};
@@ -143,8 +151,8 @@
 					const element = document.currentScript.parentElement;
 
 					Promise.all([
-						import("./_app/immutable/entry/start.BBvovEoR.js"),
-						import("./_app/immutable/entry/app.DNwZK3TM.js")
+						import("./_app/immutable/entry/start.CQz8mUEn.js"),
+						import("./_app/immutable/entry/app.Cq5aletp.js")
 					]).then(([kit, app]) => {
 						kit.start(app, element);
 					});
