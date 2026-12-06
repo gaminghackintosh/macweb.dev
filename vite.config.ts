@@ -17,17 +17,36 @@ export default defineConfig(({ command }) => {
         configureServer(server) {
           server.middlewares.use((req, res, next) => {
             const url = req.originalUrl ?? '';
+            const requestUrl = new URL(url, 'http://localhost');
+            const pathname = requestUrl.pathname;
             if (
-              url === '/' ||
-              url === '/index.html' ||
-              url === '/macweb.dev' ||
-              url === '/macweb.dev/'
+              pathname === '/' ||
+              pathname === '/index.html' ||
+              pathname === '/macweb.dev' ||
+              pathname === '/macweb.dev/'
             ) {
               res.statusCode = 302;
               res.setHeader('Location', `${SVELTE_BASE}/`);
               res.end();
               return;
             }
+
+            const acceptsHtml = req.headers.accept?.includes('text/html');
+            const isInternalRequest =
+              pathname.startsWith(SVELTE_BASE) ||
+              pathname.startsWith(REACT_BASE) ||
+              pathname.startsWith('/@') ||
+              pathname.startsWith('/src/') ||
+              pathname.startsWith('/node_modules/') ||
+              pathname.startsWith('/__vite');
+
+            if (acceptsHtml && !isInternalRequest && !pathname.includes('.')) {
+              res.statusCode = 302;
+              res.setHeader('Location', `${SVELTE_BASE}${pathname}${requestUrl.search}`);
+              res.end();
+              return;
+            }
+
             next();
           });
         }

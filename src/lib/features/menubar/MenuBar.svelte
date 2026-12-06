@@ -10,7 +10,6 @@
   import DisplayPanel from './MenuBar/DisplayPanel.svelte';
   import { APPLE_MENU_OPTIONS, MENU_OPTIONS, type AppleMenuOption } from './MenuBar/constants';
 
-  import batteryIcon from '$lib/assets/icons/menuBar/battery_charge.png';
   import wifiIcon from '$lib/assets/icons/menuBar/wi-fi.png';
   import controlCenterIcon from '$lib/assets/icons/menuBar/control_center.svg';
 
@@ -248,7 +247,6 @@
     >
       <img src={controlCenterIcon} alt="Control Center" class="menuBar__iconImg" />
     </div>
-    <img src={batteryIcon} alt="Battery" class="menuBar__iconImg" />
     <MenuBarStatusIcon
       name="Wifi"
       label="Wi-Fi"

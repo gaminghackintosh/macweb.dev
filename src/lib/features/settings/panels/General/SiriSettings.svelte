@@ -24,7 +24,6 @@
     <SettingsRow label="Language">
       <select class="ctrl-select ms-select" bind:value={language}>
         <option>English</option>
-        <option>Русский</option>
         <option>Español</option>
         <option>Deutsch</option>
         <option>Français</option>

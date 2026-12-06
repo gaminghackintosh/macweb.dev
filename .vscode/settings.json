@@ -1,9 +1,25 @@
 {
-    "search.exclude": {
-        "**/node_modules": false
-    },
-    "files.exclude": {
-        "**/node_modules": true
-    },
-    "workbench.colorTheme": "GitHub Dark"
+  "search.exclude": {
+    "**/node_modules": false
+  },
+  "files.exclude": {
+    "**/node_modules": true
+  },
+  "workbench.iconTheme": "material-icon-theme",
+  "editor.colorDecorators": true,
+  "colorize.languages": [
+    "css",
+    "scss",
+    "sass",
+    "less",
+    "html",
+    "javascript",
+    "javascriptreact",
+    "typescript",
+    "typescriptreact",
+    "svelte"
+  ],
+  "[svelte]": {
+    "editor.colorDecorators": true
+  }
 }

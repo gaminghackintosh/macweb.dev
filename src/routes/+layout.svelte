@@ -12,13 +12,15 @@
     page.url.pathname.replace(/\/$/, '') === classicPath ||
       page.url.pathname.startsWith(`${classicPath}/`)
   );
+  const isError = $derived(page.status >= 400);
 
-  function updateEraIcons(classic: boolean) {
-    const setter = (window as Window & { setEraIcons?: (value: boolean) => void }).setEraIcons;
-    setter?.(classic);
+  function updateEraIcons(classic: boolean, error: boolean) {
+    const setter = (window as Window & { setEraIcons?: (classic: boolean, error?: boolean) => void })
+      .setEraIcons;
+    setter?.(classic, error);
   }
 
-  $effect(() => updateEraIcons(isClassic));
+  $effect(() => updateEraIcons(isClassic, isError));
 
   onMount(() => {
     const preventNativeMenu = (event: MouseEvent) => {

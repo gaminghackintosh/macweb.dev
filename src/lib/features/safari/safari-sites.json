@@ -1,0 +1,50 @@
+[
+  {
+    "host": "svelte.dev",
+    "label": "Svelte",
+    "description": "Official Svelte documentation"
+  },
+  {
+    "host": "vite.dev",
+    "label": "Vite",
+    "description": "Official Vite documentation"
+  },
+  {
+    "host": "github.com",
+    "label": "GitHub",
+    "description": "Source and project pages"
+  },
+  {
+    "host": "developer.apple.com",
+    "label": "Apple Developer",
+    "description": "Apple developer documentation"
+  },
+  {
+    "host": "dortania.github.io",
+    "label": "Dortania",
+    "description": "OpenCore documentation"
+  },
+  {
+    "host": "duckduckgo.com",
+    "label": "DuckDuckGo",
+    "description": "Private search results"
+  },
+  {
+    "host": "www.apple.com",
+    "label": "Apple",
+    "description": "Apple official website",
+    "embed": false
+  },
+  {
+    "host": "github.com",
+    "label": "Marivessence",
+    "description": "My Profile on GitHub",
+    "path": "/gaminghackintosh/"
+  },
+  {
+    "host": "github.com",
+    "label": "macweb.dev",
+    "description": "Repository on GitHub",
+    "path": "/gaminghackintosh/macweb.dev"
+  }
+]

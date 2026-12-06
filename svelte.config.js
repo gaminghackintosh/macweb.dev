@@ -4,11 +4,13 @@ import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 const config = {
   preprocess: vitePreprocess(),
   kit: {
-    adapter: adapter({ fallback: '200.html' }),
+    adapter: adapter({
+      pages: 'build',
+      assets: 'build',
+      fallback: '404.html'
+    }),
     paths: {
-      base: process.env.NODE_ENV === 'production'
-        ? '/macweb.dev'
-        : '/macweb.dev/svelte'
+      base: process.env.NODE_ENV === 'production' ? '/macweb.dev' : '/macweb.dev/svelte'
     },
     alias: {
       $styles: 'src/styles',

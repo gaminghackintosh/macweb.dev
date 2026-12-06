@@ -7,15 +7,6 @@
 
 <SettingsPanel title="Lock Screen" icon="lockscreen">
   <SettingsGroup label="Lock Screen" class="ms-group">
-    <SettingsRow label="Turn display off on battery after">
-      <select class="ctrl-select ms-select">
-        <option>1 minute</option>
-        <option>5 minutes</option>
-        <option>10 minutes</option>
-        <option>15 minutes</option>
-      </select>
-    </SettingsRow>
-    <div class="sg-divider"></div>
     <SettingsRow label="Turn display off on power adapter after">
       <select class="ctrl-select ms-select">
         <option>1 minute</option>

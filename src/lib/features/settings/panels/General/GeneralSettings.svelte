@@ -67,14 +67,18 @@
     <InformationSettings />
   </SettingsPanel>
 {:else if view === 'language'}
-  <SettingsPanel title="Language &amp; Region" onBack={backToOverview} class="settings-pane--compact">
+  <SettingsPanel
+    title="Language &amp; Region"
+    onBack={backToOverview}
+    class="settings-pane--compact"
+  >
     <SettingsGroup label="Language &amp; Region" class="ms-group">
       <SettingsRow label="Language">
         <select class="ctrl-select ms-select" bind:value={language}>
           <option>English</option>
-          <option>Русский</option>
           <option>Español</option>
           <option>Deutsch</option>
+          <option>Français</option>
         </select>
       </SettingsRow>
       <div class="sg-divider"></div>

@@ -139,6 +139,10 @@ $badge-red-l: var(--sys-danger);
   }
 }
 
+.sidebar-traffic-lights:hover .traffic-light svg {
+  opacity: 1;
+}
+
 // ─── Search ──────────────────────────────────────────────────────────
 .sidebar-search {
   padding: 0 10px 8px;

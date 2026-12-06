@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
 
-    <title>macweb.dev — Svelte 5</title>
+    <title>macweb.dev · Svelte 5</title>
     <meta
       name="description"
       content="macOS-like desktop environment in your browser, rebuilt with Svelte 5 and SvelteKit."
@@ -27,12 +27,15 @@
       (() => {
         const configuredAssets = '%sveltekit.assets%';
         const path = location.pathname.replace(/\/$/, '');
+        const knownBase = path.startsWith('/macweb.dev/svelte')
+          ? '/macweb.dev/svelte'
+          : path.startsWith('/macweb.dev')
+            ? '/macweb.dev'
+            : '';
         const assets =
           configuredAssets && configuredAssets !== '.'
             ? configuredAssets.replace(/\/$/, '')
-            : path.endsWith('/classic')
-              ? path.slice(0, -'/classic'.length)
-              : path;
+            : knownBase;
         const marker = 'data-era-head';
         const classicPath = `${assets}/classic`;
 
@@ -51,8 +54,10 @@
           document.head.appendChild(meta);
         };
 
-        window.setEraIcons = (isClassic) => {
+        window.setEraIcons = (isClassic, isError = false) => {
           document.querySelectorAll(`[${marker}]`).forEach((element) => element.remove());
+
+          if (isError) return;
 
           const folder = isClassic ? 'favicons-classic' : 'favicons';
           createLink({ rel: 'icon', href: `${assets}/${folder}/favicon.ico` });
@@ -109,7 +114,9 @@
             );
         };
 
-        window.setEraIcons(path === classicPath || path.startsWith(`${classicPath}/`));
+        const isClassicPath = path === classicPath || path.startsWith(`${classicPath}/`);
+        const isErrorPath = path !== assets && !isClassicPath;
+        window.setEraIcons(isClassicPath, isErrorPath);
       })();
     </script>
 

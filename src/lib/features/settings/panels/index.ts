@@ -23,7 +23,6 @@ export { default as DesktopDockSettings } from './Personalization/DesktopDockSet
 export { default as DisplaysSettings } from './Personalization/DisplaysSettings.svelte';
 export { default as WallpaperSettings } from './Personalization/WallpaperSettings.svelte';
 export { default as ScreenSaverSettings } from './Personalization/ScreenSaverSettings.svelte';
-export { default as EnergySaverSettings } from './Personalization/EnergySaverSettings.svelte';
 
 export { default as LockscreenSettings } from './Security/LockScreenSettings.svelte';
 export { default as LoginpasswordSettings } from './Security/LoginPasswordSettings.svelte';

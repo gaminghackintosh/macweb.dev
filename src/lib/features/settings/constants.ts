@@ -36,7 +36,6 @@ import {
   ControlCenterSettings,
   DesktopDockSettings,
   DisplaysSettings,
-  EnergySaverSettings,
   FocusSettings,
   GameCenterSettings,
   GameControllersSettings,
@@ -100,7 +99,6 @@ export const PANELS: Record<string, Component> = {
   desktopdock: DesktopDockSettings,
   displays: DisplaysSettings,
   screensaver: ScreenSaverSettings,
-  battery: EnergySaverSettings,
 
   usersgroups: UsersSettings,
   loginitems: LoginItemsSettings,
@@ -260,7 +258,6 @@ export const MENU_SECTIONS: MenuSection[] = [
         iconType: 'image',
         accent: '#5e5ce6'
       },
-      { id: 'battery', label: 'Battery', icon: 'BatteryFull', iconType: 'ui', accent: '#30d158' }
     ]
   },
   {
