@@ -1,7 +1,7 @@
 <script lang="ts">
-  import AssetIcon from '$components/AssetIcon.svelte';
-  import { FINDER_ICON_PATHS } from '$lib/constants/finderIcons';
-import { APP_ICONS, APP_ICONS_LIGHT } from '$lib/constants/paths';
+  import AssetIcon from '$lib/components/icons/AssetIcon.svelte';
+  import { FINDER_ICON_PATHS } from '$lib/icons/finderIcons';
+import { APP_ICONS, APP_ICONS_LIGHT } from '$lib/config/paths';
 
   interface FinderFileIconData {
     name: string;

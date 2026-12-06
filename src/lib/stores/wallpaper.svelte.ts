@@ -1,4 +1,4 @@
-import { WALLPAPER_GROUPS, DEFAULT_WALLPAPER } from '$lib/constants/wallpapers';
+import { WALLPAPER_GROUPS, DEFAULT_WALLPAPER } from '$lib/wallpapers/wallpapers';
 import type { Wallpaper } from '$lib/types';
 
 const tahoe = WALLPAPER_GROUPS.find((group) => group.id === 'Tahoe')?.wallpapers ?? [];

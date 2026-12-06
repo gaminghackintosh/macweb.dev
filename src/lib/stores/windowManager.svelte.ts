@@ -1,6 +1,6 @@
 import { browser } from '$app/environment';
-import { APPS } from '$lib/constants/apps';
-import { INITIAL_POSITIONS, MENU_BAR_HEIGHT } from '$lib/constants/positions';
+import { APPS } from '$lib/config/apps';
+import { INITIAL_POSITIONS, MENU_BAR_HEIGHT } from '$lib/config/positions';
 import type { WindowState } from '$lib/types';
 
 const FALLBACK_DOCK_RESERVE = 88;

@@ -11,14 +11,14 @@
   let { appId, onClose, onMinimize, onZoom }: Props = $props();
 
   const loaders: Record<string, () => Promise<any>> = {
-    finder: () => import('$features/finder/FinderContent.svelte'),
-    safari: () => import('$features/safari/SafariContent.svelte'),
-    notes: () => import('$features/notes/NotesContent.svelte'),
-    terminal: () => import('$features/terminal/TerminalContent.svelte'),
-    music: () => import('$features/music/MusicContent.svelte'),
-    calendar: () => import('$features/calendar/CalendarContent.svelte'),
-    calculator: () => import('$features/calculator/CalculatorContent.svelte'),
-    settings: () => import('$features/settings/SettingsApp.svelte')
+    finder: () => import('$lib/features/finder/FinderContent.svelte'),
+    safari: () => import('$lib/features/safari/SafariContent.svelte'),
+    notes: () => import('$lib/features/notes/NotesContent.svelte'),
+    terminal: () => import('$lib/features/terminal/TerminalContent.svelte'),
+    music: () => import('$lib/features/music/MusicContent.svelte'),
+    calendar: () => import('$lib/features/calendar/CalendarContent.svelte'),
+    calculator: () => import('$lib/features/calculator/CalculatorContent.svelte'),
+    settings: () => import('$lib/features/settings/SettingsApp.svelte')
   };
 
   let Loaded = $state<any>(null);

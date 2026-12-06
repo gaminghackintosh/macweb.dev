@@ -2,7 +2,7 @@
   import SettingsPanel from '../../components/SettingsPanel.svelte';
   import SettingsGroup from '../../components/SettingsGroup.svelte';
   import ToggleSwitch from '../../components/ToggleSwitch.svelte';
-  import UiIcon from '$lib/components/UiIcon.svelte';
+  import UiIcon from '$lib/components/icons/UiIcon.svelte';
 
   interface VpnConfiguration {
     id: number;

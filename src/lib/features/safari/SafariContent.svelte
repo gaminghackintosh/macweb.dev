@@ -162,7 +162,7 @@
 
 <script lang="ts">
   import { base } from '$app/paths';
-  import UiIcon from '$lib/components/UiIcon.svelte';
+  import UiIcon from '$lib/components/icons/UiIcon.svelte';
   import safariSites from './safari-sites.json';
   import { onDestroy } from 'svelte';
   import { useWindowContext } from '$lib/context/window';

@@ -26,7 +26,15 @@
   }
 </script>
 
-<div class="about-mac-backdrop" onclick={handleBackdropClick} role="presentation">
+<div
+  class="about-mac-backdrop"
+  onclick={handleBackdropClick}
+  role="presentation"
+  oncontextmenu={(event) => {
+    event.preventDefault();
+    event.stopPropagation();
+  }}
+>
   <div class="about-mac-window">
     <div class="about-mac-titlebar">
       <div class="about-mac-traffic">

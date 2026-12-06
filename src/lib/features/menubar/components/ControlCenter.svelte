@@ -1,5 +1,5 @@
 <script lang="ts">
-  import UiIcon from '$lib/components/UiIcon.svelte';
+  import UiIcon from '$lib/components/icons/UiIcon.svelte';
 
   import { theme } from '$lib/stores/theme.svelte';
   import { wifiState } from '$lib/stores/wifi.svelte';

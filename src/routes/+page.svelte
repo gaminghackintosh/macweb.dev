@@ -1,13 +1,13 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import Desktop from '$components/Desktop.svelte';
-  import Dock from '$components/Dock.svelte';
-  import WindowList from '$components/WindowList.svelte';
-  import ContextMenu from '$components/ContextMenu.svelte';
-  import BootScreen from '$components/BootScreen.svelte';
-  import MobileNotSupported from '$components/MobileNotSupported.svelte';
-  import VersionSwitcher from '$components/VersionSwitcher.svelte';
-  import MenuBar from '$features/menubar/MenuBar.svelte';
+  import Desktop from '$lib/components/desktop/Desktop.svelte';
+  import Dock from '$lib/components/desktop/Dock.svelte';
+  import WindowList from '$lib/components/desktop/WindowList.svelte';
+  import ContextMenu from '$lib/components/desktop/ContextMenu.svelte';
+  import BootScreen from '$lib/components/chrome/BootScreen.svelte';
+  import MobileNotSupported from '$lib/components/chrome/MobileNotSupported.svelte';
+  import VersionSwitcher from '$lib/components/chrome/VersionSwitcher.svelte';
+  import MenuBar from '$lib/features/menubar/MenuBar.svelte';
   import { theme } from '$lib/stores/theme.svelte';
   import { wallpaper } from '$lib/stores/wallpaper.svelte';
   import { contextMenu } from '$lib/stores/contextMenu.svelte';
@@ -47,7 +47,7 @@
 </script>
 
 <svelte:head>
-  <title>macweb.dev — Svelte 5</title>
+  <title>macweb.dev · Svelte 5</title>
   <meta
     name="description"
     content="macOS-like desktop environment in your browser, rebuilt with Svelte 5 and SvelteKit."

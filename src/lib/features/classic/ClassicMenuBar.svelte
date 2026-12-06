@@ -1,5 +1,5 @@
 <script lang="ts">
-  import AppleIcon from '$components/AppleIcon.svelte';
+  import AppleIcon from '$lib/components/icons/AppleIcon.svelte';
   import { classicDesktop } from './state.svelte';
 
   let showAppleMenu = $state(false);

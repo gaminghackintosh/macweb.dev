@@ -1,9 +1,8 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
-  import { resolveWallpaperPath } from '$lib/constants/wallpaper-loader';
+  import { resolveWallpaperPath } from '$lib/wallpapers/wallpaper-loader';
 
   interface Props {
-    /** Относительный путь к файлу обоев (см. constants/wallpapers.ts). */
     wallpaper: string;
     onContextMenu?: (event: MouseEvent) => void;
     children: Snippet;

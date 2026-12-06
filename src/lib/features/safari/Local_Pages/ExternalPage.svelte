@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onDestroy } from 'svelte';
-  import UiIcon from '$lib/components/UiIcon.svelte';
+  import UiIcon from '$lib/components/icons/UiIcon.svelte';
 
   interface Props {
     url: string;

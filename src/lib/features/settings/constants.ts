@@ -1,5 +1,3 @@
-import type { Component } from 'svelte';
-
 import type { IconName } from '$lib/icons/uiIcons';
 import WifiBadgeIcon from '$lib/assets/icons/Settings_menuSections/Network/wi-fi_black.png';
 import BluetoothBadgeIcon from '$lib/assets/icons/Settings_menuSections/Network/Bluetooth.png';
@@ -28,41 +26,6 @@ import Wallet_Icon from '$lib/assets/icons/Settings_menuSections/OtherPart/Walle
 import AppleIntelligence_Icon from '$lib/assets/icons/Settings_menuSections/General/Apple_Intelligence_AI.webp';
 import SpotlightSettings_Icon from '$lib/assets/icons/Settings_menuSections/General/spotlight-tahoe-icon.png';
 
-import {
-  AccessibilitySettings,
-  AirPodsSettings,
-  AppearanceSettings,
-  BluetoothSettings,
-  ControlCenterSettings,
-  DesktopDockSettings,
-  DisplaysSettings,
-  FocusSettings,
-  GameCenterSettings,
-  GameControllersSettings,
-  GeneralSettings,
-  InternetAccountsSettings,
-  KeyboardSettings,
-  LockscreenSettings as LockScreenSettings,
-  LoginItemsSettings,
-  LoginpasswordSettings as LoginPasswordSettings,
-  MouseSettings,
-  NetworkSettings,
-  NotificationsSettings,
-  PasswordsSettings,
-  PrivacySettings,
-  PrintersSettings,
-  ScreenSaverSettings,
-  ScreenTimeSettings,
-  SiriSettings,
-  SoundSettings,
-  SpotlightSettings,
-  TrackpadSettings,
-  UsersgroupsSettings as UsersSettings,
-  VPNSettings,
-  WalletSettings,
-  WiFiSettings
-} from '$lib/features/settings/panels';
-
 export interface MenuItem {
   id: string;
   label: string;
@@ -76,47 +39,6 @@ export interface MenuSection {
   id: string;
   items: MenuItem[];
 }
-
-export const PANELS: Record<string, Component> = {
-  wifi: WiFiSettings,
-  bluetooth: BluetoothSettings,
-  network: NetworkSettings,
-  vpn: VPNSettings,
-
-  notifications: NotificationsSettings,
-  sound: SoundSettings,
-  focus: FocusSettings,
-  screentime: ScreenTimeSettings,
-
-  general: GeneralSettings,
-  appearance: AppearanceSettings,
-  accessibility: AccessibilitySettings,
-  controlcenter: ControlCenterSettings,
-  appleintelligence: SiriSettings,
-  spotlight: SpotlightSettings,
-  privacy: PrivacySettings,
-
-  desktopdock: DesktopDockSettings,
-  displays: DisplaysSettings,
-  screensaver: ScreenSaverSettings,
-
-  usersgroups: UsersSettings,
-  loginitems: LoginItemsSettings,
-  lockscreen: LockScreenSettings,
-  loginpassword: LoginPasswordSettings,
-
-  passwords: PasswordsSettings,
-  internetaccounts: InternetAccountsSettings,
-  gamecenter: GameCenterSettings,
-  wallet: WalletSettings,
-
-  airpods: AirPodsSettings,
-  keyboard: KeyboardSettings,
-  mouse: MouseSettings,
-  trackpad: TrackpadSettings,
-  gamecontrollers: GameControllersSettings,
-  printersscanners: PrintersSettings
-};
 
 export const MENU_SECTIONS: MenuSection[] = [
   {

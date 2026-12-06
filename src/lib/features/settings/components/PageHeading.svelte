@@ -1,5 +1,5 @@
 <script lang="ts">
-  import UiIcon from '$lib/components/UiIcon.svelte';
+  import UiIcon from '$lib/components/icons/UiIcon.svelte';
 
   interface Props {
     title: string;

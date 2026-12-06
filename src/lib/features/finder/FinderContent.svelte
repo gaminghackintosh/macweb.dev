@@ -1,5 +1,5 @@
 <script module lang="ts">
-  import { APPS } from '$lib/constants/apps';
+  import { APPS } from '$lib/config/apps';
 
   interface FileEntry {
     name: string;
@@ -363,7 +363,7 @@
 
 <script lang="ts">
   import { onDestroy, onMount } from 'svelte';
-  import UiIcon from '$lib/components/UiIcon.svelte';
+  import UiIcon from '$lib/components/icons/UiIcon.svelte';
   import { useWindowContext } from '$lib/context/window';
   import { contextMenu } from '$lib/stores/contextMenu.svelte';
   import { theme } from '$lib/stores/theme.svelte';

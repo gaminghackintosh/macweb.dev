@@ -1,4 +1,4 @@
-import { APP_ICONS, APP_ICONS_LIGHT, APP_ICON_FALLBACK } from '$lib/constants/paths';
+import { APP_ICONS, APP_ICONS_LIGHT, APP_ICON_FALLBACK } from '$lib/config/paths';
 
 export const APPS = [
   {

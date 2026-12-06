@@ -3,7 +3,7 @@
   import type { WindowState } from '$lib/types';
   import { provideWindowContext } from '$lib/context/window';
   import { windowManager } from '$lib/stores/windowManager.svelte';
-  import { MENU_BAR_HEIGHT } from '$lib/constants/positions';
+  import { MENU_BAR_HEIGHT } from '$lib/config/positions';
 
   interface Props {
     win: WindowState;

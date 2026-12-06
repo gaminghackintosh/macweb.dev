@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { WALLPAPER_GROUPS } from '$lib/constants/wallpapers';
-  import { resolveWallpaperPath } from '$lib/constants/wallpaper-loader';
+  import { WALLPAPER_GROUPS } from '$lib/wallpapers/wallpapers';
+  import { resolveWallpaperPath } from '$lib/wallpapers/wallpaper-loader';
   import { wallpaper } from '$lib/stores/wallpaper.svelte';
   import type { Wallpaper } from '$lib/types';
   import SettingsPanel from '$lib/features/settings/components/SettingsPanel.svelte';

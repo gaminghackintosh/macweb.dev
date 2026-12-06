@@ -1,10 +1,10 @@
 <script lang="ts">
   import { onDestroy, onMount } from 'svelte';
-  import { APPS } from '$lib/constants/apps';
+  import { APPS } from '$lib/config/apps';
   import { theme } from '$lib/stores/theme.svelte';
   import { windowManager } from '$lib/stores/windowManager.svelte';
   import type { AppDescriptor } from '$lib/types';
-  import AssetIcon from './AssetIcon.svelte';
+  import AssetIcon from '../icons/AssetIcon.svelte';
 
   const GITHUB_APP = {
     id: 'github',

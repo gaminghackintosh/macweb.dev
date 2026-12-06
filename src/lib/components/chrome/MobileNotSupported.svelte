@@ -97,6 +97,13 @@
 
 <div class="mns-backdrop">
   <div class="mns-panel" role="dialog" aria-modal="true" aria-labelledby="mns-heading">
+    <div class="mns-card__chrome">
+      <span></span>
+      <span></span>
+      <span></span>
+      <code>macweb://error</code>
+    </div>
+
     <div class="mns-telemetry">
       <span class="mns-dot" aria-hidden="true"></span>
       <span>VIEWPORT {viewportWidth || '—'}×{viewportHeight || '—'}</span>

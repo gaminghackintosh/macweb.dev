@@ -3,7 +3,7 @@
   import SettingsGroup from '$lib/features/settings/components/SettingsGroup.svelte';
   import SettingsRow from '$lib/features/settings/components/SettingsRow.svelte';
   import ToggleSwitch from '$lib/features/settings/components/ToggleSwitch.svelte';
-  import UiIcon from '$lib/components/UiIcon.svelte';
+  import UiIcon from '$lib/components/icons/UiIcon.svelte';
   import type { IconName } from '$lib/icons/uiIcons';
 
   let limitUsage = $state(false);

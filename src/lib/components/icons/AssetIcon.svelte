@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { resolveAssetUrl } from '$lib/constants/resolveIcon';
+  import { resolveAssetUrl } from '$lib/icons/resolveIcon';
 
   interface Props {
     path?: string | null;

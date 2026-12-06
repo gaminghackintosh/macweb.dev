@@ -1,7 +1,9 @@
 <script lang="ts">
+  import type { Component } from 'svelte';
   import { useWindowContext } from '$lib/context/window';
   import type { Wallpaper } from '$lib/types';
-  import { MENU_SECTIONS, PANELS } from './constants';
+  import { MENU_SECTIONS } from './constants';
+  import { PANEL_LOADERS } from './panels';
   import SettingsSidebar from './components/SettingsSidebar.svelte';
   import AboutPanel from './panels/AboutSettings.svelte';
   import WallpaperPanel from './panels/Personalization/WallpaperSettings.svelte';
@@ -54,7 +56,23 @@
     onWallpaperChange?.(wp);
   }
 
-  const PanelComponent = $derived(PANELS[activeTab]);
+  // Panels are code-split (see ./panels/index.ts): load the chunk for the active
+  // tab and drop the result if the user switched tabs while it was in flight.
+  let PanelComponent = $state<Component | null>(null);
+
+  $effect(() => {
+    const tab = activeTab;
+    PanelComponent = null;
+    const loader = PANEL_LOADERS[tab];
+    if (!loader) return;
+    let cancelled = false;
+    loader().then((module) => {
+      if (!cancelled) PanelComponent = module.default;
+    });
+    return () => {
+      cancelled = true;
+    };
+  });
 </script>
 
 <div class="settings-container flex h-full w-full overflow-hidden">

@@ -3,7 +3,7 @@
   import SettingsPanel from '../../components/SettingsPanel.svelte';
   import SettingsGroup from '../../components/SettingsGroup.svelte';
   import ToggleSwitch from '../../components/ToggleSwitch.svelte';
-  import UiIcon from '$lib/components/UiIcon.svelte';
+  import UiIcon from '$lib/components/icons/UiIcon.svelte';
   import NetworkRow from './NetworkRow.svelte';
   import ToggleRow from './ToggleRow.svelte';
   import { wifiState } from '$lib/stores/wifi.svelte';

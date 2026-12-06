@@ -1,14 +1,14 @@
 <script lang="ts">
-  import AppleIcon from '$components/AppleIcon.svelte';
+  import AppleIcon from '$lib/components/icons/AppleIcon.svelte';
   import { windowManager } from '$lib/stores/windowManager.svelte';
   import { wifiState } from '$lib/stores/wifi.svelte';
   import { bluetoothState } from '$lib/stores/bluetooth.svelte';
 
-  import MenuBarClock from './MenuBar/MenuBarClock.svelte';
-  import MenuBarStatusIcon from './MenuBar/MenuBarStatusIcon.svelte';
-  import ControlCenter from './MenuBar/ControlCenter.svelte';
-  import DisplayPanel from './MenuBar/DisplayPanel.svelte';
-  import { APPLE_MENU_OPTIONS, MENU_OPTIONS, type AppleMenuOption } from './MenuBar/constants';
+  import MenuBarClock from './components/MenuBarClock.svelte';
+  import MenuBarStatusIcon from './components/MenuBarStatusIcon.svelte';
+  import ControlCenter from './components/ControlCenter.svelte';
+  import DisplayPanel from './components/DisplayPanel.svelte';
+  import { APPLE_MENU_OPTIONS, MENU_OPTIONS, type AppleMenuOption } from './components/constants';
 
   import wifiIcon from '$lib/assets/icons/menuBar/wi-fi.png';
   import controlCenterIcon from '$lib/assets/icons/menuBar/control_center.svg';

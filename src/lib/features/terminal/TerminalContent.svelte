@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import UiIcon from '$lib/components/UiIcon.svelte';
+  import UiIcon from '$lib/components/icons/UiIcon.svelte';
   import { useWindowContext } from '$lib/context/window';
   import { githubStatus } from '$lib/stores/githubStatus.svelte';
   import { windowManager } from '$lib/stores/windowManager.svelte';
