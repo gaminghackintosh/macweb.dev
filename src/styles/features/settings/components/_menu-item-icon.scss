@@ -4,7 +4,11 @@
 // ═══════════════════════════════════════════════════════════════════
 
 .settings-container {
+  .dark-theme-icon { display: block; }
+  .light-theme-icon { display: none; }
+
   .menu-item-badge-icon {
     filter: brightness(0) invert(1);
   }
 }
+

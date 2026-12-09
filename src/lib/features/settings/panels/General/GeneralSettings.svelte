@@ -3,6 +3,8 @@
   import SettingsGroup from '../../components/SettingsGroup.svelte';
   import SettingsRow from '../../components/SettingsRow.svelte';
   import ToggleSwitch from '../../components/ToggleSwitch.svelte';
+  import GeneralSectionIcon from '../../components/GeneralSectionIcon.svelte';
+  import generalIcon from '$lib/assets/icons/apps/Light_Themes/settings_1.png';
   import InformationSettings from './InformationSettings.svelte';
   import { settingsNavigation } from '$lib/stores/settingsNavigation.svelte';
 
@@ -25,41 +27,101 @@
 </script>
 
 {#if view === 'overview'}
-  <SettingsPanel title="General" class="settings-pane--compact">
+  {#snippet aboutIcon()}<GeneralSectionIcon name="about" />{/snippet}
+  {#snippet updateIcon()}<GeneralSectionIcon name="update" />{/snippet}
+  {#snippet storageIcon()}<GeneralSectionIcon name="storage" />{/snippet}
+  {#snippet careIcon()}<GeneralSectionIcon name="applecare" />{/snippet}
+  {#snippet airdropIcon()}<GeneralSectionIcon name="airdrop" />{/snippet}
+  {#snippet autofillIcon()}<GeneralSectionIcon name="autofill" />{/snippet}
+  {#snippet clockIcon()}<GeneralSectionIcon name="datetime" />{/snippet}
+  {#snippet globeIcon()}<GeneralSectionIcon name="language" />{/snippet}
+  {#snippet listIcon()}<GeneralSectionIcon name="loginitems" />{/snippet}
+
+  <SettingsPanel
+    title="General"
+    headingTitle=""
+    class="general-settings-page"
+    iconSrc={generalIcon}
+    description="Manage your overall setup and preferences for Mac, such as software updates, device language, AirDrop, and more."
+  >
     <SettingsGroup class="ms-group">
-      <SettingsRow label="Information" chevron onClick={() => (view = 'information')} />
+      <SettingsRow
+        label="About"
+        chevron
+        icon={aboutIcon}
+        iconBg="transparent"
+        onClick={() => (view = 'information')}
+      />
       <div class="sg-divider"></div>
-      <SettingsRow label="Software Update" chevron onClick={() => (view = 'system')} />
+      <SettingsRow
+        label="Software Update"
+        chevron
+        icon={updateIcon}
+        iconBg="transparent"
+        onClick={() => (view = 'system')}
+      />
       <div class="sg-divider"></div>
-      <SettingsRow label="Storage" chevron onClick={() => (view = 'system')} />
+      <SettingsRow
+        label="Storage"
+        chevron
+        icon={storageIcon}
+        iconBg="transparent"
+        onClick={() => (view = 'system')}
+      />
     </SettingsGroup>
 
     <SettingsGroup class="ms-group">
-      <SettingsRow label="AirDrop &amp; Handoff" chevron onClick={() => {}} />
-      <div class="sg-divider"></div>
-      <SettingsRow label="Login Items &amp; Extensions" chevron onClick={() => {}} />
+      <SettingsRow
+        label="AppleCare & Warranty"
+        chevron
+        icon={careIcon}
+        iconBg="transparent"
+        onClick={() => {}}
+      />
     </SettingsGroup>
 
     <SettingsGroup class="ms-group">
-      <SettingsRow label="AppleCare &amp; Warranty" chevron onClick={() => {}} />
+      <SettingsRow
+        label="AirDrop & Handoff"
+        chevron
+        icon={airdropIcon}
+        iconBg="transparent"
+        onClick={() => {}}
+      />
     </SettingsGroup>
 
     <SettingsGroup class="ms-group">
-      <SettingsRow label="Language &amp; Region" chevron onClick={() => (view = 'language')} />
+      <SettingsRow
+        label="AutoFill & Passwords"
+        chevron
+        icon={autofillIcon}
+        iconBg="transparent"
+        onClick={() => {}}
+      />
       <div class="sg-divider"></div>
-      <SettingsRow label="Date &amp; Time" chevron onClick={() => (view = 'system')} />
-    </SettingsGroup>
-
-    <SettingsGroup class="ms-group">
-      <SettingsRow label="Sharing" chevron onClick={() => {}} />
+      <SettingsRow
+        label="Date & Time"
+        chevron
+        icon={clockIcon}
+        iconBg="transparent"
+        onClick={() => (view = 'system')}
+      />
       <div class="sg-divider"></div>
-      <SettingsRow label="Time Machine" chevron onClick={() => {}} />
-    </SettingsGroup>
-
-    <SettingsGroup class="ms-group">
-      <SettingsRow label="Transfer or Reset" chevron onClick={() => {}} />
+      <SettingsRow
+        label="Language & Region"
+        chevron
+        icon={globeIcon}
+        iconBg="transparent"
+        onClick={() => (view = 'language')}
+      />
       <div class="sg-divider"></div>
-      <SettingsRow label="Startup Disk" chevron onClick={() => {}} />
+      <SettingsRow
+        label="Login Items & Extensions"
+        chevron
+        icon={listIcon}
+        iconBg="transparent"
+        onClick={() => {}}
+      />
     </SettingsGroup>
   </SettingsPanel>
 {:else if view === 'information'}

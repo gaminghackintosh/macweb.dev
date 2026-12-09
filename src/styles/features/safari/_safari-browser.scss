@@ -1,5 +1,16 @@
 // ═══════════════════════════════════════════════════════════════════
-//  SAFARI — classic window chrome, tabs, address bar
+//  SAFARI — КАРКАС ОКНА (chrome layout)
+//
+//  Здесь структура окна: корневой контейнер, оверлей фона, тулбар,
+//  кнопки, адресная строка, вкладки, .sf__body и legacy-заглушки.
+//
+//  Содержимое страниц ............ _safari-pages.scss
+//  Тема (переменные, dark/light) .. _safari-modern.scss
+//  Локальные страницы/игры ....... _surprise-pages.scss
+//
+//  Правила ниже — базовые, их перекрывает _safari-modern.scss.
+//  Поэтому цвета здесь держим минимальными и берём из --sf-*,
+//  когда это возможно.
 // ═══════════════════════════════════════════════════════════════════
 
 @use '../../base/variables' as *;
@@ -16,7 +27,7 @@
   color: rgba(255, 255, 255, 0.92);
 }
 
-// ── Background Overlay ─────────────────────────
+// ─── Background overlay ───────────────────────────────────────────
 .sf__bg-overlay {
   position: absolute;
   inset: 0;
@@ -29,6 +40,9 @@
   transform: translateZ(0);
 }
 
+// ═══════════════════════════════════════════════════════════════════
+//  TOOLBAR
+// ═══════════════════════════════════════════════════════════════════
 .sf__toolbar {
   position: relative;
   z-index: 1;
@@ -43,14 +57,6 @@
   z-index: 10;
 
   transform: translateZ(0);
-}
-
-.sf__toolbar-top {
-  display: flex;
-  align-items: center;
-  height: 44px;
-  padding: 0 12px;
-  gap: 12px;
 }
 
 .sf__toolbar-left {
@@ -136,13 +142,6 @@
   }
 }
 
-.sf__toolbar-center {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
 .sf__nav-buttons {
   display: flex;
   align-items: center;
@@ -173,6 +172,7 @@
   }
 }
 
+// ─── Address bar ──────────────────────────────────────────────────
 .sf__address {
   display: flex;
   align-items: center;
@@ -271,20 +271,8 @@
 }
 
 // ═══════════════════════════════════════════════════════════════════
-//  TABS BAR
+//  TABS
 // ═══════════════════════════════════════════════════════════════════
-.sf__tabs-bar {
-  display: flex;
-  align-items: center;
-  height: 32px;
-  padding: 0 8px;
-  gap: 4px;
-  overflow-x: auto;
-  background: rgba(30, 30, 35, 0.85);
-
-  transform: translateZ(0);
-}
-
 .sf__tab {
   display: flex;
   align-items: center;
@@ -344,28 +332,8 @@
   }
 }
 
-.sf__new-tab-btn {
-  width: 24px;
-  height: 24px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(255, 255, 255, 0.08);
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  color: rgba(255, 255, 255, 0.7);
-  transition: all 0.2s;
-  flex-shrink: 0;
-
-  &:hover {
-    background: rgba(255, 255, 255, 0.15);
-    color: white;
-  }
-}
-
 // ═══════════════════════════════════════════════════════════════════
-//  BODY
+//  BODY — контейнер контента (страницы описаны в _safari-pages.scss)
 // ═══════════════════════════════════════════════════════════════════
 .sf__body {
   position: relative;
@@ -373,210 +341,4 @@
   flex: 1;
   overflow-y: auto;
   background: rgba(0, 0, 0, 0.2);
-}
-
-// ═══════════════════════════════════════════════════════════════════
-//  BLOCKED PAGE
-// ═══════════════════════════════════════════════════════════════════
-.sf__blocked {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  height: 100%;
-  min-height: 400px;
-  text-align: center;
-  padding: 40px;
-  background: rgba(22, 22, 26, 0.65);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-
-  transform: translateZ(0);
-}
-
-.sf__blocked-icon {
-  font-size: 52px;
-  margin-bottom: 16px;
-  opacity: 0.8;
-}
-
-.sf__blocked h2 {
-  font-size: 18px;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.9);
-  margin: 0 0 10px;
-}
-
-.sf__blocked p {
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.5);
-  max-width: 460px;
-  line-height: 1.5;
-  margin: 0 0 24px;
-}
-
-.sf__blocked-back {
-  background: rgba(10, 132, 255, 0.18);
-  border: 1px solid rgba(10, 132, 255, 0.35);
-  border-radius: 8px;
-  color: #5ac8fa;
-  padding: 8px 20px;
-  font-size: 13px;
-  font-weight: 500;
-  font-family: inherit;
-  cursor: pointer;
-  transition: background 0.15s;
-
-  &:hover {
-    background: rgba(10, 132, 255, 0.3);
-  }
-}
-
-/* =========================================================
-   LIGHT THEME
-========================================================= */
-
-.light-theme {
-  .sf {
-    color: rgba(0, 0, 0, 0.85);
-  }
-
-  .sf__bg-overlay {
-    background: rgba(255, 255, 255, 0.15);
-  }
-
-  .sf__toolbar {
-    background: rgba(245, 245, 247, 0.85);
-    border-bottom-color: rgba(0, 0, 0, 0.1);
-  }
-
-  .sf__toolbar-top,
-  .sf__tabs-bar {
-    background: rgba(245, 245, 247, 0.85);
-  }
-
-  .sf__icon-btn {
-    color: rgba(0, 0, 0, 0.5);
-
-    &:hover {
-      background: rgba(0, 0, 0, 0.08);
-      color: rgba(0, 0, 0, 0.85);
-    }
-  }
-
-  .sf__nav-btn {
-    color: rgba(0, 0, 0, 0.65);
-
-    &:hover:not(.sf__nav-btn--disabled) {
-      background: rgba(0, 0, 0, 0.08);
-    }
-
-    &--disabled {
-      color: rgba(0, 0, 0, 0.22);
-    }
-  }
-
-  .sf__address {
-    background: rgba(0, 0, 0, 0.06);
-    border-color: rgba(0, 0, 0, 0.1);
-
-    &:focus-within {
-      background: rgba(0, 0, 0, 0.08);
-      border-color: rgba(10, 132, 255, 0.4);
-      box-shadow: 0 0 0 2px rgba(10, 132, 255, 0.15);
-    }
-  }
-
-  .sf__address-icon {
-    color: rgba(0, 0, 0, 0.35);
-
-    &--lock {
-      color: rgba(0, 0, 0, 0.45);
-    }
-  }
-
-  .sf__address-input {
-    color: rgba(0, 0, 0, 0.9);
-
-    &::placeholder {
-      color: rgba(0, 0, 0, 0.32);
-    }
-  }
-
-  .sf__refresh-btn {
-    color: rgba(0, 0, 0, 0.38);
-
-    &:hover {
-      background: rgba(0, 0, 0, 0.08);
-      color: rgba(0, 0, 0, 0.75);
-    }
-  }
-
-  .sf__tabs-bar {
-    background: rgba(245, 245, 247, 0.85);
-  }
-
-  .sf__tab {
-    background: rgba(0, 0, 0, 0.06);
-    color: rgba(0, 0, 0, 0.75);
-
-    &:hover {
-      background: rgba(0, 0, 0, 0.1);
-      color: rgba(0, 0, 0, 0.95);
-
-      .sf__tab-close {
-        color: rgba(0, 0, 0, 0.6);
-
-        &:hover {
-          background: rgba(0, 0, 0, 0.15);
-          color: rgba(0, 0, 0, 0.9);
-        }
-      }
-    }
-
-    &.active {
-      background: rgba(0, 0, 0, 0.12);
-      color: rgba(0, 0, 0, 0.95);
-    }
-
-    .sf__tab-close {
-      color: rgba(0, 0, 0, 0.5);
-    }
-  }
-
-  .sf__new-tab-btn {
-    background: rgba(0, 0, 0, 0.06);
-    color: rgba(0, 0, 0, 0.7);
-
-    &:hover {
-      background: rgba(0, 0, 0, 0.12);
-      color: rgba(0, 0, 0, 0.9);
-    }
-  }
-
-  .sf__body {
-    background: rgba(255, 255, 255, 0.5);
-  }
-
-  .sf__blocked {
-    background: rgba(245, 245, 247, 0.75);
-
-    h2 {
-      color: rgba(0, 0, 0, 0.9);
-    }
-
-    p {
-      color: rgba(0, 0, 0, 0.5);
-    }
-  }
-
-  .sf__blocked-back {
-    background: rgba(10, 132, 255, 0.12);
-    border-color: rgba(10, 132, 255, 0.3);
-    color: #0a84ff;
-
-    &:hover {
-      background: rgba(10, 132, 255, 0.2);
-    }
-  }
 }

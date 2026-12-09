@@ -170,7 +170,9 @@
       if (!resizing) return;
       pendingSize = {
         width:
-          resizeAxis === 'y' ? startSize.width : Math.max(250, startSize.width + ev.clientX - startX),
+          resizeAxis === 'y'
+            ? startSize.width
+            : Math.max(250, startSize.width + ev.clientX - startX),
         height: Math.max(200, startSize.height + ev.clientY - startY)
       };
       if (frame == null) frame = requestAnimationFrame(applyResize);
@@ -235,6 +237,7 @@
   class:app-window--minimized={isMinimized}
   class:app-window--resize-y={allowResize && resizeAxis === 'y'}
   class:app-window--fixed-size={!allowResize}
+  data-app={win.id}
   data-drag-state="idle"
   oncontextmenu={(event) => event.stopPropagation()}
   onmousedown={onFocus}

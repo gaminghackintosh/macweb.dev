@@ -172,6 +172,11 @@
   import SearchResults from './Local_Pages/SearchResults.svelte';
   import EggPage from './Local_Pages/EggPage.svelte';
   import ExternalPage from './Local_Pages/ExternalPage.svelte';
+  import {
+    SAFARI_WALLPAPERS,
+    DEFAULT_SAFARI_WALLPAPER,
+    resolveSafariWallpaper
+  } from '$lib/wallpapers/safari-wallpapers';
 
   interface Props {
     onClose?: () => void;
@@ -236,6 +241,25 @@
     }
   }
 
+  function readWallpaperId(): string {
+    try {
+      const saved = localStorage.getItem('safari_wallpaper');
+      return SAFARI_WALLPAPERS.some((item) => item.id === saved)
+        ? saved!
+        : DEFAULT_SAFARI_WALLPAPER;
+    } catch {
+      return DEFAULT_SAFARI_WALLPAPER;
+    }
+  }
+
+  function readFlag(key: string): boolean {
+    try {
+      return localStorage.getItem(key) === '1';
+    } catch {
+      return false;
+    }
+  }
+
   function saveSaved(key: string, items: SavedItem[]) {
     try {
       localStorage.setItem(key, JSON.stringify(items.slice(0, 40)));
@@ -266,6 +290,12 @@
   let showOverview = $state(false);
   let hoverUrl = $state<string | null>(null);
   let engine = $state<Engine>(readEngine());
+  // Start-page background: id in localStorage, URL resolved lazily.
+  let wallpaperId = $state(readWallpaperId());
+  let wallpaperUrl = $state('');
+  let showWallpapers = $state(false);
+  let swatchUrls = $state<Record<string, string>>({});
+  let promoDismissed = $state(readFlag('safari_promo_dismissed'));
   let konamiBuffer: string[] = [];
   let bookmarks = $state<SavedItem[]>(readSaved('safari_bookmarks'));
   let readingList = $state<SavedItem[]>(readSaved('safari_reading_list'));
@@ -282,6 +312,37 @@
   const ddgUrl = $derived(
     `https://duckduckgo.com/?q=${encodeURIComponent(current?.kind === 'search' ? current.value : '')}`
   );
+
+  $effect(() => {
+    const id = wallpaperId;
+    resolveSafariWallpaper(id).then((url) => (wallpaperUrl = url));
+  });
+
+  async function toggleWallpapers() {
+    showWallpapers = !showWallpapers;
+    if (!showWallpapers || Object.keys(swatchUrls).length) return;
+    const entries = await Promise.all(
+      SAFARI_WALLPAPERS.map(
+        async (item) => [item.id, await resolveSafariWallpaper(item.id)] as const
+      )
+    );
+    swatchUrls = Object.fromEntries(entries);
+  }
+
+  function chooseWallpaper(id: string) {
+    wallpaperId = id;
+    try {
+      localStorage.setItem('safari_wallpaper', id);
+    } catch {}
+    showWallpapers = false;
+  }
+
+  function dismissPromo() {
+    promoDismissed = true;
+    try {
+      localStorage.setItem('safari_promo_dismissed', '1');
+    } catch {}
+  }
 
   function hostOf(url: string) {
     try {
@@ -633,7 +694,17 @@
 </script>
 
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-<div class="sf" role="application" aria-label="Safari browser" onkeydown={handleShellKey}>
+<div
+  class="sf"
+  class:sf--wallpaper={!!wallpaperUrl}
+  role="application"
+  aria-label="Safari browser"
+  onkeydown={handleShellKey}
+>
+  <div
+    class="sf__bg"
+    style:background-image={wallpaperUrl ? `url("${wallpaperUrl}")` : undefined}
+  ></div>
   <div class="sf__bg-overlay"></div>
 
   <div
@@ -957,32 +1028,35 @@
       {#if current?.kind === 'start'}
         <div class="sf__start">
           <div class="sf__start-inner">
-            <div class="sf__start-eyebrow">start page · local directory · privacy report</div>
-
-            <section class="sf__promo">
-              <div class="sf__promo-chrome">
-                <span></span><span></span><span></span><code>macweb://start</code>
-              </div>
-              <div class="sf__promo-art" aria-hidden="true">
-                <span class="sf__promo-compass"><UiIcon name="Compass" size={32} /></span>
-                <span class="sf__promo-chip sf__promo-chip--one">%</span>
-                <span class="sf__promo-chip sf__promo-chip--two">✦</span>
-                <span class="sf__promo-chip sf__promo-chip--three">⌘</span>
-              </div>
-              <div class="sf__promo-copy">
-                <h2>Extensions</h2>
-                <p>
-                  Supercharge your browsing with extensions that find deals, block ads, and do so
-                  much more.
-                </p>
-                <button
-                  class="sf__promo-link"
-                  onclick={() => navigate('safari.apple.com/extensions')}
-                >
-                  Browse Extensions <UiIcon name="ArrowRight" size={12} />
+            {#if !promoDismissed}
+              <section class="sf__promo">
+                <button class="sf__promo-close" onclick={dismissPromo} title="Hide">
+                  <UiIcon name="X" size={11} />
                 </button>
-              </div>
-            </section>
+                <div class="sf__promo-chrome">
+                  <span></span><span></span><span></span><code>macweb://start</code>
+                </div>
+                <div class="sf__promo-art" aria-hidden="true">
+                  <span class="sf__promo-compass"><UiIcon name="Compass" size={32} /></span>
+                  <span class="sf__promo-chip sf__promo-chip--one">%</span>
+                  <span class="sf__promo-chip sf__promo-chip--two">✦</span>
+                  <span class="sf__promo-chip sf__promo-chip--three">⌘</span>
+                </div>
+                <div class="sf__promo-copy">
+                  <h2>Extensions</h2>
+                  <p>
+                    Supercharge your browsing with extensions that find deals, block ads, and do so
+                    much more.
+                  </p>
+                  <button
+                    class="sf__promo-link"
+                    onclick={() => navigate('safari.apple.com/extensions')}
+                  >
+                    Browse Extensions <UiIcon name="ArrowRight" size={12} />
+                  </button>
+                </div>
+              </section>
+            {/if}
 
             <section class="sf__section">
               <h3 class="sf__section-title">Favorites</h3>
@@ -1152,6 +1226,42 @@
 
   {#if hoverUrl}
     <div class="sf__status"><UiIcon name="Globe" size={11} /> {hoverUrl}</div>
+  {/if}
+
+  {#if current?.kind === 'start'}
+    <div class="sf__page-settings-wrap">
+      <button
+        class="sf__page-settings"
+        onclick={toggleWallpapers}
+        title="Page Settings"
+        aria-label="Page Settings"
+      >
+        <UiIcon name="SlidersHorizontal" size={14} />
+      </button>
+
+      {#if showWallpapers}
+        <div class="sf__popover sf__wallpapers">
+          <div class="sf__popover-title">Background</div>
+          <div class="sf__wp-grid">
+            {#each SAFARI_WALLPAPERS as item (item.id)}
+              <button class="sf__wp-option" onclick={() => chooseWallpaper(item.id)}>
+                <span
+                  class="sf__wp-swatch"
+                  class:active={item.id === wallpaperId}
+                  style:background-image={swatchUrls[item.id]
+                    ? `url("${swatchUrls[item.id]}")`
+                    : undefined}
+                >
+                  {#if item.id === wallpaperId}<span class="sf__wp-check">✓</span>{/if}
+                </span>
+                <span class="sf__wp-name">{item.name}</span>
+              </button>
+            {/each}
+          </div>
+          <p class="sf__popover-note">Shown behind the start page, like on macOS.</p>
+        </div>
+      {/if}
+    </div>
   {/if}
 
   {#if showOverview}

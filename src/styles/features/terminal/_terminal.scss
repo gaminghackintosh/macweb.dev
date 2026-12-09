@@ -5,13 +5,8 @@
 @use '../../base/variables' as *;
 @use '../../base/mixins' as *;
 
-// ═══════════════════════════════════════════════════════════════════
-//  TERMINAL — window shell, traffic lights, output, prompt
-// ═══════════════════════════════════════════════════════════════════
-
 .terminal-container {
   // ─── Tokens ──────────────────────────────────────────────────────
-  --terminal-bg: #282a36;
   --terminal-text: #eff0eb;
   --terminal-muted: #97979b;
   --terminal-accent: #9aedff;

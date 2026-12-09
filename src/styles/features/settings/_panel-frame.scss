@@ -1,0 +1,87 @@
+// SETTINGS PANEL FRAME — content scroller, panel box, panel header
+// (split from _settings.scss — rules preserved verbatim)
+
+@use 'tokens' as *;
+
+.settings-content {
+  flex: 1;
+  overflow-y: auto;
+  margin: 5px;
+  box-sizing: border-box;
+  -webkit-overflow-scrolling: touch;
+
+  &::-webkit-scrollbar {
+    width: 5px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 3px;
+  }
+}
+
+.settings-panel {
+  width: 100%;
+  max-width: 580px;
+  min-height: 100%;
+  box-sizing: border-box;
+  margin: 0 auto;
+  animation: panel-enter 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.panel-header {
+  margin: 24px;
+  text-align: center;
+}
+
+.panel-icon {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 14px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+
+  > img {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+    display: block;
+  }
+}
+
+.panel-title {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0 0 8px;
+  color: $text-primary-d;
+  text-align: center;
+}
+
+.panel-description {
+  font-size: 13.5px;
+  color: $text-secondary-d;
+  margin: 0 auto;
+  line-height: 1.5;
+  max-width: 420px;
+  text-align: center;
+}
+
+.panel-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}

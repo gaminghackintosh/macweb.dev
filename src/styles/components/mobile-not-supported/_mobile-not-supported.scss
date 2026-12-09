@@ -1,12 +1,13 @@
 $font-sans:
+  'SF Pro',
+  -apple-system,
+  BlinkMacSystemFont,
   'Helvetica Neue',
   Helvetica,
   Arial,
-  -apple-system,
-  BlinkMacSystemFont,
   sans-serif;
 $font-serif: Georgia, 'Times New Roman', serif;
-$font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+$font-mono: 'SF Mono', ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
 
 $ink: #172b4d;
 $muted: #52647f;

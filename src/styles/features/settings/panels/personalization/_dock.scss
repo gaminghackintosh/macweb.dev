@@ -1,0 +1,42 @@
+// DOCK — dock size slider rows
+// (split from _tahoe-sections.scss — rules preserved verbatim)
+
+.dock-card-title {
+  padding: 6px 10px 0;
+  color: #262626;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.dock-slider-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  padding: 17px 10px 11px;
+}
+
+.dock-slider-col {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.dock-slider-col .ms-slider--inline {
+  width: 100%;
+  height: 4px;
+  flex: 0 0 auto;
+}
+
+.dock-slider-label {
+  color: #262626;
+  font-size: 13px;
+}
+
+.dock-slider-scale {
+  display: flex;
+  justify-content: space-between;
+  color: #737373;
+  font-size: 11px;
+}

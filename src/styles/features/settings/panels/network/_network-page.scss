@@ -1,0 +1,75 @@
+// NETWORK — Network settings page rows (net-row__*)
+// (split from _tahoe-sections.scss — rules preserved verbatim)
+
+.network-settings-page {
+  .net-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 52px;
+    padding: 10px 10px 10px 10px;
+  }
+
+  .net-row__icon {
+    display: grid;
+    place-items: center;
+    width: 25px;
+    height: 25px;
+    flex-shrink: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .net-row__icon--wifi {
+    color: #4590f5;
+  }
+
+  .net-row__icon--firewall {
+    color: #f19d4f;
+  }
+
+  .net-row__icon--bridge {
+    color: #999a9f;
+  }
+
+  .net-row__text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .net-row__title {
+    color: #262626;
+    font-size: 13px;
+    line-height: 1.25;
+  }
+
+  .net-row__status {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #737373;
+    font-size: 11px;
+
+    i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+  }
+
+  .net-row__status--on {
+    color: #248a3d;
+
+    i {
+      background: #65c466;
+    }
+  }
+
+  .net-row__chevron {
+    color: rgba(0, 0, 0, 0.28);
+  }
+}

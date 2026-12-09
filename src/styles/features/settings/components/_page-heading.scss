@@ -10,48 +10,51 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 34px;
-    margin: 10px 0;
+    min-height: 28px;
     color: var(--sys-text);
   }
 
   .page-heading__navigation {
     position: absolute;
     left: 0;
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 18px;
   }
 
   .page-heading__navigation-button {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 2px 6px;
-    border-radius: 30px;
+    padding: 3px 8px;
+    border-radius: 999px;
     border: 1px solid $color-border-lighter;
-    background-color: var(--bg-sidebar);
+    box-sizing: border-box;
   }
 
   .page-heading__divider {
     width: 1px;
-    height: 14px;
+    height: 15px;
     flex-shrink: 0;
     background-color: $color-divider;
   }
 
   .page-heading__chevron {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 20px;
-    height: 24px;
+    width: 22px;
+    height: 22px;
     padding: 0;
     border: 0;
+    border-radius: 999px;
     background: transparent;
     color: var(--sys-text);
     opacity: 0.58;
     cursor: default;
+    transition:
+      opacity 0.14s ease,
+      background-color 0.14s ease,
+      transform 0.1s ease;
 
     &--forward {
       opacity: 0.24;
@@ -63,15 +66,20 @@
 
       &:hover {
         opacity: 1;
+        background: rgba(128, 128, 128, 0.1);
+      }
+
+      &:active {
+        transform: scale(0.94);
       }
     }
   }
 
   .page-heading__title {
     margin: 0;
-    font-size: 14px;
-    font-weight: 600;
-    line-height: 1;
+    font-size: 16px;
+    font-weight: 650;
+    line-height: 1.1;
     letter-spacing: -0.01em;
     text-align: center;
   }
@@ -79,17 +87,120 @@
 
 // ─── Light theme ───────────────────────────────────────────────────
 .light-theme .settings-container {
-  .page-heading__navigation-button {
-    border-color: $light-color-border-lighter;
-    border: 1px solid rgb(0 0 0 / 17%);
-    background-color: var(--bg-sidebar);
-  }
-
   .page-heading__divider {
     background-color: $light-color-divider;
   }
 
   .page-heading__chevron {
     color: $light-color-text-primary;
+  }
+
+  .page-heading__title {
+    color: rgba(29, 29, 31, 0.82);
+    text-align: left;
+  }
+}
+
+// ─── Tahoe pane toolbar ────────────────────────────────────────────
+.settings-panel {
+  .page-heading {
+    justify-content: flex-start;
+    gap: 14px;
+    min-height: 32px;
+    margin: 4px 0 6px;
+  }
+
+  .page-heading__navigation {
+    position: static;
+    flex-shrink: 0;
+  }
+
+  .page-heading__navigation-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 32px;
+    gap: 6px;
+    padding: 0 8px;
+    border-radius: 999px;
+    border: 0;
+  }
+
+  .page-heading__divider {
+    display: block;
+    width: 1px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  .page-heading__chevron {
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    opacity: 0.72;
+
+    &--forward {
+      opacity: 0.25;
+    }
+
+    &--active {
+      opacity: 0.88;
+    }
+  }
+
+  .page-heading__chevron svg {
+    display: block;
+    width: 19px;
+    height: 19px;
+    flex: 0 0 19px;
+  }
+
+  .page-heading__text {
+    padding-left: 0;
+    min-width: 0;
+  }
+
+  .page-heading__title {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.15;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+.light-theme .settings-panel {
+  .page-heading__navigation-button {
+    background: rgba(255, 255, 255, 0.78);
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.04),
+      inset 0 0 0 0.5px rgba(0, 0, 0, 0.04);
+  }
+
+  .page-heading__divider {
+    background-color: rgba(29, 29, 31, 0.14);
+  }
+
+  .page-heading__chevron,
+  .page-heading__title {
+    color: #1d1d1f;
+  }
+}
+
+.dark-theme .settings-panel {
+  .page-heading__navigation-button {
+    background: rgba(255, 255, 255, 0.07);
+    box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.06);
+  }
+
+  .page-heading__divider {
+    background-color: rgba(255, 255, 255, 0.14);
+  }
+
+  .page-heading__chevron,
+  .page-heading__title {
+    color: rgba(255, 255, 255, 0.92);
   }
 }

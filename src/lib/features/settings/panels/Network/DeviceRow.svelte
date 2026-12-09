@@ -75,7 +75,7 @@
     {#if onToggleConnect}
       <button
         type="button"
-        class="apple-btn-secondary apple-btn-compact"
+        class="apple-btn-secondary apple-btn-compact bt-connect-btn"
         onclick={() => onToggleConnect(device)}
       >
         {device.connected ? 'Disconnect' : 'Connect'}

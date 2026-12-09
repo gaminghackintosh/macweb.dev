@@ -1,0 +1,289 @@
+// Shared Settings controls. Feature styles should only override appearance or
+// placement when their context genuinely differs.
+@use 'tokens' as *;
+
+.apple-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-height: 23px;
+  padding: 0 11px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.12s ease,
+    border-color 0.12s ease;
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+}
+
+// ─── Icon badge inside SettingsRow (from removed network panel sheet) ──
+.sr-icon-badge {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  margin-right: 2px;
+  border-radius: 6px;
+  color: #fff;
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+.sr-row:has(.sr-icon-badge) {
+  align-items: center;
+  padding-left: 12px;
+
+  .sr-left {
+    gap: 1px;
+  }
+}
+
+// ─── sg / sr rows, toggle, ctrl-* (from _settings.scss) ────────────
+
+.sg-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sg-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: $text-secondary-d;
+  padding: 0 10px 6px;
+}
+
+.sg-footer {
+  font-size: 11px;
+  color: $text-tertiary-d;
+  padding: 6px 14px 0;
+  line-height: 1.4;
+}
+
+.sg-card {
+  background: var(--sys-window);
+  border: 0.5px solid $card-border-d;
+  border-radius: $radius-card;
+  overflow: hidden;
+}
+
+.sg-divider {
+  height: 0.5px;
+  background: $divider-d;
+  margin: 0 14px;
+}
+
+// ═══════════════════════════════════════════════════════════════════
+//  SETTINGS ROW
+// ═══════════════════════════════════════════════════════════════════
+
+.sr-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 14px;
+  gap: 12px;
+  min-height: 36px;
+  transition: background 0.07s;
+
+  &:first-child {
+    padding-top: 10px;
+  }
+  &:last-child {
+    padding-bottom: 10px;
+  }
+
+  &--clickable {
+    cursor: pointer;
+    &:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+  }
+}
+
+.sr-left {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.sr-label {
+  font-size: 13px;
+  color: $text-primary-d;
+  font-weight: 400;
+}
+
+.sr-desc {
+  font-size: 11px;
+  color: $text-secondary-d;
+  line-height: 1.35;
+}
+
+.sr-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.sr-value {
+  font-size: 12.5px;
+  color: $text-secondary-d;
+}
+
+.sr-chevron {
+  width: 16px;
+  height: 16px;
+  color: $text-tertiary-d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 14px;
+}
+
+// ─── Badges ──────────────────────────────────────────────────────────
+.sr-badge {
+  font-size: 10.5px;
+  font-weight: 500;
+  padding: 2px 7px;
+  border-radius: 7px;
+  line-height: 1.4;
+
+  &--blue {
+    background: var(--sys-accent-soft);
+    color: var(--sys-accent);
+  }
+  &--green {
+    background: var(--sys-success-soft);
+    color: var(--sys-success);
+  }
+  &--gray {
+    background: rgba(118, 118, 128, 0.15);
+    color: $text-secondary-d;
+  }
+  &--red {
+    background: var(--sys-danger-soft);
+    color: var(--sys-danger);
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════
+//  TOGGLE SWITCH — macOS Style
+// ═══════════════════════════════════════════════════════════════════
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.toggle__input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle__track {
+  position: relative;
+  width: 38px;
+  height: 22px;
+  border-radius: 11px;
+  background: rgba(118, 118, 128, 0.28);
+  transition: background 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+  flex-shrink: 0;
+}
+
+.toggle__thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.toggle__input:checked ~ .toggle__track {
+  background: var(--sys-success);
+}
+
+.toggle__input:checked ~ .toggle__track .toggle__thumb {
+  transform: translateX(16px);
+}
+
+// ═══════════════════════════════════════════════════════════════════
+//  FORM CONTROLS
+// ═══════════════════════════════════════════════════════════════════
+
+.ctrl-select {
+  appearance: none;
+  -webkit-appearance: none;
+  background: rgba(255, 255, 255, 0.07);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 12 12'%3E%3Cpath fill='%23888' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 9px center;
+  border: 0.5px solid rgba(255, 255, 255, 0.1);
+  border-radius: $radius-sm;
+  color: $text-primary-d;
+  padding: 5px 26px 5px 10px;
+  font-size: 12.5px;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.12s;
+
+  &:focus {
+    border-color: $accent;
+    box-shadow: 0 0 0 2px rgba(0, 122, 255, 0.14);
+  }
+
+  option {
+    background: #2a2a2e;
+    color: $text-primary-d;
+  }
+}
+
+.ctrl-button {
+  appearance: none;
+  background: rgba(255, 255, 255, 0.07);
+  border: 0.5px solid rgba(255, 255, 255, 0.1);
+  border-radius: $radius-sm;
+  color: $text-primary-d;
+  padding: 5px 12px;
+  font-size: 12.5px;
+  font-weight: 400;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.1s;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+  &:active {
+    transform: scale(0.97);
+  }
+}

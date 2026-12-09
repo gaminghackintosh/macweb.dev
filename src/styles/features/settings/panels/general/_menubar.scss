@@ -1,0 +1,83 @@
+// MENU BAR — menu bar controls (menubar-*, ctrl-number)
+// (split from _tahoe-sections.scss — rules preserved verbatim)
+
+.menubar-settings-page .ms-group .sg-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.menubar-controls-desc {
+  margin: 0;
+  padding: 10px 14px 2px;
+  color: #737373;
+  font-size: 11px;
+  line-height: 1.38;
+}
+
+.menubar-add-controls {
+  align-self: flex-start;
+  margin: 0 6px 4px;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #0a63d8;
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.04);
+  }
+}
+
+.menubar-control-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 8px 14px;
+}
+
+.menubar-control-icon {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: #5b5b5f;
+}
+
+.menubar-control-label {
+  color: #262626;
+  font-size: 13px;
+  line-height: 1.25;
+}
+
+.menubar-control-action {
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #0a63d8;
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.menubar-control-row .ms-select {
+  margin-left: auto;
+}
+
+.ctrl-number {
+  width: 58px;
+  height: 24px;
+  padding: 0 6px;
+  border: 0.5px solid rgba(0, 0, 0, 0.12);
+  border-radius: 6px;
+  background: #ffffff;
+  color: #262626;
+  font: inherit;
+  font-size: 12px;
+  text-align: center;
+}

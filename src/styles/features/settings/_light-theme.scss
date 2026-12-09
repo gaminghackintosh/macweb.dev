@@ -1,0 +1,198 @@
+// LIGHT THEME — shared light-theme overrides for the Settings window
+// (split from _settings.scss — rules preserved verbatim)
+
+@use 'tokens' as *;
+
+.light-theme {
+  color: $text-primary-l;
+
+  .sg-wrapper {
+    background-color: var(--sys-sidebar);
+    border-radius: 12px;
+  }
+
+  // Tahoe System Settings — window canvas, sidebar card and group cards
+  // use the three-step light hierarchy measured on the reference sheet.
+  .settings-container {
+    background: #f0f0f3;
+  }
+
+  .settings-sidebar {
+    background: #f8f8f8;
+    border-color: rgba(0, 0, 0, 0.08);
+    box-shadow: none;
+  }
+
+  .sidebar-search input {
+    background: $search-bg-l;
+    border-color: $search-border-l;
+    color: $text-primary-l;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='M21 21l-4.35-4.35'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: 8px center;
+    background-size: 13px 13px;
+    padding-left: 26px;
+
+    &::placeholder {
+      color: rgba(29, 29, 31, 0.38);
+    }
+
+    &:focus {
+      background-color: rgba(255, 255, 255, 0.9);
+      border-color: rgba(0, 0, 0, 0.15);
+    }
+  }
+
+  .sidebar-apple-id {
+    &:hover {
+      background: $sidebar-hover-l;
+    }
+    &.active {
+      background: $sidebar-active-l;
+    }
+  }
+
+  .apple-id-name {
+    color: $text-primary-l;
+  }
+  .apple-id-email {
+    color: $text-secondary-l;
+  }
+
+  .software-update {
+    &:hover {
+      background: $sidebar-hover-l;
+    }
+    .update-text {
+      color: $text-primary-l;
+    }
+    .update-icon {
+      color: $text-secondary-l;
+    }
+  }
+
+  .section-header {
+    color: $text-tertiary-l;
+  }
+
+  .sidebar-divider,
+  .section-divider {
+    background: $divider-l;
+  }
+
+  .tab-item {
+    color: $text-primary-l;
+    &:hover:not(.active) {
+      background: $sidebar-hover-l;
+    }
+    &.active {
+      background: $sidebar-active-l;
+      color: var(--sys-on-accent);
+    }
+  }
+
+  .panel-title {
+    color: $text-primary-l;
+  }
+  .panel-description {
+    color: $text-secondary-l;
+  }
+
+  .panel-icon {
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.02));
+    border-color: rgba(0, 0, 0, 0.08);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+
+    > svg {
+      color: $text-primary-l;
+    }
+  }
+
+  .sg-label {
+    color: #3a3a3c;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 0 0 5px 10px;
+  }
+  .sg-card {
+    border: 0;
+    border-radius: 12px;
+  }
+  .sg-divider {
+    height: 1px;
+    margin: 0 12px;
+    background: rgba(0, 0, 0, 0.07);
+  }
+  .sg-footer {
+    color: #737373;
+    font-size: 11px;
+    line-height: 1.38;
+    padding: 6px 10px 0;
+  }
+
+  .sr-label {
+    color: #262626;
+  }
+  .sr-desc {
+    color: #737373;
+  }
+  .sr-value {
+    color: #737373;
+  }
+  .sr-chevron {
+    color: rgba(0, 0, 0, 0.35);
+  }
+
+  .sr-row--clickable:hover {
+    background: rgba(0, 0, 0, 0.04);
+  }
+
+  .toggle__track {
+    background: rgba(120, 120, 128, 0.24);
+  }
+
+  .ctrl-select {
+    background: rgba(255, 255, 255, 0.75);
+    border-color: rgba(0, 0, 0, 0.1);
+    color: $text-primary-l;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 12 12'%3E%3Cpath fill='%23555' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 9px center;
+    option {
+      background: #f5f5f7;
+      color: $text-primary-l;
+    }
+  }
+
+  .ctrl-button {
+    background: rgba(255, 255, 255, 0.75);
+    border-color: rgba(0, 0, 0, 0.1);
+    &:hover {
+      background: rgba(255, 255, 255, 0.9);
+    }
+  }
+
+  // ─── Wallpaper panel ─────────────────────────────────────────────
+  .wallpaper-group-title {
+    color: $text-primary-l;
+  }
+
+  .wallpaper-card {
+    &:hover {
+      background: rgba(0, 0, 0, 0.03);
+    }
+
+    &.selected {
+      background: rgba(0, 122, 255, 0.08);
+    }
+  }
+
+  .wallpaper-thumbnail {
+    background: rgba(0, 0, 0, 0.04);
+    outline-color: rgba(0, 0, 0, 0.08);
+  }
+
+  .wallpaper-title {
+    color: $text-secondary-l;
+  }
+}

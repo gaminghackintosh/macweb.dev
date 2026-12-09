@@ -5,7 +5,6 @@
 .system-settings-page {
   display: flex;
   flex-direction: column;
-  gap: 16px;
   padding: 0 20px 28px;
 }
 
@@ -22,7 +21,7 @@
 }
 
 .ms-group .sg-card {
-  border-radius: 9px;
+  border-radius: 12px;
 }
 
 .ms-group .sg-label {

@@ -1,0 +1,267 @@
+// DARK THEME — appearance, displays, dock, network, wallpaper overrides
+// (split from _tahoe-sections.scss — rules preserved verbatim)
+
+.dark-theme {
+  .tahoe-card {
+    background: rgb(29 37 42);
+  }
+
+  .tahoe-divider {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .tahoe-link-button {
+    color: #4aa3ff;
+  }
+
+  .tahoe-footnote {
+    color: rgba(255, 255, 255, 0.45);
+  }
+
+  .network-settings-page {
+    .net-row__title {
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .net-row__status {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .net-row__status--on {
+      color: #7ee787;
+    }
+
+    .net-row__chevron {
+      color: rgba(255, 255, 255, 0.35);
+    }
+  }
+
+  .general-settings-page .ms-header-card {
+    background: var(--sys-sidebar);
+  }
+
+  .general-settings-page .ms-header-title {
+    color: rgba(255, 255, 255, 0.94);
+  }
+
+  .general-settings-page .ms-intro {
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  .appearance-card-title,
+  .appearance-header-title,
+  .appearance-color-caption,
+  .appearance-row__title,
+  .dock-card-title,
+  .tahoe-radio,
+  .tahoe-check,
+  .dock-slider-label {
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  .appearance-row__value,
+  .appearance-row__hint,
+  .dock-slider-scale {
+    color: rgba(255, 255, 255, 0.45);
+  }
+
+  .appearance-style-choice {
+    color: rgba(255, 255, 255, 0.55);
+
+    &.is-selected {
+      color: #ffffff;
+    }
+  }
+
+  .tahoe-radio__dot,
+  .tahoe-check__box {
+    background: rgba(255, 255, 255, 0.14);
+    box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.32);
+  }
+
+  .tahoe-radio input:checked + .tahoe-radio__dot {
+    background: #0a84ff;
+    box-shadow: none;
+  }
+
+  .tahoe-check input:checked + .tahoe-check__box {
+    background: #0a84ff;
+    box-shadow: none;
+  }
+
+  .appearance-segmented,
+  .display-resolution-row {
+    background: rgba(255, 255, 255, 0.09);
+  }
+
+  .appearance-segment,
+  .display-resolution-option {
+    color: rgba(255, 255, 255, 0.55);
+
+    &.is-selected {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      box-shadow: none;
+    }
+  }
+
+  .theme-choice {
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .display-preview-name {
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .display-add-button {
+    border-color: rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .wp-hero-info,
+  .wp-hero-preview,
+  .wp-photo-add,
+  .wp-card-thumb {
+    background: rgb(29 37 42);
+  }
+
+  .wallpaper-settings-page .divider {
+    background: rgba(255, 255, 255, 0.09);
+  }
+
+  .wp-hero-row + .wp-hero-row {
+    border-top-color: rgba(255, 255, 255, 0.09);
+  }
+
+  .wp-hero-name,
+  .wp-hero-label,
+  .wp-section-title {
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  .wp-photo-add,
+  .wp-card-name {
+    color: rgba(255, 255, 255, 0.45);
+  }
+
+  .wp-photo-add-icon {
+    color: rgba(255, 255, 255, 0.32);
+  }
+}
+
+// ─── Box model + type corrections ─────────────────────────────────
+.light-theme .settings-panel,
+.dark-theme .settings-panel {
+  .ms-group .sr-row,
+  .sr-row {
+    box-sizing: border-box;
+  }
+
+  .net-row,
+  .menubar-control-row,
+  .appearance-row,
+  .bt-chart-card,
+  .wp-hero-info,
+  .wp-card-thumb {
+    box-sizing: border-box;
+  }
+
+  .ms-header-card .ms-intro {
+    font-size: 11px;
+    line-height: 1.32;
+  }
+
+  .ms-header-copy {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+
+.light-theme .settings-panel.general-settings-page .ms-header-card,
+.dark-theme .settings-panel.general-settings-page .ms-header-card {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 22px 24px 14px;
+  border-radius: 12px;
+  text-align: center;
+  background: #f6f6f6;
+}
+
+.light-theme .settings-panel.general-settings-page .ms-header-icon,
+.dark-theme .settings-panel.general-settings-page .ms-header-icon {
+  width: 54px;
+  height: 54px;
+  margin: 0 auto;
+
+  img {
+    width: 54px;
+    height: 54px;
+    object-fit: contain;
+  }
+}
+
+.light-theme .settings-panel.general-settings-page .ms-header-copy,
+.dark-theme .settings-panel.general-settings-page .ms-header-copy {
+  align-items: center;
+  gap: 10px;
+}
+
+.light-theme .settings-panel.general-settings-page .ms-header-title,
+.dark-theme .settings-panel.general-settings-page .ms-header-title {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+
+.light-theme .settings-panel.general-settings-page .ms-intro,
+.dark-theme .settings-panel.general-settings-page .ms-intro {
+  max-width: 352px;
+  font-size: 12.5px;
+  line-height: 1.36;
+  text-align: center;
+}
+
+.dark-theme .settings-panel.general-settings-page .ms-header-card {
+  background: var(--sys-sidebar);
+}
+
+.dark-theme .settings-panel.general-settings-page .ms-header-title {
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.dark-theme .settings-panel.general-settings-page .ms-intro {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.dark-theme .gen-icon--grey {
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.dark-theme .gen-icon--blue {
+  color: #4aa3ff;
+}
+
+.dark-theme .settings-panel .ms-group .sg-card {
+  background: var(--sys-sidebar);
+  border: 0;
+}
+
+.dark-theme .settings-container .sg-card {
+  background: var(--sys-sidebar);
+}
+
+// Flat pale sidebar for the light Tahoe sheet; the late glass-surface
+// layer otherwise restores the translucent fill.
+.light-theme .settings-container .settings-sidebar {
+  background: #f9f9f9;
+  border-right: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}

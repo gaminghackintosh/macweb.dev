@@ -1,0 +1,90 @@
+// GENERAL — General settings page header (ms-header-*) + row glyphs
+// (split from _tahoe-sections.scss — rules preserved verbatim)
+
+// ─── Section row glyphs (macOS 26 Tahoe) ───────────────────────────
+// Flat outline symbols — no rounded badge behind them.
+.gen-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  color: #86868b;
+
+  svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.gen-icon--grey {
+  color: #86868b;
+}
+
+.gen-icon--blue {
+  color: #0a84ff;
+}
+
+.gen-icon--red {
+  color: #ff3b30;
+}
+
+// The shared row badge becomes a pass-through wrapper for these glyphs.
+.sr-row:has(.gen-icon) .sr-icon-badge {
+  width: auto;
+  height: auto;
+  margin-right: 4px;
+  border-radius: 0;
+  background: none !important;
+}
+
+// Header card: measured from the macOS 26 reference sheet (2x capture).
+.general-settings-page .ms-header-card {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 22px 24px 14px;
+  border-radius: 12px;
+  background: #f6f6f6;
+  text-align: center;
+}
+
+.general-settings-page .ms-header-icon {
+  width: 54px;
+  height: 54px;
+  margin: 0 auto;
+
+  img {
+    width: 54px;
+    height: 54px;
+    object-fit: contain;
+  }
+}
+
+.general-settings-page .ms-header-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.general-settings-page .ms-header-title {
+  color: #1d1d1f;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+
+.general-settings-page .ms-intro {
+  max-width: 352px;
+  color: #6e6e73;
+  font-size: 12.5px;
+  line-height: 1.36;
+  text-align: center;
+}

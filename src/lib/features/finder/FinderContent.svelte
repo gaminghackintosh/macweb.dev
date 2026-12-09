@@ -103,7 +103,7 @@
         size: '4.2 KB',
         modified: 'Today',
         preview:
-          '# macweb.dev\n\nA web-native macOS experience built with React.\n\n## Features\n- Native-like macOS interface\n- Working Finder with file preview\n- Terminal emulator\n- Notes app'
+          '# macweb.dev\n\nA web-native macOS experience built with Svelte (Early React).\n\n## Features\n- Native-like macOS interface\n- Working Finder with file preview\n- Terminal emulator\n- Notes app'
       },
       {
         name: 'LICENSE',
@@ -716,13 +716,6 @@
   </div>
 {/snippet}
 
-{#snippet emptyFolder()}
-  <div class="finder-empty-state">
-    <div class="finder-empty-icon"><FinderIcon variant="empty" /></div>
-    <span>This folder is empty.</span>
-  </div>
-{/snippet}
-
 <div class="finder">
   <div class="finder-layout">
     <!-- SIDEBAR -->
@@ -845,10 +838,10 @@
             aria-label="Back"
             onclick={() => navigateToFolder('macos')}
           >
-            <UiIcon name="ChevronLeft" size={16} strokeWidth={2.2} />
+            <UiIcon name="ChevronLeft" size={24} strokeWidth={1.5} />
           </button>
           <button class="finder-toolbar-button" title="Forward" aria-label="Forward" disabled>
-            <UiIcon name="ChevronRight" size={16} strokeWidth={2.2} />
+            <UiIcon name="ChevronRight" size={24} strokeWidth={1.5} />
           </button>
         </div>
 
@@ -857,20 +850,20 @@
         <div class="finder-toolbar-actions">
           <div class="finder-view-controls" role="group" aria-label="View mode">
             <button
-              class="finder-view-button {viewMode === 'list' ? 'active' : ''}"
-              title="List View"
-              aria-label="List View"
-              onclick={() => (viewMode = 'list')}
-            >
-              <UiIcon name="List" size={15} strokeWidth={2} />
-            </button>
-            <button
               class="finder-view-button {viewMode === 'grid' ? 'active' : ''}"
               title="Icon View"
               aria-label="Icon View"
               onclick={() => (viewMode = 'grid')}
             >
-              <UiIcon name="LayoutGrid" size={15} strokeWidth={2} />
+              <UiIcon name="LayoutGrid" size={15} strokeWidth={1.5} />
+            </button>
+            <button
+              class="finder-view-button {viewMode === 'list' ? 'active' : ''}"
+              title="List View"
+              aria-label="List View"
+              onclick={() => (viewMode = 'list')}
+            >
+              <UiIcon name="List" size={15} strokeWidth={1.5} />
             </button>
             <button
               class="finder-view-button {viewMode === 'columns' ? 'active' : ''}"
@@ -878,7 +871,7 @@
               aria-label="Column View"
               onclick={() => (viewMode = 'columns')}
             >
-              <UiIcon name="Columns3" size={15} strokeWidth={2} />
+              <UiIcon name="Columns3" size={15} strokeWidth={1.5} />
             </button>
           </div>
           <button class="finder-toolbar-action" title="Share" aria-label="Share">
@@ -888,10 +881,10 @@
             <UiIcon name="Tag" size={15} strokeWidth={1.9} />
           </button>
           <button class="finder-toolbar-action" title="More" aria-label="More">
-            <UiIcon name="Ellipsis" size={15} strokeWidth={2} />
+            <UiIcon name="Ellipsis" size={15} strokeWidth={1.5} />
           </button>
           <div class="finder-search-container">
-            <UiIcon name="Search" size={13} strokeWidth={2} class="finder-search-icon" />
+            <UiIcon name="Search" size={13} strokeWidth={1.5} class="finder-search-icon" />
             <input
               type="text"
               placeholder="Search"
@@ -935,27 +928,23 @@
             onmousedown={(event) => event.stopPropagation()}
             role="presentation"
           >
-            {#if currentFiles.length === 0}
-              {@render emptyFolder()}
-            {:else}
-              {#each currentFiles as file (file.name)}
-                <div
-                  data-filename={file.name}
-                  class="finder-grid-item {selectedFiles.includes(file.name) ? 'selected' : ''}"
-                  onclick={(event) => handleFileClick(event, file.name)}
-                  ondblclick={() => handleFileDoubleClick(file)}
-                  oncontextmenu={(event) => handleContextMenu(event, file)}
-                  role="button"
-                  tabindex="0"
-                  onkeydown={(event) => event.key === 'Enter' && handleFileDoubleClick(file)}
-                >
-                  <div class="finder-grid-icon">
-                    <FinderIcon {file} {isGridView} isLightTheme={theme.isLightTheme} />
-                  </div>
-                  <span class="finder-grid-name">{file.name}</span>
+            {#each currentFiles as file (file.name)}
+              <div
+                data-filename={file.name}
+                class="finder-grid-item {selectedFiles.includes(file.name) ? 'selected' : ''}"
+                onclick={(event) => handleFileClick(event, file.name)}
+                ondblclick={() => handleFileDoubleClick(file)}
+                oncontextmenu={(event) => handleContextMenu(event, file)}
+                role="button"
+                tabindex="0"
+                onkeydown={(event) => event.key === 'Enter' && handleFileDoubleClick(file)}
+              >
+                <div class="finder-grid-icon">
+                  <FinderIcon {file} {isGridView} isLightTheme={theme.isLightTheme} />
                 </div>
-              {/each}
-            {/if}
+                <span class="finder-grid-name">{file.name}</span>
+              </div>
+            {/each}
           </div>
         {/if}
 
@@ -989,35 +978,31 @@
         {#if !isGridView && !isColumnView}
           <div class="finder-list-wrapper">
             <div class="finder-list-container" role="presentation">
-              {#if currentFiles.length === 0}
-                {@render emptyFolder()}
-              {:else}
-                {#each currentFiles as file (file.name)}
-                  <div
-                    data-filename={file.name}
-                    class="finder-list-item {selectedFiles.includes(file.name) ? 'selected' : ''}"
-                    onclick={(event) => handleFileClick(event, file.name)}
-                    ondblclick={() => handleFileDoubleClick(file)}
-                    oncontextmenu={(event) => handleContextMenu(event, file)}
-                    role="button"
-                    tabindex="0"
-                    onkeydown={(event) => event.key === 'Enter' && handleFileDoubleClick(file)}
-                  >
-                    <span class="finder-list-icon" style="width:{columnWidths.name}px">
-                      <span class="finder-list-icon-wrapper">
-                        <FinderIcon {file} isLightTheme={theme.isLightTheme} />
-                      </span>
-                      <span class="finder-list-text-name">{file.name}</span>
+              {#each currentFiles as file (file.name)}
+                <div
+                  data-filename={file.name}
+                  class="finder-list-item {selectedFiles.includes(file.name) ? 'selected' : ''}"
+                  onclick={(event) => handleFileClick(event, file.name)}
+                  ondblclick={() => handleFileDoubleClick(file)}
+                  oncontextmenu={(event) => handleContextMenu(event, file)}
+                  role="button"
+                  tabindex="0"
+                  onkeydown={(event) => event.key === 'Enter' && handleFileDoubleClick(file)}
+                >
+                  <span class="finder-list-icon" style="width:{columnWidths.name}px">
+                    <span class="finder-list-icon-wrapper">
+                      <FinderIcon {file} isLightTheme={theme.isLightTheme} />
                     </span>
-                    <span class="finder-list-size" style="width:{columnWidths.size}px">
-                      {file.size}
-                    </span>
-                    <span class="finder-list-modified" style="width:{columnWidths.modified}px">
-                      {formatDate(file.modified)}
-                    </span>
-                  </div>
-                {/each}
-              {/if}
+                    <span class="finder-list-text-name">{file.name}</span>
+                  </span>
+                  <span class="finder-list-size" style="width:{columnWidths.size}px">
+                    {file.size}
+                  </span>
+                  <span class="finder-list-modified" style="width:{columnWidths.modified}px">
+                    {formatDate(file.modified)}
+                  </span>
+                </div>
+              {/each}
             </div>
 
             {#if selectedItem}

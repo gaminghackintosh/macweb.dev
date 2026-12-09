@@ -2,9 +2,9 @@
 //  SETTINGS — Information panel (General → Information)
 // ═══════════════════════════════════════════════════════════════════
 
-@use '../../base/variables' as vars;
+@use '../../../base/variables' as vars;
 
-$font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Monaco, Consolas, monospace;
+$font-mono: 'SF Mono', ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
 
 .about-panel {
   display: flex;
@@ -139,28 +139,6 @@ $font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Monaco, Consolas, mo
     color-mix(in srgb, var(--sys-accent) 72%, white)
   );
   transition: width 0.35s vars.$easing-ease-out;
-}
-
-// ─── SECONDARY CONTROL ──────────────────────────────────────────────
-.apple-btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  height: 26px;
-  padding: 0 11px;
-  border-radius: 6px;
-  border: 0.5px solid;
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 450;
-  line-height: 1;
-  text-decoration: none;
-  white-space: nowrap;
-  cursor: pointer;
-  transition:
-    background-color 0.12s ease,
-    border-color 0.12s ease;
 }
 
 // ─── GITHUB ─────────────────────────────────────────────────────────

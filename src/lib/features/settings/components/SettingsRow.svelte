@@ -26,7 +26,18 @@
   const isClickable = $derived(!!onClick || chevron);
 </script>
 
-<div class="sr-row{isClickable ? ' sr-row--clickable' : ''}" onclick={onClick}>
+<div
+  class="sr-row{isClickable ? ' sr-row--clickable' : ''}"
+  role={isClickable ? 'button' : undefined}
+  tabindex={isClickable ? 0 : undefined}
+  onclick={onClick}
+  onkeydown={(event) => {
+    if (isClickable && (event.key === 'Enter' || event.key === ' ')) {
+      event.preventDefault();
+      onClick?.();
+    }
+  }}
+>
   {#if icon}
     <div class="sr-icon-badge" style={iconBg ? `background: ${iconBg}` : undefined}>
       {@render icon()}

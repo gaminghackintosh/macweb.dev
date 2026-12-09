@@ -1,0 +1,134 @@
+// BLUETOOTH — battery chart blocks (bt-*)
+// (split from _tahoe-sections.scss — rules preserved verbatim)
+
+.bt-chart-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 10px 14px 16px;
+  border-radius: 12px;
+  background: #f7f7f7;
+}
+
+.bt-chart-tabs {
+  display: flex;
+  gap: 2px;
+  align-self: flex-start;
+  padding: 2px;
+  border-radius: 8px;
+  background: rgba(120, 120, 128, 0.12);
+}
+
+.bt-chart-tab {
+  padding: 3px 11px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #6e6e73;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.3;
+  cursor: pointer;
+
+  &.is-active {
+    background: #ffffff;
+    color: #262626;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+  }
+}
+
+.bt-chart-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bt-chart-meta {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.bt-chart-meta__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.bt-chart-meta__title {
+  color: #262626;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.bt-chart-meta__sub {
+  color: #737373;
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+.bt-chart-meta__level {
+  color: #737373;
+  font-size: 12px;
+}
+
+.bt-chart-plot {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.bt-chart-yaxis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2px 0 18px;
+  color: #8a8a8e;
+  font-size: 10px;
+  text-align: right;
+  min-width: 34px;
+}
+
+.bt-chart-canvas {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+.bt-chart-canvas--main svg {
+  height: 130px;
+}
+
+.bt-chart-canvas--usage svg {
+  height: 88px;
+}
+
+.bt-chart-plot-title {
+  margin-top: -2px;
+}
+
+.bt-chart-xaxis {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 3px;
+  color: #8a8a8e;
+  font-size: 10px;
+}
+
+.bt-chart-divider {
+  height: 1px;
+  background: rgba(0, 0, 0, 0.07);
+}
+
+.bt-options-row {
+  display: flex;
+  justify-content: flex-end;
+}

@@ -230,10 +230,37 @@
   cursor: pointer;
 }
 
-body.light-theme .about-mac-window {
+body.light-theme .about-mac-backdrop .about-mac-window {
   --about-mac-text: #1d1d1f;
   --about-mac-secondary: rgba(29, 29, 31, 0.68);
   --about-mac-muted: rgba(29, 29, 31, 0.52);
+
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background:
+    radial-gradient(circle at 78% 42%, rgba(178, 190, 205, 0.34), transparent 36%),
+    linear-gradient(145deg, #fbfbfd 0%, #f1f2f5 48%, #e5e7ec 100%);
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+body.light-theme .about-mac-device {
+  color: #1d1d1f;
+}
+
+body.light-theme .about-mac-btn {
+  border-color: #0a84ff;
+  background: #e8e8ed;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  color: #1d1d1f;
+}
+
+body.light-theme .about-mac-spec-row .spec-label {
+  color: #1d1d1f;
+}
+
+body.light-theme .about-mac-spec-row .spec-value {
+  color: rgba(29, 29, 31, 0.68);
 }
 
 // ─── Small windows ─────────────────────────────────────────────────

@@ -4,22 +4,29 @@
 
   interface Props {
     title: string;
+    headingTitle?: string;
     description?: string;
     icon?: string;
+    iconSrc?: string;
     hideHeader?: boolean;
     padded?: boolean;
     onBack?: () => void;
     class?: string;
+    headerExtra?: Snippet;
     children?: Snippet;
   }
 
   let {
     title,
+    headingTitle = title,
     description,
+    icon,
+    iconSrc,
     hideHeader = false,
     padded = true,
     onBack,
     class: className = '',
+    headerExtra,
     children
   }: Props = $props();
 </script>
@@ -27,10 +34,23 @@
 <div class="settings-panel {className}">
   <div class="system-settings-page" class:system-settings-page--flush={!padded}>
     {#if !hideHeader}
-      <PageHeading {title} {onBack} />
+      <PageHeading title={headingTitle} {onBack} />
     {/if}
     {#if description}
-      <p class="ms-intro">{description}</p>
+      <div class="ms-header-card">
+        {#if iconSrc}
+          <div class="ms-header-icon">
+            <img src={iconSrc} alt="" />
+          </div>
+        {/if}
+        <div class="ms-header-copy">
+          <span class="ms-header-title">{title}</span>
+          <p class="ms-intro">{description}</p>
+        </div>
+        {#if headerExtra}
+          <div class="ms-header-extra">{@render headerExtra()}</div>
+        {/if}
+      </div>
     {/if}
     <div class="panel-body">
       {@render children?.()}

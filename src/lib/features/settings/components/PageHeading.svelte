@@ -21,7 +21,7 @@
           disabled={!onBack}
           onclick={onBack}
         >
-          <UiIcon name="ChevronLeft" size={19} strokeWidth={2.4} />
+          <UiIcon name="ChevronLeft" size={23} strokeWidth={1.9} />
         </button>
         <span class="page-heading__divider" aria-hidden="true"></span>
         <button
@@ -30,10 +30,12 @@
           aria-label="Forward"
           disabled
         >
-          <UiIcon name="ChevronRight" size={19} strokeWidth={2.4} />
+          <UiIcon name="ChevronRight" size={23} strokeWidth={1.9} />
         </button>
       </div>
     </nav>
-    <h1 class="page-heading__title">{title}</h1>
+    <div class="page-heading__text">
+      <h1 class="page-heading__title">{title}</h1>
+    </div>
   </div>
 </div>

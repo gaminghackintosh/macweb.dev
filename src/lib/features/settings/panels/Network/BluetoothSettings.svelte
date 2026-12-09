@@ -2,9 +2,9 @@
   import SettingsPanel from '../../components/SettingsPanel.svelte';
   import SettingsGroup from '../../components/SettingsGroup.svelte';
   import ToggleSwitch from '../../components/ToggleSwitch.svelte';
-  import SpinnerIcon from '../../components/SettingsIcons/SpinnerIcon.svelte';
+  import UiIcon from '$lib/components/icons/UiIcon.svelte';
   import DeviceRow, { type BluetoothDevice } from './DeviceRow.svelte';
-  import bluetoothIcon from '$lib/assets/icons/Settings_menuSections/Network/Bluetooth.png';
+  import bluetoothIcon from '$lib/assets/icons/Settings_menuSections/Network_1/Bluetooth.png';
   import { bluetoothState } from '$lib/stores/bluetooth.svelte';
 
   interface NearbyDevice {
@@ -65,34 +65,49 @@
   }
 </script>
 
-<SettingsPanel
-  title="Bluetooth"
-  description="Connect and manage Bluetooth devices like AirPods, keyboards, and mice"
-  icon="bluetooth"
->
+<SettingsPanel title="Bluetooth" class="bt-settings-page">
   <div class="bluetooth-settings-wrapper">
-    <SettingsGroup class="ms-group">
-      <div class="bt-header-card">
-        <div class="bt-header-left">
-          <div class="bt-icon-square">
-            <img src={bluetoothIcon} alt="Bluetooth" />
+    <div class="apple-settings-block bt-header-block">
+      <SettingsGroup class="ms-group">
+        <div class="bt-header-card">
+          <div class="bt-header-left">
+            <div class="bt-icon-square">
+              <img src={bluetoothIcon} alt="Bluetooth" />
+            </div>
+            <div class="bt-header-text">
+              <span class="bt-header-title">Bluetooth</span>
+              <span class="bt-header-desc">
+                Connect to accessories you can use for activities such as streaming music, typing,
+                and gaming. <button
+                  type="button"
+                  class="bt-learn-more"
+                  onclick={() =>
+                    (statusMessage =
+                      'Bluetooth lets you connect wireless accessories to your Mac.')}
+                >
+                  Learn more...
+                </button>
+              </span>
+            </div>
           </div>
-          <div class="bt-header-text">
-            <span class="bt-header-title">Bluetooth</span>
-            <span class="bt-header-desc">
-              This Mac is discoverable as "Mac mini" while Bluetooth Settings is open.
+          <ToggleSwitch
+            checked={enabled}
+            onChange={() => {
+              bluetoothState.toggle();
+              if (!bluetoothState.enabled) selectedDevice = null;
+            }}
+          />
+        </div>
+        {#if enabled}
+          <div class="sg-divider"></div>
+          <div class="bt-discoverable-row">
+            <span class="bt-discoverable-text">
+              This Mac is discoverable as “Mac mini” while Bluetooth Settings is open.
             </span>
           </div>
-        </div>
-        <ToggleSwitch
-          checked={enabled}
-          onChange={() => {
-            bluetoothState.toggle();
-            if (!bluetoothState.enabled) selectedDevice = null;
-          }}
-        />
-      </div>
-    </SettingsGroup>
+        {/if}
+      </SettingsGroup>
+    </div>
 
     {#if enabled}
       <div class="bt-section-header">My Devices</div>
@@ -115,40 +130,15 @@
         {/if}
       </SettingsGroup>
 
-      <div class="bt-help-row">
-        <button
-          type="button"
-          class="bt-help-btn"
-          aria-label="Bluetooth Help"
-          onclick={() =>
-            (statusMessage = 'Click Connect to pair or switch devices, or click (i) for options.')}
-        >
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-          >
-            <circle cx="12" cy="12" r="10" />
-            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01" />
-          </svg>
-        </button>
-      </div>
-
-      <div class="bt-section-header-row">
-        <div class="bt-section-header">Nearby Devices</div>
-        <div class="bt-searching-icon" aria-label="Searching for nearby devices">
-          <SpinnerIcon />
-        </div>
-      </div>
+      <div class="bt-section-header">Nearby Devices</div>
 
       <SettingsGroup class="ms-group">
         {#each nearbyDevices as nearby, idx (nearby.id)}
-          <div class="bt-device-row">
+          <div class="bt-device-row bt-nearby-row">
             <div class="bt-device-left">
-              <span class="bt-device-icon bt-bt-badge" aria-hidden="true">B</span>
+              <span class="bt-device-icon" aria-hidden="true">
+                <UiIcon name="Bluetooth" size={20} strokeWidth={1.8} />
+              </span>
               <div class="bt-device-info">
                 <span class="bt-device-name">{nearby.name}</span>
               </div>
@@ -156,7 +146,7 @@
             <div class="bt-device-right">
               <button
                 type="button"
-                class="apple-btn-secondary apple-btn-compact"
+                class="apple-btn-secondary apple-btn-compact bt-connect-btn"
                 onclick={() => pairNearbyDevice(nearby)}
               >
                 Connect
@@ -171,7 +161,10 @@
     {/if}
 
     {#if statusMessage}
-      <p class="bt-feedback" role="status">{statusMessage}</p>
+      <p class="bt-feedback" role="status">
+        <span class="bt-feedback__dot" aria-hidden="true"></span>
+        <span class="bt-feedback__text">{statusMessage}</span>
+      </p>
     {/if}
   </div>
 </SettingsPanel>

@@ -20,7 +20,7 @@
     linear-gradient(rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.22)),
     radial-gradient(circle at 76% 18%, rgba(53, 93, 155, 0.22), transparent 27%), #dbe3e8;
   color: var(--error-ink);
-  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-family: var(--system-font-family);
   letter-spacing: 0.01em;
 
   &::before {
@@ -132,7 +132,7 @@
 .error-meta {
   justify-self: end;
   color: var(--error-muted);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: var(--monospace-font-family);
   font-size: 10px;
 }
 
@@ -171,7 +171,7 @@
   gap: 7px;
   padding: 16px 24px;
   color: var(--error-muted);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: var(--monospace-font-family);
   font-size: 10px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -204,7 +204,7 @@
   border-radius: 18px 18px 0 0;
   background: rgba(232, 237, 239, 0.72);
   color: var(--error-muted);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: var(--monospace-font-family);
   font-size: 9px;
 
   span {
@@ -231,7 +231,7 @@
   display: inline-block;
   margin-bottom: 4px;
   color: #7c3aed;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: var(--monospace-font-family);
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.14em;
@@ -253,7 +253,7 @@
   margin-bottom: 10px;
   overflow: hidden;
   color: var(--error-muted);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: var(--monospace-font-family);
   font-size: 10px;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -284,7 +284,7 @@
   border-radius: 4px;
   background: rgba(23, 43, 77, 0.86);
   color: #f7f8f4;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: var(--monospace-font-family);
   font-size: 8px;
   letter-spacing: 0.08em;
 }
@@ -331,7 +331,7 @@
   padding-top: 7px;
   border-top: 1px dashed var(--error-line);
   color: var(--error-muted);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: var(--monospace-font-family);
   font-size: 8px;
 }
 
@@ -347,7 +347,7 @@
 .error-aside__eyebrow {
   margin-bottom: auto;
   color: var(--error-muted);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: var(--monospace-font-family);
   font-size: 10px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -374,7 +374,7 @@
   max-width: 300px;
   margin: 0;
   color: var(--error-muted);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: var(--monospace-font-family);
   font-size: 9px;
   line-height: 1.45;
 }
@@ -392,7 +392,7 @@
   border-top: 1px solid var(--error-line);
   background: rgba(245, 248, 249, 0.28);
   color: var(--error-muted);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: var(--monospace-font-family);
   font-size: 9px;
 
   span:nth-child(2) {

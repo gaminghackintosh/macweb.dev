@@ -20,6 +20,9 @@
   --finder-hover: rgba(255, 255, 255, 0.07);
   --finder-active: #007fff96;
   --finder-active-text: #ffffff;
+  --finder-grid-icon-selected-bg: rgba(255, 255, 255, 0.14);
+  --finder-grid-label-selected-bg: #0063e1;
+  --finder-grid-icon-filter: none;
   --finder-sidebar-active: rgba(255, 255, 255, 0.14);
   --finder-input-bg: rgba(255, 255, 255, 0.1);
   --finder-highlight: rgba(255, 255, 255, 0.05);
@@ -86,44 +89,16 @@
       transform: scale(0.95);
     }
 
-    &::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      opacity: 0;
-      transition: opacity 0.12s;
-    }
-
-    &:hover::after {
-      opacity: 1;
-    }
-
     &--close {
       background: #ff5f57;
-
-      &::after {
-        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3 3l4 4M7 3l-4 4' stroke='%23600' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E")
-          center/8px no-repeat;
-      }
     }
 
     &--minimize {
       background: #ffbd2e;
-
-      &::after {
-        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 5h6' stroke='%23855600' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E")
-          center/8px no-repeat;
-      }
     }
 
     &--maximize {
       background: #28c840;
-
-      &::after {
-        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 5h6M5 2v6' stroke='%23006500' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E")
-          center/8px no-repeat;
-      }
     }
   }
 
@@ -225,7 +200,7 @@
 
   &-toolbar-nav {
     display: flex;
-    gap: 2px;
+    gap: 10px;
     flex-shrink: 0;
   }
 
@@ -280,7 +255,6 @@
   &-view-controls {
     display: flex;
     gap: 2px;
-    background: var(--finder-hover);
     border-radius: 7px;
     padding: 2px;
     margin-right: 2px;
@@ -301,7 +275,7 @@
     position: relative;
     display: flex;
     align-items: center;
-    width: 170px;
+    width: 210px;
     margin-left: 4px;
     transition: width 0.2s ease;
 
@@ -385,40 +359,66 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 6px;
-    padding: 7px 6px 8px;
+    gap: 5px;
+    padding: 6px 6px 8px;
     border-radius: 8px;
     cursor: pointer;
-    transition: background 0.08s;
     text-align: center;
     contain: layout style paint;
     justify-self: start;
     overflow: hidden;
+    background: transparent;
 
-    &:hover {
+    &:hover:not(.selected) .finder-grid-icon {
       background: var(--finder-hover);
     }
 
     &.selected {
-      background: var(--finder-active);
-      color: var(--finder-active-text);
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+      background: transparent;
+      color: inherit;
+      box-shadow: none;
+
+      .finder-grid-icon {
+        background: var(--finder-grid-icon-selected-bg);
+
+        .finder-svg-wrapper,
+        img {
+          filter: var(--finder-grid-icon-filter);
+        }
+      }
+
+      .finder-grid-name {
+        background: var(--finder-grid-label-selected-bg);
+        color: #ffffff;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+      }
+
+      .finder-grid-info {
+        color: var(--finder-text-secondary);
+      }
     }
   }
 
   &-grid-icon {
-    width: 56px;
-    height: 56px;
+    width: 60px;
+    height: 60px;
+    padding: 4px;
+    box-sizing: border-box;
+    border-radius: 5px;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+    transition:
+      background-color 0.1s ease,
+      filter 0.1s ease;
 
     .finder-svg-wrapper,
     img {
       width: 56px;
       height: 56px;
       object-fit: contain;
+      transition: filter 0.1s ease;
     }
 
     img {
@@ -427,18 +427,28 @@
     }
   }
 
-  &-grid-name {
-    font-size: 12px;
-    line-height: 1.25;
-    color: var(--finder-text);
-    word-break: break-word;
+  &-grid-name-wrap {
+    display: flex;
+    justify-content: center;
     max-width: 100%;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    line-clamp: 2;
-    contain: layout style;
+    padding: 0 2px;
+    box-sizing: border-box;
+  }
+
+  &-grid-name {
+    display: inline;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 12px;
+    line-height: 1.28;
+    color: var(--finder-text);
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    transition:
+      background-color 0.1s ease,
+      color 0.1s ease;
   }
 
   &-grid-info {
@@ -497,6 +507,11 @@
     font-size: 13px;
     min-height: 26px;
     contain: layout style paint;
+
+    // Subtle alternating rows, as in macOS Finder list view.
+    &:nth-child(even) {
+      background: rgba(255, 255, 255, 0.035);
+    }
 
     &:hover {
       background: var(--finder-hover);
@@ -674,7 +689,7 @@
     font-size: 12px;
     line-height: 1.6;
     white-space: pre-wrap;
-    font-family: monospace;
+    font-family: var(--monospace-font-family);
     color: var(--finder-text-secondary);
     border: 1px solid var(--finder-divider);
   }
@@ -722,10 +737,14 @@
     --finder-text: #1d1d1f;
     --finder-text-secondary: #6e6e73;
     --finder-text-tertiary: #8e8e93;
+    --finder-text-button: #ffffff;
     --finder-divider: rgba(0, 0, 0, 0.1);
     --finder-hover: rgba(0, 0, 0, 0.05);
     --finder-active: #0a84ff;
     --finder-active-text: #000000;
+    --finder-grid-icon-selected-bg: rgba(0, 0, 0, 0.16);
+    --finder-grid-label-selected-bg: #0063e1;
+    --finder-grid-icon-filter: brightness(0.86);
     --finder-sidebar-active: rgb(208, 210, 210);
     --finder-input-bg: rgba(0, 0, 0, 0.055);
     --finder-highlight: rgba(255, 255, 255, 0.8);
@@ -749,6 +768,12 @@
       .finder-list-modified {
         color: rgba(255, 255, 255, 0.8);
       }
+    }
+
+    &.selected {
+      background: var(--finder-active);
+      color: var(--finder-text-button);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
     }
   }
 }

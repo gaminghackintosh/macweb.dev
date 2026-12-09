@@ -15,7 +15,7 @@
   flex-direction: column;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 20px;
+  border-radius: 25px;
   background: rgb(28 28 32 / 92%);
   transition:
     opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1),
@@ -197,10 +197,6 @@
     background-size: 8px 8px;
     cursor: pointer;
 
-    &::before {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='rgba(0,0,0,0.5)' d='M4 0L0 4l4 4 4-4L4 0zm3.2 1.2L1.2 7.2 0 6 4 2l4 4-1.2 1.2L0 6 4 2 8 6 4 0z'/%3E%3C/svg%3E");
-    }
-
     &:hover {
       background-color: #ff6b64;
     }
@@ -215,10 +211,6 @@
     background-size: 8px 8px;
     cursor: pointer;
 
-    &::before {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='rgba(0,0,0,0.5)' d='M0 4h8v1H0z'/%3E%3C/svg%3E");
-    }
-
     &:hover {
       background-color: #ffc83d;
     }
@@ -232,10 +224,6 @@
     background-repeat: no-repeat;
     background-size: 8px 8px;
     cursor: pointer;
-
-    &::before {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='rgba(0,0,0,0.5)' d='M2 0h4v1H2zM0 2h8v4H0z'/%3E%3C/svg%3E");
-    }
 
     &:hover {
       background-color: #34d052;

@@ -6,12 +6,18 @@
 @use './theme' as *;
 
 // ─── Root custom properties ────────────────────────────────────────
+// Порядок важен: на macOS/iOS первыми срабатывают системные ключевые слова
+// (-apple-system / ui-monospace), поэтому SF берётся из системы без загрузки.
+// На Windows/Linux/Android они не резолвятся, и браузер переходит к 'SF Pro'
+// из `_fonts.scss`, т.е. к тому же шрифту из бандла — вид одинаковый везде.
 :root {
   --system-font-family:
-    -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;
+    -apple-system, BlinkMacSystemFont, 'SF Pro', 'SF Pro Text', 'SF Pro Display', 'Helvetica Neue',
+    'Helvetica', 'Arial', sans-serif;
 
   --monospace-font-family:
-    'SF Mono', 'Menlo', 'Monaco', 'Consolas', 'Liberation Mono', 'Courier New', monospace;
+    ui-monospace, 'SF Mono', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'Liberation Mono',
+    'Courier New', monospace;
 }
 
 // ─── Document ──────────────────────────────────────────────────────
@@ -22,6 +28,7 @@ body {
   background: vars.$color-bg-body;
   color: vars.$color-text-primary;
   font-family: var(--system-font-family);
+  font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;

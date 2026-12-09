@@ -68,6 +68,22 @@
     align-items: center;
     justify-content: center;
     color: rgba(255, 255, 255, 0.84);
+    filter: brightness(1.05) invert(1);
+
+    img {
+      display: block;
+      width: 17px;
+      height: 17px;
+      object-fit: contain;
+    }
+  }
+
+  .wifi-meta-lock-icon {
+    display: block;
+    width: 13px;
+    height: 13px;
+    object-fit: contain;
+    filter: brightness(1.05) invert(1);
   }
 
   .wifi-connecting-label {
@@ -102,8 +118,6 @@
     width: 18px;
     height: 18px;
     padding: 0;
-    border: 1.25px solid rgba(255, 255, 255, 0.52);
-    border-radius: 999px;
     background: transparent;
     color: rgba(255, 255, 255, 0.85);
     cursor: pointer;
@@ -116,11 +130,31 @@
       background: rgba(255, 255, 255, 0.14);
       color: #fff;
     }
+
+    .network-options-icon {
+      display: block;
+      width: 14px;
+      height: 14px;
+      color: #fff;
+    }
   }
 }
 
 // ─── Light theme ───────────────────────────────────────────────────
 .light-theme {
+  .wifi-meta-lock-icon {
+    filter: none;
+  }
+
+  .wifi-meta-icon {
+    filter: none;
+  }
+
+  .apple-icon-circle-btn {
+    border-color: rgba(29, 29, 31, 0.42);
+    color: rgba(29, 29, 31, 0.72);
+  }
+
   .apple-list-row {
     &:hover,
     &.is-menu-open {

@@ -213,6 +213,11 @@ export const uiIcons = {
     ['rect', { x: '3', y: '10', width: '18', height: '12', rx: '2' }],
     ['path', { d: 'M7 10V7a5 5 0 0 1 10 0v3' }]
   ],
+  MenuBar: [
+    ['rect', { x: '2', y: '4', width: '20', height: '16', rx: '2' }],
+    ['path', { d: 'M2 8h20' }],
+    ['path', { d: 'M6 6h.01M9 6h.01' }]
+  ],
   MicVocal: [
     [
       'path',

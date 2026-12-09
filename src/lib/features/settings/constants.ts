@@ -1,35 +1,40 @@
 import type { IconName } from '$lib/icons/uiIcons';
-import WifiBadgeIcon from '$lib/assets/icons/Settings_menuSections/Network/wi-fi_black.png';
-import BluetoothBadgeIcon from '$lib/assets/icons/Settings_menuSections/Network/Bluetooth.png';
-import NetworkBadgeIcon from '$lib/assets/icons/Settings_menuSections/Network/Network.png';
-import VpnBadgeIcon from '$lib/assets/icons/Settings_menuSections/Network/VPN.png';
+import WifiBadgeIcon from '$lib/assets/icons/Settings_menuSections/Network_1/wi-fi_black.png';
+import BluetoothBadgeIcon from '$lib/assets/icons/Settings_menuSections/Network_1/Bluetooth.png';
+import NetworkBadgeIcon from '$lib/assets/icons/Settings_menuSections/Network_1/Network.png';
+
 import Notification_Icon from '$lib/assets/icons/Settings_menuSections/Second_Part/notifications.png';
 import Sounds_Icon from '$lib/assets/icons/Settings_menuSections/Second_Part/Sounds.webp';
 import Focus_Icon from '$lib/assets/icons/Settings_menuSections/Second_Part/Focus.webp';
 import ScreenTime_Icon from '$lib/assets/icons/Settings_menuSections/Second_Part/Screen_Time.webp';
 import GeneralSettings_Icon from '$lib/assets/icons/apps/Light_Themes/settings_1.png';
-import Appearance_Icon from '$lib/assets/icons/Settings_menuSections/General/Appearance.png';
-import Accessibility_Icon from '$lib/assets/icons/Settings_menuSections/General/Accessibility.png';
-import ControlCenter_Icon from '$lib/assets/icons/Settings_menuSections/General/Control_Center.svg';
-import Security_Icon from '$lib/assets/icons/Settings_menuSections/General/security_privacy.png';
-import DesktopAndDock_Icon from '$lib/assets/icons/Settings_menuSections/Personalization/DesktopAndDock.png';
-import Displays_Icon from '$lib/assets/icons/Settings_menuSections/Personalization/Displays.png';
-import Wallpapers_Icon from '$lib/assets/icons/Settings_menuSections/Personalization/Wallpapers.png';
-import ScreenSaver_Icon from '$lib/assets/icons/Settings_menuSections/Personalization/ScreenSaver.svg';
+
+import Appearance_Icon from '$lib/assets/icons/Settings_menuSections/General_2/Appearance.png';
+import Accessibility_Icon from '$lib/assets/icons/Settings_menuSections/General_2/Accessibility.png';
+import Security_Icon from '$lib/assets/icons/Settings_menuSections/General_2/security_privacy.png';
+
+import DesktopAndDock_Icon from '$lib/assets/icons/Settings_menuSections/Personalization_3/DesktopAndDock.png';
+import Displays_Icon from '$lib/assets/icons/Settings_menuSections/Personalization_3/Displays.png';
+import Wallpapers_Icon from '$lib/assets/icons/Settings_menuSections/Personalization_3/Wallpapers.png';
+
 import Users_Icon from '$lib/assets/icons/Settings_menuSections/Security/Users.png';
 import LockScreen_Icon from '$lib/assets/icons/Settings_menuSections/Security/lockScreen.svg';
 import LoginPass_Icon from '$lib/assets/icons/Settings_menuSections/Security/LoginPass.svg';
-import Pass_Icon from '$lib/assets/icons/Settings_menuSections/OtherPart/Passwords_dark.png';
+import PasswordsIconLight from '$lib/assets/icons/Settings_menuSections/OtherPart/Passwords.png';
+import PasswordsIconDark from '$lib/assets/icons/Settings_menuSections/OtherPart/Passwords_dark.png';
 import Mail_Icon from '$lib/assets/icons/Settings_menuSections/OtherPart/mail.png';
 import GameCenter_Icon from '$lib/assets/icons/Settings_menuSections/OtherPart/Game_Center.png';
 import Wallet_Icon from '$lib/assets/icons/Settings_menuSections/OtherPart/Wallet.png';
-import AppleIntelligence_Icon from '$lib/assets/icons/Settings_menuSections/General/Apple_Intelligence_AI.webp';
-import SpotlightSettings_Icon from '$lib/assets/icons/Settings_menuSections/General/spotlight-tahoe-icon.png';
+
+import AppleIntelligence_Icon from '$lib/assets/icons/Settings_menuSections/General_2/Apple_Intelligence_AI.webp';
+import SpotlightSettings_Icon from '$lib/assets/icons/Settings_menuSections/General_2/spotlight-tahoe-icon.png';
 
 export interface MenuItem {
   id: string;
   label: string;
   icon: string | IconName;
+  iconLight?: string;
+  iconDark?: string;
   iconType: 'image' | 'image-badge' | 'ui';
   accent?: string;
   badge?: string;
@@ -42,7 +47,7 @@ export interface MenuSection {
 
 export const MENU_SECTIONS: MenuSection[] = [
   {
-    id: 'network',
+    id: 'connectivity',
     items: [
       {
         id: 'wifi',
@@ -64,13 +69,74 @@ export const MENU_SECTIONS: MenuSection[] = [
         icon: NetworkBadgeIcon,
         iconType: 'image',
         accent: '#0a84ff'
+      }
+    ]
+  },
+  {
+    id: 'preferences',
+    items: [
+      {
+        id: 'general',
+        label: 'General',
+        icon: GeneralSettings_Icon,
+        iconType: 'image',
+        accent: '#8e8e93'
       },
       {
-        id: 'vpn',
-        label: 'VPN',
-        icon: VpnBadgeIcon,
+        id: 'accessibility',
+        label: 'Accessibility',
+        icon: Accessibility_Icon,
+        iconType: 'image',
+        accent: '#0a84ff'
+      },
+      {
+        id: 'appearance',
+        label: 'Appearance',
+        icon: Appearance_Icon,
+        iconType: 'image',
+        accent: '#0a84ff'
+      },
+      {
+        id: 'menubar',
+        label: 'Menu Bar',
+        icon: 'MenuBar',
+        iconType: 'ui',
+        accent: '#8e8e93'
+      },
+      {
+        id: 'appleintelligence',
+        label: 'Apple Intelligence & Siri',
+        icon: AppleIntelligence_Icon,
         iconType: 'image',
         accent: '#5e5ce6'
+      },
+      {
+        id: 'desktopdock',
+        label: 'Desktop & Dock',
+        icon: DesktopAndDock_Icon,
+        iconType: 'image',
+        accent: '#0a84ff'
+      },
+      {
+        id: 'displays',
+        label: 'Displays',
+        icon: Displays_Icon,
+        iconType: 'image',
+        accent: '#0a84ff'
+      },
+      {
+        id: 'spotlight',
+        label: 'Spotlight',
+        icon: SpotlightSettings_Icon,
+        iconType: 'image',
+        accent: '#0a84ff'
+      },
+      {
+        id: 'wallpaper',
+        label: 'Wallpaper',
+        icon: Wallpapers_Icon,
+        iconType: 'image',
+        accent: '#30d158'
       }
     ]
   },
@@ -92,53 +158,6 @@ export const MENU_SECTIONS: MenuSection[] = [
         icon: ScreenTime_Icon,
         iconType: 'image',
         accent: '#ff9f0a'
-      }
-    ]
-  },
-  {
-    id: 'general',
-    items: [
-      {
-        id: 'general',
-        label: 'General',
-        icon: GeneralSettings_Icon,
-        iconType: 'image',
-        accent: '#8e8e93'
-      },
-      {
-        id: 'appearance',
-        label: 'Appearance',
-        icon: Appearance_Icon,
-        iconType: 'image',
-        accent: '#0a84ff'
-      },
-      {
-        id: 'accessibility',
-        label: 'Accessibility',
-        icon: Accessibility_Icon,
-        iconType: 'image',
-        accent: '#0a84ff'
-      },
-      {
-        id: 'controlcenter',
-        label: 'Control Center',
-        icon: ControlCenter_Icon,
-        iconType: 'image',
-        accent: '#5e5ce6'
-      },
-      {
-        id: 'appleintelligence',
-        label: 'Apple Intelligence & Siri',
-        icon: AppleIntelligence_Icon,
-        iconType: 'image',
-        accent: '#5e5ce6'
-      },
-      {
-        id: 'spotlight',
-        label: 'Spotlight',
-        icon: SpotlightSettings_Icon,
-        iconType: 'image',
-        accent: '#0a84ff'
       },
       {
         id: 'privacy',
@@ -147,39 +166,6 @@ export const MENU_SECTIONS: MenuSection[] = [
         iconType: 'image',
         accent: '#30d158'
       }
-    ]
-  },
-  {
-    id: 'personal',
-    items: [
-      {
-        id: 'desktopdock',
-        label: 'Desktop & Dock',
-        icon: DesktopAndDock_Icon,
-        iconType: 'image',
-        accent: '#0a84ff'
-      },
-      {
-        id: 'displays',
-        label: 'Displays',
-        icon: Displays_Icon,
-        iconType: 'image',
-        accent: '#0a84ff'
-      },
-      {
-        id: 'wallpaper',
-        label: 'Wallpaper',
-        icon: Wallpapers_Icon,
-        iconType: 'image',
-        accent: '#30d158'
-      },
-      {
-        id: 'screensaver',
-        label: 'Screen Saver',
-        icon: ScreenSaver_Icon,
-        iconType: 'image',
-        accent: '#5e5ce6'
-      },
     ]
   },
   {
@@ -221,7 +207,9 @@ export const MENU_SECTIONS: MenuSection[] = [
       {
         id: 'passwords',
         label: 'Passwords',
-        icon: Pass_Icon,
+        icon: PasswordsIconLight,
+        iconLight: PasswordsIconLight,
+        iconDark: PasswordsIconDark,
         iconType: 'image',
         accent: '#ff9f0a'
       },
@@ -251,23 +239,9 @@ export const MENU_SECTIONS: MenuSection[] = [
   {
     id: 'hardware',
     items: [
-      {
-        id: 'airpods',
-        label: 'AirPods Pro',
-        icon: 'Headphones',
-        iconType: 'ui',
-        accent: '#0a84ff'
-      },
       { id: 'keyboard', label: 'Keyboard', icon: 'Keyboard', iconType: 'ui', accent: '#8e8e93' },
       { id: 'mouse', label: 'Mouse', icon: 'Mouse', iconType: 'ui', accent: '#8e8e93' },
       { id: 'trackpad', label: 'Trackpad', icon: 'Mouse', iconType: 'ui', accent: '#8e8e93' },
-      {
-        id: 'gamecontrollers',
-        label: 'Game Controllers',
-        icon: 'Gamepad2',
-        iconType: 'ui',
-        accent: '#5e5ce6'
-      },
       {
         id: 'printersscanners',
         label: 'Printers & Scanners',

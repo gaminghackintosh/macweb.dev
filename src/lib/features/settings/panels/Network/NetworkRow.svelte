@@ -1,6 +1,11 @@
 <script lang="ts">
   import UiIcon from '$lib/components/icons/UiIcon.svelte';
-interface Props {
+
+  import LockKeyholeIcon from '$lib/assets/icons/Settings_menuSections/Network_1/LockKeyhole.png';
+  import PersonalHotspotIcon from '$lib/assets/icons/Settings_menuSections/Network_1/wi-fi_black.png';
+  import SignalStrengthIcon from '$lib/assets/icons/menuBar/wi-fi.png'; // test ICON
+
+  interface Props {
     name: string;
     secured: boolean;
     signal: number;
@@ -58,17 +63,17 @@ interface Props {
 
     {#if secured}
       <span class="wifi-meta-icon" title="Secured network">
-        <UiIcon name="LockKeyhole" size={13} strokeWidth={2} />
+        <img src={LockKeyholeIcon} alt="" />
       </span>
     {/if}
 
     {#if isHotspot}
       <span class="wifi-meta-icon" title="Personal Hotspot">
-        <UiIcon name="Link2" size={14} strokeWidth={2} />
+        <img src={PersonalHotspotIcon} alt="" />
       </span>
     {:else}
       <span class="wifi-meta-icon" title={`Signal strength: ${signal}/3`}>
-        <UiIcon name="Wifi" size={15} strokeWidth={2} style={`opacity:${signalOpacity}`} />
+        <img src={SignalStrengthIcon} alt="" style={`opacity:${signalOpacity}`} />
       </span>
     {/if}
 
@@ -80,9 +85,13 @@ interface Props {
         aria-expanded={menuOpen}
         onclick={onMore}
       >
-        <UiIcon name="Ellipsis" size={13} strokeWidth={2.1} />
+        <svg class="network-options-icon" viewBox="0 0 16 16" aria-hidden="true">
+          <circle cx="8" cy="8" r="7.1" fill="none" stroke="currentColor" stroke-width="1.1" />
+          <circle cx="4.7" cy="8" r="0.85" fill="currentColor" />
+          <circle cx="8" cy="8" r="0.85" fill="currentColor" />
+          <circle cx="11.3" cy="8" r="0.85" fill="currentColor" />
+        </svg>
       </button>
     {/if}
   </div>
 </div>
-

@@ -1,62 +1,46 @@
 <script lang="ts">
   import SettingsPanel from '../../components/SettingsPanel.svelte';
   import SettingsGroup from '../../components/SettingsGroup.svelte';
-  import SettingsRow from '../../components/SettingsRow.svelte';
   import UiIcon from '$lib/components/icons/UiIcon.svelte';
 </script>
 
-{#snippet wifiIcon()}
-  <UiIcon name="Wifi" size={15} strokeWidth={2.3} />
-{/snippet}
+<SettingsPanel title="Network" class="network-settings-page">
+  <SettingsGroup class="ms-group">
+    <div class="net-row">
+      <span class="net-row__icon net-row__icon--wifi">
+        <UiIcon name="Wifi" size={15} strokeWidth={2.2} />
+      </span>
+      <span class="net-row__text">
+        <span class="net-row__title">Wi-Fi</span>
+        <span class="net-row__status net-row__status--on"><i></i>Connected</span>
+      </span>
+      <span class="net-row__chevron"><UiIcon name="ChevronRight" size={16} strokeWidth={2} /></span>
+    </div>
+  </SettingsGroup>
 
-{#snippet vpnIcon()}
-  <UiIcon name="LockKeyhole" size={15} strokeWidth={2.1} />
-{/snippet}
+  <SettingsGroup class="ms-group">
+    <div class="net-row">
+      <span class="net-row__icon net-row__icon--firewall">
+        <UiIcon name="ShieldCheck" size={15} strokeWidth={2.2} />
+      </span>
+      <span class="net-row__text">
+        <span class="net-row__title">Firewall</span>
+        <span class="net-row__status">Inactive</span>
+      </span>
+      <span class="net-row__chevron"><UiIcon name="ChevronRight" size={16} strokeWidth={2} /></span>
+    </div>
+  </SettingsGroup>
 
-{#snippet firewallIcon()}
-  <UiIcon name="ShieldCheck" size={15} strokeWidth={2.1} />
-{/snippet}
-
-{#snippet ethernetIcon()}
-  <UiIcon name="Globe" size={15} strokeWidth={2.1} />
-{/snippet}
-
-{#snippet bridgeIcon()}
-  <UiIcon name="Columns3" size={15} strokeWidth={2.1} />
-{/snippet}
-
-{#snippet connected()}
-  <span class="ms-status ms-status--on">Connected</span>
-{/snippet}
-
-{#snippet inactive()}
-  <span class="ms-status">Not Connected</span>
-{/snippet}
-
-<SettingsPanel title="Network" icon="network">
-  <div class="network-settings-wrapper">
-    <SettingsGroup class="ms-group">
-      <SettingsRow label="Wi-Fi" chevron icon={wifiIcon} iconBg="#0a84ff">
-        {@render connected()}
-      </SettingsRow>
-      <div class="sg-divider"></div>
-      <SettingsRow label="VPN" chevron icon={vpnIcon} iconBg="#5e5ce6">
-        {@render inactive()}
-      </SettingsRow>
-      <div class="sg-divider"></div>
-      <SettingsRow label="Firewall" chevron icon={firewallIcon} iconBg="#ff453a">
-        {@render inactive()}
-      </SettingsRow>
-    </SettingsGroup>
-
-    <SettingsGroup label="Other Services" class="ms-group">
-      <SettingsRow label="Ethernet" chevron icon={ethernetIcon} iconBg="#8e8e93">
-        {@render inactive()}
-      </SettingsRow>
-      <div class="sg-divider"></div>
-      <SettingsRow label="Thunderbolt Bridge" chevron icon={bridgeIcon} iconBg="#8e8e93">
-        {@render inactive()}
-      </SettingsRow>
-    </SettingsGroup>
-  </div>
+  <SettingsGroup label="Other Services" class="ms-group">
+    <div class="net-row">
+      <span class="net-row__icon net-row__icon--bridge">
+        <UiIcon name="Columns3" size={15} strokeWidth={2.2} />
+      </span>
+      <span class="net-row__text">
+        <span class="net-row__title">Thunderbolt Bridge</span>
+        <span class="net-row__status">Not connected</span>
+      </span>
+      <span class="net-row__chevron"><UiIcon name="ChevronRight" size={16} strokeWidth={2} /></span>
+    </div>
+  </SettingsGroup>
 </SettingsPanel>

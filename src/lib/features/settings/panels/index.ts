@@ -20,6 +20,7 @@ export const PANEL_LOADERS: Record<string, () => Promise<{ default: Component }>
   general: () => import('./General/GeneralSettings.svelte'),
   appearance: () => import('./General/AppearanceSettings.svelte'),
   accessibility: () => import('./General/AccessibilitySettings.svelte'),
+  menubar: () => import('./General/MenuBarSettings.svelte'),
   controlcenter: () => import('./General/ControlCenterSettings.svelte'),
   appleintelligence: () => import('./General/SiriSettings.svelte'),
   spotlight: () => import('./General/SpotlightSettings.svelte'),
@@ -27,6 +28,7 @@ export const PANEL_LOADERS: Record<string, () => Promise<{ default: Component }>
 
   desktopdock: () => import('./Personalization/DesktopDockSettings.svelte'),
   displays: () => import('./Personalization/DisplaysSettings.svelte'),
+  wallpaper: () => import('./Personalization/WallpaperSettings.svelte'),
   screensaver: () => import('./Personalization/ScreenSaverSettings.svelte'),
 
   usersgroups: () => import('./Security/UsersGroupsSettings.svelte'),

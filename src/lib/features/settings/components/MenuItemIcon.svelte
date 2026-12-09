@@ -2,6 +2,7 @@
   import UiIcon from '$lib/components/icons/UiIcon.svelte';
   import type { IconName } from '$lib/icons/uiIcons';
   import type { MenuItem } from '../constants';
+  import { theme } from '$lib/stores/theme.svelte';
 
   interface Props {
     item: MenuItem;
@@ -25,12 +26,16 @@
       />
     </span>
   {:else if item.iconType === 'image'}
-    <img
-      src={item.icon as string}
-      alt={item.label}
-      class="size-5.5 object-contain"
-      loading="lazy"
-    />
+    {#if item.iconLight && item.iconDark}
+      <img
+        src={theme.isLightTheme ? item.iconLight : item.iconDark}
+        alt={item.label}
+        class="size-5.5 object-contain"
+        loading="lazy"
+      />
+    {:else}
+      <img src={item.icon as string} alt={item.label} class="size-5.5 object-contain" loading="lazy" />
+    {/if}
   {:else}
     <span
       class="grid size-4.75 place-items-center rounded-[5px]"

@@ -2,91 +2,171 @@
   import { theme } from '$lib/stores/theme.svelte';
   import SettingsPanel from '../../components/SettingsPanel.svelte';
   import SettingsGroup from '../../components/SettingsGroup.svelte';
-  import SettingsRow from '../../components/SettingsRow.svelte';
   import ToggleSwitch from '../../components/ToggleSwitch.svelte';
 
-  const ACCENT_COLORS = [
-    { id: 'blue', hex: '#007aff', label: 'Blue' },
-    { id: 'purple', hex: '#af52de', label: 'Purple' },
-    { id: 'pink', hex: '#ff375f', label: 'Pink' },
-    { id: 'red', hex: '#ff3b30', label: 'Red' },
-    { id: 'orange', hex: '#ff9500', label: 'Orange' },
-    { id: 'yellow', hex: '#ffcc00', label: 'Yellow' },
-    { id: 'green', hex: '#34c759', label: 'Green' },
-    { id: 'gray', hex: '#8e8e93', label: 'Graphite' }
+  let appearance = $state<'auto' | 'light' | 'dark'>(theme.isLightTheme ? 'light' : 'dark');
+  let accent = $state('Multicolor');
+  let highlight = $state('Automatic');
+  let iconStyle = $state('Default');
+  let folderColor = $state('Automatic');
+  let sidebarSize = $state('Medium');
+  let tintWindow = $state(false);
+  let scrollbars = $state('Automatically based on mouse or trackpad');
+
+  let scrollbarOptions = [
+    'Automatically based on mouse or trackpad',
+    'When scrolling',
+    'Always'
   ];
 
-  let appearance = $state(theme.isLightTheme ? 'light' : 'dark');
-  let accent = $state('blue');
-  let autoSwitch = $state(false);
-  let reduceMotion = $state(false);
-  let showScrollbars = $state('automatic');
+  const ACCENTS = [
+    { label: 'Multicolor', css: 'conic-gradient(#ff453a, #ff9f0a, #ffd60a, #30d158, #0a84ff, #5e5ce6, #bf5af2, #ff453a)' },
+    { label: 'Blue', css: '#3478f6' },
+    { label: 'Purple', css: '#8b4392' },
+    { label: 'Pink', css: '#e45c9c' },
+    { label: 'Red', css: '#cf4745' },
+    { label: 'Orange', css: '#e8883a' },
+    { label: 'Yellow', css: '#f7c94e' },
+    { label: 'Green', css: '#77b856' },
+    { label: 'Graphite', css: '#989898' }
+  ];
 
-  function selectMode(mode: string) {
+  let accentIndex = $derived(Math.max(0, ACCENTS.findIndex((swatch) => swatch.label === accent)));
+
+  function selectMode(mode: 'auto' | 'light' | 'dark') {
     appearance = mode;
     if (mode === 'light') theme.setTheme(true);
     if (mode === 'dark') theme.setTheme(false);
   }
+
+  const ICON_STYLES = ['Default', 'Dark', 'Clear', 'Tinted'];
 </script>
 
-<SettingsPanel title="Appearance" description="Customize how your Mac looks." icon="appearance">
-  <SettingsGroup label="Appearance" class="ms-group">
-    <div class="ms-field-row ms-field-row--stacked">
-      <span class="ms-field-row__label">Mode</span>
-      <div class="appearance-mode-picker">
-        {#each ['light', 'dark', 'auto'] as mode (mode)}
+<SettingsPanel title="Appearance" class="appearance-settings-page">
+  <div class="tahoe-card appearance-header-card">
+    <span class="appearance-header-title">Appearance</span>
+    <div class="theme-choices appearance-header-themes">
+      {#each [{ id: 'auto', label: 'Auto' }, { id: 'light', label: 'Light' }, { id: 'dark', label: 'Dark' }] as choice (choice.id)}
+        <button
+          type="button"
+          class="theme-choice{appearance === choice.id ? ' is-selected' : ''}"
+          onclick={() => selectMode(choice.id as 'auto' | 'light' | 'dark')}
+        >
+          <span class="theme-thumb theme-thumb--{choice.id}">
+            <span class="theme-thumb__bar"></span>
+            <span class="theme-thumb__dock"></span>
+          </span>
+          <span class="theme-choice__label">{choice.label}</span>
+        </button>
+      {/each}
+    </div>
+  </div>
+
+  <SettingsGroup label="Theme" class="ms-group">
+    <div class="appearance-color-row">
+      <span class="appearance-row__title">Color</span>
+      <div class="appearance-color-picker" style={`--accent-index:${accentIndex}`}>
+        <div class="appearance-color-swatches" role="group" aria-label="Accent color">
+          {#each ACCENTS as swatch (swatch.label)}
+            <button
+              type="button"
+              class="appearance-swatch{accent === swatch.label ? ' is-selected' : ''}"
+              style={`--swatch:${swatch.css}`}
+              aria-label={swatch.label}
+              onclick={() => (accent = swatch.label)}
+            ></button>
+          {/each}
+        </div>
+        <span class="appearance-color-caption">{accent}</span>
+      </div>
+    </div>
+    <div class="sg-divider"></div>
+    <div class="appearance-row">
+      <span class="appearance-row__title">Text highlight color</span>
+      <select class="ctrl-select ms-select" bind:value={highlight}>
+        <option>Automatic</option>
+        <option>Blue</option>
+        <option>Purple</option>
+        <option>Pink</option>
+        <option>Red</option>
+        <option>Orange</option>
+        <option>Yellow</option>
+        <option>Green</option>
+        <option>Graphite</option>
+      </select>
+    </div>
+  </SettingsGroup>
+
+  <SettingsGroup class="ms-group">
+    <div class="appearance-style-row">
+      <span class="appearance-row__title">Icon &amp; widget style</span>
+      <div class="appearance-style-choices" role="group" aria-label="Icon and widget style">
+        {#each ICON_STYLES as style (style)}
           <button
             type="button"
-            class="mode-btn{appearance === mode ? ' mode-btn--active' : ''}"
-            onclick={() => selectMode(mode)}
+            class="appearance-style-choice{iconStyle === style ? ' is-selected' : ''}"
+            onclick={() => (iconStyle = style)}
           >
-            <span class="mode-icon mode-icon--{mode}"></span>
-            <span class="mode-label">{mode.charAt(0).toUpperCase() + mode.slice(1)}</span>
+            <span class="appearance-style-preview appearance-style-preview--{style.toLowerCase()}">
+              <i></i><i></i><i></i><i></i>
+            </span>
+            <span class="appearance-style-label">{style}</span>
           </button>
         {/each}
       </div>
     </div>
     <div class="sg-divider"></div>
-    <ToggleSwitch
-      label="Auto Switch"
-      description="Switch between Light and Dark based on time of day"
-      checked={autoSwitch}
-      onChange={() => (autoSwitch = !autoSwitch)}
-    />
-  </SettingsGroup>
-
-  <SettingsGroup label="Accent Color" class="ms-group">
-    <div class="ms-field-row">
-      <span class="ms-field-row__label">Highlight Color</span>
-      <div class="accent-palette">
-        {#each ACCENT_COLORS as c (c.id)}
-          <button
-            type="button"
-            title={c.label}
-            aria-label={c.label}
-            class="accent-swatch{accent === c.id ? ' accent-swatch--active' : ''}"
-            style={`background:${c.hex}`}
-            onclick={() => (accent = c.id)}
-          ></button>
-        {/each}
-      </div>
+    <div class="appearance-row">
+      <span class="appearance-row__title">Folder color</span>
+      <select class="ctrl-select ms-select" bind:value={folderColor}>
+        <option>Automatic</option>
+        <option>Blue</option>
+        <option>Purple</option>
+        <option>Pink</option>
+        <option>Red</option>
+        <option>Orange</option>
+        <option>Yellow</option>
+        <option>Green</option>
+        <option>Graphite</option>
+      </select>
     </div>
   </SettingsGroup>
 
-  <SettingsGroup label="Accessibility" class="ms-group">
-    <ToggleSwitch
-      label="Reduce Motion"
-      description="Limit the use of motion effects"
-      checked={reduceMotion}
-      onChange={() => (reduceMotion = !reduceMotion)}
-    />
-    <div class="sg-divider"></div>
-    <SettingsRow label="Show Scroll Bars">
-      <select class="ctrl-select ms-select" bind:value={showScrollbars}>
-        <option value="automatic">Automatically</option>
-        <option value="scrolling">When Scrolling</option>
-        <option value="always">Always</option>
+  <SettingsGroup label="Windows" class="ms-group">
+    <div class="appearance-row">
+      <span class="appearance-row__title">Sidebar icon size</span>
+      <select class="ctrl-select ms-select" bind:value={sidebarSize}>
+        <option>Small</option>
+        <option>Medium</option>
+        <option>Large</option>
       </select>
-    </SettingsRow>
+    </div>
+    <div class="sg-divider"></div>
+    <ToggleSwitch
+      label="Tint window background with wallpaper color"
+      checked={tintWindow}
+      onChange={() => (tintWindow = !tintWindow)}
+    />
+  </SettingsGroup>
+
+  <SettingsGroup class="ms-group">
+    <div class="appearance-row appearance-row--stacked">
+      <span class="appearance-row__title">Show scroll bars</span>
+      <div class="tahoe-radio-group">
+        {#each scrollbarOptions as option (option)}
+          <label class="tahoe-radio">
+            <input
+              type="radio"
+              name="scrollbars"
+              value={option}
+              checked={scrollbars === option}
+              onchange={() => (scrollbars = option)}
+            />
+            <span class="tahoe-radio__dot" aria-hidden="true"></span>
+            <span>{option}</span>
+          </label>
+        {/each}
+      </div>
+    </div>
   </SettingsGroup>
 </SettingsPanel>

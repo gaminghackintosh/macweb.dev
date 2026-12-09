@@ -8,6 +8,9 @@
   import ToggleRow from './ToggleRow.svelte';
   import { wifiState } from '$lib/stores/wifi.svelte';
 
+  import LockIcon from '$lib/assets/icons/Settings_menuSections/Network_1/LockKeyhole.png';
+  import SignalStrengthIcon from '$lib/assets/icons/Settings_menuSections/Network_1/wi-fi_black.png'; // test ICON
+
   type PrivateAddressMode = 'Off' | 'Fixed' | 'Rotating';
   type SecurityType = 'WPA2 Personal' | 'WPA3 Personal' | 'None';
 
@@ -111,8 +114,6 @@
 
   const connectTimers = new Set<ReturnType<typeof setTimeout>>();
 
-  // The Wi-Fi panel may live inside transformed/overflow-clipped containers.
-  // Mount the popover under body so fixed viewport coordinates stay accurate.
   function portal(node: HTMLElement) {
     document.body.appendChild(node);
     return {
@@ -297,20 +298,28 @@
   }}
 />
 
-<SettingsPanel
-  title="Wi-Fi"
-  description="Connect to wireless networks and manage your Wi-Fi settings"
-  icon="wifi"
->
+<SettingsPanel title="Wi-Fi" icon="wifi" class="wifi-settings-page">
   <div class="wifi-settings-wrapper">
-    <div class="apple-settings-block">
+    <div class="apple-settings-block wifi-header-block">
       <SettingsGroup class="ms-group">
         <div class="apple-wifi-header-row">
           <div class="wifi-title-wrapper">
-            <div class="wifi-status-icon-blue{!wifiEnabled ? ' disabled' : ''}">
+            <div class="wifi-status-icon-blue">
               <UiIcon name="Wifi" size={18} strokeWidth={2.3} aria-label="Wi-Fi" />
             </div>
-            <span class="apple-label-main">Wi-Fi</span>
+            <div class="wifi-title-copy">
+              <span class="apple-label-main">Wi-Fi</span>
+              <span class="wifi-description">
+                Set up Wi-Fi to wirelessly connect your Mac to the internet. Turn on Wi-Fi, then
+                choose a network to join. <button
+                  type="button"
+                  class="wifi-learn-more"
+                  onclick={() => (dialog = 'help')}
+                >
+                  Learn More...
+                </button>
+              </span>
+            </div>
           </div>
           <ToggleSwitch checked={wifiEnabled} onChange={toggleWifi} />
         </div>
@@ -328,9 +337,13 @@
               </div>
               <div class="connected-card-right">
                 {#if connectedNetwork.secured}
-                  <UiIcon name="LockKeyhole" size={13} strokeWidth={2} />
+                  <span class="wifi-meta-icon" title="Secured network">
+                    <img src={LockIcon} alt="" />
+                  </span>
                 {/if}
-                <UiIcon name="Wifi" size={15} strokeWidth={2} />
+                <span class="wifi-meta-icon" title="Signal strength: {connectedNetwork.signal}/3">
+                  <img src={SignalStrengthIcon} alt="Signal strength" />
+                </span>
                 <button
                   type="button"
                   class="apple-btn-secondary"
@@ -374,7 +387,7 @@
       </div>
 
       <div class="apple-section-container">
-        <div class="apple-section-header">Known Networks</div>
+        <div class="apple-section-header">Known Network</div>
         <SettingsGroup class="ms-group">
           {#if networks.length === 0}
             <div class="apple-other-empty-row">
@@ -585,10 +598,6 @@
           ?
         </button>
       </div>
-    {/if}
-
-    {#if message}
-      <p class="wifi-feedback" role="status">{message}</p>
     {/if}
   </div>
 </SettingsPanel>

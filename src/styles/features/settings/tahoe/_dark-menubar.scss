@@ -1,0 +1,60 @@
+// DARK THEME — bluetooth charts + menu bar overrides
+// (split from _tahoe-sections.scss — rules preserved verbatim)
+
+.dark-theme {
+  .bt-chart-card {
+    background: rgb(29 37 42);
+  }
+
+  .bt-chart-tabs {
+    background: rgba(255, 255, 255, 0.09);
+  }
+
+  .bt-chart-tab {
+    color: rgba(255, 255, 255, 0.55);
+
+    &.is-active {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      box-shadow: none;
+    }
+  }
+
+  .bt-chart-meta__title {
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  .bt-chart-meta__sub,
+  .bt-chart-meta__level,
+  .bt-chart-yaxis,
+  .bt-chart-xaxis {
+    color: rgba(255, 255, 255, 0.45);
+  }
+
+  .bt-chart-divider {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .menubar-controls-desc {
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  .menubar-add-controls,
+  .menubar-control-action {
+    color: #4aa3ff;
+  }
+
+  .menubar-control-icon {
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  .menubar-control-label {
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  .ctrl-number {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.12);
+    color: rgba(255, 255, 255, 0.92);
+  }
+}

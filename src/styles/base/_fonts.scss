@@ -1,0 +1,90 @@
+// ═══════════════════════════════════════════════════════════════════
+//  FONTS — Apple SF typefaces (SF Pro / SF Mono)
+//
+//  Каждый @font-face начинается с `local(...)`: на macOS и iOS берётся
+//  системный SF без загрузки файла, а на Windows/Linux/Android подтягивается
+//  тот же шрифт из бандла — вёрстка выглядит одинаково на любом устройстве.
+// ═══════════════════════════════════════════════════════════════════
+
+// ─── SF Pro (variable: wght 1–1000 + opsz 17–28) ───────────────────
+// Один файл покрывает и SF Pro Text (мелкий интерфейсный кегль), и
+// SF Pro Display (крупные заголовки): оптический размер подбирается
+// автоматически через `font-optical-sizing: auto`.
+@font-face {
+  font-family: 'SF Pro';
+  font-style: normal;
+  font-weight: 1 1000;
+  font-display: swap;
+  src:
+    local('SF Pro'),
+    local('SF Pro Text'),
+    local('SF Pro Display'),
+    url('$lib/assets/fonts/SF-Pro.woff2') format('woff2');
+}
+
+// ─── SF Mono ───────────────────────────────────────────────────────
+@font-face {
+  font-family: 'SF Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src:
+    local('SF Mono'),
+    local('SFMono-Regular'),
+    url('$lib/assets/fonts/SFMono-Regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'SF Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src:
+    local('SF Mono Medium'),
+    local('SFMono-Medium'),
+    url('$lib/assets/fonts/SFMono-Medium.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'SF Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src:
+    local('SF Mono Semibold'),
+    local('SFMono-Semibold'),
+    url('$lib/assets/fonts/SFMono-Semibold.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'SF Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src:
+    local('SF Mono Bold'),
+    local('SFMono-Bold'),
+    url('$lib/assets/fonts/SFMono-Bold.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'SF Mono';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src:
+    local('SF Mono Italic'),
+    local('SFMono-RegularItalic'),
+    url('$lib/assets/fonts/SFMono-RegularItalic.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'SF Mono';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src:
+    local('SF Mono Bold Italic'),
+    local('SFMono-BoldItalic'),
+    url('$lib/assets/fonts/SFMono-BoldItalic.woff2') format('woff2');
+}

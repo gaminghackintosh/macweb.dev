@@ -2,7 +2,8 @@
   import { onDestroy } from 'svelte';
   import UiIcon from '$lib/components/icons/UiIcon.svelte';
   import errorPageImage from '$lib/assets/icons/error-page/favicons/error-icon.png';
-interface Props {
+
+  interface Props {
     egg: string;
     onNavigate: (command: string) => void;
   }
@@ -32,7 +33,9 @@ interface Props {
   const MATRIX_COLUMNS = Array.from({ length: 18 }, (_, column) => {
     const seed = (column + 1) * 7919;
     const glyphs = 'アイウエオカキクケコサシスセソ01MACWEB';
-    return Array.from({ length: 18 }, (_, row) => glyphs[(seed + row * 13) % glyphs.length]).join('');
+    return Array.from({ length: 18 }, (_, row) => glyphs[(seed + row * 13) % glyphs.length]).join(
+      ''
+    );
   });
 
   let clock = $state('');
@@ -41,11 +44,19 @@ interface Props {
   let rollTimer: ReturnType<typeof setTimeout> | null = null;
 
   const greeting = $derived(
-    new Date().getHours() < 12 ? 'Good morning' : new Date().getHours() < 18 ? 'Good afternoon' : 'Good evening'
+    new Date().getHours() < 12
+      ? 'Good morning'
+      : new Date().getHours() < 18
+        ? 'Good afternoon'
+        : 'Good evening'
   );
 
   $effect(() => {
-    clock = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    clock = new Date().toLocaleTimeString([], {
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit'
+    });
   });
 
   function rollDice() {
@@ -90,11 +101,16 @@ interface Props {
   {:else if egg === 'matrix'}
     <div class="sf-egg__matrix">
       {#each MATRIX_COLUMNS as column, i (i)}
-        <span class="sf-egg__matrix-col" style={`animation-delay: -${(i * 0.37) % 4}s; animation-duration: ${3 + (i % 5) * 0.6}s`}>
+        <span
+          class="sf-egg__matrix-col"
+          style={`animation-delay: -${(i * 0.37) % 4}s; animation-duration: ${3 + (i % 5) * 0.6}s`}
+        >
           {column}{column}
         </span>
       {/each}
-      <div class="sf-egg__matrix-label"><UiIcon name="Sparkles" size={14} /> Follow the white rabbit</div>
+      <div class="sf-egg__matrix-label">
+        <UiIcon name="Sparkles" size={14} /> Follow the white rabbit
+      </div>
     </div>
   {:else if egg === 'konami'}
     <div class="sf-egg__card">
@@ -119,15 +135,18 @@ interface Props {
     </div>
   {:else if egg === 'sudo'}
     <div class="sf-egg__card sf-egg__terminal">
-      <div class="sf-egg__terminal-bar"><span></span><span></span><span></span><strong>bash</strong></div>
+      <div class="sf-egg__terminal-bar">
+        <span></span><span></span><span></span><strong>bash</strong>
+      </div>
       <pre><span class="sf-egg__prompt">guest@macweb ~ %</span> sudo su
 Password:
-<span class="sf-egg__error">guest is not in the sudoers file. This incident has been reported.</span>
+<span class="sf-egg__error">guest is not in the sudoers file. This incident has been reported.</span
+        >
 <span class="sf-egg__prompt">guest@macweb ~ %</span> <span class="sf-egg__cursor">▋</span></pre>
     </div>
   {:else if egg === 'dance'}
     <div class="sf-egg__card sf-egg__dance">
-      <h1>Nobody: </h1>
+      <h1>Nobody:</h1>
       <div class="sf-egg__dancers">
         {#each ['🕺', '💃', '🕺', '💃', '🕺'] as dancer, i (i)}
           <span style={`--i:${i}`}>{dancer}</span>
@@ -183,13 +202,17 @@ Password:
 <span class="sf-egg__tag">&lt;html&gt;</span>
   <span class="sf-egg__tag">&lt;body&gt;</span>
     <span class="sf-egg__comment">&lt;!-- made with curiosity + Svelte 5 --&gt;</span>
-    <span class="sf-egg__tag">&lt;h1&gt;</span>Hello, world<span class="sf-egg__tag">&lt;/h1&gt;</span>
+    <span class="sf-egg__tag">&lt;h1&gt;</span>Hello, world<span class="sf-egg__tag"
+          >&lt;/h1&gt;</span
+        >
     <span class="sf-egg__tag">&lt;script&gt;</span>
       console.log(<span class="sf-egg__string">"42"</span>);
     <span class="sf-egg__tag">&lt;/script&gt;</span>
   <span class="sf-egg__tag">&lt;/body&gt;</span>
 <span class="sf-egg__tag">&lt;/html&gt;</span></pre>
-      <p class="sf-egg__hint"><UiIcon name="ShieldCheck" size={13} /> Nothing dangerous here, promise.</p>
+      <p class="sf-egg__hint">
+        <UiIcon name="ShieldCheck" size={13} /> Nothing dangerous here, promise.
+      </p>
     </div>
   {:else}
     <div class="sf-egg__card">
@@ -211,7 +234,8 @@ Password:
     min-height: 100%;
     padding: 34px clamp(18px, 5vw, 64px);
     box-sizing: border-box;
-    background: radial-gradient(circle at 70% 12%, rgba(53, 93, 155, 0.16), transparent 30%), #dbe3e8;
+    background:
+      radial-gradient(circle at 70% 12%, rgba(53, 93, 155, 0.16), transparent 30%), #dbe3e8;
     color: var(--error-ink);
   }
 
@@ -236,7 +260,9 @@ Password:
     border: 1px solid rgba(23, 43, 77, 0.18);
     border-radius: 18px;
     background: rgba(247, 248, 244, 0.9);
-    box-shadow: 12px 22px 42px rgba(23, 43, 77, 0.2), 0 2px 4px rgba(23, 43, 77, 0.12);
+    box-shadow:
+      12px 22px 42px rgba(23, 43, 77, 0.2),
+      0 2px 4px rgba(23, 43, 77, 0.12);
     transform: rotate(0.8deg);
   }
 
@@ -259,9 +285,15 @@ Password:
     background: #7c3aed;
   }
 
-  .sf-egg__error-chrome span:nth-child(2) { background: #2f80ed; }
-  .sf-egg__error-chrome span:nth-child(3) { background: #52b788; }
-  .sf-egg__error-chrome code { margin-left: auto; }
+  .sf-egg__error-chrome span:nth-child(2) {
+    background: #2f80ed;
+  }
+  .sf-egg__error-chrome span:nth-child(3) {
+    background: #52b788;
+  }
+  .sf-egg__error-chrome code {
+    margin-left: auto;
+  }
 
   .sf-egg__error-badge {
     color: #7c3aed;
@@ -336,7 +368,10 @@ Password:
     cursor: pointer;
   }
 
-  .sf-egg__error-actions button:first-child { background: var(--error-ink); color: #f7f8f4; }
+  .sf-egg__error-actions button:first-child {
+    background: var(--error-ink);
+    color: #f7f8f4;
+  }
 
   .sf-egg__error-aside {
     align-self: end;
@@ -366,8 +401,17 @@ Password:
       padding: 24px 16px 32px;
     }
 
-    .sf-egg__error-card { width: min(100%, 360px); margin: 0 auto; box-sizing: border-box; }
-    .sf-egg__error-image img { height: min(48vw, 170px); }
-    .sf-egg__error-aside { max-width: 360px; margin: 0 auto; }
+    .sf-egg__error-card {
+      width: min(100%, 360px);
+      margin: 0 auto;
+      box-sizing: border-box;
+    }
+    .sf-egg__error-image img {
+      height: min(48vw, 170px);
+    }
+    .sf-egg__error-aside {
+      max-width: 360px;
+      margin: 0 auto;
+    }
   }
 </style>

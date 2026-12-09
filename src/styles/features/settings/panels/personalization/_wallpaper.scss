@@ -1,0 +1,212 @@
+// WALLPAPER — hero, divider, section heads, card rows, photo tile
+
+// ─── Hero ────────────────────────────────────────────────────────────
+.wp-hero {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.wp-hero-preview {
+  flex: 0 0 32%;
+  min-width: 150px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #e6e6e6;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.wp-hero-side {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.wp-hero-info {
+  overflow: hidden;
+  border-radius: 10px;
+  background: #f7f7f7;
+}
+
+.wp-hero-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+
+  & + & {
+    border-top: 0.5px solid rgba(0, 0, 0, 0.08);
+  }
+}
+
+.wp-hero-name,
+.wp-hero-label {
+  color: #262626;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.wp-hero-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+// ─── Divider ─────────────────────────────────────────────────────────
+.wallpaper-settings-page .divider {
+  height: 1px;
+  margin: 4px 0;
+  background: rgba(0, 0, 0, 0.09);
+}
+
+// ─── Section head ────────────────────────────────────────────────────
+.wp-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.wp-section-title {
+  margin: 0;
+  color: #262626;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+// ─── Horizontal card rows ────────────────────────────────────────────
+.wp-card-row {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.wp-card {
+  display: flex;
+  flex: 0 0 96px;
+  flex-direction: column;
+  gap: 5px;
+  width: 96px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid #0a84ff;
+    outline-offset: 2px;
+    border-radius: 7px;
+  }
+}
+
+.wp-card-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #e6e6e6;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.07);
+  transition: box-shadow 0.12s ease;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.wp-card.is-selected .wp-card-thumb {
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.07),
+    0 0 0 2px #0a84ff;
+}
+
+.wp-card-play {
+  position: absolute;
+  left: 5px;
+  bottom: 5px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.42);
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 4px;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 4px 0 4px 6px;
+    border-color: transparent transparent transparent #ffffff;
+  }
+}
+
+.wp-card-info {
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.42);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 10px;
+  font-style: italic;
+  line-height: 1;
+}
+
+.wp-card-name {
+  color: #737373;
+  font-size: 11.5px;
+  line-height: 1.25;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+// ─── Your Photos tile ────────────────────────────────────────────────
+.wp-photo-add {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 132px;
+  min-height: 76px;
+  border-radius: 10px;
+  background: #f7f7f7;
+  color: #737373;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.wp-photo-add-icon {
+  width: 26px;
+  height: 26px;
+  color: rgba(0, 0, 0, 0.32);
+}

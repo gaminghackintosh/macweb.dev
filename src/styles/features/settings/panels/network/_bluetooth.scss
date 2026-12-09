@@ -1,0 +1,697 @@
+// ═══════════════════════════════════════════════════════════════════
+//  Bluetooth Settings — macOS System Settings Style
+// ═══════════════════════════════════════════════════════════════════
+
+.bluetooth-settings-wrapper {
+  // ─── HEADER CARD ─────────────────────────────────────────────────
+  .bt-header-card {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 12px 16px;
+    gap: 14px;
+  }
+
+  .bt-header-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .bt-icon-square {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+    }
+  }
+
+  .bt-header-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    flex: 1;
+    min-width: 0;
+    padding-top: 2px;
+  }
+
+  .bt-header-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.3;
+  }
+
+  .bt-header-desc {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.5);
+    line-height: 1.4;
+    font-weight: 400;
+  }
+
+  // ─── SECTION HEADER ──────────────────────────────────────────────
+  .bt-section-header {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: none;
+    color: rgba(255, 255, 255, 0.5);
+    padding: 16px 16px 8px;
+    margin-top: 4px;
+  }
+
+  // ─── DEVICE ROW ──────────────────────────────────────────────────
+  .bt-device-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    min-height: 52px;
+
+    &:not(:last-child) {
+      border-bottom: 0.5px solid rgba(255, 255, 255, 0.06);
+    }
+  }
+
+  .bt-device-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .bt-device-icon {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.6);
+    flex-shrink: 0;
+
+    svg {
+      width: 24px;
+      height: 24px;
+    }
+  }
+
+  .bt-device-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .bt-device-name {
+    font-size: 13.5px;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .bt-device-status {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.45);
+    font-weight: 400;
+  }
+
+  .bt-device-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .bt-info-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.12s ease;
+    padding: 0;
+    flex-shrink: 0;
+
+    svg {
+      color: rgba(255, 255, 255, 0.5);
+      width: 15px;
+      height: 15px;
+    }
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.1);
+
+      svg {
+        color: rgba(255, 255, 255, 0.7);
+      }
+    }
+
+    &:active {
+      transform: scale(0.95);
+    }
+  }
+
+  // ─── HELP BUTTON ─────────────────────────────────────────────────
+  .bt-help-row {
+    display: flex;
+    justify-content: flex-end;
+    padding: 8px 16px;
+    margin-top: 4px;
+  }
+
+  .bt-help-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.12s ease;
+    padding: 0;
+    flex-shrink: 0;
+
+    svg {
+      color: rgba(255, 255, 255, 0.7);
+      width: 16px;
+      height: 16px;
+    }
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.18);
+
+      svg {
+        color: rgba(255, 255, 255, 0.9);
+      }
+    }
+
+    &:active {
+      transform: scale(0.95);
+    }
+  }
+
+  // ─── SEARCHING ROW ───────────────────────────────────────────────
+  .bt-searching-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px;
+    min-height: 44px;
+  }
+
+  .bt-searching-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.35);
+
+    .spinner-icon {
+      animation: spin 0.8s linear infinite;
+      width: 16px;
+      height: 16px;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+  }
+
+  .bt-searching-text {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.45);
+    font-weight: 400;
+  }
+
+  .bt-feedback {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    align-self: flex-start;
+    margin: 12px 16px 4px;
+    padding: 7px 12px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 0.5px solid rgba(255, 255, 255, 0.14);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      0 4px 14px rgba(0, 0, 0, 0.18);
+    backdrop-filter: blur(16px) saturate(150%);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    color: rgba(255, 255, 255, 0.86);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: -0.005em;
+    animation: btFeedbackIn 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .bt-feedback__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: #0a84ff;
+    box-shadow: 0 0 8px rgba(10, 132, 255, 0.65);
+  }
+
+  .bt-feedback__text {
+    min-width: 0;
+  }
+
+  @keyframes btFeedbackIn {
+    from {
+      opacity: 0;
+      transform: translateY(4px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════
+//  LIGHT THEME
+// ═══════════════════════════════════════════════════════════════════
+
+.light-theme .bluetooth-settings-wrapper {
+  .bt-header-title {
+    color: #1d1d1f;
+  }
+
+  .bt-header-desc {
+    color: rgba(29, 29, 31, 0.5);
+  }
+
+  .bt-section-header {
+    color: rgba(29, 29, 31, 0.5);
+  }
+
+  .bt-device-name {
+    color: #1d1d1f;
+  }
+
+  .bt-device-status {
+    color: rgba(29, 29, 31, 0.45);
+  }
+
+  .bt-device-icon {
+    color: rgba(29, 29, 31, 0.5);
+  }
+
+  .bt-device-row:not(:last-child) {
+    border-bottom-color: rgba(0, 0, 0, 0.06);
+  }
+
+  .bt-info-btn {
+    background: rgba(0, 0, 0, 0.04);
+
+    svg {
+      color: rgba(29, 29, 31, 0.4);
+    }
+
+    &:hover {
+      background: rgba(0, 0, 0, 0.06);
+
+      svg {
+        color: rgba(29, 29, 31, 0.6);
+      }
+    }
+  }
+
+  .bt-help-btn {
+    background: rgba(0, 0, 0, 0.08);
+
+    svg {
+      color: rgba(29, 29, 31, 0.6);
+    }
+
+    &:hover {
+      background: rgba(0, 0, 0, 0.12);
+
+      svg {
+        color: rgba(29, 29, 31, 0.8);
+      }
+    }
+  }
+
+  .bt-searching-icon {
+    color: rgba(29, 29, 31, 0.35);
+  }
+
+  .bt-searching-text {
+    color: rgba(29, 29, 31, 0.45);
+  }
+
+  .bt-feedback {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    align-self: flex-start;
+    margin: 12px 16px 4px;
+    padding: 7px 12px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 0.5px solid rgba(255, 255, 255, 0.14);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      0 4px 14px rgba(0, 0, 0, 0.18);
+    backdrop-filter: blur(16px) saturate(150%);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    color: rgb(0 0 0);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: -0.005em;
+    animation: btFeedbackIn 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .bt-feedback__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: #0a84ff;
+    box-shadow: 0 0 8px rgba(10, 132, 255, 0.65);
+  }
+
+  .bt-feedback__text {
+    min-width: 0;
+  }
+
+  @keyframes btFeedbackIn {
+    from {
+      opacity: 0;
+      transform: translateY(4px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════
+//  TAHOE LAYOUT — Bluetooth page
+//  One continuous header card (title + description + discoverable
+//  footer), then "My Devices" and "Nearby Devices" groups.
+// ═══════════════════════════════════════════════════════════════════
+
+.bt-settings-page .bluetooth-settings-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.bt-settings-page .bt-header-block {
+  margin-bottom: 24px;
+}
+
+.bt-settings-page .bt-header-block .sg-card {
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.bt-settings-page .bt-header-block .sg-divider {
+  display: block;
+  height: 1px;
+  margin: 0 6px;
+}
+
+.bt-settings-page .bt-header-card {
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 14px 12px 6px;
+}
+
+.bt-settings-page .bt-header-left {
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.bt-settings-page .bt-icon-square {
+  width: 26px;
+  height: 26px;
+  margin-top: 1px;
+
+  img {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+.bt-settings-page .bt-header-text {
+  gap: 2px;
+  padding-top: 1px;
+}
+
+.bt-settings-page .bt-header-title {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.bt-settings-page .bt-header-desc {
+  font-size: 11px;
+  line-height: 1.32;
+}
+
+.bt-settings-page .bt-learn-more {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.bt-settings-page .bt-header-card > .toggle {
+  margin-top: 3px;
+}
+
+.bt-settings-page .bt-discoverable-row {
+  padding: 9px 14px 11px 12px;
+}
+
+.bt-settings-page .bt-discoverable-text {
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.bt-settings-page .bt-section-header {
+  margin: 0;
+  padding: 0 0 5px 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.bt-settings-page .bt-section-header + .sg-wrapper {
+  margin-bottom: 24px;
+}
+
+.bt-settings-page .bt-device-row {
+  min-height: 50px;
+  padding: 7px 14px 7px 10px;
+}
+
+.bt-settings-page .bt-device-left {
+  gap: 10px;
+}
+
+.bt-settings-page .bt-device-icon {
+  width: 26px;
+  height: 26px;
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.bt-settings-page .bt-device-name {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.bt-settings-page .bt-device-status {
+  font-size: 11.5px;
+}
+
+.bt-settings-page .bt-info-btn {
+  width: 24px;
+  height: 24px;
+  background: transparent;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  &:hover {
+    background: transparent;
+  }
+}
+
+.bt-settings-page .bt-connect-btn {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s ease;
+}
+
+.bt-settings-page .bt-device-row:hover .bt-connect-btn,
+.bt-settings-page .bt-device-row:focus-within .bt-connect-btn {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.bt-settings-page .bt-nearby-row .bt-device-icon {
+  color: #7a7a7a;
+}
+
+// ─── Light colours ────────────────────────────────────────────────
+.light-theme .bt-settings-page {
+  .bt-header-block .sg-card {
+    background: #f7f7f7;
+    border: 0;
+  }
+
+  .bt-header-block .sg-divider {
+    background: rgba(0, 0, 0, 0.06);
+  }
+
+  .bt-header-title {
+    color: #262626;
+  }
+
+  .bt-header-desc {
+    color: #737373;
+  }
+
+  .bt-learn-more {
+    color: #0a63d8;
+    font-weight: 500;
+  }
+
+  .bt-discoverable-text {
+    color: #737373;
+  }
+
+  .bt-section-header {
+    color: #3a3a3c;
+  }
+
+  .bt-device-name {
+    color: #262626;
+  }
+
+  .bt-device-status {
+    color: #7c7c7c;
+  }
+
+  .bt-device-icon {
+    color: #7a7a7a;
+  }
+
+  .bt-info-btn svg {
+    color: rgba(0, 0, 0, 0.45);
+  }
+
+  .bt-info-btn:hover svg {
+    color: rgba(0, 0, 0, 0.65);
+  }
+
+  .bt-device-row:not(:last-child) {
+    border-bottom-color: rgba(0, 0, 0, 0.07);
+  }
+
+  .bt-feedback {
+    background: #f0f0f0;
+    border: 0;
+    box-shadow: none;
+    color: #262626;
+  }
+
+  .bt-feedback__dot {
+    background: #65c466;
+    box-shadow: none;
+  }
+
+  .bt-searching-text {
+    color: #737373;
+  }
+}
+
+// ─── Dark colours ─────────────────────────────────────────────────
+.dark-theme .bt-settings-page {
+  .bt-header-block .sg-card {
+    border: 0;
+  }
+
+  .bt-header-block .sg-divider {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .bt-header-title {
+    color: rgba(255, 255, 255, 0.94);
+  }
+
+  .bt-header-desc {
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  .bt-learn-more {
+    color: #4aa3ff;
+    font-weight: 500;
+  }
+
+  .bt-discoverable-text {
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  .bt-section-header {
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  .bt-device-name {
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  .bt-device-status {
+    color: rgba(255, 255, 255, 0.45);
+  }
+
+  .bt-device-icon {
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  .bt-device-row:not(:last-child) {
+    border-bottom-color: rgba(255, 255, 255, 0.07);
+  }
+
+  .bt-feedback {
+    background: rgba(255, 255, 255, 0.08);
+    border: 0.5px solid rgba(255, 255, 255, 0.14);
+    color: rgba(255, 255, 255, 0.86);
+  }
+}

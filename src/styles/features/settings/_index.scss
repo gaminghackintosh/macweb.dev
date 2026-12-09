@@ -1,16 +1,53 @@
 // ═══════════════════════════════════════════════════════════════════
-//  SETTINGS — window chrome, sidebar, shared rows and panels
-//  Mirrors src/lib/features/settings
+//  SETTINGS — styles
+//
+//  Mirrors src/lib/features/settings:
+//    _tokens/_shell/_panel-frame/_controls/_light-theme  → window + shared UI
+//    components/  → reusable Svelte components
+//    panels/<group>/ → one file per settings pane
+//
+//  ORDER MATTERS. Panes used to live in a few big files whose rules
+//  overrode each other; the files below were split verbatim, so this
+//  list preserves the original cascade. Do not re-sort it.
 // ═══════════════════════════════════════════════════════════════════
 
-// Window shell and shared rows
-@use 'settings';
-@use 'about-panel';
-@use 'apple-account';
+// ─── Window shell, shared controls ─────────────────────────────────
+@use 'tokens'; // SCSS variables only
+@use 'shell'; // window, sidebar, traffic lights, search, tabs
+@use 'panel-frame'; // .settings-content / .settings-panel / panel header
+@use 'controls'; // .sg-*, .sr-*, .toggle, .ctrl-*, buttons
+@use 'light-theme'; // shared light-theme overrides
+
+// ─── Panes: Personalization (base layer, kept early for the cascade) ─
+@use 'panels/personalization/wallpaper-base';
+
+// ─── Panes: About & Apple Account ──────────────────────────────────
+@use 'panels/about';
+@use 'panels/account';
+
+// ─── Shared macOS-26 page pieces (.ms-*) ───────────────────────────
 @use 'system-panels';
 
-// Panels
-@use 'network';
+// ─── Panes: Network ────────────────────────────────────────────────
+@use 'panels/network/wifi'; // panel + context menu + sheet dialogs
+@use 'panels/network/bluetooth';
+@use 'panels/network/network-row';
 
-// Reusable row / heading components
+// ─── Shared Tahoe pane sheet (every pane except Wi-Fi) ─────────────
+@use 'tahoe/panels';
+
+// ─── Pane sections (split from the old _tahoe-sections.scss) ───────
+@use 'panels/network/bluetooth-charts';
+@use 'panels/general/menubar';
+@use 'tahoe/dark-menubar'; // dark overrides for the two files above
+@use 'tahoe/shared'; // .tahoe-card / radio / check controls
+@use 'panels/network/network-page';
+@use 'panels/general/general-page';
+@use 'panels/general/appearance';
+@use 'panels/personalization/dock';
+@use 'panels/personalization/displays';
+@use 'panels/personalization/wallpaper';
+@use 'tahoe/dark'; // dark overrides for all pane sections above
+
+// ─── Reusable components (mirrors components/*.svelte) ─────────────
 @use 'components';

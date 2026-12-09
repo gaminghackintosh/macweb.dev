@@ -1,6 +1,15 @@
 // ═══════════════════════════════════════════════════════════════════
-//  SAFARI — browser chrome, start page, local pages
-//  Mirrors src/lib/features/safari
+//  SAFARI — порядок подключения определяет каскад:
+//
+//  1. safari-browser  — Windows — Contents: root, overlay, toolbar,
+//                       address, tabs, .sf__body
+//  2. safari-pages    — Contents: .sf__body: start page, promo,
+//                       favs, bookmarks, privacy, local pages,
+//                       search results, easter eggs
+//  3. surprise-pages  — surprise / games / memory
+//  4. safari-modern   — Themes: --sf-* переменные, скин chrome,
+//                       popovers, sidebar, overview, dark/light
+//
 // ═══════════════════════════════════════════════════════════════════
 
 @use 'safari-browser';
