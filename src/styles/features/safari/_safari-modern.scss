@@ -1,64 +1,220 @@
 // ═══════════════════════════════════════════════════════════════════
-//  SAFARI — ТЕМА
+//  SAFARI — ТЕМА (токены + скин chrome)
 //
-//  Здесь только оформление: CSS-переменные, скин chrome, поповеры,
-//  сайдбар, обзор вкладок и dark/light overrides.
+//  Всё оформление окна построено на CSS-переменных --sf-*.
+//  Один набор правил на элемент; темы и обои переключаются только
+//  переопределением переменных, поэтому !important не нужен.
 //
 //  Каркас окна (layout) .......... _safari-browser.scss
 //  Содержимое страниц ............ _safari-pages.scss
 //  Локальные страницы/игры ....... _surprise-pages.scss
 //
-//  Подключается последним в _index.scss, поэтому его overrides
-//  перекрывают базовые стили из файлов выше.
+//  Порядок блоков токенов важен: тема → обои → компоненты.
 // ═══════════════════════════════════════════════════════════════════
 
 @use '../../base/variables' as *;
 
-// ─── Переменные и фон окна ────────────────────────────────────────
+// ════════════════════════════════════
+//  TOKENS THEMES
+// ══════════════════
+
 .sf {
   --sf-text: #172b4d;
-  --sf-muted: #52647f;
+  --sf-muted: #16181d;
+  --sf-accent: #2f80ed;
+
   --sf-surface: rgba(244, 248, 250, 0.82);
   --sf-surface-soft: rgba(232, 239, 243, 0.76);
+  --sf-card: rgba(247, 248, 244, 0.74);
   --sf-field: rgba(255, 255, 255, 0.66);
   --sf-field-active: rgba(255, 255, 255, 0.94);
   --sf-hover: rgba(23, 43, 77, 0.08);
   --sf-border: rgba(23, 43, 77, 0.16);
-  --sf-accent: #2f80ed;
-  --sf-card: rgba(247, 248, 244, 0.74);
 
-  position: relative;
-  background:
+  // Окно и фон
+  --sf-window-bg:
     radial-gradient(70% 80% at 8% 0%, rgba(180, 207, 231, 0.62), transparent 64%),
     radial-gradient(70% 80% at 100% 8%, rgba(217, 207, 231, 0.68), transparent 64%),
     linear-gradient(135deg, #e7eef2 0%, #dce6eb 48%, #e4e0ec 100%);
+  --sf-overlay-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(23, 43, 77, 0.06));
+  --sf-overlay-blur: blur(14px) saturate(1.05);
+
+  // Chrome
+  --sf-tabstrip-bg: var(--sf-surface);
+  --sf-tabstrip-border: var(--sf-border);
+  --sf-tabstrip-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+  --sf-tab-active-bg: rgba(255, 255, 255, 0.62);
+  --sf-address-bg: var(--sf-field);
+  --sf-address-border: var(--sf-border);
+  --sf-address-focus-bg: var(--sf-field-active);
+  --sf-address-focus-border: rgba(10, 132, 255, 0.62);
+  --sf-address-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.54);
+  --sf-address-hover-bg: rgba(255, 255, 255, 0.8);
+  --sf-address-hover-border: rgba(23, 43, 77, 0.2);
+  --sf-address-focus-shadow:
+    0 0 0 3px rgba(10, 132, 255, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+
+  // Тулбар
+  --sf-toolbar-line: rgba(23, 43, 77, 0.08);
+  --sf-toolbar-divider: rgba(23, 43, 77, 0.16);
+  --sf-btn-active-bg: rgba(23, 43, 77, 0.14);
+
+  --sf-body-bg: rgba(0, 0, 0, 0.2);
+  --sf-main-bg: rgba(247, 248, 244, 0.22);
+  --sf-sidebar-bg: rgba(241, 246, 248, 0.66);
+  --sf-sidebar-w: 190px;
+  --sf-sidebar-pad-top: 64px;
+  --sf-menu-bg: rgba(247, 248, 244, 0.94);
+  --sf-menu-shadow: 0 18px 46px rgba(23, 43, 77, 0.18);
+  --sf-link: #2f63ba;
+  --sf-dot-bg: rgba(255, 255, 255, 0.22);
+  --sf-dot-history-bg: rgba(255, 255, 255, 0.4);
+  --sf-page-bg: #fff;
+  --sf-state-bg: rgba(255, 255, 255, 0.9);
+
+  background: var(--sf-window-bg);
   color: var(--sf-text);
 }
 
-.sf__bg-overlay {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(23, 43, 77, 0.06));
-  backdrop-filter: blur(14px) saturate(1.05);
-  -webkit-backdrop-filter: blur(14px) saturate(1.05);
+// ─── Светлая тема ─────────────────────────────────────────────────
+.light-theme .sf {
+  --sf-text: var(--ep-ink);
+  --sf-muted: var(--ep-muted);
+  --sf-surface: rgba(245, 248, 249, 0.82);
+  --sf-surface-soft: rgba(245, 248, 249, 0.6);
+  --sf-card: rgba(247, 248, 244, 0.9);
+  --sf-field: rgba(255, 255, 255, 0.66);
+  --sf-field-active: #fff;
+  --sf-hover: rgba(23, 43, 77, 0.08);
+  --sf-border: var(--ep-line-soft);
+  --sf-accent: var(--ep-violet);
+
+  --sf-toolbar-line: rgba(23, 43, 77, 0.09);
+  --sf-toolbar-divider: rgba(23, 43, 77, 0.14);
+  --sf-btn-active-bg: rgba(23, 43, 77, 0.12);
+  --sf-address-bg: rgba(255, 255, 255, 0.7);
+  --sf-address-border: rgba(23, 43, 77, 0.12);
+  --sf-address-hover-bg: rgba(255, 255, 255, 0.86);
+  --sf-address-hover-border: rgba(23, 43, 77, 0.2);
+  --sf-address-focus-shadow:
+    0 0 0 3px rgba(10, 132, 255, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+
+  --sf-window-bg:
+    linear-gradient(rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.22)),
+    radial-gradient(circle at 76% 18%, rgba(53, 93, 155, 0.22), transparent 27%), #dbe3e8;
+  --sf-overlay-bg: rgba(255, 255, 255, 0.15);
+  --sf-body-bg: rgba(255, 255, 255, 0.5);
+  --sf-dot-bg: rgba(23, 43, 77, 0.2);
+  --sf-dot-history-bg: rgba(23, 43, 77, 0.34);
+}
+
+// ─── Тёмная тема ──────────────────────────────────────────────────
+.dark-theme .sf {
+  --sf-text: #edf3ff;
+  --sf-muted: #a8b7ce;
+  --sf-accent: #68a7ff;
+
+  --sf-surface: rgba(18, 28, 45, 0.86);
+  --sf-surface-soft: rgba(13, 22, 37, 0.78);
+  --sf-card: rgba(24, 36, 56, 0.82);
+  --sf-field: rgba(255, 255, 255, 0.1);
+  --sf-field-active: rgba(255, 255, 255, 0.17);
+  --sf-hover: rgba(255, 255, 255, 0.1);
+  --sf-border: rgba(193, 213, 241, 0.2);
+
+  --sf-window-bg:
+    radial-gradient(75% 80% at 4% 0%, rgba(38, 70, 112, 0.76), transparent 64%),
+    radial-gradient(70% 75% at 100% 8%, rgba(73, 50, 105, 0.72), transparent 64%),
+    linear-gradient(135deg, #101b2b 0%, #17263b 48%, #211c35 100%);
+  --sf-overlay-bg: linear-gradient(180deg, rgba(8, 15, 27, 0.08), rgba(5, 10, 18, 0.28));
+
+  --sf-tabstrip-shadow: 0 1px 0 rgba(255, 255, 255, 0.04);
+  --sf-tab-active-bg: var(--sf-field-active);
+  --sf-address-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --sf-address-bg: rgba(255, 255, 255, 0.08);
+  --sf-address-border: rgba(255, 255, 255, 0.12);
+  --sf-address-hover-bg: rgba(255, 255, 255, 0.13);
+  --sf-address-hover-border: rgba(255, 255, 255, 0.22);
+  --sf-address-focus-shadow:
+    0 0 0 3px rgba(10, 132, 255, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+  --sf-toolbar-line: rgba(255, 255, 255, 0.08);
+  --sf-toolbar-divider: rgba(255, 255, 255, 0.14);
+  --sf-btn-active-bg: rgba(255, 255, 255, 0.16);
+
+  --sf-main-bg: rgba(8, 15, 27, 0.18);
+  --sf-sidebar-bg: rgba(13, 22, 37, 0.72);
+  --sf-menu-bg: rgba(18, 28, 45, 0.96);
+  --sf-menu-shadow: 0 18px 46px rgba(0, 0, 0, 0.36);
+  --sf-link: #8dbdff;
+  --sf-page-bg: #0d1625;
+  --sf-state-bg: rgba(18, 28, 45, 0.96);
+}
+
+// ─── Обои (стартовая страница поверх фото) ────────────────────────
+.sf--wallpaper,
+.light-theme .sf--wallpaper,
+.dark-theme .sf--wallpaper {
+  --sf-window-bg: #0f1420;
+  --sf-overlay-bg: linear-gradient(180deg, rgba(10, 14, 22, 0.04), rgba(10, 14, 22, 0.22));
+  --sf-overlay-blur: none;
+
+  --sf-tabstrip-bg: rgba(247, 247, 249, 0.34);
+  --sf-tabstrip-border: rgba(255, 255, 255, 0.26);
+  --sf-address-bg: rgba(255, 255, 255, 0.54);
+  --sf-address-border: rgba(255, 255, 255, 0.32);
+  --sf-address-focus-bg: rgba(255, 255, 255, 0.68);
+  --sf-address-focus-border: rgba(255, 255, 255, 0.5);
+  --sf-address-shadow: 0 1px 3px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  --sf-address-hover-bg: rgba(255, 255, 255, 0.68);
+  --sf-address-hover-border: rgba(255, 255, 255, 0.44);
+  --sf-address-focus-shadow: 0 0 0 3px rgba(10, 132, 255, 0.28), 0 1px 3px rgba(0, 0, 0, 0.14);
+  --sf-toolbar-line: rgba(255, 255, 255, 0.16);
+  --sf-toolbar-divider: rgba(255, 255, 255, 0.3);
+
+  --sf-body-bg: transparent;
+  --sf-main-bg: transparent;
+}
+
+.dark-theme .sf--wallpaper {
+  --sf-tabstrip-bg: rgba(22, 25, 32, 0.44);
+  --sf-tabstrip-border: rgba(255, 255, 255, 0.14);
+  --sf-address-bg: rgba(255, 255, 255, 0.14);
+  --sf-address-border: rgba(255, 255, 255, 0.22);
+  --sf-address-focus-bg: rgba(255, 255, 255, 0.22);
+  --sf-address-focus-border: rgba(255, 255, 255, 0.34);
+  --sf-address-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --sf-address-hover-bg: rgba(255, 255, 255, 0.2);
+  --sf-address-hover-border: rgba(255, 255, 255, 0.3);
+  --sf-address-focus-shadow: 0 0 0 3px rgba(10, 132, 255, 0.32);
+  --sf-toolbar-line: rgba(255, 255, 255, 0.12);
+  --sf-toolbar-divider: rgba(255, 255, 255, 0.24);
 }
 
 // ═══════════════════════════════════════════════════════════════════
-//  СТРУКТУРА CHROME
+//  ФОН И CHROME
 // ═══════════════════════════════════════════════════════════════════
+.sf__bg-overlay {
+  background: var(--sf-overlay-bg);
+  backdrop-filter: var(--sf-overlay-blur);
+  -webkit-backdrop-filter: var(--sf-overlay-blur);
+}
 
 // ─── Tabs strip ───────────────────────────────────────────────────
 .sf__tabstrip {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-shrink: 0;
   height: 30px;
   padding: 0 12px;
-  flex-shrink: 0;
-  background: var(--sf-surface-soft);
-  border-bottom: 1px solid var(--sf-border);
+  z-index: 12;
+  background: var(--sf-tabstrip-bg);
+  border-bottom: 1px solid var(--sf-tabstrip-border);
+  box-shadow: var(--sf-tabstrip-shadow);
+  color: var(--sf-text);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  z-index: 12;
-
   transform: translateZ(0);
 }
 
@@ -68,61 +224,52 @@
   flex: 1;
   min-width: 0;
   gap: 3px;
+  height: 100%;
   overflow-x: auto;
   scrollbar-width: none;
-  height: 100%;
 
   &::-webkit-scrollbar {
     display: none;
   }
 }
 
-.sf__tabstrip .sf__tab {
-  height: 24px;
+.sf__tab {
+  display: flex;
+  align-items: center;
   align-self: center;
+  gap: 6px;
+  height: 24px;
   max-width: 170px;
   min-width: 88px;
   padding: 0 7px 0 9px;
-  gap: 6px;
+  border: none;
   border-radius: 6px;
   background: transparent;
   color: var(--sf-muted);
+  font-family: inherit;
   font-size: 11.5px;
-
-  &.active {
-    background: var(--sf-field);
-    color: var(--sf-text);
-  }
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s;
 
   &:hover {
     background: var(--sf-hover);
     color: var(--sf-text);
   }
 
-  .sf__tab-close {
-    opacity: 0;
-    width: 16px;
-    height: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--sf-muted);
-    background: transparent;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    flex-shrink: 0;
-
-    &:hover {
-      background: var(--sf-hover);
-      color: var(--sf-text);
-    }
+  &.active {
+    background: var(--sf-tab-active-bg);
+    color: var(--sf-text);
   }
+}
 
-  &:hover .sf__tab-close,
-  &.active .sf__tab-close {
-    opacity: 1;
-  }
+.sf__tab-title {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .sf__tab-favicon {
@@ -131,37 +278,65 @@
   flex-shrink: 0;
 }
 
-// ─── Toolbar ──────────────────────────────────────────────────────
-.sf__toolbar {
-  position: relative;
-  flex-direction: row;
+.sf__tab-close {
+  width: 16px;
+  height: 16px;
+  display: flex;
   align-items: center;
-  gap: 10px;
-  height: 52px;
-  padding: 0 14px;
-  background: var(--sf-surface) !important;
-  border-bottom: 1px solid var(--sf-border);
-  backdrop-filter: blur(18px) saturate(1.2);
-  -webkit-backdrop-filter: blur(18px) saturate(1.2);
-  z-index: 11;
-
-  transform: translateZ(0);
-}
-
-.sf__toolbar .sf__tl-group {
+  justify-content: center;
   flex-shrink: 0;
-  margin-right: 2px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  color: var(--sf-muted);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+  transition:
+    opacity 0.2s,
+    background 0.2s,
+    color 0.2s;
+
+  &:hover {
+    background: var(--sf-hover);
+    color: var(--sf-text);
+  }
+
+  .sf__tab:hover &,
+  .sf__tab.active & {
+    opacity: 1;
+  }
 }
 
-.sf__toolbar .sf__nav-buttons {
-  gap: 2px;
-  margin-right: 0;
+// ─── Toolbar ──────────────────────────────────────────────────────
+.sf:not(.sf--start) .sf__toolbar::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: var(--sf-toolbar-line);
+  pointer-events: none;
 }
 
-.sf__toolbar-right {
-  width: auto;
-  min-width: 168px;
-  gap: 2px;
+.sf__icon-btn {
+  color: var(--sf-muted);
+
+  &:hover {
+    background: var(--sf-hover);
+    color: var(--sf-text);
+  }
+
+  &:active {
+    background: var(--sf-btn-active-bg);
+  }
+
+  &--active {
+    color: #ff9f0a;
+  }
 }
 
 .sf__tabs-btn {
@@ -170,140 +345,80 @@
 
 .sf__tabs-count {
   position: absolute;
-  top: 0;
-  right: 0;
-  min-width: 12px;
-  height: 12px;
-  padding: 0 2px;
-  border-radius: 6px;
+  top: -1px;
+  right: -1px;
+  min-width: 13px;
+  height: 13px;
+  padding: 0 3px;
+  border-radius: 7px;
   background: var(--sf-accent);
   color: #fff;
-  font-size: 8px;
+  font-size: 9px;
   font-weight: 700;
-  line-height: 12px;
+  line-height: 13px;
   text-align: center;
+  pointer-events: none;
 }
 
-.sf__toolbar .sf__add-tab-btn {
-  margin-left: 4px;
-}
+.sf__add-tab-btn {
+  position: relative;
+  margin-left: 7px;
 
-.sf__toolbar .sf__icon-btn {
-  color: var(--sf-muted);
-
-  &:hover {
-    background: var(--sf-hover);
-    color: var(--sf-text);
-  }
-
-  &--active {
-    color: #ff9f0a;
-  }
-}
-
-.sf__toolbar .sf__nav-btn {
-  color: var(--sf-muted);
-
-  &:hover:not(:disabled) {
-    background: var(--sf-hover);
-  }
-
-  &:disabled {
-    color: rgba(255, 255, 255, 0.18);
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -8px;
+    width: 1px;
+    height: 16px;
+    border-radius: 1px;
+    background: var(--sf-toolbar-divider);
+    transform: translateY(-50%);
+    pointer-events: none;
   }
 }
 
 // ─── Address bar ──────────────────────────────────────────────────
-.sf__address-wrap {
-  position: relative;
-  flex: 1;
-  min-width: 0;
-  max-width: 640px;
-  margin: 0 auto;
-}
-
 .sf__address {
-  width: 100%;
-  height: 30px;
-  gap: 5px;
-  padding: 0 6px;
-  background: var(--sf-field) !important;
-  border: 1px solid var(--sf-border) !important;
-  border-radius: 8px;
+  background: var(--sf-address-bg);
+  border: 1px solid var(--sf-address-border);
+  box-shadow: var(--sf-address-shadow);
+
+  &:hover:not(:focus-within) {
+    background: var(--sf-address-hover-bg);
+    border-color: var(--sf-address-hover-border);
+  }
 
   &:focus-within {
-    background: var(--sf-field-active) !important;
-    border-color: rgba(10, 132, 255, 0.5) !important;
-    box-shadow: 0 0 0 2px rgba(10, 132, 255, 0.16);
+    background: var(--sf-address-focus-bg);
+    border-color: var(--sf-address-focus-border);
+    box-shadow: var(--sf-address-focus-shadow);
   }
 }
 
-.sf__engine-pill {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  flex-shrink: 0;
-  padding: 3px 5px;
-  background: transparent;
-  border: none;
-  border-radius: 5px;
+.sf__address-input::selection {
+  background: rgba(10, 132, 255, 0.28);
+}
+
+.sf__address-input {
+  color: var(--sf-text);
+
+  &::placeholder {
+    color: var(--sf-muted);
+  }
+}
+
+.sf__address-icon {
   color: var(--sf-muted);
-  font-size: 11px;
-  font-family: inherit;
-  cursor: pointer;
+}
+
+.sf__refresh-btn {
+  color: var(--sf-muted);
 
   &:hover {
     background: var(--sf-hover);
     color: var(--sf-text);
   }
-}
-
-.sf__engine-mark {
-  width: 15px;
-  height: 15px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #de5833, #bb3f22);
-  color: #fff;
-  font-size: 10px;
-  font-weight: 800;
-  line-height: 1;
-}
-
-.sf__engine-name {
-  max-width: 66px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.sf__address-divider {
-  width: 1px;
-  height: 14px;
-  flex-shrink: 0;
-  background: var(--sf-border);
-}
-
-.sf__address .sf__address-input {
-  text-align: left;
-  font-size: 12px;
-  color: var(--sf-text);
-
-  &::placeholder {
-    text-align: left;
-    color: var(--sf-muted);
-  }
-
-  &:focus {
-    text-align: left;
-  }
-}
-
-.sf__address .sf__address-icon {
-  color: var(--sf-muted);
 }
 
 // ─── Popovers ─────────────────────────────────────────────────────
@@ -312,17 +427,14 @@
   top: calc(100% + 7px);
   min-width: 210px;
   padding: 6px;
-  background: var(--sf-surface);
+  background: var(--sf-menu-bg);
   border: 1px solid var(--sf-border);
   border-radius: 10px;
-  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.4);
+  box-shadow: var(--sf-menu-shadow);
+  color: var(--sf-text);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   z-index: 40;
-}
-
-.sf__engines {
-  left: 0;
 }
 
 .sf__share,
@@ -349,12 +461,6 @@
   font-size: 10px;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.sf__popover-item--danger {
-  margin-top: 4px;
-  border-top: 1px solid var(--sf-border);
-  color: #ff5f57;
 }
 
 .sf__popover-title {
@@ -386,16 +492,17 @@
   }
 }
 
+.sf__popover-item--danger {
+  margin-top: 4px;
+  border-top: 1px solid var(--sf-border);
+  color: #ff5f57;
+}
+
 .sf__popover-label {
   flex: 1;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.sf__popover-check {
-  margin-left: auto;
-  color: var(--sf-accent);
 }
 
 .sf__popover-remove {
@@ -424,10 +531,11 @@
   max-height: 320px;
   overflow-y: auto;
   padding: 5px;
-  background: var(--sf-surface);
+  background: var(--sf-menu-bg);
   border: 1px solid var(--sf-border);
   border-radius: 10px;
-  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.4);
+  box-shadow: var(--sf-menu-shadow);
+  color: var(--sf-text);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   z-index: 45;
@@ -512,7 +620,7 @@
 }
 
 // ═══════════════════════════════════════════════════════════════════
-//  КОНТЕНТ: оболочка, сайдбар, обзор вкладок
+//  CONTENT: MAIN, BODY, EXTERNAL PAGE
 // ═══════════════════════════════════════════════════════════════════
 .sf__main {
   position: relative;
@@ -520,11 +628,11 @@
   display: flex;
   flex: 1;
   min-height: 0;
+  background: var(--sf-main-bg);
 }
 
 .sf__body {
-  flex: 1;
-  min-width: 0;
+  background: var(--sf-body-bg);
 }
 
 // ─── External page ────────────────────────────────────────────────
@@ -534,7 +642,7 @@
   flex-direction: column;
   height: 100%;
   min-height: 420px;
-  background: #fff;
+  background: var(--sf-page-bg);
 }
 
 .sf__external-frame {
@@ -542,7 +650,7 @@
   width: 100%;
   min-height: 0;
   border: 0;
-  background: #fff;
+  background: var(--sf-page-bg);
 }
 
 .sf__external-state {
@@ -554,17 +662,16 @@
   justify-content: center;
   gap: 8px;
   color: #1d1d1f;
-  background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(12px);
+  background: var(--sf-state-bg);
   font-size: 12px;
+}
+
+.dark-theme .sf__external-state {
+  color: var(--sf-text);
 }
 
 .sf__external-state span {
   color: #6e6e73;
-}
-
-.sf__external-state--error {
-  background: rgba(245, 245, 247, 0.96);
 }
 
 .sf__external-spinner {
@@ -625,20 +732,84 @@
   font-size: 11px;
 }
 
+.sf__external-state--blocked {
+  gap: 10px;
+  color: var(--sf-text);
+  background: var(--sf-state-bg);
+}
+
+.sf__external-state--blocked span,
+.sf__external-state--blocked small {
+  max-width: min(520px, 90%);
+  color: var(--sf-muted);
+  text-align: center;
+}
+
+.sf__external-state--blocked code {
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: var(--sf-hover);
+  font-size: 0.9em;
+}
+
+.sf__external-state--blocked button {
+  margin-top: 8px;
+  padding: 8px 12px;
+  border: 1px solid rgba(47, 128, 237, 0.38);
+  border-radius: 999px;
+  background: rgba(47, 128, 237, 0.12);
+  color: #245ca8;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
 // ─── Sidebar ──────────────────────────────────────────────────────
 .sf__sidebar {
-  width: 190px;
-  flex-shrink: 0;
-  padding: 12px 8px;
-  overflow-y: auto;
-  background: var(--sf-surface-soft);
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: var(--sf-sidebar-w);
+  overflow: hidden;
+  color: var(--sf-text);
+  background: var(--sf-sidebar-bg);
   border-right: 1px solid var(--sf-border);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 1px 0 0 rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(22px) saturate(1.15);
+  -webkit-backdrop-filter: blur(22px) saturate(1.15);
+}
+
+.sf__sidebar-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--sf-sidebar-pad-top) 8px 12px;
+}
+
+.sf--sidebar-open .sf__main {
+  padding-left: var(--sf-sidebar-w);
+}
+
+.sf--sidebar-open .sf__tl-group {
+  position: absolute;
+  top: 50%;
+  left: var(--sf-toolbar-pad, 14px);
+  transform: translateY(-50%);
+}
+
+.sf--sidebar-open .sf__toolbar {
+  padding-left: calc(var(--sf-sidebar-w) + var(--sf-toolbar-gap, 10px));
 }
 
 .sf__side-section {
   margin-bottom: 15px;
+  padding: 5px;
+  border-radius: 10px;
 
   h4 {
     display: flex;
@@ -666,10 +837,10 @@
     font-family: inherit;
     font-size: 11.5px;
     text-align: left;
-    cursor: pointer;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    cursor: pointer;
 
     &:hover {
       background: var(--sf-hover);
@@ -682,7 +853,7 @@
   height: 12px;
   flex-shrink: 0;
   border-radius: 3px;
-  background: rgba(255, 255, 255, 0.22);
+  background: var(--sf-dot-bg);
 
   &--fav {
     background: linear-gradient(135deg, #0a84ff, #64d2ff);
@@ -691,7 +862,7 @@
     background: linear-gradient(135deg, #ff9f0a, #ffd60a);
   }
   &--history {
-    background: rgba(255, 255, 255, 0.4);
+    background: var(--sf-dot-history-bg);
   }
 }
 
@@ -701,48 +872,6 @@
   color: var(--sf-muted);
 }
 
-// ─── Blocked page (legacy) ────────────────────────────────────────
-.sf__blocked-actions {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.sf__blocked-back,
-.sf__blocked-copy {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 8px 16px;
-  border-radius: 8px;
-  font-family: inherit;
-  font-size: 12.5px;
-  font-weight: 500;
-  cursor: pointer;
-}
-
-.sf__blocked-back {
-  background: rgba(10, 132, 255, 0.18);
-  border: 1px solid rgba(10, 132, 255, 0.35);
-  color: #5ac8fa;
-
-  &:hover {
-    background: rgba(10, 132, 255, 0.3);
-  }
-}
-
-.sf__blocked-copy {
-  background: var(--sf-card);
-  border: 1px solid var(--sf-border);
-  color: var(--sf-text);
-
-  &:hover {
-    background: var(--sf-hover);
-  }
-}
-
 // ─── Tab overview ─────────────────────────────────────────────────
 .sf__overview {
   position: absolute;
@@ -750,7 +879,9 @@
   z-index: 60;
   padding: 26px;
   overflow-y: auto;
-  background: rgba(12, 12, 16, 0.72);
+  background: var(--sf-menu-bg);
+  color: var(--sf-text);
+  box-shadow: var(--sf-menu-shadow);
   backdrop-filter: blur(22px);
   -webkit-backdrop-filter: blur(22px);
 }
@@ -831,605 +962,8 @@
 }
 
 // ═══════════════════════════════════════════════════════════════════
-//  DARK THEME
+//  PAGE SETTINGS
 // ═══════════════════════════════════════════════════════════════════
-body.dark-theme .sf {
-  --sf-text: #edf3ff;
-  --sf-muted: #a8b7ce;
-  --sf-surface: rgba(18, 28, 45, 0.86);
-  --sf-surface-soft: rgba(13, 22, 37, 0.78);
-  --sf-field: rgba(255, 255, 255, 0.1);
-  --sf-field-active: rgba(255, 255, 255, 0.17);
-  --sf-hover: rgba(255, 255, 255, 0.1);
-  --sf-border: rgba(193, 213, 241, 0.2);
-  --sf-accent: #68a7ff;
-  --sf-card: rgba(24, 36, 56, 0.82);
-  background:
-    radial-gradient(75% 80% at 4% 0%, rgba(38, 70, 112, 0.76), transparent 64%),
-    radial-gradient(70% 75% at 100% 8%, rgba(73, 50, 105, 0.72), transparent 64%),
-    linear-gradient(135deg, #101b2b 0%, #17263b 48%, #211c35 100%);
-}
-
-body.dark-theme .sf__bg-overlay {
-  background: linear-gradient(180deg, rgba(8, 15, 27, 0.08), rgba(5, 10, 18, 0.28));
-}
-
-body.dark-theme .sf__toolbar,
-body.dark-theme .sf__tabstrip {
-  background: var(--sf-surface) !important;
-  border-color: var(--sf-border);
-  color: var(--sf-text);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04);
-}
-
-body.dark-theme .sf__address {
-  background: var(--sf-field) !important;
-  border-color: var(--sf-border) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
-}
-
-body.dark-theme .sf__main {
-  background: rgba(8, 15, 27, 0.18);
-}
-body.dark-theme .sf__sidebar {
-  background: rgba(13, 22, 37, 0.72);
-  border-color: var(--sf-border);
-  color: var(--sf-text);
-}
-body.dark-theme .sf__promo,
-body.dark-theme .sf__privacy-card {
-  background: rgba(24, 36, 56, 0.78);
-  border-color: var(--sf-border);
-}
-body.dark-theme .sf__promo-copy h2,
-body.dark-theme .sf__promo-copy p,
-body.dark-theme .sf__privacy-text,
-body.dark-theme .sf__side-section button,
-body.dark-theme .sf__bookmark-btn,
-body.dark-theme .sf__iphone-tab,
-body.dark-theme .sf__fav-label {
-  color: var(--sf-text);
-}
-body.dark-theme .sf__promo-link {
-  color: #8dbdff;
-}
-
-body.dark-theme .sf__popover,
-body.dark-theme .sf__suggestions,
-body.dark-theme .sf__overview,
-body.dark-theme .sf__external-state {
-  background: rgba(18, 28, 45, 0.96);
-  border-color: var(--sf-border);
-  color: var(--sf-text);
-  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.36);
-}
-
-body.dark-theme .sf__external-page {
-  background: #0d1625;
-}
-body.dark-theme .sf__external-frame {
-  background: #0d1625;
-}
-body.dark-theme .sf__external-state span,
-body.dark-theme .sf__external-state small {
-  color: var(--sf-muted);
-}
-body.dark-theme .sf__external-state--blocked code {
-  background: rgba(255, 255, 255, 0.1);
-}
-body.dark-theme .sf__external-bar {
-  background: var(--sf-surface);
-  border-color: var(--sf-border);
-  color: var(--sf-muted);
-}
-body.dark-theme .sf__external-bar button {
-  color: var(--sf-text);
-  border-color: var(--sf-border);
-}
-body.dark-theme .sf__error-btn {
-  background: rgba(104, 167, 255, 0.14);
-  border-color: rgba(104, 167, 255, 0.42);
-  color: #b9d4ff;
-}
-
-// ═══════════════════════════════════════════════════════════════════
-//  LIGHT THEME — error-paper palette
-// ═══════════════════════════════════════════════════════════════════
-.light-theme {
-  .sf {
-    --sf-text: var(--ep-ink);
-    --sf-muted: var(--ep-muted);
-    --sf-surface: rgba(245, 248, 249, 0.82);
-    --sf-surface-soft: rgba(245, 248, 249, 0.6);
-    --sf-field: rgba(255, 255, 255, 0.66);
-    --sf-field-active: #fff;
-    --sf-hover: rgba(23, 43, 77, 0.08);
-    --sf-border: var(--ep-line-soft);
-    --sf-accent: var(--ep-violet);
-    --sf-card: rgba(247, 248, 244, 0.9);
-
-    background:
-      linear-gradient(rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.22)),
-      radial-gradient(circle at 76% 18%, rgba(53, 93, 155, 0.22), transparent 27%), #dbe3e8;
-  }
-
-  // Chrome light colors (перенесено из _safari-browser.scss)
-  .sf {
-    color: rgba(0, 0, 0, 0.85);
-  }
-
-  .sf__bg-overlay {
-    background: rgba(255, 255, 255, 0.15);
-  }
-
-  .sf__toolbar {
-    background: rgba(245, 245, 247, 0.85);
-    border-bottom-color: rgba(0, 0, 0, 0.1);
-  }
-
-  .sf__icon-btn {
-    color: rgba(0, 0, 0, 0.5);
-
-    &:hover {
-      background: rgba(0, 0, 0, 0.08);
-      color: rgba(0, 0, 0, 0.85);
-    }
-  }
-
-  .sf__nav-btn {
-    color: rgba(0, 0, 0, 0.65);
-
-    &:hover:not(.sf__nav-btn--disabled) {
-      background: rgba(0, 0, 0, 0.08);
-    }
-
-    &--disabled {
-      color: rgba(0, 0, 0, 0.22);
-    }
-  }
-
-  .sf__address {
-    background: rgba(0, 0, 0, 0.06);
-    border-color: rgba(0, 0, 0, 0.1);
-
-    &:focus-within {
-      background: rgba(0, 0, 0, 0.08);
-      border-color: rgba(10, 132, 255, 0.4);
-      box-shadow: 0 0 0 2px rgba(10, 132, 255, 0.15);
-    }
-  }
-
-  .sf__address-icon {
-    color: rgba(0, 0, 0, 0.35);
-
-    &--lock {
-      color: rgba(0, 0, 0, 0.45);
-    }
-  }
-
-  .sf__address-input {
-    color: rgba(0, 0, 0, 0.9);
-
-    &::placeholder {
-      color: rgba(0, 0, 0, 0.32);
-    }
-  }
-
-  .sf__refresh-btn {
-    color: rgba(0, 0, 0, 0.38);
-
-    &:hover {
-      background: rgba(0, 0, 0, 0.08);
-      color: rgba(0, 0, 0, 0.75);
-    }
-  }
-
-  .sf__body {
-    background: rgba(255, 255, 255, 0.5);
-  }
-
-  .sf__promo-link {
-    color: #2f63ba;
-  }
-
-  .sf__toolbar .sf__nav-btn:disabled {
-    color: rgba(82, 100, 127, 0.3);
-  }
-
-  .sf__side-dot {
-    background: rgba(23, 43, 77, 0.2);
-
-    &--history {
-      background: rgba(23, 43, 77, 0.34);
-    }
-  }
-
-  .sf-res__item-title,
-  .sf-res__summary-source {
-    color: #2f80ed;
-  }
-
-  .sf-egg__terminal,
-  .sf-egg__source {
-    --sf-text: #f8f8f2;
-    --sf-muted: #a9a9b2;
-
-    color: #f8f8f2;
-  }
-
-  .sf-egg__card {
-    box-shadow: 0 18px 50px rgba(23, 43, 77, 0.12);
-  }
-}
-
-// ═══════════════════════════════════════════════════════════════════
-//  CHROME SKIN — финальные overrides (перекрывают базу из browser)
-// ═══════════════════════════════════════════════════════════════════
-.sf__toolbar,
-.sf__tabstrip {
-  background: var(--sf-surface) !important;
-  border-color: var(--sf-border);
-  color: var(--sf-text);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
-}
-
-.sf__toolbar {
-  min-height: 56px;
-}
-
-.sf__toolbar .sf__icon-btn,
-.sf__toolbar .sf__nav-btn {
-  color: var(--sf-muted);
-
-  &:hover:not(:disabled) {
-    background: var(--sf-hover);
-    color: var(--sf-text);
-  }
-}
-
-.sf__toolbar .sf__nav-btn:disabled {
-  color: rgba(82, 100, 127, 0.3);
-}
-
-.sf__address {
-  min-height: 32px;
-  background: var(--sf-field) !important;
-  border-color: var(--sf-border) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.54);
-}
-
-.sf__address-input,
-.sf__address-icon,
-.sf__engine-pill,
-.sf__refresh-btn {
-  color: var(--sf-text);
-}
-.sf__address-input::placeholder {
-  color: rgba(82, 100, 127, 0.72);
-}
-.sf__tabstrip .sf__tab {
-  color: var(--sf-muted);
-}
-.sf__tabstrip .sf__tab.active {
-  background: rgba(255, 255, 255, 0.62);
-  color: var(--sf-text);
-}
-.sf__main {
-  background: rgba(247, 248, 244, 0.22);
-}
-.sf__sidebar {
-  background: rgba(241, 246, 248, 0.66);
-  border-color: var(--sf-border);
-  color: var(--sf-text);
-}
-.sf__side-section h4,
-.sf__section-title,
-.sf__side-empty {
-  color: var(--sf-muted);
-}
-.sf__side-section button,
-.sf__bookmark-btn,
-.sf__iphone-tab,
-.sf__fav-label {
-  color: var(--sf-text);
-}
-.sf__side-section button:hover,
-.sf__bookmark-btn:hover,
-.sf__iphone-tab:hover,
-.sf__fav:hover {
-  background: var(--sf-hover);
-}
-.sf__start-inner {
-  max-width: 940px;
-}
-.sf__privacy-card,
-.sf__iphone-tab,
-.sf__fav-icon,
-.sf__bookmark-btn {
-  border-color: var(--sf-border);
-  box-shadow: 0 10px 30px rgba(23, 43, 77, 0.07);
-}
-.sf__promo,
-.sf__privacy-card {
-  background: rgba(247, 248, 244, 0.62);
-}
-.sf__promo-copy h2,
-.sf__promo-copy p,
-.sf__privacy-text {
-  color: var(--sf-text);
-}
-.sf__promo-link {
-  color: #2f63ba;
-}
-
-.sf__error-btn {
-  padding: 8px 12px;
-  border: 1px solid rgba(47, 128, 237, 0.38);
-  border-radius: 999px;
-  background: rgba(47, 128, 237, 0.1);
-  color: #245ca8;
-  font-size: 11px;
-  font-weight: 700;
-  cursor: pointer;
-  transition:
-    background 0.15s ease,
-    transform 0.15s ease;
-}
-
-.sf__error-btn:hover {
-  background: rgba(47, 128, 237, 0.18);
-  transform: translateY(-1px);
-}
-
-.sf__popover,
-.sf__suggestions,
-.sf__overview {
-  border-color: var(--sf-border);
-  background: rgba(247, 248, 244, 0.94);
-  color: var(--sf-text);
-  box-shadow: 0 18px 46px rgba(23, 43, 77, 0.18);
-}
-
-.sf__popover-item,
-.sf__suggestion {
-  color: var(--sf-text);
-}
-.sf__popover-item:hover,
-.sf__suggestion.selected {
-  background: var(--sf-hover);
-}
-
-.sf__external-state--blocked {
-  gap: 10px;
-  color: #172b4d;
-  background: rgba(247, 248, 244, 0.84);
-}
-
-.sf__external-state--blocked span,
-.sf__external-state--blocked small {
-  max-width: min(520px, 90%);
-  color: #52647f;
-  text-align: center;
-}
-
-.sf__external-state--blocked code {
-  padding: 2px 5px;
-  border-radius: 4px;
-  background: rgba(23, 43, 77, 0.08);
-  font-size: 0.9em;
-}
-
-.sf__external-state--blocked button {
-  margin-top: 8px;
-  padding: 8px 12px;
-  border: 1px solid rgba(47, 128, 237, 0.38);
-  border-radius: 999px;
-  background: rgba(47, 128, 237, 0.12);
-  color: #245ca8;
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-// ═══════════════════════════════════════════════════════════════════
-//  WALLPAPER BACKGROUND — start page over a photo, like macOS Safari
-//
-//  `.sf__bg` holds the picture, the window gradient is dropped and the
-//  chrome turns into tinted glass on top of it.
-// ═══════════════════════════════════════════════════════════════════
-.sf__bg {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  pointer-events: none;
-}
-
-.sf--wallpaper,
-.light-theme .sf--wallpaper,
-body.dark-theme .sf.sf--wallpaper {
-  background: #0f1420;
-}
-
-.sf--wallpaper .sf__bg-overlay,
-.light-theme .sf--wallpaper .sf__bg-overlay,
-body.dark-theme .sf--wallpaper .sf__bg-overlay {
-  background: linear-gradient(180deg, rgba(10, 14, 22, 0.04), rgba(10, 14, 22, 0.22));
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-}
-
-.sf--wallpaper :is(.sf__toolbar, .sf__tabstrip) {
-  background: rgba(247, 247, 249, 0.34) !important;
-  border-bottom-color: rgba(255, 255, 255, 0.26);
-  box-shadow: none;
-  backdrop-filter: blur(26px) saturate(1.6);
-  -webkit-backdrop-filter: blur(26px) saturate(1.6);
-}
-
-body.dark-theme .sf--wallpaper :is(.sf__toolbar, .sf__tabstrip) {
-  background: rgba(22, 25, 32, 0.44) !important;
-  border-bottom-color: rgba(255, 255, 255, 0.14);
-}
-
-.sf--wallpaper .sf__address {
-  background: rgba(255, 255, 255, 0.54) !important;
-  border-color: rgba(255, 255, 255, 0.32) !important;
-  box-shadow:
-    0 1px 3px rgba(0, 0, 0, 0.14),
-    inset 0 1px 0 rgba(255, 255, 255, 0.5);
-}
-
-body.dark-theme .sf--wallpaper .sf__address {
-  background: rgba(255, 255, 255, 0.14) !important;
-  border-color: rgba(255, 255, 255, 0.2) !important;
-  box-shadow: none;
-}
-
-.sf--wallpaper .sf__main,
-.sf--wallpaper .sf__body,
-.light-theme .sf--wallpaper .sf__body {
-  background: transparent;
-}
-
-// Start page content sits directly on the photo: light type, dark glass.
-// The theme layer (`body.light-theme :is(.sf__privacy-card, …)`) is fairly
-// specific, so the content rules carry a theme class as well.
-:is(.light-theme, .dark-theme) .sf--wallpaper,
-.sf--wallpaper {
-  .sf__start {
-    position: relative;
-    align-items: center;
-    padding: 34px 26px 46px;
-  }
-
-  .sf__start-inner {
-    max-width: 820px;
-    gap: 22px;
-  }
-
-  .sf__promo {
-    position: relative;
-    align-self: center;
-    width: min(100%, 660px);
-    padding: 26px 30px;
-    gap: 26px;
-    border-radius: 20px;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    background: rgba(26, 28, 34, 0.52);
-    backdrop-filter: blur(24px) saturate(1.25);
-    -webkit-backdrop-filter: blur(24px) saturate(1.25);
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
-  }
-
-  .sf__promo-copy h2,
-  .sf__promo-copy p,
-  .sf__privacy-text,
-  .sf__section-title,
-  .sf__fav-label,
-  .sf__iphone-title,
-  .sf__bookmark-btn {
-    color: #ffffff;
-  }
-
-  .sf__promo-copy h2 {
-    font-size: 22px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-  }
-
-  .sf__promo-copy p,
-  .sf__privacy-text {
-    font-size: 13px;
-    color: rgba(255, 255, 255, 0.78);
-  }
-
-  .sf__section-title,
-  .sf__fav-label {
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
-  }
-
-  .sf__promo-link {
-    padding: 7px 14px;
-    border-radius: 999px;
-    background: #0a84ff;
-    color: #ffffff;
-    font-size: 12.5px;
-    font-weight: 600;
-
-    &:hover {
-      background: #2f95ff;
-      text-decoration: none;
-    }
-  }
-
-  .sf__privacy-icon {
-    color: rgba(255, 255, 255, 0.72);
-  }
-
-  // The glass fill beats `body.light-theme :is(.sf__privacy-card, …)`
-  // (three classes vs. element + two classes).
-  .sf__privacy-card,
-  .sf__iphone-tab,
-  .sf__bookmark-btn {
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    background: rgba(28, 30, 36, 0.42);
-    backdrop-filter: blur(16px) saturate(1.2);
-    -webkit-backdrop-filter: blur(16px) saturate(1.2);
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
-  }
-
-  .sf__privacy-card:hover,
-  .sf__iphone-tab:hover,
-  .sf__bookmark-btn:hover {
-    background: rgba(40, 43, 50, 0.55);
-  }
-
-  .sf__fav-icon {
-    box-shadow:
-      0 6px 16px rgba(0, 0, 0, 0.35),
-      inset 0 0 0 1px rgba(255, 255, 255, 0.14);
-  }
-
-  .sf__start-btn {
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    background: rgba(28, 30, 36, 0.45);
-    color: #ffffff;
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-  }
-
-  .sf__secret-btn {
-    border-color: rgba(255, 255, 255, 0.2);
-    background: rgba(28, 30, 36, 0.45);
-  }
-}
-
-// ── Extensions card close button ───────────────────────────────────
-.sf__promo-close {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  width: 22px;
-  height: 22px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: none;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.18);
-  color: rgba(255, 255, 255, 0.85);
-  cursor: pointer;
-  transition: background 0.12s;
-
-  &:hover {
-    background: rgba(255, 255, 255, 0.3);
-  }
-}
-
-// ── Page-settings button (bottom-right, like macOS Safari) ────────
 .sf__page-settings-wrap {
   position: absolute;
   right: 16px;
@@ -1469,11 +1003,10 @@ body.dark-theme .sf--wallpaper .sf__address {
   color: var(--sf-text);
 }
 
-// ── Wallpaper popover ─────────────────────────────────────────────
 .sf__wallpapers {
   right: 0;
-  bottom: calc(100% + 10px);
   top: auto;
+  bottom: calc(100% + 10px);
   width: 268px;
   padding: 10px;
 }
@@ -1494,8 +1027,8 @@ body.dark-theme .sf--wallpaper .sf__address {
   border: none;
   background: transparent;
   font-family: inherit;
-  cursor: pointer;
   text-align: left;
+  cursor: pointer;
 }
 
 .sf__wp-swatch {
@@ -1554,12 +1087,15 @@ body.dark-theme .sf--wallpaper .sf__address {
 // ═══════════════════════════════════════════════════════════════════
 @media (max-width: 700px) {
   .sf__toolbar {
+    flex-wrap: wrap;
     height: auto;
-    min-height: 82px;
+    min-height: 0;
     padding: 8px 10px;
+    row-gap: 8px;
   }
   .sf__toolbar-right {
     min-width: auto;
+    margin-left: auto;
   }
   .sf__toolbar .sf__icon-btn:nth-child(-n + 3) {
     display: none;
@@ -1568,6 +1104,7 @@ body.dark-theme .sf--wallpaper .sf__address {
     order: 5;
     flex-basis: 100%;
     max-width: none;
+    margin: 0;
   }
   .sf__main {
     min-height: 0;
@@ -1581,7 +1118,16 @@ body.dark-theme .sf--wallpaper .sf__address {
   .sf__favs {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
-  .sf__start-actions {
-    flex-wrap: wrap;
+
+  .sf {
+    --sf-sidebar-w: 168px;
+    --sf-sidebar-pad-top: 94px;
+  }
+  .sf--sidebar-open .sf__toolbar {
+    padding-left: 10px;
+  }
+  .sf--sidebar-open .sf__tl-group {
+    position: static;
+    transform: none;
   }
 }

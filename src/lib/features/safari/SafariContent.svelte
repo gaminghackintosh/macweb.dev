@@ -1,12 +1,5 @@
 <script module lang="ts">
-  type Engine = 'DuckDuckGo' | 'Google' | 'Bing';
-
-  const ENGINES: Engine[] = ['DuckDuckGo', 'Google', 'Bing'];
-  const ENGINE_SEARCH: Record<Engine, string> = {
-    DuckDuckGo: 'https://duckduckgo.com/?q=',
-    Google: 'https://www.google.com/search?q=',
-    Bing: 'https://www.bing.com/search?q='
-  };
+  const DDG_SEARCH = 'https://duckduckgo.com/?q=';
   const FAVORITES: {
     title: string;
     icon: 'apple' | 'duckduckgo' | 'svelte' | 'github' | 'hackintosh' | 'games' | 'cats' | 'macweb';
@@ -26,6 +19,12 @@
       icon: 'github',
       bg: '#24292f',
       url: 'github.com/gaminghackintosh/macweb.dev'
+    },
+    {
+      title: 'Dortania',
+      icon: 'hackintosh',
+      bg: 'linear-gradient(135deg, #1c1c1e, #3a3a3c)',
+      url: 'dortania.github.io'
     },
     {
       title: 'Hackintosh',
@@ -53,55 +52,6 @@
     }
   ];
 
-  const FROM_IPHONE: { title: string; url: string; color: string; mark: string }[] = [
-    {
-      title: 'macOS Tahoe 26 — Design & Glass',
-      url: 'apple.com/macos',
-      color: '#0a84ff',
-      mark: ''
-    },
-    {
-      title: 'OpenCore Install Guide — Dortania',
-      url: 'dortania.github.io',
-      color: '#2c3e50',
-      mark: 'OC'
-    },
-    { title: 'Svelte 5 Runes — Deep Dive', url: 'svelte.dev/docs', color: '#ff3e00', mark: 'S5' },
-    {
-      title: 'gaminghackintosh/macweb.dev',
-      url: 'github.com/gaminghackintosh/macweb.dev',
-      color: '#24292f',
-      mark: 'GH'
-    },
-    {
-      title: 'Apple Human Interface Guidelines',
-      url: 'developer.apple.com/design',
-      color: '#5e5ce6',
-      mark: 'HIG'
-    },
-    {
-      title: 'Shadertoy — Liquid Glass Refraction',
-      url: 'shadertoy.com',
-      color: '#e8567a',
-      mark: 'GL'
-    },
-    { title: 'Wake up, Neo... (Matrix)', url: 'matrix', color: '#16a34a', mark: '01' },
-    {
-      title: 'EveryMac — Mac mini M4 Pro Specs',
-      url: 'everymac.com',
-      color: '#475569',
-      mark: 'M4'
-    },
-    {
-      title: 'Hacker News — macOS Rebuilt in Web',
-      url: 'news.ycombinator.com',
-      color: '#ff6600',
-      mark: 'Y'
-    },
-    { title: 'Can I Use — CSS backdrop-filter', url: 'caniuse.com', color: '#b45309', mark: 'CSS' },
-    { title: 'The Answer to Everything', url: 'answer', color: '#7c3aed', mark: '42' },
-    { title: 'Surprise Me — Random Local Page', url: 'surprise', color: '#0891b2', mark: '✦' }
-  ];
   const LOCAL_COMMANDS = [
     'about',
     'hackintosh',
@@ -232,15 +182,6 @@
     }
   }
 
-  function readEngine(): Engine {
-    try {
-      const saved = localStorage.getItem('safari_engine');
-      return ENGINES.includes(saved as Engine) ? (saved as Engine) : 'DuckDuckGo';
-    } catch {
-      return 'DuckDuckGo';
-    }
-  }
-
   function readWallpaperId(): string {
     try {
       const saved = localStorage.getItem('safari_wallpaper');
@@ -283,13 +224,11 @@
   let suggestionIndex = $state(0);
   let isLoading = $state(false);
   let sidebarOpen = $state(false);
-  let showEngines = $state(false);
   let showBookmarks = $state(false);
   let showHistory = $state(false);
   let showShare = $state(false);
   let showOverview = $state(false);
   let hoverUrl = $state<string | null>(null);
-  let engine = $state<Engine>(readEngine());
   // Start-page background: id in localStorage, URL resolved lazily.
   let wallpaperId = $state(readWallpaperId());
   let wallpaperUrl = $state('');
@@ -438,7 +377,6 @@
     addressDraft = entry.address;
     addressFocused = false;
     suggestionIndex = 0;
-    showEngines = false;
     showBookmarks = false;
     showHistory = false;
     showShare = false;
@@ -509,7 +447,7 @@
         kind: 'search',
         value: searchQuery,
         title: `${searchQuery} — Search`,
-        address: `${ENGINE_SEARCH.DuckDuckGo}${encodeURIComponent(searchQuery)}`
+        address: `${DDG_SEARCH}${encodeURIComponent(searchQuery)}`
       };
     } else if (isWebAddress(value)) {
       const url = /^https?:\/\//i.test(value) ? value : `https://${value}`;
@@ -536,7 +474,7 @@
         kind: 'search',
         value,
         title: `${value} — Search`,
-        address: `${ENGINE_SEARCH[engine]}${encodeURIComponent(value)}`
+        address: `${DDG_SEARCH}${encodeURIComponent(value)}`
       };
     }
 
@@ -697,6 +635,8 @@
 <div
   class="sf"
   class:sf--wallpaper={!!wallpaperUrl}
+  class:sf--start={current?.kind === 'start'}
+  class:sf--sidebar-open={sidebarOpen}
   role="application"
   aria-label="Safari browser"
   onkeydown={handleShellKey}
@@ -715,42 +655,25 @@
     onmousedown={handleToolbarMouseDown}
   >
     <div class="sf__tl-group">
-      <button class="sf__tl sf__tl--close" onclick={closeWindow} title="Close"></button>
-      <button class="sf__tl sf__tl--minimize" onclick={minimizeWindow} title="Minimize"></button>
-      <button class="sf__tl sf__tl--zoom" onclick={zoomWindow} title="Zoom"></button>
-    </div>
-    <button
-      class="sf__icon-btn"
-      onclick={() => (sidebarOpen = !sidebarOpen)}
-      title={sidebarOpen ? 'Hide Sidebar' : 'Show Sidebar'}
-    >
-      {#if sidebarOpen}<UiIcon name="PanelLeftClose" size={16} />{:else}<UiIcon
-          name="PanelLeft"
-          size={16}
-        />{/if}
-    </button>
-
-    <div class="sf__nav-buttons">
-      <button class="sf__nav-btn" onclick={goBack} disabled={!canGoBack} title="Back">
-        <UiIcon name="ArrowLeft" size={14} />
-      </button>
-      <button class="sf__nav-btn" onclick={goForward} disabled={!canGoForward} title="Forward">
-        <UiIcon name="ArrowRight" size={14} />
+      <div class="sf__tl-traffic-lights">
+        <button class="sf__tl sf__tl--close" onclick={closeWindow} title="Close"></button>
+        <button class="sf__tl sf__tl--minimize" onclick={minimizeWindow} title="Minimize"></button>
+        <button class="sf__tl sf__tl--zoom" onclick={zoomWindow} title="Zoom"></button>
+      </div>
+      <button
+        class="sf__icon-btn"
+        onclick={() => (sidebarOpen = !sidebarOpen)}
+        title={sidebarOpen ? 'Hide Sidebar' : 'Show Sidebar'}
+      >
+        {#if sidebarOpen}<UiIcon name="PanelLeftClose" size={16} />{:else}<UiIcon
+            name="PanelLeft"
+            size={16}
+          />{/if}
       </button>
     </div>
 
     <div class="sf__address-wrap">
       <div class="sf__address">
-        <button
-          class="sf__engine-pill"
-          onclick={() => (showEngines = !showEngines)}
-          title="Search Engine"
-        >
-          <span class="sf__engine-mark">D</span>
-          <span class="sf__engine-name">{engine}</span>
-          <UiIcon name="ChevronDown" size={10} />
-        </button>
-        <span class="sf__address-divider"></span>
         {#if current?.kind === 'external'}
           <UiIcon name="Lock" size={12} class="sf__address-icon" />
         {:else if current?.kind === 'search'}
@@ -772,10 +695,7 @@
             addressFocused = true;
             event.currentTarget.select();
           }}
-          onblur={() => {
-            addressFocused = false;
-            showEngines = false;
-          }}
+          onblur={() => (addressFocused = false)}
           spellcheck={false}
           aria-label="Address and search bar"
         />
@@ -787,29 +707,6 @@
           <UiIcon name="RotateCw" size={12} class={isLoading ? 'sf--spin' : ''} />
         </button>
       </div>
-
-      {#if showEngines}
-        <div class="sf__popover sf__engines">
-          <div class="sf__popover-title">Search Engine</div>
-          {#each ENGINES as item (item)}
-            <button
-              class="sf__popover-item"
-              onclick={() => {
-                engine = item;
-                localStorage.setItem('safari_engine', item);
-                showEngines = false;
-              }}
-            >
-              <span class="sf__engine-mark">{item.charAt(0)}</span>
-              <span>{item}</span>
-              {#if item === engine}<span class="sf__popover-check">✓</span>{/if}
-            </button>
-          {/each}
-          <p class="sf__popover-note">
-            DuckDuckGo is the default. Results are shown privately in-browser.
-          </p>
-        </div>
-      {/if}
 
       {#if addressFocused && suggestions.length}
         <div class="sf__suggestions">
@@ -983,9 +880,9 @@
 
   {#if isLoading}<div class="sf__progress"><span></span></div>{/if}
 
-  <div class="sf__main">
-    {#if sidebarOpen}
-      <aside class="sf__sidebar">
+  {#if sidebarOpen}
+    <aside class="sf__sidebar">
+      <div class="sf__sidebar-scroll">
         <div class="sf__side-section">
           <h4><UiIcon name="Sparkles" size={12} /> Favorites</h4>
           {#each FAVORITES as fav (fav.title)}
@@ -1021,9 +918,11 @@
           {/each}
           {#if !history.length}<p class="sf__side-empty">No history yet</p>{/if}
         </div>
-      </aside>
-    {/if}
+      </div>
+    </aside>
+  {/if}
 
+  <div class="sf__main">
     <div class="sf__body">
       {#if current?.kind === 'start'}
         <div class="sf__start">
@@ -1145,47 +1044,6 @@
                 </div>
               </div>
             </section>
-
-            <section class="sf__section">
-              <h3 class="sf__section-title">From iPhone</h3>
-              <div class="sf__iphone-grid">
-                {#each FROM_IPHONE as item (item.title)}
-                  <button class="sf__iphone-tab" onclick={() => navigate(item.url)}>
-                    <span class="sf__iphone-mark" style={`background:${item.color}`}>
-                      {item.mark}
-                    </span>
-                    <span class="sf__iphone-title">{item.title}</span>
-                  </button>
-                {/each}
-              </div>
-            </section>
-
-            <div class="sf__start-actions">
-              <button
-                class="sf__start-btn sf__start-btn--primary"
-                onclick={() => navigate('surprise')}
-                onkeydown={(e) => e.key === 'Enter' && navigate('surprise')}
-                tabindex="0"
-              >
-                🎲 Surprise Me!
-              </button>
-              <button
-                class="sf__start-btn"
-                onclick={() => navigate('404')}
-                onkeydown={(e) => e.key === 'Enter' && navigate('404')}
-                tabindex="0"
-              >
-                Open 404 page
-              </button>
-              <button
-                class="sf__secret-btn"
-                onclick={() => navigate('secret')}
-                title="Secret commands"
-              >
-                🍳
-              </button>
-            </div>
-            <div class="sf__start-footer">macweb.dev / start page / 2026</div>
           </div>
         </div>
       {:else if current?.kind === 'local'}
@@ -1205,7 +1063,7 @@
       {:else if current?.kind === 'search'}
         <SearchResults
           query={current.value}
-          {engine}
+          engine="DuckDuckGo"
           onSearch={navigate}
           onHover={(url) => (hoverUrl = url)}
         />

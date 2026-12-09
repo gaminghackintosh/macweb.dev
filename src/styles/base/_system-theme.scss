@@ -50,14 +50,7 @@ body.dark-theme {
     -webkit-backdrop-filter: none !important;
   }
 
-  :is(
-    .title-bar,
-    .notes-titlebar,
-    .about-mac-titlebar,
-    .mns-titlebar,
-    .sf__toolbar,
-    .sf__tabs-bar
-  ) {
+  :is(.title-bar, .notes-titlebar, .about-mac-titlebar, .mns-titlebar) {
     background: linear-gradient(180deg, var(--sys-sheen) 0%, transparent 50%), var(--sys-toolbar);
     border-bottom: 1px solid var(--sys-border);
     backdrop-filter: none;
@@ -75,15 +68,9 @@ body.dark-theme {
     scrollbar-width: none;
   }
 
-  :is(
-    .sg-card,
-    .sf__address,
-    .calendar-event-popup,
-    .sf__privacy-card,
-    .sf__iphone-tab,
-    .sf-local-card,
-    .sf-glass-card
-  ) {
+  // Safari (`.sf__*`, `.sf-local-*`, `.sf-glass-card`) держит собственные
+  // токены --sf-*, поэтому в системную карточку не входит.
+  :is(.sg-card, .calendar-event-popup) {
     background: var(--sys-card);
     border: 1px solid var(--sys-border);
     box-shadow: none;

@@ -46,5 +46,20 @@
     "label": "macweb.dev",
     "description": "Repository on GitHub",
     "path": "/gaminghackintosh/macweb.dev"
+  },
+  {
+    "host": "developer.mozilla.org",
+    "label": "MDN",
+    "description": "Web APIs and browser documentation"
+  },
+  {
+    "host": "www.typescriptlang.org",
+    "label": "TypeScript",
+    "description": "TypeScript language documentation"
+  },
+  {
+    "host": "sass-lang.com",
+    "label": "Sass",
+    "description": "Sass & SCSS documentation"
   }
 ]

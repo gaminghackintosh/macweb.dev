@@ -1,15 +1,13 @@
 // ═══════════════════════════════════════════════════════════════════
-//  SAFARI — порядок подключения определяет каскад:
+//  SAFARI — порядок подключения:
 //
-//  1. safari-browser  — Windows — Contents: root, overlay, toolbar,
-//                       address, tabs, .sf__body
-//  2. safari-pages    — Contents: .sf__body: start page, promo,
-//                       favs, bookmarks, privacy, local pages,
-//                       search results, easter eggs
-//  3. surprise-pages  — surprise / games / memory
-//  4. safari-modern   — Themes: --sf-* переменные, скин chrome,
-//                       popovers, sidebar, overview, dark/light
-//
+//  1. safari-browser  — Каркас окна: root, слои фона, тулбар,
+//                       адресная строка, .sf__body (только layout).
+//  2. safari-pages    — Содержимое .sf__body: стартовая страница,
+//                       локальные страницы, поиск, пасхалки + темы.
+//  3. surprise-pages  — surprise / games / memory (карточки, игры).
+//  4. safari-modern   — Тема: токены --sf-* (light/dark/обои),
+//                       скин chrome, поповеры, сайдбар, обзор.
 // ═══════════════════════════════════════════════════════════════════
 
 @use 'safari-browser';

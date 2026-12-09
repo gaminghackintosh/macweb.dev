@@ -1,6 +1,6 @@
 <script lang="ts">
   import UiIcon from '$lib/components/icons/UiIcon.svelte';
-interface Props {
+  interface Props {
     query: string;
     engine?: string;
     onSearch: (query: string) => void;
@@ -48,14 +48,20 @@ interface Props {
     Bing: 'https://www.bing.com/search?q='
   };
   const isPrivateEngine = $derived(engine === 'DuckDuckGo');
-  const engineUrl = $derived(`${ENGINE_SEARCH[engine] ?? ENGINE_SEARCH.DuckDuckGo}${encodeURIComponent(query)}`);
+  const engineUrl = $derived(
+    `${ENGINE_SEARCH[engine] ?? ENGINE_SEARCH.DuckDuckGo}${encodeURIComponent(query)}`
+  );
 
-  let draft = $state(query);
+  let draft = $state('');
   let results = $state<Result[]>([]);
   let answer = $state<string | null>(null);
-  let summary = $state<{ title: string; text: string; url: string; source: string; image?: string } | null>(
-    null
-  );
+  let summary = $state<{
+    title: string;
+    text: string;
+    url: string;
+    source: string;
+    image?: string;
+  } | null>(null);
   let loading = $state(true);
   let failed = $state(false);
   let controller: AbortController | null = null;
@@ -86,7 +92,7 @@ interface Props {
   }
 
   function flattenTopics(topics: Topic[] = []) {
-    return topics.flatMap((topic) => topic.Topics?.length ? topic.Topics : [topic]);
+    return topics.flatMap((topic) => (topic.Topics?.length ? topic.Topics : [topic]));
   }
 
   $effect(() => {
@@ -147,7 +153,9 @@ interface Props {
           .filter((topic) => Boolean(topic.FirstURL))
           .map((topic) => ({
             title: topicTitle(topic),
-            description: stripHtml(topic.Text ?? '').replace(topicTitle(topic), '').replace(/^[-–—]\s*/, ''),
+            description: stripHtml(topic.Text ?? '')
+              .replace(topicTitle(topic), '')
+              .replace(/^[-–—]\s*/, ''),
             url: topic.FirstURL!,
             source: hostOf(topic.FirstURL!)
           }));

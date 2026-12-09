@@ -1,15 +1,6 @@
 // ═══════════════════════════════════════════════════════════════════
-//  SAFARI — СОДЕРЖИМОЕ СТРАНИЦ
+//  SAFARI — Pages Content
 //
-//  Здесь только то, что рендерится внутри .sf__body:
-//  стартовая страница, локальные страницы, результаты поиска, пасхалки.
-//
-//  Каркас окна (layout) .......... _safari-browser.scss
-//  Тема (переменные, dark/light) .. _safari-modern.scss
-//  Локальные страницы/игры ....... _surprise-pages.scss
-//
-//  Цвета берутся из CSS-переменных --sf-*, поэтому темы
-//  переключаются в _safari-modern.scss без правок этого файла.
 // ═══════════════════════════════════════════════════════════════════
 
 @use '../../base/variables' as *;
@@ -28,7 +19,7 @@
 
 .sf__start-inner {
   width: 100%;
-  max-width: 700px;
+  max-width: 940px;
   display: flex;
   flex-direction: column;
   gap: 22px;
@@ -37,7 +28,7 @@
 .sf__section-title {
   font-size: 14px;
   font-weight: 650;
-  color: var(--sf-text);
+  color: var(--sf-muted);
   margin: 0 0 10px 2px;
   letter-spacing: -0.2px;
   text-shadow: 0 1px 4px rgba(30, 12, 22, 0.28);
@@ -59,11 +50,11 @@
   flex-direction: column;
   align-items: center;
   gap: 7px;
+  padding: 0;
+  width: 76px;
   background: transparent;
   border: none;
   cursor: pointer;
-  padding: 0;
-  width: 76px;
   transition: transform 0.15s;
 
   &:hover {
@@ -82,12 +73,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow:
-    0 2px 6px rgba(0, 0, 0, 0.3),
-    0 6px 18px rgba(0, 0, 0, 0.2),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.1);
   overflow: hidden;
   flex-shrink: 0;
+  box-shadow: 0 10px 30px rgba(23, 43, 77, 0.07);
   transition: box-shadow 0.15s;
 
   .sf__fav:hover & {
@@ -118,11 +106,11 @@
 }
 
 .sf__bookmark-btn {
+  padding: 8px 16px;
   background: rgba(255, 255, 255, 0.08);
   border: none;
   border-radius: 8px;
-  color: #fff;
-  padding: 8px 16px;
+  color: var(--sf-text);
   cursor: pointer;
   transition: background 0.15s;
 
@@ -137,12 +125,10 @@
   align-items: flex-start;
   gap: 12px;
   padding: 13px 16px;
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(247, 248, 244, 0.62);
+  border: 1px solid var(--sf-border);
   border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 2px 12px rgba(46, 22, 34, 0.12);
+  box-shadow: 0 10px 30px rgba(23, 43, 77, 0.07);
 }
 
 .sf__privacy-icon {
@@ -157,88 +143,15 @@
 }
 
 .sf__privacy-text {
-  font-size: 12px;
-  color: var(--sf-muted);
-  line-height: 1.5;
   margin: 0;
-}
-
-// ── From iPhone ───────────────────────────────────────────────────
-.sf__iphone-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-}
-
-.sf__iphone-tab {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-  padding: 8px 9px;
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 9px;
-  box-shadow: 0 1px 5px rgba(46, 22, 34, 0.12);
-  cursor: pointer;
-  text-align: left;
-  font-family: inherit;
-  transition:
-    background 0.12s,
-    transform 0.1s;
-
-  &:hover {
-    background: rgba(255, 255, 255, 0.18);
-    transform: translateY(-1px);
-  }
-
-  &:active {
-    transform: scale(0.98);
-  }
-}
-
-.sf__iphone-mark {
-  width: 22px;
-  height: 22px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 6px;
-  color: #fff;
-  font-size: 11px;
-  font-weight: 700;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
-}
-
-.sf__iphone-title {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: 11.5px;
+  font-size: 12px;
+  line-height: 1.5;
   color: var(--sf-text);
-}
-
-.sf__surprise-btn {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 12px;
-  color: #fff;
-  font-size: 16px;
-  padding: 12px 24px;
-  cursor: pointer;
-  transition: background 0.2s;
-
-  &:hover {
-    background: rgba(255, 255, 255, 0.15);
-  }
 }
 
 // ── Start page promo ──────────────────────────────────────────────
 .sf__promo {
+  position: relative;
   align-self: flex-end;
   display: flex;
   align-items: center;
@@ -247,7 +160,7 @@
   padding: 16px 20px;
   border-radius: 14px;
   border: 1px solid var(--sf-border);
-  background: var(--sf-card);
+  background: rgba(247, 248, 244, 0.62);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   box-shadow: 0 8px 26px rgba(48, 24, 34, 0.16);
@@ -326,7 +239,7 @@
     margin: 0 0 9px;
     font-size: 12px;
     line-height: 1.5;
-    color: var(--sf-muted);
+    color: var(--sf-text);
   }
 }
 
@@ -337,7 +250,7 @@
   padding: 0;
   background: transparent;
   border: none;
-  color: #6fc4ff;
+  color: var(--sf-link);
   font-family: inherit;
   font-size: 12px;
   font-weight: 550;
@@ -348,36 +261,28 @@
   }
 }
 
-// ── Start actions / status ────────────────────────────────────────
-.sf__start-actions {
+.sf__promo-close {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 22px;
+  height: 22px;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  margin: 6px 0 20px;
-}
-
-.sf__secret-btn {
-  width: 34px;
-  height: 34px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  border: none;
   border-radius: 50%;
-  border: 1px solid var(--sf-border);
-  background: var(--sf-card);
-  font-size: 15px;
+  background: rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.85);
   cursor: pointer;
-  transition:
-    transform 0.15s,
-    background 0.15s;
+  transition: background 0.12s;
 
   &:hover {
-    transform: scale(1.1) rotate(-8deg);
-    background: var(--sf-hover);
+    background: rgba(255, 255, 255, 0.3);
   }
 }
 
+// ── Status ────────────────────────────────────────────────────────
 .sf__status {
   position: absolute;
   bottom: 10px;
@@ -391,61 +296,40 @@
   border-radius: 6px;
   background: var(--sf-surface);
   border: 1px solid var(--sf-border);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   color: var(--sf-text);
   font-size: 10.5px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   pointer-events: none;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 // ═══════════════════════════════════════════════════════════════════
 //  LOCAL PAGES
 // ═══════════════════════════════════════════════════════════════════
 .sf-local-page {
-  padding: 30px;
-  color: #fff;
+  height: 100%;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow-y: auto;
+  font-family: var(--system-font-family);
+  color: rgba(255, 255, 255, 0.9);
+
+  &.sf-surprise-bg {
+    background:
+      radial-gradient(circle at top right, rgba(94, 92, 230, 0.15), transparent 50%),
+      radial-gradient(circle at bottom left, rgba(10, 132, 255, 0.15), transparent 50%);
+  }
 
   h1 {
     font-size: 24px;
     margin-bottom: 20px;
-  }
-
-  .sf-local-card {
-    background: rgba(40, 40, 46, 0.7);
-    backdrop-filter: blur(15px);
-    border-radius: 14px;
-    padding: 20px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-
-    a {
-      color: #5ac8fa;
-    }
-
-    ul {
-      margin-top: 12px;
-      padding-left: 20px;
-
-      li {
-        margin: 8px 0;
-      }
-    }
-  }
-}
-
-.sf-cat-btn {
-  margin-top: 10px;
-  background: rgba(10, 132, 255, 0.2);
-  border: 1px solid rgba(10, 132, 255, 0.4);
-  border-radius: 6px;
-  color: #fff;
-  padding: 6px 16px;
-  cursor: pointer;
-
-  &:hover {
-    background: rgba(10, 132, 255, 0.3);
   }
 }
 
@@ -912,12 +796,12 @@
   color: transparent;
 }
 
-.sf-egg__hint {
+.sf-egg__card .sf-egg__hint {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin-top: 4px !important;
-  font-size: 11px !important;
+  margin-top: 4px;
+  font-size: 11px;
 }
 
 .sf-egg__links {
@@ -1208,9 +1092,10 @@
 }
 
 // ═══════════════════════════════════════════════════════════════════
-//  LIGHT THEME — только для содержимого страниц
-//  (переменные --sf-* и chrome переключаются в _safari-modern.scss)
+//  Light Content
 // ═══════════════════════════════════════════════════════════════════
+
+// ─── Светлая тема ─────────────────────────────────────────────────
 .light-theme {
   .sf__section-title {
     color: rgba(0, 0, 0, 0.9);
@@ -1255,50 +1140,134 @@
     color: rgba(0, 0, 0, 0.5);
   }
 
-  .sf__iphone-tab {
-    background: rgba(255, 255, 255, 0.55);
-    border-color: rgba(0, 0, 0, 0.1);
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
-
-    &:hover {
-      background: rgba(255, 255, 255, 0.75);
-    }
-  }
-
-  .sf__surprise-btn {
-    background: rgba(0, 0, 0, 0.06);
-    border-color: rgba(0, 0, 0, 0.1);
-    color: rgba(0, 0, 0, 0.9);
-
-    &:hover {
-      background: rgba(0, 0, 0, 0.1);
-    }
-  }
-
   .sf-local-page {
     color: rgba(0, 0, 0, 0.9);
 
-    h1 {
-      color: rgba(0, 0, 0, 0.95);
-    }
-
-    .sf-local-card {
-      background: rgba(245, 245, 247, 0.8);
-      border-color: rgba(0, 0, 0, 0.1);
-
-      a {
-        color: #0a84ff;
-      }
+    &.sf-surprise-bg {
+      background:
+        radial-gradient(circle at top right, rgba(94, 92, 230, 0.08), transparent 50%),
+        radial-gradient(circle at bottom left, rgba(10, 132, 255, 0.08), transparent 50%);
     }
   }
 
-  .sf-cat-btn {
-    background: rgba(10, 132, 255, 0.12);
-    border-color: rgba(10, 132, 255, 0.3);
-    color: #0a84ff;
+  .sf-res__item-title,
+  .sf-res__summary-source {
+    color: #2f80ed;
+  }
+
+  .sf-egg__terminal,
+  .sf-egg__source {
+    --sf-text: #f8f8f2;
+    --sf-muted: #a9a9b2;
+
+    color: #f8f8f2;
+  }
+
+  .sf-egg__card {
+    box-shadow: 0 18px 50px rgba(23, 43, 77, 0.12);
+  }
+}
+
+// ─── Стартовая страница поверх обоев ──────────────────────────────
+.sf--wallpaper {
+  .sf__start {
+    align-items: center;
+    padding: 34px 26px 46px;
+  }
+
+  .sf__start-inner {
+    max-width: 820px;
+  }
+
+  .sf__promo {
+    align-self: center;
+    width: min(100%, 660px);
+    padding: 26px 30px;
+    gap: 26px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(26, 28, 34, 0.52);
+    backdrop-filter: blur(24px) saturate(1.25);
+    -webkit-backdrop-filter: blur(24px) saturate(1.25);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+  }
+
+  .sf__promo-copy h2,
+  .sf__promo-copy p,
+  .sf__privacy-text,
+  .sf__section-title,
+  .sf__fav-label,
+  .sf__bookmark-btn {
+    color: #ffffff;
+  }
+
+  .sf__promo-copy h2 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .sf__promo-copy p,
+  .sf__privacy-text {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  .sf__section-title,
+  .sf__fav-label {
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  }
+
+  .sf__promo-link {
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: #0a84ff;
+    color: #ffffff;
+    font-size: 12.5px;
+    font-weight: 600;
 
     &:hover {
-      background: rgba(10, 132, 255, 0.2);
+      background: #2f95ff;
+      text-decoration: none;
     }
+  }
+
+  .sf__privacy-icon {
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  .sf__privacy-card,
+  .sf__bookmark-btn {
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(28, 30, 36, 0.42);
+    backdrop-filter: blur(16px) saturate(1.2);
+    -webkit-backdrop-filter: blur(16px) saturate(1.2);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+  }
+
+  .sf__privacy-card:hover,
+  .sf__bookmark-btn:hover {
+    background: rgba(40, 43, 50, 0.55);
+  }
+
+  .sf__fav-icon {
+    box-shadow:
+      0 6px 16px rgba(0, 0, 0, 0.35),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════
+//  DARK Content
+// ═══════════════════════════════════════════════════════════════════
+.dark-theme {
+  .sf__address {
+    background: rgb(22 24 29);
+    border-color: var(--sf-border);
+  }
+  .sf__promo,
+  .sf__privacy-card {
+    background: rgb(22 24 29);
+    border-color: var(--sf-border);
   }
 }
