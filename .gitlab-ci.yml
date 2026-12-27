@@ -1,8 +1,10 @@
 workflow:
   rules:
     - if: '$CI_COMMIT_BRANCH == "svelte-new" || $CI_COMMIT_BRANCH == "react-source"'
-    - if: '$CI_PIPELINE_SOURCE == "web"'
+    - if: '$CI_PIPELINE_SOURCE == "web" && $CI_COMMIT_BRANCH == "svelte-new"'
     - when: never
+
+image: node:20-bookworm
 
 stages:
   - deploy
@@ -12,27 +14,112 @@ variables:
 
 pages:
   stage: deploy
+  before_script:
+    - apt-get update -qq && apt-get install -y -qq --no-install-recommends curl git jq
   script:
-    - git fetch origin '+refs/heads/*:refs/remotes/origin/*'
-    - git worktree prune
-    - rm -rf svelte-src react-src
-    - git worktree add --detach svelte-src origin/svelte-new
-    - git worktree add --detach react-src origin/react-source
+    - |
+      set -eu
+      git fetch --prune origin '+refs/heads/*:refs/remotes/origin/*'
 
-    - cd svelte-src
-    - npm ci
-    - npm run build
-    - cd "$CI_PROJECT_DIR"
+      worktree_root=$(mktemp -d)
+      svelte_src="$worktree_root/svelte-src"
+      react_src="$worktree_root/react-src"
+      git worktree add --detach "$svelte_src" refs/remotes/origin/svelte-new
+      git worktree add --detach "$react_src" refs/remotes/origin/react-source
 
-    - cd react-src
-    - npm ci
-    - npx vite build --base /macweb.dev/react/
-    - cd "$CI_PROJECT_DIR"
+      github_curl() {
+        url=$1
+        shift
+        if [ -n "${GITHUB_TOKEN:-}" ]; then
+          curl "$@" \
+            -H "Authorization: Bearer $GITHUB_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "$url"
+        else
+          curl "$@" \
+            -H "Accept: application/vnd.github+json" \
+            "$url"
+        fi
+      }
 
-    - mkdir -p public/react
-    - cp -R svelte-src/build/. public/
-    - cp -R react-src/dist/. public/react/
-    - touch public/.nojekyll
+      repo="gaminghackintosh/macweb.dev"
+      repo_json=$(github_curl "https://api.github.com/repos/$repo" -fsSL)
+      commit_json=$(github_curl "https://api.github.com/repos/$repo/commits?sha=svelte-new&per_page=1" -fsSL)
+      release_code=$(github_curl "https://api.github.com/repos/$repo/releases/latest" -sSL -o "$worktree_root/release.json" -w '%{http_code}')
+      contributors_headers=$(github_curl "https://api.github.com/repos/$repo/contributors?per_page=1&anon=1" -fsSL -D - -o "$worktree_root/contributors.json")
+
+      case "$release_code" in
+        200) release_tag=$(jq -r '.tag_name // empty' "$worktree_root/release.json") ;;
+        404) release_tag="" ;;
+        *) echo "GitHub releases API returned HTTP $release_code" >&2; exit 1 ;;
+      esac
+      if [ -n "$release_tag" ]; then
+        release_tag=$(printf '%s' "$release_tag" | jq -R .)
+      else
+        release_tag=null
+      fi
+
+      contributors=0
+      link=$(printf '%s' "$contributors_headers" | tr -d '\r' | awk -F': ' 'tolower($1)=="link"{print $2}')
+      if [ -n "$link" ] && printf '%s' "$link" | grep -q 'rel="last"'; then
+        contributors=$(printf '%s' "$link" | sed -n 's/.*[?&]page=\([0-9][0-9]*\)>; rel="last".*/\1/p')
+      fi
+      if [ -z "$contributors" ]; then
+        contributors=$(jq 'length' "$worktree_root/contributors.json")
+      fi
+
+      commit_sha=$(printf '%s' "$commit_json" | jq -r '.[0].sha[0:7] // ""')
+      commit_message=$(printf '%s' "$commit_json" | jq -r '.[0].commit.message | split("\n")[0] // "No data yet"')
+      commit_url=$(printf '%s' "$commit_json" | jq -r '.[0].html_url // empty')
+      if [ -z "$commit_url" ]; then
+        commit_url="https://github.com/$repo/commits/svelte-new"
+      fi
+      updated_at=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+
+      jq -n \
+        --arg repository "$repo" \
+        --arg url "https://github.com/$repo" \
+        --argjson stars "$(printf '%s' "$repo_json" | jq '.stargazers_count // 0')" \
+        --argjson forks "$(printf '%s' "$repo_json" | jq '.forks_count // 0')" \
+        --argjson openIssues "$(printf '%s' "$repo_json" | jq '.open_issues_count // 0')" \
+        --argjson contributors "$contributors" \
+        --arg sha "$commit_sha" \
+        --arg message "$commit_message" \
+        --arg commitUrl "$commit_url" \
+        --argjson latestRelease "$release_tag" \
+        --arg ciUrl "$CI_PIPELINE_URL" \
+        --arg updatedAt "$updated_at" \
+        '{
+          repository: $repository,
+          url: $url,
+          stars: $stars,
+          forks: $forks,
+          openIssues: $openIssues,
+          contributors: $contributors,
+          latestCommit: { sha: $sha, message: $message, url: $commitUrl },
+          latestRelease: $latestRelease,
+          ciStatus: "pending",
+          ciUrl: $ciUrl,
+          updatedAt: $updatedAt
+        }' > "$svelte_src/static/data/github-status.json"
+
+      cd "$react_src"
+      npm ci
+      npx vite build --base /macweb.dev/react/
+      cd "$svelte_src"
+      npm ci
+      npm run build
+
+      status_file="$svelte_src/static/data/github-status.json"
+      jq '.ciStatus = "success"' "$status_file" > "$worktree_root/github-status.json"
+      mv "$worktree_root/github-status.json" "$status_file"
+      mkdir -p "$svelte_src/build/data"
+      cp "$status_file" "$svelte_src/build/data/github-status.json"
+
+      mkdir -p "$CI_PROJECT_DIR/public/react"
+      cp -R "$svelte_src/build/." "$CI_PROJECT_DIR/public/"
+      cp -R "$react_src/dist/." "$CI_PROJECT_DIR/public/react/"
+      touch "$CI_PROJECT_DIR/public/.nojekyll"
   artifacts:
     paths:
       - public
