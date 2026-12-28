@@ -49,6 +49,7 @@
   let startSize = { width: 0, height: 0 };
   let cleanup: (() => void) | null = null;
   let frame: number | null = null;
+  let zoomAnimTimer: ReturnType<typeof setTimeout> | null = null;
 
   const isMaximized = $derived(windowManager.isWindowMaximized(win));
 
@@ -68,6 +69,14 @@
     lastSynced = geometry;
 
     if (changed && !dragging && !resizing) {
+      if (windowEl) {
+        windowEl.classList.add('app-window--animating');
+        if (zoomAnimTimer) clearTimeout(zoomAnimTimer);
+        zoomAnimTimer = setTimeout(() => {
+          windowEl?.classList.remove('app-window--animating');
+          zoomAnimTimer = null;
+        }, 340);
+      }
       pos = { x: geometry.x, y: geometry.y };
       size = { width: geometry.width, height: geometry.height };
     }
@@ -124,6 +133,8 @@
       const finalX = Math.max(0, Math.min(window.innerWidth - width, ev.clientX - offset.x));
       const finalY = Math.max(MENU_BAR_HEIGHT, ev.clientY - offset.y);
       pos = { x: finalX, y: finalY };
+      lastSynced.x = finalX;
+      lastSynced.y = finalY;
       windowManager.updatePosition(win.id, finalX, finalY);
       detach();
     };
@@ -195,6 +206,8 @@
         windowEl.style.transition = '';
       }
       size = { width: finalWidth, height: finalHeight };
+      lastSynced.width = finalWidth;
+      lastSynced.height = finalHeight;
       windowManager.updateSize(win.id, finalWidth, finalHeight);
       detach();
     };
@@ -221,6 +234,7 @@
 
   onDestroy(() => {
     if (frame != null) cancelAnimationFrame(frame);
+    if (zoomAnimTimer) clearTimeout(zoomAnimTimer);
     cleanup?.();
     if (dragging || resizing) {
       windowManager.isWindowInteracting = false;

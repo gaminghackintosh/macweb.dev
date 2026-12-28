@@ -48,6 +48,8 @@
       src={url}
       {alt}
       draggable="false"
+      loading="lazy"
+      decoding="async"
       onerror={() => (broken = true)}
       style="width:100%;height:100%;object-fit:cover;display:block;border:none;outline:none;pointer-events:none;{imgStyle}"
     />

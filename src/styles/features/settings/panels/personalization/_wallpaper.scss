@@ -97,6 +97,13 @@
   }
 }
 
+.wp-card-row--grid {
+  flex-wrap: wrap;
+  overflow-x: visible;
+  row-gap: 14px;
+  padding-bottom: 0;
+}
+
 .wp-card {
   display: flex;
   flex: 0 0 96px;

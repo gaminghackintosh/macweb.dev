@@ -1,5 +1,6 @@
 <script lang="ts">
   import { resolveWallpaperPath } from '$lib/wallpapers/wallpaper-loader';
+  import { WALLPAPER_GROUPS } from '$lib/wallpapers/wallpapers';
   import { wallpaper } from '$lib/stores/wallpaper.svelte';
   import type { Wallpaper } from '$lib/types';
   import SettingsPanel from '$lib/features/settings/components/SettingsPanel.svelte';
@@ -14,8 +15,6 @@
   let selected = $state<string | undefined>();
   const selectedId = $derived(currentWallpaper ?? selected ?? wallpaper.id);
 
-  // URL превью резолвятся лениво при попадании карточки во вьюпорт,
-  // поэтому открытие панели не тянет все картинки сразу.
   const thumbUrls = $state<Record<string, string>>({});
 
   function lazyThumb(node: HTMLImageElement, wp: Wallpaper) {
@@ -40,74 +39,28 @@
 
   function choose(wp: Wallpaper) {
     selected = wp.id;
-    onWallpaperChange?.({ id: wp.id, name: wp.name, image: wp.image, thumbnail: wp.thumbnail });
+    if (onWallpaperChange) onWallpaperChange(wp);
+    else wallpaper.set(wp);
   }
 
+  const groupById = (id: string) =>
+    WALLPAPER_GROUPS.find((group) => group.id === id)?.wallpapers ?? [];
+
   // ── Dynamic wallpapers row ────────────────────────────────────────
-  const DYNAMIC_WALLPAPERS: Wallpaper[] = [
-    {
-      id: 'dyn-tahoe',
-      name: 'Tahoe',
-      image: 'Tahoe/Tahoe Light.webp',
-      thumbnail: 'Tahoe/thumbs/Tahoe Light_thumb.webp'
-    },
-    {
-      id: 'dyn-sequoia',
-      name: 'Sequoia',
-      image: 'Sequoia/wallpaper_default.png',
-      thumbnail: 'Sequoia/thumbs/wallpaper_default_thumb.png'
-    },
-    {
-      id: 'dyn-macintosh',
-      name: 'Macintosh',
-      image: 'Sequoia/wallpaper_3.png',
-      thumbnail: 'Sequoia/thumbs/wallpaper_3_thumb.png'
-    },
-    {
-      id: 'dyn-sonoma',
-      name: 'Sonoma',
-      image: 'Sequoia/wallpaper_4.png',
-      thumbnail: 'Sequoia/thumbs/wallpaper_4_thumb.png'
-    },
-    {
-      id: 'dyn-tahoe-dark',
-      name: 'Tahoe Dark',
-      image: 'Tahoe/Tahoe Dark.webp',
-      thumbnail: 'Tahoe/thumbs/Tahoe Dark_thumb.webp'
-    }
-  ];
+  const DYNAMIC_WALLPAPERS: Wallpaper[] = groupById('Tahoe');
 
   // ── Landscape row ────────────────────────────────────────────────
-  const LANDSCAPE_WALLPAPERS: Wallpaper[] = [
-    {
-      id: 'land-tahoe-day',
-      name: 'Tahoe Day',
-      image: 'Tahoe/26-Tahoe-Beach-Day.webp',
-      thumbnail: 'Tahoe/thumbs/26-Tahoe-Beach-Day_thumb.png'
-    },
-    {
-      id: 'land-sequoia-sunrise',
-      name: 'Sequoia Sunrise',
-      image: 'Tahoe/26-Tahoe-Beach-Dawn.webp',
-      thumbnail: 'Tahoe/thumbs/26-Tahoe-Beach-Dawn_thumb.png'
-    },
-    {
-      id: 'land-sonoma-horizon',
-      name: 'Sonoma Horizon',
-      image: 'Tahoe/26-Tahoe-Beach-Dusk.webp',
-      thumbnail: 'Tahoe/thumbs/26-Tahoe-Beach-Dusk_thumb.png'
-    },
-    {
-      id: 'land-goa-beaches',
-      name: 'Goa Beaches',
-      image: 'Tahoe/26-Tahoe-Beach-Night.webp',
-      thumbnail: 'Tahoe/thumbs/26-Tahoe-Beach-Night_thumb.png'
-    }
-  ];
+  const LANDSCAPE_WALLPAPERS: Wallpaper[] = groupById('sequoia');
+
+  const PREVIEW_COUNT = 5;
+  let showAllDynamic = $state(false);
+  let showAllLandscape = $state(false);
 
   const allWallpapers = [...DYNAMIC_WALLPAPERS, ...LANDSCAPE_WALLPAPERS];
   const currentWallpaperObj = $derived(
-    allWallpapers.find((wp) => wp.id === selectedId) ?? LANDSCAPE_WALLPAPERS[0]
+    allWallpapers.find((wp) => wp.id === selectedId) ??
+      allWallpapers.find((wp) => wp.image === wallpaper.value) ??
+      allWallpapers[0]
   );
 
   let heroImageUrl = $state('');
@@ -119,6 +72,29 @@
     });
   });
 </script>
+
+{#snippet wallpaperCard(wp: Wallpaper)}
+  {@const isSelected = selectedId === wp.id}
+  <button
+    type="button"
+    class="wp-card"
+    class:is-selected={isSelected}
+    onclick={() => choose(wp)}
+  >
+    <div class="wp-card-thumb">
+      <img
+        use:lazyThumb={wp}
+        src={thumbUrls[wp.id] ?? ''}
+        alt={wp.name}
+        loading="lazy"
+        decoding="async"
+      />
+      <span class="wp-card-play" aria-hidden="true"></span>
+      <span class="wp-card-info" aria-hidden="true">i</span>
+    </div>
+    <span class="wp-card-name">{wp.name}</span>
+  </button>
+{/snippet}
 
 <SettingsPanel title="Wallpaper" class="wallpaper-settings-page">
   <!-- Hero -->
@@ -151,30 +127,17 @@
   <!-- Dynamic Wallpapers -->
   <div class="wp-section-head">
     <h3 class="wp-section-title">Dynamic Wallpapers</h3>
-    <button type="button" class="tahoe-link-button">Show All (34)</button>
+    <button
+      type="button"
+      class="tahoe-link-button"
+      onclick={() => (showAllDynamic = !showAllDynamic)}
+    >
+      {showAllDynamic ? 'Show Less' : `Show All (${DYNAMIC_WALLPAPERS.length})`}
+    </button>
   </div>
-  <div class="wp-card-row">
-    {#each DYNAMIC_WALLPAPERS as wp (wp.id)}
-      {@const isSelected = selectedId === wp.id}
-      <button
-        type="button"
-        class="wp-card"
-        class:is-selected={isSelected}
-        onclick={() => choose(wp)}
-      >
-        <div class="wp-card-thumb">
-          <img
-            use:lazyThumb={wp}
-            src={thumbUrls[wp.id] ?? ''}
-            alt={wp.name}
-            loading="lazy"
-            decoding="async"
-          />
-          <span class="wp-card-play" aria-hidden="true"></span>
-          <span class="wp-card-info" aria-hidden="true">i</span>
-        </div>
-        <span class="wp-card-name">{wp.name}</span>
-      </button>
+  <div class="wp-card-row" class:wp-card-row--grid={showAllDynamic}>
+    {#each showAllDynamic ? DYNAMIC_WALLPAPERS : DYNAMIC_WALLPAPERS.slice(0, PREVIEW_COUNT) as wp (wp.id)}
+      {@render wallpaperCard(wp)}
     {/each}
   </div>
 
@@ -205,30 +168,17 @@
   <!-- Landscape -->
   <div class="wp-section-head">
     <h3 class="wp-section-title">Landscape</h3>
-    <button type="button" class="tahoe-link-button">Show All (79)</button>
+    <button
+      type="button"
+      class="tahoe-link-button"
+      onclick={() => (showAllLandscape = !showAllLandscape)}
+    >
+      {showAllLandscape ? 'Show Less' : `Show All (${LANDSCAPE_WALLPAPERS.length})`}
+    </button>
   </div>
-  <div class="wp-card-row">
-    {#each LANDSCAPE_WALLPAPERS as wp (wp.id)}
-      {@const isSelected = selectedId === wp.id}
-      <button
-        type="button"
-        class="wp-card"
-        class:is-selected={isSelected}
-        onclick={() => choose(wp)}
-      >
-        <div class="wp-card-thumb">
-          <img
-            use:lazyThumb={wp}
-            src={thumbUrls[wp.id] ?? ''}
-            alt={wp.name}
-            loading="lazy"
-            decoding="async"
-          />
-          <span class="wp-card-play" aria-hidden="true"></span>
-          <span class="wp-card-info" aria-hidden="true">i</span>
-        </div>
-        <span class="wp-card-name">{wp.name}</span>
-      </button>
+  <div class="wp-card-row" class:wp-card-row--grid={showAllLandscape}>
+    {#each showAllLandscape ? LANDSCAPE_WALLPAPERS : LANDSCAPE_WALLPAPERS.slice(0, PREVIEW_COUNT) as wp (wp.id)}
+      {@render wallpaperCard(wp)}
     {/each}
   </div>
 </SettingsPanel>

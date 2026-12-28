@@ -254,7 +254,11 @@
   font-size: 12.5px;
   outline: none;
   cursor: pointer;
-  transition: all 0.12s;
+  transition:
+    border-color 0.12s,
+    box-shadow 0.12s,
+    background-color 0.12s,
+    color 0.12s;
 
   &:focus {
     border-color: $accent;
@@ -278,7 +282,9 @@
   font-weight: 400;
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.1s;
+  transition:
+    background-color 0.1s,
+    transform 0.1s;
 
   &:hover {
     background: rgba(255, 255, 255, 0.1);

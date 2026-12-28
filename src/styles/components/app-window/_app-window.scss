@@ -17,10 +17,23 @@
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 25px;
   background: rgb(28 28 32 / 92%);
+  transform-origin: 50% 100%;
+  animation: app-window-open 0.24s cubic-bezier(0.16, 1, 0.3, 1);
   transition:
     opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1),
     scale 0.28s cubic-bezier(0.16, 1, 0.3, 1),
     translate 0.08s cubic-bezier(0.16, 1, 0.3, 1);
+
+  @keyframes app-window-open {
+    from {
+      opacity: 0;
+      scale: 0.96;
+    }
+    to {
+      opacity: 1;
+      scale: 1;
+    }
+  }
 
   // ─── States ──────────────────────────────────────────────────────
   &--active {
@@ -180,7 +193,9 @@
     height: 8px;
     opacity: 0;
     transform: translate(-50%, -50%) scale(0);
-    transition: all 0.15s ease-out;
+    transition:
+      opacity 0.15s ease-out,
+      transform 0.15s ease-out;
   }
 
   &:hover::before {

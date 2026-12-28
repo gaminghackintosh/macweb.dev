@@ -34,7 +34,7 @@
   cursor: pointer;
   border-radius: 8px;
   padding: 8px;
-  transition: all 0.12s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background-color 0.12s cubic-bezier(0.16, 1, 0.3, 1);
   position: relative;
 
   &:hover {
@@ -60,7 +60,10 @@
   background: rgba(255, 255, 255, 0.05);
   outline: 2px solid rgba(255, 255, 255, 0.1);
   outline-offset: -2px;
-  transition: all 0.12s ease;
+  transition:
+    outline-color 0.12s ease,
+    outline-width 0.12s ease,
+    outline-offset 0.12s ease;
 
   img {
     width: 100%;

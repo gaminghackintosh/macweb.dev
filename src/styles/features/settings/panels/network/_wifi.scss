@@ -56,7 +56,7 @@
     justify-content: center;
     background: var(--sys-accent);
     flex-shrink: 0;
-    transition: all 0.2s ease;
+    transition: background-color 0.2s ease;
 
     svg {
       color: #fff;
