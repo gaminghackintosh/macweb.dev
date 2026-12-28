@@ -7,7 +7,7 @@ import Notification_Icon from '$lib/assets/icons/Settings_menuSections/Second_Pa
 import Sounds_Icon from '$lib/assets/icons/Settings_menuSections/Second_Part/Sounds.webp';
 import Focus_Icon from '$lib/assets/icons/Settings_menuSections/Second_Part/Focus.webp';
 import ScreenTime_Icon from '$lib/assets/icons/Settings_menuSections/Second_Part/Screen_Time.webp';
-import GeneralSettings_Icon from '$lib/assets/icons/apps/Light_Themes/settings_1.png';
+import GeneralSettings_Icon from '$lib/assets/icons/apps/Light_Themes/settings_1.webp';
 
 import Appearance_Icon from '$lib/assets/icons/Settings_menuSections/General_2/Appearance.png';
 import Accessibility_Icon from '$lib/assets/icons/Settings_menuSections/General_2/Accessibility.png';

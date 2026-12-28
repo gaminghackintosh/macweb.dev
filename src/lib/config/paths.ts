@@ -1,30 +1,30 @@
 /**===== App Icons (Dock, Windows) =====**/
 export const APP_ICONS = {
-  finder: 'icons/apps/Dark_Themes/Finder_Dark.png',
-  macintoshHD: 'icons/apps/Light_Themes/MacintoshHD.png',
+  finder: 'icons/apps/Dark_Themes/Finder_Dark.webp',
+  macintoshHD: 'icons/apps/Light_Themes/MacintoshHD.webp',
 
-  safari: 'icons/apps/Dark_Themes/Safari_Dark.png',
-  notes: 'icons/apps/Dark_Themes/Notes_Dark.png',
-  terminal: 'icons/apps/Dark_Themes/Terminal_Dark.png',
-  music: 'icons/apps/Dark_Themes/Music_Dark.png',
-  settings: 'icons/apps/Dark_Themes/Settings_Dark.png',
-  calendar: 'icons/apps/Dark_Themes/Calendrier_Dark.png',
-  calculator: 'icons/apps/Dark_Themes/Calculator_Dark.png',
+  safari: 'icons/apps/Dark_Themes/Safari_Dark.webp',
+  notes: 'icons/apps/Dark_Themes/Notes_Dark.webp',
+  terminal: 'icons/apps/Dark_Themes/Terminal_Dark.webp',
+  music: 'icons/apps/Dark_Themes/Music_Dark.webp',
+  settings: 'icons/apps/Dark_Themes/Settings_Dark.webp',
+  calendar: 'icons/apps/Dark_Themes/Calendrier_Dark.webp',
+  calculator: 'icons/apps/Dark_Themes/Calculator_Dark.webp',
 
-  logotype: 'images/logo/MacOS_Tahoe_Logo.png'
+  logotype: 'images/logo/MacOS_Tahoe_Logo.webp'
 };
 
 /**===== Light App Icons =====**/
 export const APP_ICONS_LIGHT = {
-  finder: 'icons/apps/Light_Themes/Finder.png',
-  macintoshHD: 'icons/apps/Light_Themes/MacintoshHD.png',
+  finder: 'icons/apps/Light_Themes/Finder.webp',
+  macintoshHD: 'icons/apps/Light_Themes/MacintoshHD.webp',
 
-  safari: 'icons/apps/Light_Themes/Safari.png',
-  notes: 'icons/apps/Light_Themes/Notes.png',
-  music: 'icons/apps/Light_Themes/apple_music.ico',
-  settings: 'icons/apps/Light_Themes/settings_1.png',
-  calendar: 'icons/apps/Light_Themes/Calendrier.png',
-  calculator: 'icons/apps/Light_Themes/Calculator.png'
+  safari: 'icons/apps/Light_Themes/Safari.webp',
+  notes: 'icons/apps/Light_Themes/Notes.webp',
+  music: 'icons/apps/Light_Themes/apple_music.webp',
+  settings: 'icons/apps/Light_Themes/settings_1.webp',
+  calendar: 'icons/apps/Light_Themes/Calendrier.webp',
+  calculator: 'icons/apps/Light_Themes/Calculator.webp'
 };
 
 /**===== Emoji Fallback for App Icons =====**/

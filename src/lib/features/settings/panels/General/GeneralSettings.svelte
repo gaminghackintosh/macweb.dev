@@ -4,7 +4,7 @@
   import SettingsRow from '../../components/SettingsRow.svelte';
   import ToggleSwitch from '../../components/ToggleSwitch.svelte';
   import GeneralSectionIcon from '../../components/GeneralSectionIcon.svelte';
-  import generalIcon from '$lib/assets/icons/apps/Light_Themes/settings_1.png';
+  import generalIcon from '$lib/assets/icons/apps/Light_Themes/settings_1.webp';
   import InformationSettings from './InformationSettings.svelte';
   import { settingsNavigation } from '$lib/stores/settingsNavigation.svelte';
 

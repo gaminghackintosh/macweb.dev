@@ -28,6 +28,21 @@
   const sigma = 52;
   const lift = 20;
 
+  // Spring physics for icon magnification (borrowed feel from macos-web:
+  // icons ease toward the cursor with a soft overshoot and glide back).
+  const SCALE_STIFFNESS = 0.14;
+  const SCALE_DAMPING = 0.74;
+  const SETTLE_EPSILON = 0.0008;
+
+  interface IconSpring {
+    scale: number;
+    velocity: number;
+  }
+
+  let mainSprings: IconSpring[] = [];
+  let linkSprings: IconSpring[] = [];
+  let needsFrames = false;
+
   const groupIds = [
     ['finder', 'safari'],
     ['calendar', 'notes', 'calculator', 'music'],
@@ -83,11 +98,13 @@
     if (
       mainMouseX === lastMainMouseX &&
       linksMouseX === lastLinksMouseX &&
-      dragging === lastDragging
+      dragging === lastDragging &&
+      !needsFrames
     ) {
       return;
     }
 
+    needsFrames = false;
     lastMainMouseX = mainMouseX;
     lastLinksMouseX = linksMouseX;
     lastDragging = dragging;
@@ -99,6 +116,7 @@
       transforms: string[],
       zIndexes: string[],
       tooltipRises: string[],
+      springs: IconSpring[],
       mouseX: number | null,
       key: 'main' | 'links'
     ) => {
@@ -119,8 +137,33 @@
       elements.forEach((el, i) => {
         if (!el) return;
         const wrapper = wrappers[i] ?? null;
+        const spring = springs[i];
 
-        if (mouseX == null || dragging) {
+        let target = 1;
+        if (mouseX != null && !dragging) {
+          const distance = mouseX - (centers[i] ?? 0);
+          target =
+            1 + (maxScale - 1) * Math.exp(-(distance * distance) / (2 * sigma * sigma));
+        }
+
+        let scale = target;
+        if (spring) {
+          spring.velocity += (target - spring.scale) * SCALE_STIFFNESS;
+          spring.velocity *= SCALE_DAMPING;
+          spring.scale += spring.velocity;
+          scale = spring.scale;
+          if (
+            Math.abs(spring.velocity) > SETTLE_EPSILON ||
+            Math.abs(target - spring.scale) > SETTLE_EPSILON
+          ) {
+            needsFrames = true;
+          }
+        }
+
+        const settled =
+          Math.abs(scale - 1) < SETTLE_EPSILON && Math.abs(spring?.velocity ?? 0) < SETTLE_EPSILON;
+
+        if (settled) {
           if (transforms[i]) {
             el.style.transform = '';
             transforms[i] = '';
@@ -136,8 +179,6 @@
           return;
         }
 
-        const distance = mouseX - (centers[i] ?? 0);
-        const scale = 1 + (maxScale - 1) * Math.exp(-(distance * distance) / (2 * sigma * sigma));
         const raise = (lift * (scale - 1)) / (maxScale - 1);
         const transform = `translateZ(0) scale(${scale.toFixed(3)}) translateY(${-raise.toFixed(2)}px)`;
         const zIndex = scale > 1.015 ? '50' : '';
@@ -175,6 +216,7 @@
       mainTransforms,
       mainZIndexes,
       mainTooltipRises,
+      mainSprings,
       mainMouseX,
       'main'
     );
@@ -185,9 +227,12 @@
       linkTransforms,
       linkZIndexes,
       linkTooltipRises,
+      linkSprings,
       linksMouseX,
       'links'
     );
+
+    if (needsFrames) schedule();
   }
 
   function schedule() {
@@ -217,9 +262,11 @@
         (el) => el?.parentElement?.style.getPropertyValue('--dock-tooltip-rise') ?? ''
       );
       mainCenters = centersFor(container, mainEls);
+      mainSprings = mainEls.map((_, i) => mainSprings[i] ?? { scale: 1, velocity: 0 });
     } else {
       linksLeft = rect.left;
       linkElsSnapshot = [...linkEls];
+      linkSprings = linkElsSnapshot.map((_, i) => linkSprings[i] ?? { scale: 1, velocity: 0 });
       linkWrappers = linkElsSnapshot.map((el) => el?.parentElement ?? null);
       linkTransforms = linkElsSnapshot.map((el) => el?.style.transform ?? '');
       linkZIndexes = linkElsSnapshot.map((el) => el?.style.zIndex ?? '');
@@ -252,7 +299,17 @@
     container?.classList.remove('dock--interacting');
   }
 
-  function launch(app: { id: string; isLink?: boolean; url?: string }) {
+  function launch(app: { id: string; isLink?: boolean; url?: string }, event?: MouseEvent) {
+    const el =
+      (event?.currentTarget as HTMLElement | null) ??
+      itemEls[app.id] ??
+      linkEls[LINK_APPS.findIndex((link) => link.id === app.id)] ??
+      null;
+    if (el) {
+      el.classList.remove('dock__item--bouncing');
+      void el.offsetWidth;
+      el.classList.add('dock__item--bouncing');
+    }
     if (app.isLink) window.open(app.url, '_blank');
     else windowManager.openApp(app.id);
   }
@@ -293,7 +350,7 @@
           <div
             class="dock__item"
             bind:this={itemEls[app.id]}
-            onclick={() => launch(app)}
+            onclick={(event) => launch(app, event)}
             onkeydown={(event) => {
               if (event.key === 'Enter' || event.key === ' ') {
                 event.preventDefault();
@@ -345,7 +402,7 @@
         <div
           class="dock__item"
           bind:this={linkEls[index]}
-          onclick={() => launch(app)}
+          onclick={(event) => launch(app, event)}
           onkeydown={(event) => {
             if (event.key === 'Enter' || event.key === ' ') {
               event.preventDefault();
