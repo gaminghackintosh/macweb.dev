@@ -6,12 +6,12 @@
   "openIssues": 0,
   "contributors": 0,
   "latestCommit": {
-    "sha": "242023b",
-    "message": "chore: fix date",
-    "url": "https://github.com/gaminghackintosh/macweb.dev/commit/242023b713de98fffa64b27acd178e52a7c495e2"
+    "sha": "0398532",
+    "message": "feat: fix perfomace app-windows & fix wallpapers in settings",
+    "url": "https://github.com/gaminghackintosh/macweb.dev/commit/03985326a33567e8276eb8ce7a128b06ea42f9fb"
   },
   "latestRelease": null,
   "ciStatus": "success",
-  "ciUrl": "https://github.com/gaminghackintosh/macweb.dev/actions/runs/52265116568",
-  "updatedAt": "2026-12-28T09:21:54Z"
+  "ciUrl": "https://github.com/gaminghackintosh/macweb.dev/actions/runs/52274761733",
+  "updatedAt": "2026-12-28T10:21:13Z"
 }
