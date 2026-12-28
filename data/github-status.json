@@ -4,14 +4,14 @@
   "stars": 5,
   "forks": 3,
   "openIssues": 0,
-  "contributors": 1,
+  "contributors": 0,
   "latestCommit": {
-    "sha": "05cacf6",
-    "message": "fix(styles): lowercase features/settings",
-    "url": "https://github.com/gaminghackintosh/macweb.dev/commit/05cacf6451688068b3c353076bf5cd7c8965edd8"
+    "sha": "242023b",
+    "message": "chore: fix date",
+    "url": "https://github.com/gaminghackintosh/macweb.dev/commit/242023b713de98fffa64b27acd178e52a7c495e2"
   },
   "latestRelease": null,
   "ciStatus": "success",
-  "ciUrl": "https://github.com/gaminghackintosh/macweb.dev/actions/runs/46817133687",
-  "updatedAt": "2026-12-02T06:21:35Z"
+  "ciUrl": "https://github.com/gaminghackintosh/macweb.dev/actions/runs/52265116568",
+  "updatedAt": "2026-12-28T09:21:54Z"
 }
