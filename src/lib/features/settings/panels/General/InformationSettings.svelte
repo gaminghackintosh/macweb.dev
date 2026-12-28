@@ -143,7 +143,9 @@
       <span class="footer-divider" aria-hidden="true"></span>
       <button type="button" class="footer-link">License Agreement</button>
     </div>
-    <p class="footer-copyright">™ &amp; © 1983–2026 Apple Inc. All rights reserved.</p>
+    <p class="footer-copyright">
+      ™ &amp; © 1983–{new Date().getFullYear()} Apple Inc. All rights reserved.
+    </p>
     <p class="footer-disclaimer">
       macweb.dev is a fan project and is not affiliated with Apple Inc.
     </p>
