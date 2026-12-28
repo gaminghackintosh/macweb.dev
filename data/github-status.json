@@ -6,12 +6,12 @@
   "openIssues": 0,
   "contributors": 0,
   "latestCommit": {
-    "sha": "0398532",
-    "message": "feat: fix perfomace app-windows & fix wallpapers in settings",
-    "url": "https://github.com/gaminghackintosh/macweb.dev/commit/03985326a33567e8276eb8ce7a128b06ea42f9fb"
+    "sha": "a53bed3",
+    "message": "feat: fix svg icons in sidebar finder",
+    "url": "https://github.com/gaminghackintosh/macweb.dev/commit/a53bed376081fba5cf94490f14970e2b4c04ef18"
   },
   "latestRelease": null,
   "ciStatus": "success",
-  "ciUrl": "https://github.com/gaminghackintosh/macweb.dev/actions/runs/52274761733",
-  "updatedAt": "2026-12-28T10:21:13Z"
+  "ciUrl": "https://github.com/gaminghackintosh/macweb.dev/actions/runs/52286934087",
+  "updatedAt": "2026-12-28T11:37:43Z"
 }
