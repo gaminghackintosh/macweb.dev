@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n/locale.svelte';
   import type { Component } from 'svelte';
   import { useWindowContext } from '$lib/context/window';
   import type { Wallpaper } from '$lib/types';
@@ -32,10 +33,10 @@
     ctx.onZoom?.();
   }
 
-  const searchableSections = MENU_SECTIONS.map((section) => ({
+  const searchableSections = $derived(MENU_SECTIONS.map((section) => ({
     section,
-    items: section.items.map((item) => ({ item, label: item.label.toLowerCase() }))
-  }));
+    items: section.items.map((item) => ({ item, label: t(item.label).toLowerCase() }))
+  })));
 
   const filteredSections = $derived.by(() => {
     const query = searchQuery.toLowerCase();

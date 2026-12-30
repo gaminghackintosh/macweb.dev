@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n/locale.svelte';
   import SettingsPanel from '../../components/SettingsPanel.svelte';
   import SettingsGroup from '../../components/SettingsGroup.svelte';
   import UiIcon from '$lib/components/icons/UiIcon.svelte';
@@ -11,7 +12,7 @@
         <UiIcon name="Wifi" size={15} strokeWidth={2.2} />
       </span>
       <span class="net-row__text">
-        <span class="net-row__title">Wi-Fi</span>
+        <span class="net-row__title">{t("Wi-Fi")}</span>
         <span class="net-row__status net-row__status--on"><i></i>Connected</span>
       </span>
       <span class="net-row__chevron"><UiIcon name="ChevronRight" size={16} strokeWidth={2} /></span>

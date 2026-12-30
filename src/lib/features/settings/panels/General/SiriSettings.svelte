@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n/locale.svelte';
   import SettingsPanel from '../../components/SettingsPanel.svelte';
   import SettingsGroup from '../../components/SettingsGroup.svelte';
   import SettingsRow from '../../components/SettingsRow.svelte';
@@ -87,7 +88,7 @@
       <select class="ctrl-select ms-select" bind:value={responses}>
         <option>Prefer Silent Responses</option>
         <option>Prefer Voice Responses</option>
-        <option>Automatic</option>
+        <option>{t("Automatic")}</option>
       </select>
     </SettingsRow>
     <div class="sg-footer">

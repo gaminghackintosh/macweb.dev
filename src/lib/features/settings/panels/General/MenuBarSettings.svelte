@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n/locale.svelte';
   import SettingsPanel from '../../components/SettingsPanel.svelte';
   import SettingsGroup from '../../components/SettingsGroup.svelte';
   import SettingsRow from '../../components/SettingsRow.svelte';
@@ -56,19 +57,19 @@
 
     <div class="menubar-control-row">
       <span class="menubar-control-icon"><UiIcon name="Search" size={17} strokeWidth={1.8} /></span>
-      <span class="menubar-control-label">Spotlight</span>
+      <span class="menubar-control-label">{t("Spotlight")}</span>
     </div>
     <div class="sg-divider"></div>
 
     <div class="menubar-control-row">
       <span class="menubar-control-icon"><UiIcon name="Wifi" size={17} strokeWidth={1.8} /></span>
-      <span class="menubar-control-label">Wi-Fi</span>
+      <span class="menubar-control-label">{t("Wi-Fi")}</span>
     </div>
     <div class="sg-divider"></div>
 
     <div class="menubar-control-row">
       <span class="menubar-control-icon"><UiIcon name="Bluetooth" size={17} strokeWidth={1.8} /></span>
-      <span class="menubar-control-label">Bluetooth</span>
+      <span class="menubar-control-label">{t("Bluetooth")}</span>
     </div>
     <div class="sg-divider"></div>
 

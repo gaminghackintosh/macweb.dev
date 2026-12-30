@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n/locale.svelte';
   import SettingsPanel from '../../components/SettingsPanel.svelte';
   import SettingsGroup from '../../components/SettingsGroup.svelte';
   import SettingsRow from '../../components/SettingsRow.svelte';
@@ -68,8 +69,8 @@
     <div class="sg-divider"></div>
     <SettingsRow label="Window title bar double-click action">
       <select class="ctrl-select ms-select" bind:value={doubleClick}>
-        <option>Zoom</option>
-        <option>Minimize</option>
+        <option>{t("Zoom")}</option>
+        <option>{t("Minimize")}</option>
         <option>Do Nothing</option>
       </select>
     </SettingsRow>

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n/locale.svelte';
   import { theme } from '$lib/stores/theme.svelte';
   import SettingsPanel from '../../components/SettingsPanel.svelte';
   import SettingsGroup from '../../components/SettingsGroup.svelte';
@@ -44,7 +45,7 @@
 
 <SettingsPanel title="Appearance" class="appearance-settings-page">
   <div class="tahoe-card appearance-header-card">
-    <span class="appearance-header-title">Appearance</span>
+    <span class="appearance-header-title">{t("Appearance")}</span>
     <div class="theme-choices appearance-header-themes">
       {#each [{ id: 'auto', label: 'Auto' }, { id: 'light', label: 'Light' }, { id: 'dark', label: 'Dark' }] as choice (choice.id)}
         <button
@@ -84,7 +85,7 @@
     <div class="appearance-row">
       <span class="appearance-row__title">Text highlight color</span>
       <select class="ctrl-select ms-select" bind:value={highlight}>
-        <option>Automatic</option>
+        <option>{t("Automatic")}</option>
         <option>Blue</option>
         <option>Purple</option>
         <option>Pink</option>
@@ -119,7 +120,7 @@
     <div class="appearance-row">
       <span class="appearance-row__title">Folder color</span>
       <select class="ctrl-select ms-select" bind:value={folderColor}>
-        <option>Automatic</option>
+        <option>{t("Automatic")}</option>
         <option>Blue</option>
         <option>Purple</option>
         <option>Pink</option>

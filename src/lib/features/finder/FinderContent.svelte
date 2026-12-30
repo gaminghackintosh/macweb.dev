@@ -362,6 +362,7 @@
 </script>
 
 <script lang="ts">
+  import { t } from '$lib/i18n/locale.svelte';
 	import { onDestroy, onMount } from 'svelte';
 	import UiIcon from '$lib/components/icons/UiIcon.svelte';
 	import { useWindowContext } from '$lib/context/window';
@@ -661,11 +662,11 @@
 			{ label: 'Open with...' },
 			{ type: 'divider' },
 			{ label: 'Cut' },
-			{ label: 'Copy' },
-			{ label: 'Paste' },
+			{ label: t('Copy') },
+			{ label: t('Paste') },
 			{ type: 'divider' },
-			{ label: 'Move to Trash' },
-			{ label: 'Get Info' }
+			{ label: t('Move to Trash') },
+			{ label: t('Get Info') }
 		];
 		contextMenu.open(event, items);
 	}
@@ -729,23 +730,23 @@
 				<button
 					class="finder-traffic-light finder-traffic-light--close"
 					onclick={closeWindow}
-					title="Close"
+					title={t('Close')}
 				></button>
 				<button
 					class="finder-traffic-light finder-traffic-light--minimize"
 					onclick={minimizeWindow}
-					title="Minimize"
+					title={t('Minimize')}
 				></button>
 				<button
 					class="finder-traffic-light finder-traffic-light--maximize"
 					onclick={zoomWindow}
-					title="Maximize"
+					title={t('Maximize')}
 				></button>
 			</div>
 
 			<div class="finder-sidebar-inner">
 				<div class="finder-sidebar-section finder-sidebar-section--favorites">
-					<div class="finder-sidebar-title">Favorites</div>
+					<div class="finder-sidebar-title">{t("Favorites")}</div>
 					{#each sidebar.favorites as item (item.name)}
 						<div
 							class="finder-sidebar-item finder-sidebar-item--favorites finder-sidebar-item--{item.action} {currentFolder ===
@@ -834,13 +835,13 @@
 				<div class="finder-toolbar-nav">
 					<button
 						class="finder-toolbar-button"
-						title="Back"
-						aria-label="Back"
+						title={t('Back')}
+						aria-label={t('Back')}
 						onclick={() => navigateToFolder('macos')}
 					>
 						<UiIcon name="ChevronLeft" size={24} strokeWidth={1.5} />
 					</button>
-					<button class="finder-toolbar-button" title="Forward" aria-label="Forward" disabled>
+					<button class="finder-toolbar-button" title={t('Forward')} aria-label={t('Forward')} disabled>
 						<UiIcon name="ChevronRight" size={24} strokeWidth={1.5} />
 					</button>
 				</div>
@@ -848,7 +849,7 @@
 				<div class="finder-toolbar-title">{folderDisplayName}</div>
 
 				<div class="finder-toolbar-actions">
-					<div class="finder-view-controls" role="group" aria-label="View mode">
+					<div class="finder-view-controls" role="group" aria-label={t('View mode')}>
 						<button
 							class="finder-view-button {viewMode === 'grid' ? 'active' : ''}"
 							title="Icon View"
@@ -874,21 +875,21 @@
 							<UiIcon name="Columns3" size={15} strokeWidth={1.5} />
 						</button>
 					</div>
-					<button class="finder-toolbar-action" title="Share" aria-label="Share">
+					<button class="finder-toolbar-action" title={t('Share')} aria-label={t('Share')}>
 						<UiIcon name="Share2" size={15} strokeWidth={1.9} />
 					</button>
-					<button class="finder-toolbar-action" title="Tags" aria-label="Tags">
+					<button class="finder-toolbar-action" title={t('Tags')} aria-label={t('Tags')}>
 						<UiIcon name="Tag" size={15} strokeWidth={1.9} />
 					</button>
-					<button class="finder-toolbar-action" title="More" aria-label="More">
+					<button class="finder-toolbar-action" title={t('More')} aria-label={t('More')}>
 						<UiIcon name="Ellipsis" size={15} strokeWidth={1.5} />
 					</button>
 					<div class="finder-search-container">
 						<UiIcon name="Search" size={13} strokeWidth={1.5} class="finder-search-icon" />
 						<input
 							type="text"
-							placeholder="Search"
-							aria-label="Search"
+							placeholder={t('Search')}
+							aria-label={t('Search')}
 							class="finder-search-input"
 							value={searchQuery}
 							oninput={(event) => (searchQuery = (event.currentTarget as HTMLInputElement).value)}

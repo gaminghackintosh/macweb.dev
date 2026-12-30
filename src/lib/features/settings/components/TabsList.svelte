@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n/locale.svelte';
   import type { MenuSection } from '../constants';
   import MenuItemIcon from './MenuItemIcon.svelte';
 
@@ -30,8 +31,8 @@
           tabindex="0"
         >
           <MenuItemIcon {item} />
-          <span class="tab-label min-w-0 flex-1 truncate">{item.label}</span>
-          {#if item.badge}<span class="tab-badge ml-auto">{item.badge}</span>{/if}
+          <span class="tab-label min-w-0 flex-1 truncate">{t(item.label)}</span>
+          {#if item.badge}<span class="tab-badge ml-auto">{t(item.badge)}</span>{/if}
         </div>
       {/each}
     </div>

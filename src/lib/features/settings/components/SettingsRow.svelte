@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n/locale.svelte';
   import type { Snippet } from 'svelte';
 
   interface Props {
@@ -45,12 +46,12 @@
   {/if}
 
   <div class="sr-left">
-    <span class="sr-label">{label}</span>
-    {#if description}<span class="sr-desc">{description}</span>{/if}
+    <span class="sr-label">{label ? t(label) : ''}</span>
+    {#if description}<span class="sr-desc">{description ? t(description) : ''}</span>{/if}
   </div>
 
   <div class="sr-right">
-    {#if value}<span class="sr-value">{value}</span>{/if}
+    {#if value}<span class="sr-value">{value ? t(value) : ''}</span>{/if}
     {@render children?.()}
     {#if chevron}<span class="sr-chevron">›</span>{/if}
   </div>

@@ -31,6 +31,7 @@
 // ─── Panes: Network ────────────────────────────────────────────────
 @use 'panels/network/wifi'; // panel + context menu + sheet dialogs
 @use 'panels/network/bluetooth';
+@use 'panels/network/bluetooth-dialog';
 @use 'panels/network/network-row';
 
 // ─── Shared Tahoe pane sheet (every pane except Wi-Fi) ─────────────

@@ -8,7 +8,7 @@
   import InformationSettings from './InformationSettings.svelte';
   import { settingsNavigation } from '$lib/stores/settingsNavigation.svelte';
 
-  let language = $state('English');
+  import { locale, t, type Locale } from '$lib/i18n/locale.svelte';
   let timezone = $state('UTC');
   let autoTZ = $state(true);
   let view = $state<'overview' | 'information' | 'language' | 'system'>('overview');
@@ -38,15 +38,15 @@
   {#snippet listIcon()}<GeneralSectionIcon name="loginitems" />{/snippet}
 
   <SettingsPanel
-    title="General"
+    title={t("General")}
     headingTitle=""
     class="general-settings-page"
     iconSrc={generalIcon}
-    description="Manage your overall setup and preferences for Mac, such as software updates, device language, AirDrop, and more."
+    description={t("Manage your overall setup and preferences for Mac, such as software updates, device language, AirDrop, and more.")}
   >
     <SettingsGroup class="ms-group">
       <SettingsRow
-        label="About"
+        label={t("About")}
         chevron
         icon={aboutIcon}
         iconBg="transparent"
@@ -54,7 +54,7 @@
       />
       <div class="sg-divider"></div>
       <SettingsRow
-        label="Software Update"
+        label={t("Software Update")}
         chevron
         icon={updateIcon}
         iconBg="transparent"
@@ -62,7 +62,7 @@
       />
       <div class="sg-divider"></div>
       <SettingsRow
-        label="Storage"
+        label={t("Storage")}
         chevron
         icon={storageIcon}
         iconBg="transparent"
@@ -72,7 +72,7 @@
 
     <SettingsGroup class="ms-group">
       <SettingsRow
-        label="AppleCare & Warranty"
+        label={t("AppleCare & Warranty")}
         chevron
         icon={careIcon}
         iconBg="transparent"
@@ -82,7 +82,7 @@
 
     <SettingsGroup class="ms-group">
       <SettingsRow
-        label="AirDrop & Handoff"
+        label={t("AirDrop & Handoff")}
         chevron
         icon={airdropIcon}
         iconBg="transparent"
@@ -92,7 +92,7 @@
 
     <SettingsGroup class="ms-group">
       <SettingsRow
-        label="AutoFill & Passwords"
+        label={t("AutoFill & Passwords")}
         chevron
         icon={autofillIcon}
         iconBg="transparent"
@@ -100,7 +100,7 @@
       />
       <div class="sg-divider"></div>
       <SettingsRow
-        label="Date & Time"
+        label={t("Date & Time")}
         chevron
         icon={clockIcon}
         iconBg="transparent"
@@ -108,7 +108,7 @@
       />
       <div class="sg-divider"></div>
       <SettingsRow
-        label="Language & Region"
+        label={t("Language & Region")}
         chevron
         icon={globeIcon}
         iconBg="transparent"
@@ -116,7 +116,7 @@
       />
       <div class="sg-divider"></div>
       <SettingsRow
-        label="Login Items & Extensions"
+        label={t("Login Items & Extensions")}
         chevron
         icon={listIcon}
         iconBg="transparent"
@@ -125,26 +125,24 @@
     </SettingsGroup>
   </SettingsPanel>
 {:else if view === 'information'}
-  <SettingsPanel title="Information" onBack={backToOverview} class="settings-pane--compact">
+  <SettingsPanel title={t("Information")} onBack={backToOverview} class="settings-pane--compact">
     <InformationSettings />
   </SettingsPanel>
 {:else if view === 'language'}
   <SettingsPanel
-    title="Language &amp; Region"
+    title={t("Language & Region")}
     onBack={backToOverview}
     class="settings-pane--compact"
   >
-    <SettingsGroup label="Language &amp; Region" class="ms-group">
-      <SettingsRow label="Language">
-        <select class="ctrl-select ms-select" bind:value={language}>
-          <option>English</option>
-          <option>Español</option>
-          <option>Deutsch</option>
-          <option>Français</option>
+    <SettingsGroup label={t("Language & Region")} class="ms-group">
+      <SettingsRow label={t("Language")}>
+        <select class="ctrl-select ms-select" aria-label={t('Language')} value={locale.current} onchange={(event) => locale.set(event.currentTarget.value as Locale)}>
+          <option value="en-US">English (United States)</option>
+          <option value="fr-FR">Français (France)</option>
         </select>
       </SettingsRow>
       <div class="sg-divider"></div>
-      <SettingsRow label="Time Zone">
+      <SettingsRow label={t("Time Zone")}>
         <select class="ctrl-select ms-select" bind:value={timezone}>
           <option>UTC</option>
           <option>America/New_York</option>
@@ -154,25 +152,25 @@
       </SettingsRow>
       <div class="sg-divider"></div>
       <ToggleSwitch
-        label="Set Time Zone Automatically"
-        description="Uses your current location"
+        label={t("Set Time Zone Automatically")}
+        description={t("Uses your current location")}
         checked={autoTZ}
         onChange={() => (autoTZ = !autoTZ)}
       />
     </SettingsGroup>
   </SettingsPanel>
 {:else}
-  <SettingsPanel title="System" onBack={backToOverview} class="settings-pane--compact">
-    <SettingsGroup label="Software Update" class="ms-group">
-      <SettingsRow label="Software Update" chevron onClick={() => {}}>
-        <span class="sr-badge sr-badge--blue">Up to Date</span>
+  <SettingsPanel title={t("System")} onBack={backToOverview} class="settings-pane--compact">
+    <SettingsGroup label={t("Software Update")} class="ms-group">
+      <SettingsRow label={t("Software Update")} chevron onClick={() => {}}>
+        <span class="sr-badge sr-badge--blue">{t('Up to Date')}</span>
       </SettingsRow>
     </SettingsGroup>
-    <SettingsGroup label="Date &amp; Time" class="ms-group">
-      <SettingsRow label="Date &amp; Time" chevron onClick={() => {}} />
+    <SettingsGroup label={t("Date & Time")} class="ms-group">
+      <SettingsRow label={t("Date & Time")} chevron onClick={() => {}} />
     </SettingsGroup>
-    <SettingsGroup label="Storage" class="ms-group">
-      <SettingsRow label="Storage" chevron onClick={() => {}} />
+    <SettingsGroup label={t("Storage")} class="ms-group">
+      <SettingsRow label={t("Storage")} chevron onClick={() => {}} />
     </SettingsGroup>
   </SettingsPanel>
 {/if}

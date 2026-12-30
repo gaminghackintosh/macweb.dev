@@ -135,39 +135,7 @@
     flex-shrink: 0;
   }
 
-  .bt-info-btn {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    border: none;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition:
-      background-color 0.12s ease,
-      transform 0.12s ease;
-    padding: 0;
-    flex-shrink: 0;
 
-    svg {
-      color: rgba(255, 255, 255, 0.5);
-      width: 15px;
-      height: 15px;
-    }
-
-    &:hover {
-      background: rgba(255, 255, 255, 0.1);
-
-      svg {
-        color: rgba(255, 255, 255, 0.7);
-      }
-    }
-
-    &:active {
-      transform: scale(0.95);
-    }
-  }
 
   // ─── HELP BUTTON ─────────────────────────────────────────────────
   .bt-help-row {
@@ -293,6 +261,130 @@
       transform: translateY(0) scale(1);
     }
   }
+
+  // ─── BT DEVICE DIALOG — macOS 26 Style ─────────────────────────────
+
+
+  @keyframes btDialogIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95) translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  // ─── BT DIALOG ─────────────────────────────────────────────────
+
+
+
+
+
+
+
+
+
+
+  .bt-details-grid {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 8px 16px;
+    margin-bottom: 20px;
+  }
+
+  .bt-details-grid dt {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.5);
+    font-weight: 500;
+  }
+
+  .bt-details-grid dd {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 400;
+  }
+
+
+
+
+
+
+
+  // ─── Light theme for BT DIALOG ─────────────────────────────────────
+
+
+
+
+
+
+
+
+  .bt-details-grid dt {
+    color: rgba(29, 29, 31, 0.5);
+  }
+
+  .bt-details-grid dd {
+    color: #1d1d1f;
+  }
+
+
+
+  // ─── BT DEVICE DIALOG — macOS 26 Style (Light) ──────────────────────
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 // ═══════════════════════════════════════════════════════════════════
@@ -328,21 +420,7 @@
     border-bottom-color: rgba(0, 0, 0, 0.06);
   }
 
-  .bt-info-btn {
-    background: rgba(0, 0, 0, 0.04);
 
-    svg {
-      color: rgba(29, 29, 31, 0.4);
-    }
-
-    &:hover {
-      background: rgba(0, 0, 0, 0.06);
-
-      svg {
-        color: rgba(29, 29, 31, 0.6);
-      }
-    }
-  }
 
   .bt-help-btn {
     background: rgba(0, 0, 0, 0.08);
@@ -557,16 +635,37 @@
   }
 }
 
-.bt-settings-page .bt-connect-btn {
+.bt-settings-page .bt-connect-btn,
+.bt-settings-page .apple-btn-hover-action {
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.12s ease;
 }
 
 .bt-settings-page .bt-device-row:hover .bt-connect-btn,
-.bt-settings-page .bt-device-row:focus-within .bt-connect-btn {
+.bt-settings-page .bt-device-row:focus-within .bt-connect-btn,
+.bt-settings-page .bt-device-row:hover .apple-btn-hover-action,
+.bt-settings-page .bt-device-row:focus-within .apple-btn-hover-action {
   opacity: 1;
   pointer-events: auto;
+}
+
+.bt-settings-page .apple-btn-hover-action {
+  height: 21px;
+  padding: 2px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 12px;
+  cursor: pointer;
+  transition:
+    opacity 0.12s ease,
+    background-color 0.12s ease;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.22);
+  }
 }
 
 .bt-settings-page .bt-nearby-row .bt-device-icon {
@@ -617,13 +716,9 @@
     color: #7a7a7a;
   }
 
-  .bt-info-btn svg {
-    color: rgba(0, 0, 0, 0.45);
-  }
 
-  .bt-info-btn:hover svg {
-    color: rgba(0, 0, 0, 0.65);
-  }
+
+
 
   .bt-device-row:not(:last-child) {
     border-bottom-color: rgba(0, 0, 0, 0.07);
@@ -643,6 +738,16 @@
 
   .bt-searching-text {
     color: #737373;
+  }
+
+  .apple-btn-hover-action {
+    border-color: rgba(0, 0, 0, 0.1);
+    background: rgba(0, 0, 0, 0.06);
+    color: #262626;
+
+    &:hover {
+      background: rgba(0, 0, 0, 0.1);
+    }
   }
 }
 
@@ -698,4 +803,21 @@
     border: 0.5px solid rgba(255, 255, 255, 0.14);
     color: rgba(255, 255, 255, 0.86);
   }
+}
+
+.bt-settings-page .bt-info-btn {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  box-shadow: none;
+  background: transparent;
+  color: var(--text-secondary, #a5a5aa);
+
+  &:hover { background: rgb(128 128 128 / 16%); }
+  &:focus-visible { outline: 2px solid #0a84ff; outline-offset: 2px; }
 }

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n/locale.svelte';
   import { useWindowContext } from '$lib/context/window';
 
   const ctx = useWindowContext();
@@ -85,20 +86,20 @@
       <button
         class="notes-traffic-light notes-traffic-light--close"
         onclick={ctx.onClose}
-        title="Close"
+        title={t('Close')}
       ></button>
       <button
         class="notes-traffic-light notes-traffic-light--minimize"
         onclick={ctx.onMinimize}
-        title="Minimize"
+        title={t('Minimize')}
       ></button>
       <button
         class="notes-traffic-light notes-traffic-light--zoom"
         onclick={ctx.onZoom}
-        title="Zoom"
+        title={t('Zoom')}
       ></button>
     </div>
-    <span class="notes-title">Notes</span>
+    <span class="notes-title">{t("Notes")}</span>
   </div>
 
   <!-- ── Main Content ── -->

@@ -1,14 +1,11 @@
 <script lang="ts">
-  const dateFormatter = new Intl.DateTimeFormat('en-US', {
-    weekday: 'short',
-    month: 'short',
-    day: 'numeric'
-  });
-  const timeFormatter = new Intl.DateTimeFormat('en-US', {
-    hour: 'numeric',
-    minute: '2-digit',
-    hour12: true
-  });
+  import { locale } from '$lib/i18n/locale.svelte';
+  const dateFormatter = $derived(new Intl.DateTimeFormat(locale.current, {
+    weekday: 'short', month: 'short', day: 'numeric'
+  }));
+  const timeFormatter = $derived(new Intl.DateTimeFormat(locale.current, {
+    hour: 'numeric', minute: '2-digit'
+  }));
 
   let time = $state(new Date());
 

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n/locale.svelte';
 	import UiIcon from '$lib/components/icons/UiIcon.svelte';
 	import type { IconName } from '$lib/icons/uiIcons';
 	import { useWindowContext } from '$lib/context/window';
@@ -929,10 +930,10 @@
 				<thead>
 					<tr>
 						<th class="music-col-status"></th>
-						<th class="music-col-title">Title</th>
-						<th class="music-col-time">Time</th>
-						{#if showArtist}<th class="music-col-artist">Artist</th>{/if}
-						<th class="music-col-album">Album</th>
+						<th class="music-col-title">{t("Title")}</th>
+						<th class="music-col-time">{t("Time")}</th>
+						{#if showArtist}<th class="music-col-artist">{t("Artist")}</th>{/if}
+						<th class="music-col-album">{t("Album")}</th>
 						<th class="music-col-action"></th>
 					</tr>
 				</thead>
@@ -1006,7 +1007,7 @@
 		<div class="music-sidebar-rows">
 			{#each sidebarGroups as group (group.id)}
 				{#if group.title}
-					<div class="music-sidebar-section-title">{group.title}</div>
+					<div class="music-sidebar-section-title">{t(group.title)}</div>
 				{/if}
 				{#each group.items as item (item.id)}
 					<button
@@ -1014,13 +1015,13 @@
 						class="music-sidebar-item"
 						class:active={activeSection === item.id}
 						onclick={() => (item.id === 'search' ? focusSearch() : setSection(item.id))}
-						aria-label={item.label}
+						aria-label={item.playlistId ? item.label : t(item.label)}
 						aria-current={activeSection === item.id ? 'page' : undefined}
 					>
 						<span class="music-sidebar-icon">
 							<MusicSidebarIcon name={item.playlistId ? 'playlist' : item.id} />
 						</span>
-						<span class="music-sidebar-label">{item.label}</span>
+						<span class="music-sidebar-label">{item.playlistId ? item.label : t(item.label)}</span>
 					</button>
 				{/each}
 			{/each}
@@ -1036,13 +1037,13 @@
 						type="search"
 						bind:this={librarySearchInput}
 						bind:value={librarySearch}
-						placeholder="Library"
-						aria-label="Search library"
+						placeholder={t('Library')}
+						aria-label={t('Search library')}
 					/>
 				</label>
 			{/if}
 			{#if activeSection !== 'search'}
-				<h1 class="music-toolbar-title">{sectionTitle}</h1>
+				<h1 class="music-toolbar-title">{activePlaylist ? sectionTitle : t(sectionTitle)}</h1>
 			{/if}
 
 			{#if activeSection !== 'search'}
@@ -1098,11 +1099,11 @@
 									}}
 								>
 									<UiIcon name="Plus" size={13} />
-									<span>New Playlist…</span>
+									<span>{t('New Playlist…')}</span>
 								</button>
 								<button type="button" role="menuitem" onclick={() => fileInput?.click()}>
 									<UiIcon name="EighthNote" size={13} />
-									<span>Import Songs…</span>
+									<span>{t('Import Songs…')}</span>
 								</button>
 							{/if}
 						</div>
@@ -1115,17 +1116,17 @@
 					<input
 						bind:this={searchInput}
 						type="search"
-						placeholder={`Find in ${sectionTitle}`}
+						placeholder={`${t('Find in')} ${activePlaylist ? sectionTitle : t(sectionTitle)}`}
 						value={searchQuery}
 						oninput={handleSearch}
-						aria-label={`Find in ${sectionTitle}`}
+						aria-label={`${t('Find in')} ${activePlaylist ? sectionTitle : t(sectionTitle)}`}
 					/>
 					{#if searchQuery}
 						<button
 							type="button"
 							class="music-find-clear"
 							onclick={() => (searchQuery = '')}
-							aria-label="Clear search"
+							aria-label={t('Clear search')}
 						>
 							<UiIcon name="X" size={11} />
 						</button>
@@ -1154,12 +1155,12 @@
 						bind:this={playlistInput}
 						type="text"
 						bind:value={newPlaylistName}
-						placeholder="Playlist name"
-						aria-label="Playlist name"
+						placeholder={t('Playlist name')}
+						aria-label={t('Playlist name')}
 					/>
 					<div class="music-dialog-actions">
-						<button type="button" onclick={() => (creatingPlaylist = false)}>Cancel</button>
-						<button type="submit" class="primary" disabled={!newPlaylistName.trim()}>Create</button>
+						<button type="button" onclick={() => (creatingPlaylist = false)}>{t("Cancel")}</button>
+						<button type="submit" class="primary" disabled={!newPlaylistName.trim()}>{t("Create")}</button>
 					</div>
 				</form>
 			</div>
@@ -1178,7 +1179,7 @@
 								value.toLowerCase().includes(librarySearch.trim().toLowerCase())
 							)
 						)}
-						<h2>Songs</h2>
+						<h2>{t("Songs")}</h2>
 						{#if matches.length}
 							<div class="music-search-results">
 								{#each matches as song (song.id)}
@@ -1204,12 +1205,12 @@
 								{/each}
 							</div>
 						{:else}
-							<p>No results found</p>
+							<p>{t("No results found")}</p>
 						{/if}
 					{:else}
 						<div class="music-search-placeholder">
 							<UiIcon name="Search" size={54} strokeWidth={2.5} />
-							<h2>Searching Your Library</h2>
+							<h2>{t("Searching Your Library")}</h2>
 						</div>
 					{/if}
 				</section>
@@ -1251,8 +1252,8 @@
 			{:else if activeSection === 'radio'}
 				<section class="music-radio-placeholder" aria-label="Radio">
 					<UiIcon name="Radio" size={54} strokeWidth={2} />
-					<h2>Radio</h2>
-					<p>This section will be available in future updates.</p>
+					<h2>{t("Radio")}</h2>
+					<p>{t('This section will be available in future updates.')}</p>
 				</section>
 			{:else if activeSection === 'artists'}
 				<div class="music-artists">
@@ -1267,7 +1268,7 @@
 							}}
 						>
 							<span class="music-artist-all"><UiIcon name="Grid" size={16} /></span>
-							<span class="music-artist-name">All Artists</span>
+							<span class="music-artist-name">{t('All Artists')}</span>
 						</button>
 						{#each artists.filter((a) => a.name
 								.toLowerCase()
@@ -1298,7 +1299,7 @@
 					</div>
 					<div class="music-artist-page">
 						{#if !selectedArtistInfo && !showAllArtists}
-							<div class="music-artist-placeholder">Select an Artist</div>
+							<div class="music-artist-placeholder">{t("Select an Artist")}</div>
 						{:else}
 							<header class="music-artist-header">
 								<div class="music-artist-heading-wrap">
@@ -1379,7 +1380,7 @@
 										{/if}
 									</div>
 									<div class="music-detail-info">
-										<span class="music-detail-kicker">Album</span>
+										<span class="music-detail-kicker">{t("Album")}</span>
 										<h2>{album.title}</h2>
 										<p>{album.artist} · {album.tracks.length} songs</p>
 										{#if albumArtwork[album.title]}
@@ -1390,14 +1391,14 @@
 											class="music-detail-play"
 											onclick={() => loadAndPlay(album.firstSong)}
 										>
-											<UiIcon name="Play" size={12} /> Play
+											<UiIcon name="Play" size={12} /> {t("Play")}
 										</button>
 									</div>
 									<button
 										type="button"
 										class="music-detail-close"
 										onclick={() => (selectedAlbum = null)}
-										aria-label="Close album"
+										aria-label={t('Close album')}
 									>
 										<UiIcon name="X" size={14} />
 									</button>
@@ -1437,7 +1438,7 @@
 									class="music-detail-play"
 									onclick={() => loadAndPlay(playlistTracks[0])}
 								>
-									<UiIcon name="Play" size={12} /> Play
+									<UiIcon name="Play" size={12} /> {t("Play")}
 								</button>
 							{/if}
 						</div>
@@ -1448,11 +1449,11 @@
 								<thead>
 									<tr>
 										<th class="music-col-status"></th>
-										<th class="music-col-title">Title</th>
-										<th class="music-col-time">Time</th>
-										<th class="music-col-artist">Artist</th>
-										<th class="music-col-album">Album</th>
-										<th class="music-col-genre">Genre</th>
+										<th class="music-col-title">{t("Title")}</th>
+										<th class="music-col-time">{t("Time")}</th>
+										<th class="music-col-artist">{t("Artist")}</th>
+										<th class="music-col-album">{t("Album")}</th>
+										<th class="music-col-genre">{t("Genre")}</th>
 										<th class="music-col-action"></th>
 									</tr>
 								</thead>
@@ -1531,17 +1532,17 @@
 											onclick={() =>
 												(sortMode = sortMode === 'title-asc' ? 'title-desc' : 'title-asc')}
 										>
-											<span>Title</span>
+											<span>{t("Title")}</span>
 										</button>
 									</th>
-									<th class="music-col-time">Time</th>
+									<th class="music-col-time">{t("Time")}</th>
 									<th class="music-col-artist">
 										<button type="button" onclick={() => (sortMode = 'artist-asc')}>
-											<span>Artist</span>
+											<span>{t("Artist")}</span>
 										</button>
 									</th>
-									<th class="music-col-album">Album</th>
-									<th class="music-col-genre">Genre</th>
+									<th class="music-col-album">{t("Album")}</th>
+									<th class="music-col-genre">{t("Genre")}</th>
 									<th class="music-col-action"></th>
 								</tr>
 							</thead>
@@ -1608,12 +1609,12 @@
 				class="music-mode"
 				class:is-active={shuffle}
 				onclick={() => (shuffle = !shuffle)}
-				aria-label="Shuffle"
+				aria-label={t('Shuffle')}
 				aria-pressed={shuffle}
 			>
 				<UiIcon name="Shuffle" size={14} />
 			</button>
-			<button type="button" onclick={playPrev} disabled={!songs.length} aria-label="Previous">
+			<button type="button" onclick={playPrev} disabled={!songs.length} aria-label={t('Previous')}>
 				<UiIcon name="SkipBack" size={16} />
 			</button>
 			<button
@@ -1629,7 +1630,7 @@
 					<UiIcon name="Play" size={16} />
 				{/if}
 			</button>
-			<button type="button" onclick={playNext} disabled={!songs.length} aria-label="Next">
+			<button type="button" onclick={playNext} disabled={!songs.length} aria-label={t('Next')}>
 				<UiIcon name="SkipForward" size={16} />
 			</button>
 			<button
@@ -1637,7 +1638,7 @@
 				class="music-mode"
 				class:is-active={repeat !== 'none'}
 				onclick={cycleRepeat}
-				aria-label={`Repeat: ${repeat}`}
+				aria-label={t(`Repeat: ${repeat}`)}
 				aria-pressed={repeat !== 'none'}
 			>
 				{#if repeat === 'one'}
@@ -1681,7 +1682,7 @@
 						</svg>
 					</button>
 					{#if playerMenu}
-						<div class="music-popover music-player-menu" role="menu" aria-label="Song options">
+						<div class="music-popover music-player-menu" role="menu" aria-label={t('Song options')}>
 							<button
 								type="button"
 								role="menuitem"
@@ -1691,7 +1692,7 @@
 								}}
 							>
 								<UiIcon name="Heart" size={14} />
-								{activeSong.favorite ? 'Remove from Favorites' : 'Add to Favorites'}
+								{activeSong.favorite ? t('Remove from Favorites') : t('Add to Favorites')}
 							</button>
 							<button
 								type="button"
@@ -1701,7 +1702,7 @@
 									playerMenu = false;
 								}}
 							>
-								<UiIcon name="ListMusic" size={14} /> Playing Next
+								<UiIcon name="ListMusic" size={14} /> {t("Playing Next")}
 							</button>
 						</div>
 					{/if}
@@ -1723,7 +1724,7 @@
 					type="button"
 					class:is-active={rightPanel === 'lyrics'}
 					onclick={() => (rightPanel = rightPanel === 'lyrics' ? 'none' : 'lyrics')}
-					aria-label="Lyrics"
+					aria-label={t('Lyrics')}
 					aria-pressed={rightPanel === 'lyrics'}
 				>
 					<UiIcon name="MicVocal" size={16} />
@@ -1732,7 +1733,7 @@
 					type="button"
 					class:is-active={rightPanel === 'queue'}
 					onclick={() => (rightPanel = rightPanel === 'queue' ? 'none' : 'queue')}
-					aria-label="Playing Next"
+					aria-label={t('Playing Next')}
 					aria-pressed={rightPanel === 'queue'}
 				>
 					<UiIcon name="ListMusic" size={16} />
@@ -1763,7 +1764,7 @@
 					}}
 					style={`--vol: ${(isMuted ? 0 : volume) * 100}%`}
 					class="music-volume-range"
-					aria-label="Volume"
+					aria-label={t('Volume')}
 				/>
 			</div>
 		</div>
@@ -1788,9 +1789,9 @@
 					fileInput?.click();
 				}}
 			>
-				Import audio
+				{t('Import audio files')}
 			</button>
-			<button type="button" aria-label="Dismiss" onclick={() => (audioNotice = false)}>
+			<button type="button" aria-label={t('Dismiss')} onclick={() => (audioNotice = false)}>
 				<UiIcon name="X" size={13} />
 			</button>
 		</div>
@@ -1799,12 +1800,12 @@
 	{#if rightPanel !== 'none'}
 		<aside class="music-drawer" aria-label={rightPanel === 'lyrics' ? 'Lyrics' : 'Playing Next'}>
 			<div class="music-drawer-head">
-				<h3>{rightPanel === 'lyrics' ? 'Lyrics' : 'Playing Next'}</h3>
+				<h3>{rightPanel === 'lyrics' ? t('Lyrics') : t('Playing Next')}</h3>
 				<button
 					type="button"
 					class="music-drawer-close"
 					onclick={() => (rightPanel = 'none')}
-					aria-label="Close panel"
+					aria-label={t('Close panel')}
 				>
 					<UiIcon name="X" size={13} />
 				</button>

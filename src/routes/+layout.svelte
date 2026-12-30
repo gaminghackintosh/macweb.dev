@@ -3,6 +3,7 @@
   import { page } from '$app/state';
   import '$styles/main.scss';
   import '$styles/tailwind.css';
+  import { locale } from '$lib/i18n/locale.svelte';
   import { onMount, type Snippet } from 'svelte';
 
   let { children }: { children: Snippet } = $props();
@@ -23,6 +24,7 @@
   $effect(() => updateEraIcons(isClassic, isError));
 
   onMount(() => {
+    locale.init();
     const preventNativeMenu = (event: MouseEvent) => {
       if ((event as MouseEvent & { shiftKey?: boolean }).shiftKey) return;
       event.preventDefault();

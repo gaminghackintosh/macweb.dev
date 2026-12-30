@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n/locale.svelte';
   import AppleIcon from '$lib/components/icons/AppleIcon.svelte';
   import { windowManager } from '$lib/stores/windowManager.svelte';
   import { wifiState } from '$lib/stores/wifi.svelte';
@@ -173,7 +174,7 @@
           {#if i === 0}
             <AppleIcon />
           {:else}
-            {item}
+            {t(item)}
           {/if}
         </span>
 
@@ -201,7 +202,7 @@
                   onclick={() => handleAppleMenuSelect(opt)}
                 >
                   <span class="menuBar__dropdownLabel">
-                    {opt.dynamicApp ? `${opt.label} ${appName}…` : opt.label}{opt.dynamicUser
+                    {opt.dynamicApp ? `${opt.label} ${appName}…` : t(opt.label ?? '')}{opt.dynamicUser
                       ? ' Mari Vessence…'
                       : ''}
                   </span>
@@ -229,7 +230,7 @@
                 role="presentation"
                 onclick={() => handleMenuAction(opt)}
               >
-                {opt}
+                {t(opt)}
               </div>
             {/each}
           </div>
@@ -249,14 +250,14 @@
     </div>
     <MenuBarStatusIcon
       name="Wifi"
-      label="Wi-Fi"
+      label={t('Wi-Fi')}
       enabled={wifiState.enabled}
       onSrc={wifiIcon}
       offSrc={wifiIconOff}
     />
     <MenuBarStatusIcon
       name="Bluetooth"
-      label="Bluetooth"
+      label={t('Bluetooth')}
       enabled={bluetoothState.enabled}
       onSrc={bluetoothIcon}
       offSrc={bluetoothIconOff}

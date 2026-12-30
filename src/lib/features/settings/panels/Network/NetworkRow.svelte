@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n/locale.svelte';
   import UiIcon from '$lib/components/icons/UiIcon.svelte';
 
   import LockKeyholeIcon from '$lib/assets/icons/Settings_menuSections/Network_1/LockKeyhole.png';
@@ -46,10 +47,10 @@
 
   <div class="row-right-content">
     {#if connecting}
-      <span class="wifi-connecting-label">Connecting…</span>
+      <span class="wifi-connecting-label">{t('Connecting…')}</span>
     {:else if !connected && onConnect}
       <button type="button" class="apple-btn-secondary apple-btn-hover-action" onclick={onConnect}>
-        Connect
+        {t('Connect')}
       </button>
     {:else if connected && onDisconnect}
       <button
@@ -57,7 +58,7 @@
         class="apple-btn-secondary apple-btn-hover-action"
         onclick={onDisconnect}
       >
-        Disconnect
+        {t('Disconnect')}
       </button>
     {/if}
 

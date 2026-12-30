@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { t } from '$lib/i18n/locale.svelte';
+
 	interface Props {
 		audioEl: HTMLAudioElement | null;
 		duration: number;
@@ -128,7 +130,7 @@
 		class="music-progress-track"
 		role="slider"
 		tabindex={totalDuration > 0 ? 0 : -1}
-		aria-label="Track progress"
+		aria-label={t('Track progress')}
 		aria-valuemin={0}
 		aria-valuemax={Math.round(totalDuration)}
 		aria-valuenow={Math.round(elapsed)}

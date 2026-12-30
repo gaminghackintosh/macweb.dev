@@ -4,6 +4,7 @@
 </script>
 
 <script lang="ts">
+  import { t } from '$lib/i18n/locale.svelte';
   import { onDestroy } from 'svelte';
   import SurprisePage from './SurprisePage.svelte';
 
@@ -46,7 +47,7 @@
   <div class="sf-local-page">
     <div class="sf-glass-card about-card">
       <div class="about-icon">🍎</div>
-      <h1 class="sf-title">About This Mac</h1>
+      <h1 class="sf-title">{t("About This Mac")}</h1>
       <p class="sf-subtitle"><strong>macweb.dev</strong> – macOS Sonoma web simulation.</p>
 
       <div class="sf-specs-list">

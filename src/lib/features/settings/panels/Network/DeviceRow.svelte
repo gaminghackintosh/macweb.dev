@@ -1,11 +1,7 @@
 <script lang="ts">
-  export interface BluetoothDevice {
-    id: number;
-    name: string;
-    type: 'headphones' | 'keyboard' | 'mouse' | 'generic' | string;
-    connected: boolean;
-    battery?: number;
-  }
+  import { t } from '$lib/i18n/locale.svelte';
+
+  import type { BluetoothDevice } from './bluetooth.types';
 
   interface Props {
     device: BluetoothDevice;
@@ -64,9 +60,9 @@
       <span class="bt-device-name">{device.name}</span>
       <span class="bt-device-status">
         {#if device.connected}
-          Connected{typeof device.battery === 'number' ? ` · ${device.battery}%` : ''}
+          {t('Connected')}{typeof device.battery === 'number' ? ` · ${device.battery}%` : ''}
         {:else}
-          Not Connected
+          {t('Not Connected')}
         {/if}
       </span>
     </div>
@@ -75,10 +71,10 @@
     {#if onToggleConnect}
       <button
         type="button"
-        class="apple-btn-secondary apple-btn-compact bt-connect-btn"
+        class="apple-btn-secondary apple-btn-hover-action bt-connect-btn"
         onclick={() => onToggleConnect(device)}
       >
-        {device.connected ? 'Disconnect' : 'Connect'}
+        {device.connected ? t('Disconnect') : t('Connect')}
       </button>
     {/if}
     <button

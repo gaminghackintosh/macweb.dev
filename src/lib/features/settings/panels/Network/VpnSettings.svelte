@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n/locale.svelte';
   import SettingsPanel from '../../components/SettingsPanel.svelte';
   import SettingsGroup from '../../components/SettingsGroup.svelte';
   import ToggleSwitch from '../../components/ToggleSwitch.svelte';
@@ -125,7 +126,7 @@
       </div>
       <div class="ms-dialog__actions">
         <button type="button" class="apple-btn-secondary" onclick={() => (addOpen = false)}>
-          Cancel
+          {t("Cancel")}
         </button>
         <button type="button" class="apple-btn-secondary" onclick={saveConfiguration}>Add</button>
       </div>

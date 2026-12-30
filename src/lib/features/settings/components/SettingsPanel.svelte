@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n/locale.svelte';
   import type { Snippet } from 'svelte';
   import PageHeading from './PageHeading.svelte';
 
@@ -34,7 +35,7 @@
 <div class="settings-panel {className}">
   <div class="system-settings-page" class:system-settings-page--flush={!padded}>
     {#if !hideHeader}
-      <PageHeading title={headingTitle} {onBack} />
+      <PageHeading title={t(headingTitle)} {onBack} />
     {/if}
     {#if description}
       <div class="ms-header-card">
@@ -44,8 +45,8 @@
           </div>
         {/if}
         <div class="ms-header-copy">
-          <span class="ms-header-title">{title}</span>
-          <p class="ms-intro">{description}</p>
+          <span class="ms-header-title">{t(title)}</span>
+          <p class="ms-intro">{description ? t(description) : ''}</p>
         </div>
         {#if headerExtra}
           <div class="ms-header-extra">{@render headerExtra()}</div>

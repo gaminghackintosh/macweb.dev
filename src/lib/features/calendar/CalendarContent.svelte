@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n/locale.svelte';
   import UiIcon from '$lib/components/icons/UiIcon.svelte';
   import { useWindowContext } from '$lib/context/window';
 
@@ -308,17 +309,17 @@
     onmousedown={onTitleBarMouseDown}
   >
     <div class="calendar-traffic-lights">
-      <button class="calendar-traffic-light calendar-traffic-light--close" aria-label="Close" onclick={ctx.onClose}></button>
-      <button class="calendar-traffic-light calendar-traffic-light--minimize" aria-label="Minimize" onclick={ctx.onMinimize}></button>
-      <button class="calendar-traffic-light calendar-traffic-light--zoom" aria-label="Zoom" onclick={ctx.onZoom}></button>
+      <button class="calendar-traffic-light calendar-traffic-light--close" aria-label={t('Close')} onclick={ctx.onClose}></button>
+      <button class="calendar-traffic-light calendar-traffic-light--minimize" aria-label={t('Minimize')} onclick={ctx.onMinimize}></button>
+      <button class="calendar-traffic-light calendar-traffic-light--zoom" aria-label={t('Zoom')} onclick={ctx.onZoom}></button>
     </div>
 
     <div class="cal-toolbar-center">
-      <button class="cal-tool-btn" aria-label="New Event" title="New Event" onclick={() => openEventEditor(selectedDate)}>
+      <button class="cal-tool-btn" aria-label={t('New Event')} title={t('New Event')} onclick={() => openEventEditor(selectedDate)}>
         <UiIcon name="Plus" size={16} />
       </button>
-      <div class="cal-view-switcher" role="tablist" aria-label="Calendar view">
-        {#each ['Day', 'Week', 'Month', 'Year'] as mode (mode)}
+      <div class="cal-view-switcher" role="tablist" aria-label={t('Calendar view')}>
+        {#each [t('Day'), t('Week'), t('Month'), t('Year')] as mode (mode)}
           <button
             class="cal-view-btn"
             class:active={view === mode}
@@ -340,14 +341,14 @@
       <UiIcon name="Search" size={13} />
       <input
         type="text"
-        placeholder="Search"
-        aria-label="Search events"
+        placeholder={t('Search')}
+        aria-label={t('Search events')}
         bind:value={searchQuery}
         onfocus={() => (searchFocused = true)}
         onblur={() => setTimeout(() => (searchFocused = false), 120)}
       />
       {#if searchQuery}
-        <button class="cal-search-clear" aria-label="Clear search" onclick={() => (searchQuery = '')}>
+        <button class="cal-search-clear" aria-label={t('Clear search')} onclick={() => (searchQuery = '')}>
           <UiIcon name="X" size={11} />
         </button>
       {/if}
@@ -386,11 +387,11 @@
     <aside class="calendar-sidebar">
       <div class="cal-mini">
         <div class="cal-mini-head">
-          <button class="cal-mini-nav" aria-label="Previous month" onclick={() => navigate(-1)}>
+          <button class="cal-mini-nav" aria-label={t('Previous month')} onclick={() => navigate(-1)}>
             <UiIcon name="ChevronLeft" size={13} />
           </button>
           <span class="cal-mini-title">{monthNames[currentMonth]} {currentYear}</span>
-          <button class="cal-mini-nav" aria-label="Next month" onclick={() => navigate(1)}>
+          <button class="cal-mini-nav" aria-label={t('Next month')} onclick={() => navigate(1)}>
             <UiIcon name="ChevronRight" size={13} />
           </button>
         </div>
@@ -447,9 +448,9 @@
       <header class="cal-main-header">
         <h1 class="cal-main-title">{title}</h1>
         <div class="cal-main-nav">
-          <button class="cal-nav-btn" aria-label="Previous" onclick={() => navigate(-1)}><UiIcon name="ChevronLeft" size={16} /></button>
-          <button class="cal-today-btn" onclick={goToToday}>Today</button>
-          <button class="cal-nav-btn" aria-label="Next" onclick={() => navigate(1)}><UiIcon name="ChevronRight" size={16} /></button>
+          <button class="cal-nav-btn" aria-label={t('Previous')} onclick={() => navigate(-1)}><UiIcon name="ChevronLeft" size={16} /></button>
+          <button class="cal-today-btn" onclick={goToToday}>{t("Today")}</button>
+          <button class="cal-nav-btn" aria-label={t('Next')} onclick={() => navigate(1)}><UiIcon name="ChevronRight" size={16} /></button>
         </div>
       </header>
 
@@ -599,22 +600,22 @@
         <div class="cal-event-editor">
           <div class="cal-editor-head">
             <span>{fullDays[(eventForDate.getDay() + 6) % 7]}, {monthNames[eventForDate.getMonth()]} {eventForDate.getDate()}</span>
-            <button aria-label="Close" onclick={() => (showEventInput = false)}><UiIcon name="X" size={14} /></button>
+            <button aria-label={t('Close')} onclick={() => (showEventInput = false)}><UiIcon name="X" size={14} /></button>
           </div>
           <input
             class="cal-editor-input"
-            placeholder="Title"
+            placeholder={t('Title')}
             bind:value={newEventText}
             onkeydown={(e) => e.key === 'Enter' && addEvent()}
             use:focusOnMount
           />
           <div class="cal-editor-row">
             <label>
-              <span>Time</span>
+              <span>{t("Time")}</span>
               <input type="time" bind:value={newEventTime} />
             </label>
             <label>
-              <span>Calendar</span>
+              <span>{t("Calendar")}</span>
               <select bind:value={newEventCalendar}>
                 {#each allCalendars as cal (cal.id)}
                   <option value={cal.id}>{cal.name}</option>
@@ -623,8 +624,8 @@
             </label>
           </div>
           <div class="cal-editor-actions">
-            <button class="cal-editor-cancel" onclick={() => (showEventInput = false)}>Cancel</button>
-            <button class="cal-editor-add" onclick={addEvent}>Add Event</button>
+            <button class="cal-editor-cancel" onclick={() => (showEventInput = false)}>{t("Cancel")}</button>
+            <button class="cal-editor-add" onclick={addEvent}>{t('Add Event')}</button>
           </div>
         </div>
       {/if}
@@ -636,10 +637,10 @@
             <strong>{selectedEvent.event.text}</strong>
             <small>{selectedEvent.event.time || 'all-day'}</small>
           </div>
-          <button class="cal-detail-delete" aria-label="Delete event" title="Delete event" onclick={deleteEvent}>
+          <button class="cal-detail-delete" aria-label={t('Delete event')} title={t('Delete event')} onclick={deleteEvent}>
             <UiIcon name="Trash2" size={14} />
           </button>
-          <button class="cal-detail-close" aria-label="Close" onclick={() => (selectedEvent = null)}>
+          <button class="cal-detail-close" aria-label={t('Close')} onclick={() => (selectedEvent = null)}>
             <UiIcon name="X" size={14} />
           </button>
         </div>

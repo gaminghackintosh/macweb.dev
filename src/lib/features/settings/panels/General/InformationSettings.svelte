@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n/locale.svelte';
   import { onMount } from 'svelte';
   import SettingsGroup from '../../components/SettingsGroup.svelte';
   import SettingsRow from '../../components/SettingsRow.svelte';
@@ -73,7 +74,7 @@
     <div class="sg-divider"></div>
     <div class="info-storage">
       <div class="info-storage-head">
-        <span class="sr-label">Storage</span>
+        <span class="sr-label">{t("Storage")}</span>
         <div class="info-detail">
           <span class="info-detail-primary">Macintosh HD</span>
           <span class="info-detail-secondary">342 GB available of 512 GB</span>
@@ -111,7 +112,7 @@
           target="_blank"
           rel="noopener noreferrer"
         >
-          Open
+          {t("Open")}
         </a>
       </div>
       <div class="sg-divider"></div>

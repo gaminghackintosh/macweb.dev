@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n/locale.svelte';
   import UiIcon from '$lib/components/icons/UiIcon.svelte';
 
   import { theme } from '$lib/stores/theme.svelte';
@@ -84,7 +85,7 @@
   </div>
 
   <div class="cc-panel__grid">
-    <section class="cc-tile cc-connectivity" aria-label="Connectivity">
+    <section class="cc-tile cc-connectivity" aria-label={t('Connectivity')}>
       <button
         class="cc-connectivity__item"
         class:is-active={wifiState.enabled}
@@ -95,9 +96,9 @@
           <UiIcon name="Wifi" size={14} />
         </span>
         <span class="cc-connectivity__text">
-          <span class="cc-connectivity__title">Wi-Fi</span>
+          <span class="cc-connectivity__title">{t("Wi-Fi")}</span>
           <span class="cc-connectivity__subtitle">
-            {wifiState.enabled ? (wifiState.connectedName ?? 'Not Connected') : 'Off'}
+            {wifiState.enabled ? (wifiState.connectedName ?? t('Not Connected')) : t('Off')}
           </span>
         </span>
       </button>
@@ -112,8 +113,8 @@
           <UiIcon name="Bluetooth" size={14} />
         </span>
         <span class="cc-connectivity__text">
-          <span class="cc-connectivity__title">Bluetooth</span>
-          <span class="cc-connectivity__subtitle">{bluetoothState.enabled ? 'On' : 'Off'}</span>
+          <span class="cc-connectivity__title">{t("Bluetooth")}</span>
+          <span class="cc-connectivity__subtitle">{bluetoothState.enabled ? t('On') : t('Off')}</span>
         </span>
       </button>
 
@@ -178,11 +179,11 @@
       <button
         class="cc-slider-tile__header cc-slider-tile__header--action"
         type="button"
-        title="Display settings"
-        aria-label="Display settings"
+        title={t('Display settings')}
+        aria-label={t('Display settings')}
         onclick={onOpenDisplay}
       >
-        <span class="cc-tile__label">Display</span>
+        <span class="cc-tile__label">{t('Display')}</span>
       </button>
 
       <VerticalSlider value={brightness} icon="Sun" onChange={(value) => (brightness = value)} />
@@ -190,7 +191,7 @@
 
     <section class="cc-tile cc-slider-tile cc-slider-tile--sound">
       <div class="cc-slider-tile__header">
-        <span class="cc-tile__label">Sound</span>
+        <span class="cc-tile__label">{t('Sound')}</span>
       </div>
 
       <div class="cc-slider__label">
@@ -199,8 +200,8 @@
         <button
           class="cc-slider-tile__output"
           type="button"
-          title="Output device"
-          aria-label="Output device"
+          title={t('Output device')}
+          aria-label={t('Output device')}
         >
           <UiIcon name="Radio" size={28} />
         </button>

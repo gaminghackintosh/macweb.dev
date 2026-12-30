@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n/locale.svelte';
   import MacMiniM5Pro_img from '$lib/assets/images/About_This_Mac/MacMiniM5Pro.png';
 
   import { windowManager } from '$lib/stores/windowManager.svelte';
@@ -60,19 +61,19 @@
 
         <div class="about-mac-specs">
           <div class="about-mac-spec-row">
-            <span class="spec-label">Chip</span>
+            <span class="spec-label">{t('Chip')}</span>
 
             <span class="spec-value">Apple M5</span>
           </div>
 
           <div class="about-mac-spec-row">
-            <span class="spec-label">Memory</span>
+            <span class="spec-label">{t('Memory')}</span>
 
             <span class="spec-value">16 GB</span>
           </div>
 
           <div class="about-mac-spec-row">
-            <span class="spec-label">Serial Number</span>
+            <span class="spec-label">{t('Serial Number')}</span>
 
             <span class="spec-value">HACKW192K98X</span>
           </div>
@@ -85,15 +86,15 @@
         </div>
 
         <div class="about-mac-actions">
-          <button class="about-mac-btn" onclick={openSystemInformation}>More Info...</button>
+          <button class="about-mac-btn" onclick={openSystemInformation}>{t('More Info...')}</button>
         </div>
 
         <div class="about-mac-footer">
-          <button class="about-mac-regulatory">Regulatory Certification</button>
+          <button class="about-mac-regulatory">{t('Regulatory Certification')}</button>
 
           <span>™ and © 1983–2026 Apple Inc.</span>
 
-          <span>All rights reserved.</span>
+          <span>{t('All rights reserved.')}</span>
         </div>
       </div>
     </div>

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n/locale.svelte';
   import { onDestroy } from 'svelte';
   import SettingsPanel from '../../components/SettingsPanel.svelte';
   import SettingsGroup from '../../components/SettingsGroup.svelte';
@@ -305,18 +306,17 @@
         <div class="apple-wifi-header-row">
           <div class="wifi-title-wrapper">
             <div class="wifi-status-icon-blue">
-              <UiIcon name="Wifi" size={18} strokeWidth={2.3} aria-label="Wi-Fi" />
+              <UiIcon name="Wifi" size={18} strokeWidth={2.3} aria-label={t('Wi-Fi')} />
             </div>
             <div class="wifi-title-copy">
-              <span class="apple-label-main">Wi-Fi</span>
+              <span class="apple-label-main">{t("Wi-Fi")}</span>
               <span class="wifi-description">
-                Set up Wi-Fi to wirelessly connect your Mac to the internet. Turn on Wi-Fi, then
-                choose a network to join. <button
+                {t('Set up Wi-Fi to wirelessly connect your Mac to the internet. Turn on Wi-Fi, then choose a network to join.')} <button
                   type="button"
                   class="wifi-learn-more"
                   onclick={() => (dialog = 'help')}
                 >
-                  Learn More...
+                  {t('Learn more')}
                 </button>
               </span>
             </div>
@@ -337,12 +337,12 @@
               </div>
               <div class="connected-card-right">
                 {#if connectedNetwork.secured}
-                  <span class="wifi-meta-icon" title="Secured network">
+                  <span class="wifi-meta-icon" title={t('Secured network')}>
                     <img src={LockIcon} alt="" />
                   </span>
                 {/if}
-                <span class="wifi-meta-icon" title="Signal strength: {connectedNetwork.signal}/3">
-                  <img src={SignalStrengthIcon} alt="Signal strength" />
+                <span class="wifi-meta-icon" title={`${t('Signal strength')}: ${connectedNetwork.signal}/3`}>
+                  <img src={SignalStrengthIcon} alt={t('Signal strength')} />
                 </span>
                 <button
                   type="button"
@@ -625,14 +625,14 @@
           <div class="wifi-dialog-heading">
             <h2 id="wifi-dialog-title">{inspectedNetwork.name}</h2>
             <p class="wifi-dialog-subtitle">
-              {inspectedNetwork.connected ? 'Connected' : 'Known Network'}
+              {inspectedNetwork.connected ? t('Connected') : t('Known Network')}
             </p>
           </div>
         </div>
 
         <div class="wifi-sheet-group">
           <div class="wifi-sheet-row">
-            <span>Automatically join this network</span>
+            <span>{t('Automatically join this network')}</span>
             <ToggleSwitch
               checked={inspectedNetwork.autoJoin}
               onChange={() =>
@@ -641,7 +641,7 @@
           </div>
           <div class="wifi-sheet-divider"></div>
           <div class="wifi-sheet-row">
-            <label for="private-wifi-mode">Private Wi-Fi address</label>
+            <label for="private-wifi-mode">{t('Private Wi-Fi address')}</label>
             <div class="mac-select-wrap">
               <select
                 id="private-wifi-mode"
@@ -654,15 +654,15 @@
                     (event.currentTarget as HTMLSelectElement).value as PrivateAddressMode
                   )}
               >
-                <option value="Off">Off</option>
-                <option value="Fixed">Fixed</option>
-                <option value="Rotating">Rotating</option>
+                <option value="Off">{t('Off')}</option>
+                <option value="Fixed">{t('Fixed')}</option>
+                <option value="Rotating">{t('Rotating')}</option>
               </select>
             </div>
           </div>
           <div class="wifi-sheet-divider"></div>
           <div class="wifi-sheet-row">
-            <span>Limit IP address tracking</span>
+            <span>{t('Limit IP address tracking')}</span>
             <ToggleSwitch
               checked={inspectedNetwork.limitIpTracking}
               onChange={() =>
@@ -677,15 +677,15 @@
 
         <dl class="wifi-details-dl">
           <div>
-            <dt>IP Address</dt>
+            <dt>{t('IP Address')}</dt>
             <dd>{inspectedNetwork.ipAddress}</dd>
           </div>
           <div>
-            <dt>Router</dt>
+            <dt>{t('Router')}</dt>
             <dd>{inspectedNetwork.router}</dd>
           </div>
           <div>
-            <dt>Security</dt>
+            <dt>{t('Security')}</dt>
             <dd>{inspectedNetwork.securityType}</dd>
           </div>
         </dl>
@@ -775,7 +775,7 @@
 
         <div class="wifi-dialog-actions">
           <button type="button" class="wifi-sheet-btn secondary" onclick={() => (dialog = null)}>
-            Cancel
+            {t("Cancel")}
           </button>
           <button
             type="button"
@@ -864,7 +864,7 @@
 
         <div class="wifi-dialog-actions">
           <button type="button" class="wifi-sheet-btn primary" onclick={() => (dialog = null)}>
-            Done
+            {t("Done")}
           </button>
         </div>
       {/if}

@@ -111,6 +111,7 @@
 </script>
 
 <script lang="ts">
+  import { t } from '$lib/i18n/locale.svelte';
   import { base } from '$app/paths';
   import UiIcon from '$lib/components/icons/UiIcon.svelte';
   import safariSites from './safari-sites.json';
@@ -638,7 +639,7 @@
   class:sf--start={current?.kind === 'start'}
   class:sf--sidebar-open={sidebarOpen}
   role="application"
-  aria-label="Safari browser"
+  aria-label={t('Safari browser')}
   onkeydown={handleShellKey}
 >
   <div
@@ -650,15 +651,15 @@
   <div
     class="sf__toolbar"
     role="toolbar"
-    aria-label="Safari toolbar"
+    aria-label={t('Safari toolbar')}
     tabindex="-1"
     onmousedown={handleToolbarMouseDown}
   >
     <div class="sf__tl-group">
       <div class="sf__tl-traffic-lights">
-        <button class="sf__tl sf__tl--close" onclick={closeWindow} title="Close"></button>
-        <button class="sf__tl sf__tl--minimize" onclick={minimizeWindow} title="Minimize"></button>
-        <button class="sf__tl sf__tl--zoom" onclick={zoomWindow} title="Zoom"></button>
+        <button class="sf__tl sf__tl--close" onclick={closeWindow} title={t('Close')}></button>
+        <button class="sf__tl sf__tl--minimize" onclick={minimizeWindow} title={t('Minimize')}></button>
+        <button class="sf__tl sf__tl--zoom" onclick={zoomWindow} title={t('Zoom')}></button>
       </div>
       <button
         class="sf__icon-btn"
@@ -702,7 +703,7 @@
         <button
           class="sf__refresh-btn"
           onclick={() => (isLoading ? (isLoading = false) : startLoading())}
-          title="Reload"
+          title={t('Reload')}
         >
           <UiIcon name="RotateCw" size={12} class={isLoading ? 'sf--spin' : ''} />
         </button>
@@ -730,7 +731,7 @@
     </div>
 
     <div class="sf__toolbar-right">
-      <button class="sf__icon-btn" onclick={() => (showShare = !showShare)} title="Share">
+      <button class="sf__icon-btn" onclick={() => (showShare = !showShare)} title={t('Share')}>
         <UiIcon name="Share2" size={15} />
       </button>
       <button
@@ -743,7 +744,7 @@
       <button
         class="sf__icon-btn"
         onclick={() => (showBookmarks = !showBookmarks)}
-        title="Bookmarks"
+        title={t('Bookmarks')}
       >
         <UiIcon name="SlidersHorizontal" size={15} />
       </button>
@@ -754,7 +755,7 @@
           showBookmarks = false;
           showShare = false;
         }}
-        title="History"
+        title={t('History')}
       >
         <UiIcon name="Clock" size={15} />
         {#if history.length}<span class="sf__tabs-count">
@@ -769,7 +770,7 @@
         <UiIcon name="LayoutGrid" size={14} />
         {#if tabs.length > 1}<span class="sf__tabs-count">{tabs.length}</span>{/if}
       </button>
-      <button class="sf__icon-btn sf__add-tab-btn" onclick={addTab} title="New Tab (⌘T)">
+      <button class="sf__icon-btn sf__add-tab-btn" onclick={addTab} title={t('New Tab (⌘T)')}>
         <UiIcon name="Plus" size={16} />
       </button>
     </div>
@@ -822,7 +823,7 @@
 
     {#if showHistory}
       <div class="sf__popover sf__history">
-        <div class="sf__popover-title">History</div>
+        <div class="sf__popover-title">{t("History")}</div>
         {#if history.length}
           {#each history.slice(0, 8) as item (item.address)}
             <button class="sf__popover-item" onclick={() => navigate(item.address)}>
@@ -847,7 +848,7 @@
     <div
       class="sf__tabstrip"
       role="tablist"
-      aria-label="Open tabs"
+      aria-label={t('Open tabs')}
       tabindex="-1"
       onmousedown={handleToolbarMouseDown}
     >
@@ -884,7 +885,7 @@
     <aside class="sf__sidebar">
       <div class="sf__sidebar-scroll">
         <div class="sf__side-section">
-          <h4><UiIcon name="Sparkles" size={12} /> Favorites</h4>
+          <h4><UiIcon name="Sparkles" size={12} /> {t("Favorites")}</h4>
           {#each FAVORITES as fav (fav.title)}
             <button onclick={() => navigate(fav.url)}>
               <span class="sf__side-dot sf__side-dot--fav"></span>{fav.title}
@@ -892,7 +893,7 @@
           {/each}
         </div>
         <div class="sf__side-section">
-          <h4><UiIcon name="Bookmark" size={12} /> Bookmarks</h4>
+          <h4><UiIcon name="Bookmark" size={12} /> {t('Bookmarks')}</h4>
           {#each bookmarks as item (item.address)}
             <button onclick={() => navigate(item.address)}>
               <span class="sf__side-dot"></span>{item.title}
@@ -901,7 +902,7 @@
           {#if !bookmarks.length}<p class="sf__side-empty">Nothing saved</p>{/if}
         </div>
         <div class="sf__side-section">
-          <h4><UiIcon name="Bookmark" size={12} /> Reading List</h4>
+          <h4><UiIcon name="Bookmark" size={12} /> {t('Reading List')}</h4>
           {#each readingList as item (item.address)}
             <button onclick={() => navigate(item.address)}>
               <span class="sf__side-dot sf__side-dot--read"></span>{item.title}
@@ -910,7 +911,7 @@
           {#if !readingList.length}<p class="sf__side-empty">Nothing saved</p>{/if}
         </div>
         <div class="sf__side-section">
-          <h4><UiIcon name="Clock" size={12} /> History</h4>
+          <h4><UiIcon name="Clock" size={12} /> {t("History")}</h4>
           {#each history.slice(0, 6) as item (item.address)}
             <button onclick={() => navigate(item.address)}>
               <span class="sf__side-dot sf__side-dot--history"></span>{item.title}
@@ -929,7 +930,7 @@
           <div class="sf__start-inner">
             {#if !promoDismissed}
               <section class="sf__promo">
-                <button class="sf__promo-close" onclick={dismissPromo} title="Hide">
+                <button class="sf__promo-close" onclick={dismissPromo} title={t('Hide')}>
                   <UiIcon name="X" size={11} />
                 </button>
                 <div class="sf__promo-chrome">
@@ -958,7 +959,7 @@
             {/if}
 
             <section class="sf__section">
-              <h3 class="sf__section-title">Favorites</h3>
+              <h3 class="sf__section-title">{t("Favorites")}</h3>
               <div class="sf__favs">
                 {#each FAVORITES as fav (fav.title)}
                   <button class="sf__fav" onclick={() => navigate(fav.url)}>
@@ -1126,7 +1127,7 @@
     <div class="sf__overview">
       <div class="sf__overview-head">
         <strong>All Tabs</strong>
-        <button onclick={() => (showOverview = false)} title="Close overview">
+        <button onclick={() => (showOverview = false)} title={t('Close overview')}>
           <UiIcon name="X" size={15} />
         </button>
       </div>

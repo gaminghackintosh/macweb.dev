@@ -1,69 +1,42 @@
 <script lang="ts">
+  import { t } from '$lib/i18n/locale.svelte';
   import SettingsPanel from '../../components/SettingsPanel.svelte';
   import SettingsGroup from '../../components/SettingsGroup.svelte';
   import ToggleSwitch from '../../components/ToggleSwitch.svelte';
   import UiIcon from '$lib/components/icons/UiIcon.svelte';
-  import DeviceRow, { type BluetoothDevice } from './DeviceRow.svelte';
+  import DeviceRow from './DeviceRow.svelte';
+  import type { BluetoothDevice } from './bluetooth.types';
   import bluetoothIcon from '$lib/assets/icons/Settings_menuSections/Network_1/Bluetooth.png';
   import { bluetoothState } from '$lib/stores/bluetooth.svelte';
 
-  interface NearbyDevice {
-    id: number;
-    name: string;
-    type: 'headphones' | 'keyboard' | 'mouse' | 'generic';
-    battery?: number;
-  }
-
   let enabled = $derived(bluetoothState.enabled);
-  let devices = $state<BluetoothDevice[]>([
-    { id: 1, name: 'AirPods Pro', type: 'headphones', connected: false, battery: 40 },
-    { id: 2, name: 'UGREEN KB 3.0', type: 'keyboard', connected: true }
-  ]);
-  let nearbyDevices = $state<NearbyDevice[]>([
-    { id: 101, name: 'Car Stereo', type: 'generic' },
-    { id: 102, name: 'Living Room TV', type: 'generic' }
-  ]);
-  let selectedDevice = $state<BluetoothDevice | null>(null);
+  let devices = $derived(bluetoothState.devices);
+  let nearbyDevices = $derived(bluetoothState.nearby);
+  let selectedId = $state<number | null>(null);
+  let selectedDevice = $derived(devices.find((device) => device.id === selectedId) ?? null);
   let statusMessage = $state('');
 
+  $effect(() => {
+    if (!enabled) selectedId = null;
+  });
+
   function toggleDeviceConnection(target: BluetoothDevice) {
-    if (!enabled) return;
-    const nextConnected = !target.connected;
-    devices = devices.map((d) => (d.id === target.id ? { ...d, connected: nextConnected } : d));
-    if (selectedDevice?.id === target.id) {
-      selectedDevice = { ...target, connected: nextConnected };
-    }
-    statusMessage = nextConnected
-      ? `Connected to "${target.name}"`
-      : `Disconnected from "${target.name}"`;
+    bluetoothState.toggleConnection(target.id);
+    statusMessage = enabled ? (target.connected ? t('Disconnected from') : t('Connected to')) + ' ' + target.name : '';
   }
 
-  function pairNearbyDevice(nearby: NearbyDevice) {
-    if (!enabled) return;
-    const paired: BluetoothDevice = {
-      id: nearby.id,
-      name: nearby.name,
-      type: nearby.type,
-      connected: true,
-      battery: nearby.battery
-    };
-    devices = [...devices, paired];
-    nearbyDevices = nearbyDevices.filter((item) => item.id !== nearby.id);
-    statusMessage = `Connected to "${nearby.name}"`;
+  function pairNearbyDevice(nearby: BluetoothDevice) {
+    bluetoothState.pair(nearby.id);
+    statusMessage = t('Connected to') + ' ' + nearby.name;
   }
 
-  function forgetDevice(deviceId: number) {
-    const target = devices.find((d) => d.id === deviceId);
-    devices = devices.filter((d) => d.id !== deviceId);
-    if (target) {
-      nearbyDevices = [...nearbyDevices, { id: target.id, name: target.name, type: 'generic' }];
-      statusMessage = `Forgot "${target.name}"`;
-    }
-    if (selectedDevice?.id === deviceId) {
-      selectedDevice = null;
-    }
+  function forgetDevice(id: number) {
+    bluetoothState.forget(id);
+    selectedId = null;
   }
 </script>
+
+<svelte:window onkeydown={(event) => { if (event.key === 'Escape') selectedId = null; }} />
 
 <SettingsPanel title="Bluetooth" class="bt-settings-page">
   <div class="bluetooth-settings-wrapper">
@@ -75,17 +48,16 @@
               <img src={bluetoothIcon} alt="Bluetooth" />
             </div>
             <div class="bt-header-text">
-              <span class="bt-header-title">Bluetooth</span>
+              <span class="bt-header-title">{t("Bluetooth")}</span>
               <span class="bt-header-desc">
-                Connect to accessories you can use for activities such as streaming music, typing,
-                and gaming. <button
+                {t('Connect to accessories you can use for activities such as streaming music, typing, and gaming.')} <button
                   type="button"
                   class="bt-learn-more"
                   onclick={() =>
                     (statusMessage =
-                      'Bluetooth lets you connect wireless accessories to your Mac.')}
+                      t('Bluetooth lets you connect wireless accessories to your Mac.'))}
                 >
-                  Learn more...
+                  {t('Learn more')}
                 </button>
               </span>
             </div>
@@ -94,7 +66,7 @@
             checked={enabled}
             onChange={() => {
               bluetoothState.toggle();
-              if (!bluetoothState.enabled) selectedDevice = null;
+              if (!bluetoothState.enabled) selectedId = null;
             }}
           />
         </div>
@@ -102,7 +74,7 @@
           <div class="sg-divider"></div>
           <div class="bt-discoverable-row">
             <span class="bt-discoverable-text">
-              This Mac is discoverable as “Mac mini” while Bluetooth Settings is open.
+              {t('This Mac is discoverable as "Mac mini" while Bluetooth Settings is open.')}
             </span>
           </div>
         {/if}
@@ -110,18 +82,18 @@
     </div>
 
     {#if enabled}
-      <div class="bt-section-header">My Devices</div>
+      <div class="bt-section-header">{t('My Devices')}</div>
       <SettingsGroup class="ms-group">
         {#if devices.length === 0}
           <div class="bt-searching-row">
-            <span class="bt-searching-text">No Paired Devices</span>
+            <span class="bt-searching-text">{t('No Paired Devices')}</span>
           </div>
         {:else}
           {#each devices as device, idx (device.id)}
             <DeviceRow
               {device}
               onToggleConnect={toggleDeviceConnection}
-              onInfo={(d) => (selectedDevice = d)}
+              onInfo={(d) => (selectedId = d.id)}
             />
             {#if idx < devices.length - 1}
               <div class="sg-divider"></div>
@@ -130,9 +102,12 @@
         {/if}
       </SettingsGroup>
 
-      <div class="bt-section-header">Nearby Devices</div>
+      <div class="bt-section-header">{t('Nearby Devices')}</div>
 
       <SettingsGroup class="ms-group">
+        {#if nearbyDevices.length === 0}
+          <div class="bt-searching-row"><span class="bt-searching-text">{t('No Nearby Devices')}</span></div>
+        {/if}
         {#each nearbyDevices as nearby, idx (nearby.id)}
           <div class="bt-device-row bt-nearby-row">
             <div class="bt-device-left">
@@ -149,7 +124,7 @@
                 class="apple-btn-secondary apple-btn-compact bt-connect-btn"
                 onclick={() => pairNearbyDevice(nearby)}
               >
-                Connect
+                {t('Connect')}
               </button>
             </div>
           </div>
@@ -171,58 +146,59 @@
 
 {#if selectedDevice}
   <div
-    class="wifi-dialog-backdrop"
+    class="bt-dialog-backdrop"
     role="presentation"
     onclick={(event) => {
-      if (event.target === event.currentTarget) selectedDevice = null;
+      if (event.target === event.currentTarget) selectedId = null;
     }}
   >
-    <div
-      class="wifi-dialog"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="bt-dialog-title"
-      tabindex="-1"
-    >
-      <button
-        type="button"
-        class="wifi-dialog-close"
-        aria-label="Close"
-        onclick={() => (selectedDevice = null)}
-      >
-        ×
-      </button>
-      <h2 id="bt-dialog-title">{selectedDevice.name}</h2>
-      <p class="wifi-dialog-subtitle">
-        {selectedDevice.connected ? 'Connected' : 'Not Connected'}
-      </p>
-      <dl class="wifi-details-grid">
-        <dt>Type</dt>
-        <dd>{selectedDevice.type}</dd>
-        {#if typeof selectedDevice.battery === 'number'}
-          <dt>Battery</dt>
-          <dd>{selectedDevice.battery}%</dd>
-        {/if}
-      </dl>
-      <div class="wifi-dialog-actions">
-        <button
-          type="button"
-          class="apple-btn-secondary"
-          onclick={() => forgetDevice(selectedDevice!.id)}
-        >
-          Forget This Device
-        </button>
-        <button
-          type="button"
-          class="apple-btn-secondary"
-          onclick={() => toggleDeviceConnection(selectedDevice!)}
-        >
-          {selectedDevice.connected ? 'Disconnect' : 'Connect'}
-        </button>
-        <button type="button" class="apple-btn-secondary" onclick={() => (selectedDevice = null)}>
-          Done
-        </button>
+    <div class="bt-device-dialog" role="dialog" aria-modal="true" aria-label={t('Device Details')} tabindex="-1">
+      <div class="bt-dialog-body">
+        <div class="bt-dialog-card">
+          <label class="bt-dialog-field">
+            <span>{t('Name')}</span>
+            <input
+              value={selectedDevice.name}
+              onfocus={(event) => event.currentTarget.select()}
+              onchange={(event) => {
+                const name = event.currentTarget.value.trim();
+                if (name && selectedDevice) bluetoothState.update(selectedDevice.id, { name });
+                else event.currentTarget.value = selectedDevice?.name ?? '';
+              }}
+            />
+          </label>
+        </div>
+        <div class="bt-dialog-card">
+          {#each [
+            { label: 'Model Name', value: selectedDevice.model ?? t(selectedDevice.type) },
+            { label: 'Model Number', value: selectedDevice.modelNumber },
+            { label: 'Serial Number', value: selectedDevice.serial },
+            { label: 'Version', value: selectedDevice.firmware },
+            { label: 'Battery', value: selectedDevice.battery === undefined ? undefined : selectedDevice.battery + '%' }
+          ] as field (field.label)}
+            {#if field.value}
+              <div class="bt-dialog-field"><span>{t(field.label)}</span><span class="bt-field-value">{field.value}</span></div>
+            {/if}
+          {/each}
+        </div>
+        <div class="bt-dialog-card bt-connection-options">
+          <div class="bt-options-title">{t('Connect to This Mac')}</div>
+          {#each [{ id: 'automatic', label: 'Automatically' }, { id: 'last-used', label: 'When Last Connected to This Mac' }] as option (option.id)}
+            <label>
+              <input type="radio" name="bt-connection-mode" checked={(selectedDevice.connectionMode ?? 'automatic') === option.id}
+                onchange={() => bluetoothState.update(selectedDevice!.id, { connectionMode: option.id as 'automatic' | 'last-used' })} />
+              {t(option.label)}
+            </label>
+          {/each}
+        </div>
       </div>
+      <footer class="bt-dialog-footer">
+        <button type="button" onclick={() => forgetDevice(selectedDevice!.id)}>{t('Forget This Device')}</button>
+        <button type="button" onclick={() => toggleDeviceConnection(selectedDevice!)}>
+          {selectedDevice.connected ? t('Disconnect') : t('Connect')}
+        </button>
+        <button type="button" class="bt-dialog-done" onclick={() => (selectedId = null)}>{t('Done')}</button>
+      </footer>
     </div>
   </div>
 {/if}
