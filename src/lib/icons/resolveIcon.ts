@@ -5,7 +5,7 @@ const assetModules = import.meta.glob(
     '../assets/icons/Finder_Icn/*.{png,svg,webp,jpg,jpeg,ico}',
     '../assets/images/logo/*.{png,svg,webp,jpg,jpeg,ico}'
   ],
-  { eager: true, import: 'default' }
+  { eager: true, query: '?url&no-inline', import: 'default' }
 ) as Record<string, string>;
 
 export function resolveAssetUrl(relativePath?: string | null): string | null {

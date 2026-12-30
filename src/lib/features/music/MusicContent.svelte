@@ -1,1147 +1,1859 @@
 <script lang="ts">
-  import UiIcon from '$lib/components/icons/UiIcon.svelte';
-  import type { IconName } from '$lib/icons/uiIcons';
-  import { onDestroy, untrack } from 'svelte';
-  import { useWindowContext } from '$lib/context/window';
-  import ProgressBar from './ProgressBar.svelte';
+	import UiIcon from '$lib/components/icons/UiIcon.svelte';
+	import type { IconName } from '$lib/icons/uiIcons';
+	import { useWindowContext } from '$lib/context/window';
+	import { onDestroy, untrack } from 'svelte';
+	import ProgressBar from './ProgressBar.svelte';
 
-  const ctx = useWindowContext();
+	import { albumArtwork } from './albumArtwork';
+	import MusicSidebarIcon from './MusicSidebarIcon.svelte';
 
-  type RepeatMode = 'none' | 'all' | 'one';
-  type RightPanel = 'none' | 'lyrics' | 'queue';
+	function coverFor(song: Song): string | undefined {
+		return song.album ? albumArtwork[song.album]?.image : undefined;
+	}
 
-  interface Song {
-    id: number;
-    title: string;
-    artist: string;
-    album?: string;
-    genre?: string;
-    src?: string;
-    durationSec: number;
-    hueA: number;
-    hueB: number;
-    favorite: boolean;
-    lossless: boolean;
-    lyrics: string[];
-    _isLocal?: boolean;
-  }
+	function playlistCover(playlist: Playlist): string | undefined {
+		const song = songs.find((entry) => playlist.songIds.includes(entry.id) && coverFor(entry));
+		return song ? coverFor(song) : undefined;
+	}
 
-  interface IndexedSong extends Song {
-    _index: number;
-  }
+	// Appearance follows global body.dark-theme / body.light-theme.
 
-  interface SidebarItem {
-    id: string;
-    label: string;
-    icon: IconName;
-  }
+	const ctx = useWindowContext();
 
-  interface SidebarGroup {
-    id: string;
-    title: string;
-    items: SidebarItem[];
-  }
+	type RepeatMode = 'none' | 'all' | 'one';
+	type RightPanel = 'none' | 'lyrics' | 'queue';
+	type SortMode = 'default' | 'title-asc' | 'title-desc' | 'artist-asc' | 'duration-desc';
 
-  const DEFAULT_SONGS: Song[] = [
-    {
-      id: 1,
-      title: 'Cash Cobain to Wyatt Flores',
-      artist: 'Apple Music',
-      album: 'Up Next Sessions',
-      genre: 'Editorial',
-      durationSec: 214,
-      hueA: 28,
-      hueB: 342,
-      favorite: true,
-      lossless: false,
-      lyrics: ['Look back at this year’s Up Next class.', 'A new generation in focus.']
-    },
-    {
-      id: 2,
-      title: 'Today’s Acoustic',
-      artist: 'Apple Music Acoustic',
-      album: 'Updated Chill Playlist',
-      genre: 'Acoustic',
-      durationSec: 198,
-      hueA: 198,
-      hueB: 220,
-      favorite: false,
-      lossless: true,
-      lyrics: ['You don’t need a big sound.', 'Tell a big story.']
-    },
-    {
-      id: 3,
-      title: 'Sincere (Deluxe)',
-      artist: 'Khalid',
-      album: 'Sincere (Deluxe)',
-      genre: 'R&B',
-      durationSec: 236,
-      hueA: 262,
-      hueB: 228,
-      favorite: true,
-      lossless: true,
-      lyrics: ['Spatial audio, close and clear.', 'Every detail in place.']
-    },
-    {
-      id: 4,
-      title: 'TedAls Acoustic',
-      artist: 'TedAls',
-      album: 'Acoustic Sessions',
-      genre: 'Acoustic',
-      durationSec: 187,
-      hueA: 210,
-      hueB: 220,
-      favorite: false,
-      lossless: false,
-      lyrics: ['A small room, a big feeling.', 'Just voice and strings.']
-    },
-    {
-      id: 5,
-      title: 'Normani, Chlöe, and Ayra Starr',
-      artist: 'Normani',
-      album: 'Expanded Edition',
-      genre: 'Pop',
-      durationSec: 205,
-      hueA: 348,
-      hueB: 320,
-      favorite: false,
-      lossless: true,
-      lyrics: ['An expanded set.', 'Three voices, one night.']
-    },
-    {
-      id: 6,
-      title: 'Jealous',
-      artist: 'The Aces',
-      album: 'I’ve Loved You So Long',
-      genre: 'Indie Pop',
-      durationSec: 201,
-      hueA: 188,
-      hueB: 258,
-      favorite: true,
-      lossless: false,
-      lyrics: ['Jealous of the way you move.', 'Jealous of the light.']
-    },
-    {
-      id: 7,
-      title: 'gas station cowboy hats',
-      artist: 'Nightly',
-      album: 'gas station cowboy hats',
-      genre: 'Indie',
-      durationSec: 176,
-      hueA: 32,
-      hueB: 8,
-      favorite: false,
-      lossless: true,
-      lyrics: ['Neon on the highway.', 'A song for the long way home.']
-    },
-    {
-      id: 8,
-      title: 'Horses',
-      artist: 'Mallrat',
-      album: 'Butterfly Blue',
-      genre: 'Alternative',
-      durationSec: 193,
-      hueA: 142,
-      hueB: 190,
-      favorite: false,
-      lossless: false,
-      lyrics: ['Running with the horses.', 'Nothing left to prove.']
-    }
-  ];
+	interface Song {
+		id: number;
+		title: string;
+		artist: string;
+		album?: string;
+		genre?: string;
+		src?: string;
+		durationSec: number;
+		hueA: number;
+		hueB: number;
+		favorite: boolean;
+		lossless: boolean;
+		lyrics: string[];
+		_isLocal?: boolean;
+	}
 
-  let songs = $state<Song[]>([...DEFAULT_SONGS]);
-  let activeId = $state<number | null>(null);
-  let isPlaying = $state(false);
-  let volume = $state(0.7);
-  let isMuted = $state(false);
-  let shuffle = $state(true);
-  let repeat = $state<RepeatMode>('none');
-  let searchQuery = $state('');
-  let duration = $state(0);
-  let synthElapsed = $state(0);
-  let rightPanel = $state<RightPanel>('none');
-  let selectedArtist = $state(DEFAULT_SONGS[0].artist);
-  let activeSection = $state('home');
-  let sectionHistory = $state<string[]>(['home']);
-  let historyIndex = $state(0);
+	interface IndexedSong extends Song {
+		_index: number;
+	}
 
-  let audioEl: HTMLAudioElement | null = $state(null);
+	interface Playlist {
+		id: string;
+		title: string;
+		songIds: number[];
+		count?: number;
+		note?: string;
+		kicker?: string;
+		subtitle?: string;
+		hueA: number;
+		hueB: number;
+		custom?: boolean;
+	}
 
-  const sidebarGroups: SidebarGroup[] = [
-    {
-      id: 'listen-with',
-      title: 'Favorites',
-      items: [
-        { id: 'home', label: 'Home', icon: 'Compass' },
-        { id: 'new', label: 'New', icon: 'Sparkles' },
-        { id: 'radio', label: 'Radio', icon: 'Radio' }
-      ]
-    },
-    {
-      id: 'library',
-      title: 'Library',
-      items: [
-        { id: 'recently-added', label: 'Recently Added', icon: 'Plus' },
-        { id: 'albums', label: 'Albums', icon: 'Disc3' },
-        { id: 'artists', label: 'Artists', icon: 'UsersRound' },
-        { id: 'songs', label: 'Songs', icon: 'EighthNote' },
-        { id: 'favorites', label: 'Favorite Songs', icon: 'Heart' },
-        { id: 'playlists', label: 'Playlists', icon: 'List' }
-      ]
-    }
-  ];
+	interface SidebarItem {
+		id: string;
+		label: string;
+		icon?: IconName;
+		playlistId?: string;
+	}
 
-  const spotlightCards = [
-    {
-      kicker: 'UP NEXT',
-      title: 'Cash Cobain to Wyatt Flores',
-      subtitle: 'Look back at this year’s Up Next class.',
-      a: '#f4a261',
-      b: '#a34a69',
-      songId: 1
-    },
-    {
-      kicker: 'UPDATED CHILL PLAYLIST',
-      title: 'Today’s Acoustic',
-      subtitle: 'Apple Music Acoustic',
-      a: '#8ecae6',
-      b: '#4361a7',
-      songId: 2
-    },
-    {
-      kicker: 'SPATIAL AUDIO',
-      title: 'Sincere (Deluxe)',
-      subtitle: 'Khalid · With Spatial Audio with Dolby Atmos',
-      a: '#b8a1e3',
-      b: '#4a4e9c',
-      songId: 3
-    },
-    {
-      kicker: 'EXPANDED EDITION',
-      title: 'Normani, Chlöe, and Ayra Starr',
-      subtitle: 'They join the singer-songwriter on his expanded set.',
-      a: '#c86b7a',
-      b: '#5b2748',
-      songId: 5
-    }
-  ];
+	interface SidebarGroup {
+		id: string;
+		title: string;
+		items: SidebarItem[];
+	}
 
-  const radioStations = [
-    {
-      name: 'Apple Music 1',
-      tagline: 'New music and artist interviews.',
-      a: '#f4a261',
-      b: '#a34a69',
-      songId: 1
-    },
-    {
-      name: 'Acoustic Station',
-      tagline: 'Quiet songs, close details.',
-      a: '#8ecae6',
-      b: '#4361a7',
-      songId: 2
-    },
-    {
-      name: 'Spatial Audio',
-      tagline: 'Mixed for Dolby Atmos.',
-      a: '#b8a1e3',
-      b: '#4a4e9c',
-      songId: 3
-    }
-  ];
+	const DEFAULT_SONGS: Song[] = [
+		{
+			id: 1,
+			title: 'Disease',
+			artist: 'Lady Gaga',
+			album: 'MAYHEM',
+			genre: 'Pop',
+			durationSec: 210,
+			hueA: 0,
+			hueB: 20,
+			favorite: true,
+			lossless: true,
+			lyrics: []
+		},
+		{
+			id: 2,
+			title: 'Abracadabra',
+			artist: 'Lady Gaga',
+			album: 'MAYHEM',
+			genre: 'Pop',
+			durationSec: 223,
+			hueA: 0,
+			hueB: 20,
+			favorite: false,
+			lossless: true,
+			lyrics: []
+		},
+		{
+			id: 3,
+			title: 'Die With A Smile',
+			artist: 'Lady Gaga',
+			album: 'MAYHEM',
+			genre: 'Pop',
+			durationSec: 251,
+			hueA: 0,
+			hueB: 20,
+			favorite: true,
+			lossless: true,
+			lyrics: []
+		},
+		{
+			id: 4,
+			title: 'The Emptiness Machine',
+			artist: 'Linkin Park',
+			album: 'From Zero',
+			genre: 'Rock',
+			durationSec: 186,
+			hueA: 300,
+			hueB: 330,
+			favorite: true,
+			lossless: true,
+			lyrics: []
+		},
+		{
+			id: 5,
+			title: 'Heavy Is the Crown',
+			artist: 'Linkin Park',
+			album: 'From Zero',
+			genre: 'Rock',
+			durationSec: 201,
+			hueA: 300,
+			hueB: 330,
+			favorite: false,
+			lossless: true,
+			lyrics: []
+		},
+		{
+			id: 6,
+			title: 'Over Each Other',
+			artist: 'Linkin Park',
+			album: 'From Zero',
+			genre: 'Rock',
+			durationSec: 168,
+			hueA: 300,
+			hueB: 330,
+			favorite: false,
+			lossless: true,
+			lyrics: []
+		},
+		{
+			id: 7,
+			title: 'Numb',
+			artist: 'Linkin Park',
+			album: 'Meteora',
+			genre: 'Nu Metal',
+			durationSec: 187,
+			hueA: 35,
+			hueB: 25,
+			favorite: true,
+			lossless: true,
+			lyrics: []
+		},
+		{
+			id: 8,
+			title: 'Faint',
+			artist: 'Linkin Park',
+			album: 'Meteora',
+			genre: 'Nu Metal',
+			durationSec: 162,
+			hueA: 35,
+			hueB: 25,
+			favorite: false,
+			lossless: true,
+			lyrics: []
+		},
+		{
+			id: 9,
+			title: 'In the End',
+			artist: 'Linkin Park',
+			album: 'Meteora',
+			genre: 'Nu Metal',
+			durationSec: 216,
+			hueA: 35,
+			hueB: 25,
+			favorite: true,
+			lossless: true,
+			lyrics: []
+		},
+		{
+			id: 10,
+			title: 'Midnight Sky',
+			artist: 'Miley Cyrus',
+			album: 'Plastic Hearts',
+			genre: 'Pop Rock',
+			durationSec: 223,
+			hueA: 320,
+			hueB: 350,
+			favorite: true,
+			lossless: false,
+			lyrics: []
+		},
+		{
+			id: 11,
+			title: 'Prisoner',
+			artist: 'Miley Cyrus',
+			album: 'Plastic Hearts',
+			genre: 'Pop Rock',
+			durationSec: 168,
+			hueA: 320,
+			hueB: 350,
+			favorite: false,
+			lossless: false,
+			lyrics: []
+		},
+		{
+			id: 12,
+			title: 'Angels Like You',
+			artist: 'Miley Cyrus',
+			album: 'Plastic Hearts',
+			genre: 'Pop Rock',
+			durationSec: 196,
+			hueA: 320,
+			hueB: 350,
+			favorite: false,
+			lossless: false,
+			lyrics: []
+		},
+		{
+			id: 13,
+			title: 'Stuck',
+			artist: 'Thirty Seconds to Mars',
+			album: "It's the End of the World but It's a Beautiful Day",
+			genre: 'Alternative',
+			durationSec: 182,
+			hueA: 200,
+			hueB: 40,
+			favorite: true,
+			lossless: false,
+			lyrics: []
+		},
+		{
+			id: 14,
+			title: 'Seasons',
+			artist: 'Thirty Seconds to Mars',
+			album: "It's the End of the World but It's a Beautiful Day",
+			genre: 'Alternative',
+			durationSec: 166,
+			hueA: 200,
+			hueB: 40,
+			favorite: false,
+			lossless: false,
+			lyrics: []
+		},
+		{
+			id: 15,
+			title: 'World on Fire',
+			artist: 'Thirty Seconds to Mars',
+			album: "It's the End of the World but It's a Beautiful Day",
+			genre: 'Alternative',
+			durationSec: 198,
+			hueA: 200,
+			hueB: 40,
+			favorite: false,
+			lossless: false,
+			lyrics: []
+		}
+	];
 
-  const indexedSongs = $derived<IndexedSong[]>(songs.map((s, i) => ({ ...s, _index: i + 1 })));
+	let songs = $state<Song[]>([...DEFAULT_SONGS]);
+	let playlists = $state<Playlist[]>([
+		{
+			id: 'playlist-1',
+			title: 'MAYHEM',
+			songIds: [1, 2, 3],
+			kicker: 'MAYHEM',
+			subtitle: 'LADY GAGA',
+			hueA: 0,
+			hueB: 20
+		},
+		{
+			id: 'playlist-2',
+			title: 'From Zero',
+			songIds: [4, 5, 6],
+			hueA: 300,
+			hueB: 330
+		},
+		{
+			id: 'playlist-3',
+			title: 'Meteora',
+			songIds: [7, 8, 9],
+			hueA: 35,
+			hueB: 25
+		},
+		{
+			id: 'playlist-4',
+			title: 'Plastic Hearts',
+			songIds: [10, 11, 12],
+			hueA: 320,
+			hueB: 350
+		},
+		{
+			id: 'playlist-5',
+			title: "It's the End of the World but It's a Beautiful Day",
+			songIds: [13, 14, 15],
+			hueA: 200,
+			hueB: 40
+		}
+	]);
 
-  const albums = $derived.by(() => {
-    const grouped = new Map<string, Song[]>();
-    for (const song of songs) {
-      const key = song.album || 'Singles';
-      const tracks = grouped.get(key) ?? [];
-      tracks.push(song);
-      grouped.set(key, tracks);
-    }
-    return [...grouped.entries()].map(([title, tracks]) => {
-      const firstSong = tracks[0];
-      return {
-        title,
-        firstSong,
-        artist: firstSong.artist,
-        genre: firstSong.genre || '—',
-        hueA: firstSong.hueA,
-        hueB: firstSong.hueB
-      };
-    });
-  });
+	const radioStations = [
+		{
+			name: 'Apple Music 1',
+			tagline: 'New music and artist interviews.',
+			a: '#f4a261',
+			b: '#a34a69',
+			songId: 1
+		},
+		{
+			name: 'Acoustic Station',
+			tagline: 'Quiet songs, close details.',
+			a: '#8ecae6',
+			b: '#4361a7',
+			songId: 3
+		},
+		{
+			name: 'Spatial Audio',
+			tagline: 'Mixed for Dolby Atmos.',
+			a: '#b8a1e3',
+			b: '#4a4e9c',
+			songId: 4
+		}
+	];
 
-  const artists = $derived.by(() => {
-    const grouped = new Map<string, Song[]>();
-    for (const song of songs) {
-      const tracks = grouped.get(song.artist) ?? [];
-      tracks.push(song);
-      grouped.set(song.artist, tracks);
-    }
-    return [...grouped.entries()].map(([name, tracks]) => ({
-      name,
-      tracks,
-      hueA: tracks[0].hueA,
-      hueB: tracks[0].hueB
-    }));
-  });
+	let activeId = $state<number | null>(1);
+	let isPlaying = $state(false);
+	let volume = $state(0.7);
+	let isMuted = $state(false);
+	let shuffle = $state(false);
+	let repeat = $state<RepeatMode>('none');
+	let searchQuery = $state('');
+	let librarySearch = $state('');
+	let sortMode = $state<SortMode>('default');
+	let duration = $state(0);
+	let synthElapsed = $state(0);
+	let nativeElapsed = $state(0);
+	let rightPanel = $state<RightPanel>('none');
+	let selectedArtist = $state<string | null>(null);
+	let showAllArtists = $state(false);
+	let selectedAlbum = $state<string | null>(null);
+	let activeSection = $state('songs');
+	let sectionHistory = $state<string[]>(['songs']);
+	let historyIndex = $state(0);
+	let audioEl: HTMLAudioElement | null = $state(null);
+	let searchInput: HTMLInputElement | null = $state(null);
+	let librarySearchInput: HTMLInputElement | null = $state(null);
+	let playlistInput: HTMLInputElement | null = $state(null);
+	let fileInput: HTMLInputElement | null = $state(null);
+	let toolbarMenu = $state<'none' | 'sort' | 'add'>('none');
+	let playerMenu = $state(false);
+	let audioNotice = $state(false);
+	let creatingPlaylist = $state(false);
+	let newPlaylistName = $state('');
 
-  const filteredSongs = $derived.by<IndexedSong[]>(() => {
-    const q = searchQuery.toLowerCase();
-    const matches = (song: IndexedSong) =>
-      !q ||
-      song.title.toLowerCase().includes(q) ||
-      song.artist.toLowerCase().includes(q) ||
-      Boolean(song.album?.toLowerCase().includes(q));
+	const sidebarGroups = $derived<SidebarGroup[]>([
+		{
+			id: 'listen',
+			title: '',
+			items: [
+				{ id: 'search', label: 'Search', icon: 'Search' },
+				{ id: 'radio', label: 'Radio', icon: 'Radio' }
+			]
+		},
+		{
+			id: 'library',
+			title: 'Library',
+			items: [
+				{ id: 'recently-added', label: 'Recently Added', icon: 'Clock' },
+				{ id: 'artists', label: 'Artists', icon: 'Mic' },
+				{ id: 'albums', label: 'Albums', icon: 'LayoutGrid' },
+				{ id: 'songs', label: 'Songs', icon: 'EighthNote' }
+			]
+		},
+		{
+			id: 'playlists',
+			title: 'Playlists',
+			items: [
+				{ id: 'all-playlists', label: 'All Playlists', icon: 'Grid' },
+				...playlists.map((p) => ({
+					id: p.id,
+					label: p.title,
+					playlistId: p.id
+				}))
+			]
+		}
+	]);
 
-    if (activeSection === 'favorites') {
-      return songs
-        .filter((song) => song.favorite)
-        .map((song, i) => ({ ...song, _index: i + 1 }))
-        .filter(matches);
-    }
+	const indexedSongs = $derived<IndexedSong[]>(songs.map((s, i) => ({ ...s, _index: i + 1 })));
+	const activeSong = $derived<Song | null>(songs.find((s) => s.id === activeId) ?? null);
+	const effectiveDuration = $derived(activeSong ? activeSong.durationSec || duration : 0);
+	const elapsed = $derived(activeSong?.src ? nativeElapsed : synthElapsed);
+	const canGoBack = $derived(historyIndex > 0);
+	const canGoForward = $derived(historyIndex < sectionHistory.length - 1);
 
-    return q ? indexedSongs.filter(matches) : indexedSongs;
-  });
+	const albums = $derived.by(() => {
+		const grouped = new Map<string, Song[]>();
+		for (const song of songs) {
+			const key = JSON.stringify([song.album || 'Singles', song.artist]);
+			const tracks = grouped.get(key) ?? [];
+			tracks.push(song);
+			grouped.set(key, tracks);
+		}
+		return [...grouped.entries()].map(([key, tracks], i) => {
+			const title = tracks[0].album || 'Singles';
+			const first = tracks[0];
+			return {
+				key,
+				title,
+				firstSong: first,
+				tracks,
+				artist: first.artist,
+				genre: first.genre || '—',
+				hueA: first.hueA,
+				hueB: first.hueB,
+				offset: i
+			};
+		});
+	});
 
-  const activeSong = $derived<Song | null>(songs.find((s) => s.id === activeId) ?? null);
-  const effectiveDuration = $derived(activeSong ? activeSong.durationSec || duration : 0);
-  const canGoBack = $derived(historyIndex > 0);
-  const canGoForward = $derived(historyIndex < sectionHistory.length - 1);
+	const artists = $derived.by(() => {
+		const grouped = new Map<string, Song[]>();
+		for (const song of songs) {
+			const tracks = grouped.get(song.artist) ?? [];
+			tracks.push(song);
+			grouped.set(song.artist, tracks);
+		}
+		return [...grouped.entries()].map(([name, tracks], i) => ({
+			name,
+			tracks,
+			hueA: tracks[0].hueA,
+			hueB: tracks[0].hueB,
+			offset: i
+		}));
+	});
 
-  const sectionTitle = $derived.by(() => {
-    const labels: Record<string, string> = {
-      home: 'Home',
-      new: 'New',
-      radio: 'Radio',
-      'recently-added': 'Recently Added',
-      albums: 'Albums',
-      artists: 'Artists',
-      songs: 'Songs',
-      favorites: 'Favorite Songs',
-      playlists: 'Playlists'
-    };
-    return labels[activeSection] ?? 'Music';
-  });
+	const selectedArtistInfo = $derived(
+		selectedArtist ? (artists.find((a) => a.name === selectedArtist) ?? null) : null
+	);
+	const artistPaneSongs = $derived<Song[]>(selectedArtistInfo ? selectedArtistInfo.tracks : songs);
 
-  $effect(() => {
-    const audio = audioEl;
-    if (!audio) return;
+	const activePlaylist = $derived(playlists.find((p) => p.id === activeSection) ?? null);
+	const playlistSongCount = $derived((p: Playlist) => p.count ?? p.songIds.length);
+	const playlistTracks = $derived.by(() => {
+		if (!activePlaylist) return [];
+		return activePlaylist.songIds
+			.map((id, i) => {
+				const song = songs.find((s) => s.id === id);
+				return song ? { ...song, _index: i + 1 } : null;
+			})
+			.filter((s): s is IndexedSong => s !== null);
+	});
 
-    const onEnded = () => {
-      if (untrack(() => repeat) === 'one') {
-        audio.currentTime = 0;
-        void audio.play().catch(() => {});
-      } else {
-        playNext();
-      }
-    };
-    const onLoaded = () => {
-      const loadedDuration = audio.duration;
-      duration = Number.isFinite(loadedDuration) ? loadedDuration : 0;
+	const sectionTitle = $derived.by(() => {
+		const labels: Record<string, string> = {
+			home: 'Home',
+			new: 'New',
+			search: 'Search',
+			radio: 'Radio',
+			'recently-added': 'Recently Added',
+			albums: 'Albums',
+			artists: 'Artists',
+			songs: 'Songs',
+			'all-playlists': 'All Playlists'
+		};
+		return activePlaylist?.title ?? labels[activeSection] ?? 'Music';
+	});
 
-      const currentId = untrack(() => activeId);
-      if (currentId == null || !Number.isFinite(loadedDuration)) return;
+	const filteredSongs = $derived.by<IndexedSong[]>(() => {
+		const q = searchQuery.trim().toLowerCase();
+		let base = indexedSongs;
 
-      const currentSong = untrack(() => songs).find((song) => song.id === currentId);
-      if (currentSong) currentSong.durationSec = loadedDuration || currentSong.durationSec;
-    };
-    const onPlay = () => {
-      isPlaying = true;
-    };
-    const onPause = () => {
-      isPlaying = false;
-    };
+		if (activePlaylist) {
+			const ids = new Set(activePlaylist.songIds);
+			base = indexedSongs.filter((s) => ids.has(s.id));
+		} else if (selectedArtist) {
+			base = indexedSongs.filter((s) => s.artist === selectedArtist);
+		} else if (selectedAlbum) {
+			base = indexedSongs.filter(
+				(s) => JSON.stringify([s.album || 'Singles', s.artist]) === selectedAlbum
+			);
+		}
 
-    audio.addEventListener('ended', onEnded);
-    audio.addEventListener('loadedmetadata', onLoaded);
-    audio.addEventListener('play', onPlay);
-    audio.addEventListener('pause', onPause);
+		if (q) {
+			base = base.filter(
+				(s) =>
+					s.title.toLowerCase().includes(q) ||
+					s.artist.toLowerCase().includes(q) ||
+					Boolean(s.album?.toLowerCase().includes(q)) ||
+					Boolean(s.genre?.toLowerCase().includes(q))
+			);
+		}
 
-    return () => {
-      audio.removeEventListener('ended', onEnded);
-      audio.removeEventListener('loadedmetadata', onLoaded);
-      audio.removeEventListener('play', onPlay);
-      audio.removeEventListener('pause', onPause);
-    };
-  });
+		switch (sortMode) {
+			case 'title-asc':
+				return [...base].sort((a, b) => a.title.localeCompare(b.title));
+			case 'title-desc':
+				return [...base].sort((a, b) => b.title.localeCompare(a.title));
+			case 'artist-asc':
+				return [...base].sort((a, b) => a.artist.localeCompare(b.artist));
+			case 'duration-desc':
+				return [...base].sort((a, b) => b.durationSec - a.durationSec);
+			default:
+				return base;
+		}
+	});
 
-  $effect(() => {
-    if (audioEl) {
-      audioEl.volume = isMuted ? 0 : volume;
-    }
-  });
+	const queue = $derived.by(() => {
+		if (!activeSong) return indexedSongs;
+		const idx = indexedSongs.findIndex((s) => s.id === activeSong.id);
+		return [...indexedSongs.slice(idx + 1), ...indexedSongs.slice(0, idx)];
+	});
 
-  $effect(() => {
-    const currentId = activeId;
-    if (currentId == null || !isPlaying) return;
+	const activeLyricIndex = $derived.by(() => {
+		const lines = activeSong?.lyrics ?? [];
+		if (!lines.length || effectiveDuration <= 0) return -1;
+		return Math.min(lines.length - 1, Math.floor((elapsed / effectiveDuration) * lines.length));
+	});
 
-    const song = untrack(() => songs.find((item) => item.id === currentId));
-    if (!song || song.src) return;
+	// ─── Audio & playback synchronization ─────────────────────────────
+	$effect(() => {
+		const audio = audioEl;
+		if (!audio) return;
+		const onEnded = () => {
+			if (untrack(() => repeat) === 'one') {
+				audio.currentTime = 0;
+				void audio.play().catch(() => {});
+			} else {
+				playNext();
+			}
+		};
+		const onLoaded = () => {
+			const loadedDuration = audio.duration;
+			duration = Number.isFinite(loadedDuration) ? loadedDuration : 0;
+			const currentId = untrack(() => activeId);
+			if (currentId == null || !Number.isFinite(loadedDuration) || loadedDuration <= 0) return;
+			// Immutable update so derived tables, lyrics and progress stay in sync.
+			songs = untrack(() => songs).map((song) =>
+				song.id === currentId ? { ...song, durationSec: loadedDuration } : song
+			);
+		};
+		const onTime = () => {
+			nativeElapsed = audio.currentTime;
+		};
+		const onPlay = () => {
+			isPlaying = true;
+		};
+		const onPause = () => {
+			isPlaying = false;
+		};
+		audio.addEventListener('ended', onEnded);
+		audio.addEventListener('loadedmetadata', onLoaded);
+		audio.addEventListener('timeupdate', onTime);
+		audio.addEventListener('play', onPlay);
+		audio.addEventListener('pause', onPause);
+		return () => {
+			audio.removeEventListener('ended', onEnded);
+			audio.removeEventListener('loadedmetadata', onLoaded);
+			audio.removeEventListener('timeupdate', onTime);
+			audio.removeEventListener('play', onPlay);
+			audio.removeEventListener('pause', onPause);
+		};
+	});
 
-    const timer = setInterval(() => {
-      const currentSong = untrack(() => songs.find((item) => item.id === currentId));
-      if (!currentSong) return;
+	$effect(() => {
+		if (audioEl) audioEl.volume = isMuted ? 0 : volume;
+	});
 
-      synthElapsed = Math.min(synthElapsed + 1, currentSong.durationSec);
-      if (synthElapsed >= currentSong.durationSec) playNext();
-    }, 1000);
+	$effect(() => {
+		if (creatingPlaylist) queueMicrotask(() => playlistInput?.focus());
+	});
 
-    return () => clearInterval(timer);
-  });
+	$effect(() => {
+		const currentId = activeId;
+		if (currentId == null || !isPlaying) return;
+		const song = untrack(() => songs.find((item) => item.id === currentId));
+		if (!song || song.src) return;
 
-  function loadAndPlay(song: Song | undefined) {
-    if (!song) return;
-    const audio = audioEl;
+		let lastTime = performance.now();
+		const updateProgress = () => {
+			const now = performance.now();
+			const delta = (now - lastTime) / 1000;
+			lastTime = now;
+			const currentSong = untrack(() => songs.find((item) => item.id === currentId));
+			if (!currentSong) return;
 
-    activeId = song.id;
-    duration = 0;
-    synthElapsed = 0;
+			synthElapsed = Math.min(synthElapsed + delta, currentSong.durationSec);
+			if (synthElapsed >= currentSong.durationSec) {
+				if (untrack(() => repeat) === 'one') synthElapsed = 0;
+				else playNext();
+				return;
+			}
+		};
 
-    if (song.src && audio) {
-      audio.pause();
-      audio.src = song.src;
-      audio.load();
-      void audio.play().catch(() => {});
-      return;
-    }
+		// The progress bar already interpolates between updates in CSS.
+		const timer = setInterval(updateProgress, 100);
+		return () => clearInterval(timer);
+	});
 
-    if (audio) {
-      audio.pause();
-      audio.removeAttribute('src');
-      audio.load();
-    }
-    isPlaying = true;
-  }
+	function loadAndPlay(song: Song | undefined, autoplay = true) {
+		if (!song) return;
+		const audio = audioEl;
+		activeId = song.id;
+		audioNotice = false;
+		duration = 0;
+		synthElapsed = 0;
+		nativeElapsed = 0;
+		if (song.src && audio) {
+			audio.pause();
+			audio.src = song.src;
+			audio.load();
+			if (autoplay)
+				void audio.play().catch(() => {
+					audioNotice = true;
+					isPlaying = false;
+				});
+			return;
+		}
+		if (audio) {
+			audio.pause();
+			audio.removeAttribute('src');
+			audio.load();
+		}
+		isPlaying = false;
+		if (autoplay) audioNotice = true;
+	}
 
-  function playNext() {
-    if (!songs.length) return;
-    const idx = songs.findIndex((s) => s.id === activeId);
-    const next = shuffle
-      ? songs[Math.floor(Math.random() * songs.length)]
-      : songs[(idx + 1) % songs.length];
-    loadAndPlay(next);
-  }
+	function playNext() {
+		if (!songs.length) return;
+		const order = queue;
+		const next = shuffle ? songs[Math.floor(Math.random() * songs.length)] : order[0];
+		if (
+			repeat === 'none' &&
+			!shuffle &&
+			activeSong &&
+			order.length === 1 &&
+			songs.indexOf(activeSong) === songs.length - 1
+		) {
+			isPlaying = false;
+			synthElapsed = 0;
+			return;
+		}
+		loadAndPlay(next);
+	}
 
-  function playPrev() {
-    if (!songs.length) return;
-    const audio = audioEl;
-    if (audio && activeSong?.src && audio.currentTime > 3) {
-      audio.currentTime = 0;
-      return;
-    }
-    const idx = songs.findIndex((s) => s.id === activeId);
-    const prev = songs[(idx - 1 + songs.length) % songs.length];
-    loadAndPlay(prev);
-  }
+	function playPrev() {
+		if (!songs.length) return;
+		const audio = audioEl;
+		if (audio && activeSong?.src && audio.currentTime > 3) {
+			audio.currentTime = 0;
+			return;
+		}
+		if (elapsed > 3) {
+			handleSeek(0);
+			return;
+		}
+		const idx = songs.findIndex((s) => s.id === activeId);
+		const prev = songs[(idx - 1 + songs.length) % songs.length];
+		loadAndPlay(prev);
+	}
 
-  function handleRowClick(id: number | undefined) {
-    if (id == null) return;
-    const song = songs.find((s) => s.id === id);
-    if (!song) return;
-    if (activeId === id) {
-      handlePlayPause();
-    } else {
-      loadAndPlay(song);
-    }
-  }
+	function handleRowClick(id: number | undefined) {
+		if (id == null) return;
+		const song = songs.find((s) => s.id === id);
+		if (!song) return;
+		if (activeId === id) handlePlayPause();
+		else loadAndPlay(song);
+	}
 
-  function handlePlayPause() {
-    if (!activeSong) {
-      if (songs.length) loadAndPlay(songs[0]);
-      return;
-    }
+	function handlePlayPause() {
+		if (!activeSong) {
+			if (songs.length) loadAndPlay(songs[0]);
+			return;
+		}
+		if (activeSong.src) {
+			const audio = audioEl;
+			if (!audio) return;
+			if (isPlaying) audio.pause();
+			else
+				void audio.play().catch(() => {
+					audioNotice = true;
+					isPlaying = false;
+				});
+			return;
+		}
+		audioNotice = true;
+	}
 
-    if (activeSong.src) {
-      const audio = audioEl;
-      if (!audio) return;
-      if (isPlaying) audio.pause();
-      else void audio.play().catch(() => {});
-      return;
-    }
+	function handleSeek(seconds: number) {
+		const total = effectiveDuration;
+		if (total <= 0) return;
+		const next = Math.min(Math.max(seconds, 0), total);
+		if (activeSong?.src && audioEl) {
+			try {
+				audioEl.currentTime = next;
+			} catch {
+				// Metadata not loaded yet
+			}
+			nativeElapsed = next;
+		} else {
+			synthElapsed = next;
+		}
+	}
 
-    isPlaying = !isPlaying;
-  }
+	function toggleFavorite(id: number, event?: MouseEvent) {
+		event?.stopPropagation();
+		songs = songs.map((song) => (song.id === id ? { ...song, favorite: !song.favorite } : song));
+	}
 
-  function handleImport(event: Event) {
-    const input = event.currentTarget as HTMLInputElement;
-    const files = Array.from(input.files ?? []);
-    const stamp = Date.now();
-    const newSongs: Song[] = files.map((file, i) => {
-      const name = file.name.replace(/\.[^.]+$/, '');
-      const parts = name.split(' - ');
-      const hueA = (name.length * 37 + i * 53) % 360;
-      return {
-        id: stamp + i,
-        title: parts.length > 1 ? parts[1].trim() : name,
-        artist: parts.length > 1 ? parts[0].trim() : 'Unknown',
-        album: '',
-        genre: '',
-        src: URL.createObjectURL(file),
-        durationSec: 0,
-        hueA,
-        hueB: (hueA + 48) % 360,
-        favorite: false,
-        lossless: false,
-        lyrics: [],
-        _isLocal: true
-      };
-    });
+	function cycleRepeat() {
+		repeat = repeat === 'none' ? 'all' : repeat === 'all' ? 'one' : 'none';
+	}
 
-    songs.push(...newSongs);
-    input.value = '';
-  }
+	function setSection(id: string) {
+		toolbarMenu = 'none';
+		selectedArtist = null;
+		showAllArtists = false;
+		selectedAlbum = null;
+		if (id === activeSection) return;
+		searchQuery = '';
+		sectionHistory = [...sectionHistory.slice(0, historyIndex + 1), id];
+		historyIndex = sectionHistory.length - 1;
+		activeSection = id;
+	}
 
-  function toggleFavorite(id: number, event?: MouseEvent) {
-    event?.stopPropagation();
-    const song = songs.find((item) => item.id === id);
-    if (song) song.favorite = !song.favorite;
-  }
+	function goBack() {
+		if (!canGoBack) return;
+		historyIndex -= 1;
+		activeSection = sectionHistory[historyIndex] ?? 'all-playlists';
+	}
 
-  function handleSeekSynth(seconds: number) {
-    synthElapsed = seconds;
-  }
+	function goForward() {
+		if (!canGoForward) return;
+		historyIndex += 1;
+		activeSection = sectionHistory[historyIndex] ?? 'all-playlists';
+	}
 
-  function cycleRepeat() {
-    repeat = repeat === 'none' ? 'all' : repeat === 'all' ? 'one' : 'none';
-  }
+	function focusSearch() {
+		setSection('search');
+		queueMicrotask(() => librarySearchInput?.focus());
+	}
 
-  function setSection(id: string) {
-    if (id === activeSection) return;
-    sectionHistory = [...sectionHistory.slice(0, historyIndex + 1), id];
-    historyIndex = sectionHistory.length - 1;
-    activeSection = id;
-  }
+	function handleSearch(event: Event) {
+		searchQuery = (event.currentTarget as HTMLInputElement).value;
+	}
 
-  function goBack() {
-    if (!canGoBack) return;
-    historyIndex -= 1;
-    activeSection = sectionHistory[historyIndex] ?? 'home';
-  }
+	function createPlaylist() {
+		const name = newPlaylistName.trim();
+		if (!name) return;
+		const id = `playlist-${Date.now()}`;
+		playlists = [
+			...playlists,
+			{
+				id,
+				title: name,
+				songIds: activeId ? [activeId] : [],
+				hueA: 210,
+				hueB: 280,
+				custom: true
+			}
+		];
+		newPlaylistName = '';
+		creatingPlaylist = false;
+		toolbarMenu = 'none';
+		setSection(id);
+	}
 
-  function goForward() {
-    if (!canGoForward) return;
-    historyIndex += 1;
-    activeSection = sectionHistory[historyIndex] ?? 'home';
-  }
+	function handleImport(event: Event) {
+		const input = event.currentTarget as HTMLInputElement;
+		const files = Array.from(input.files ?? []);
+		const stamp = Date.now();
+		const newSongs: Song[] = files.map((file, i) => {
+			const name = file.name.replace(/\.[^.]+$/, '');
+			const parts = name.split(' - ');
+			const hueA = (name.length * 37 + i * 53) % 360;
+			return {
+				id: stamp + i,
+				title: parts.length > 1 ? parts[1].trim() : name,
+				artist: parts.length > 1 ? parts[0].trim() : 'Unknown',
+				album: 'Imported',
+				genre: '',
+				src: URL.createObjectURL(file),
+				durationSec: 0,
+				hueA,
+				hueB: (hueA + 48) % 360,
+				favorite: false,
+				lossless: false,
+				lyrics: [],
+				_isLocal: true
+			};
+		});
+		songs = [...songs, ...newSongs];
+		input.value = '';
+		toolbarMenu = 'none';
+		if (newSongs.length) setSection('songs');
+	}
 
-  function handleSearch(event: Event) {
-    searchQuery = (event.currentTarget as HTMLInputElement).value;
-    if (searchQuery && activeSection !== 'songs') {
-      setSection('songs');
-    }
-  }
+	function handleDragMouseDown(event: MouseEvent) {
+		const target = event.target as HTMLElement;
+		if (!target.closest('button, input, label, .music-popover, .music-find')) {
+			ctx.onTitleMouseDown(event);
+		}
+	}
 
-  function handleDragMouseDown(event: MouseEvent) {
-    const target = event.target as HTMLElement;
-    if (!target.closest('button, input, .music-progress')) {
-      ctx.onTitleMouseDown(event);
-    }
-  }
+	function handleGlobalPointerDown(event: PointerEvent) {
+		if (!(event.target as HTMLElement)?.closest('.music-player-menu-anchor')) playerMenu = false;
+		if (toolbarMenu === 'none') return;
+		const target = event.target as HTMLElement | null;
+		if (!target?.closest('.music-popover, .music-round')) toolbarMenu = 'none';
+	}
 
-  function formatDuration(seconds: number) {
-    if (!seconds || isNaN(seconds)) return '0:00';
-    const m = Math.floor(seconds / 60);
-    const s = Math.floor(seconds % 60);
-    return `${m}:${s.toString().padStart(2, '0')}`;
-  }
+	function handleKeydown(event: KeyboardEvent) {
+		const target = event.target as HTMLElement;
+		if (target.closest('input, textarea, [contenteditable]')) return;
+		if (event.metaKey || event.ctrlKey) {
+			if (event.key === 'f') {
+				event.preventDefault();
+				focusSearch();
+			} else if (event.key === '[') {
+				event.preventDefault();
+				goBack();
+			} else if (event.key === ']') {
+				event.preventDefault();
+				goForward();
+			}
+			return;
+		}
+		switch (event.key) {
+			case ' ':
+				event.preventDefault();
+				handlePlayPause();
+				break;
+			case 'ArrowLeft':
+				event.preventDefault();
+				handleSeek(elapsed - 5);
+				break;
+			case 'ArrowRight':
+				event.preventDefault();
+				handleSeek(elapsed + 5);
+				break;
+			case 'ArrowUp':
+				event.preventDefault();
+				volume = Math.min(1, volume + 0.05);
+				isMuted = false;
+				break;
+			case 'ArrowDown':
+				event.preventDefault();
+				volume = Math.max(0, volume - 0.05);
+				break;
+			case 'm':
+				isMuted = !isMuted;
+				break;
+			case 's':
+				shuffle = !shuffle;
+				break;
+			case 'r':
+				cycleRepeat();
+				break;
+			case 'l':
+				rightPanel = rightPanel === 'lyrics' ? 'none' : 'lyrics';
+				break;
+			case 'q':
+				rightPanel = rightPanel === 'queue' ? 'none' : 'queue';
+				break;
+			case 'Escape':
+				toolbarMenu = 'none';
+				break;
+		}
+	}
 
-  onDestroy(() => {
-    if (audioEl) {
-      audioEl.pause();
-      audioEl.removeAttribute('src');
-      audioEl.load();
-    }
-    for (const song of songs) {
-      if (song._isLocal && song.src?.startsWith('blob:')) {
-        URL.revokeObjectURL(song.src);
-      }
-    }
-  });
+	function formatDuration(seconds: number) {
+		if (!seconds || isNaN(seconds)) return '0:00';
+		const m = Math.floor(seconds / 60);
+		const s = Math.floor(seconds % 60);
+		return `${m}:${s.toString().padStart(2, '0')}`;
+	}
+
+	function artStyle(a: number, b: number, offset = 0) {
+		return `--art-a: hsl(${a} 76% 56%); --art-b: hsl(${b} 72% 42%); --art-offset: ${offset * 17}px`;
+	}
+
+	function playPlaylist(playlist: Playlist) {
+		const first = songs.find((s) => s.id === playlist.songIds[0]);
+		if (first) loadAndPlay(first);
+	}
+
+	onDestroy(() => {
+		if (audioEl) {
+			audioEl.pause();
+			audioEl.removeAttribute('src');
+			audioEl.load();
+		}
+		for (const song of songs) {
+			if (song._isLocal && song.src?.startsWith('blob:')) URL.revokeObjectURL(song.src);
+		}
+	});
 </script>
 
-<div class="music">
-  <audio bind:this={audioEl} style="display: none"></audio>
+<svelte:window onkeydown={handleKeydown} onpointerdown={handleGlobalPointerDown} />
 
-  <div class="music-layout">
-    <nav class="music-sidebar" aria-label="Music navigation">
-      <div class="music-sidebar-top" role="presentation" onmousedown={handleDragMouseDown}>
-        <div class="music-traffic-lights">
-          <button
-            type="button"
-            class="music-tl music-tl--close"
-            onclick={ctx.onClose}
-            title="Close"
-            aria-label="Close"
-          ></button>
-          <button
-            type="button"
-            class="music-tl music-tl--minimize"
-            onclick={ctx.onMinimize}
-            title="Minimize"
-            aria-label="Minimize"
-          ></button>
-          <button
-            type="button"
-            class="music-tl music-tl--zoom"
-            onclick={ctx.onZoom}
-            title="Zoom"
-            aria-label="Zoom"
-          ></button>
-        </div>
-      </div>
+<div class="music" class:music--playlists={activeSection === 'all-playlists'}>
+	<audio bind:this={audioEl} style="display: none"></audio>
+	<input
+		bind:this={fileInput}
+		type="file"
+		accept="audio/*"
+		multiple
+		class="music-hidden-input"
+		onchange={handleImport}
+		aria-label="Import audio files"
+	/>
 
-      <div class="music-sidebar-search-wrap">
-        <div class="music-search">
-          <UiIcon name="Search" size={13} />
-          <input
-            type="text"
-            placeholder="Search"
-            value={searchQuery}
-            oninput={handleSearch}
-          />
-        </div>
-      </div>
+	<div class="music-backdrop" aria-hidden="true"></div>
 
-      <div class="music-sidebar-scroll">
-        {#each sidebarGroups as group (group.id)}
-          <section class="music-sidebar-group" aria-labelledby="music-grp-{group.id}">
-            <h2 class="music-sidebar-heading" id="music-grp-{group.id}">{group.title}</h2>
-            <ul class="music-sidebar-list">
-              {#each group.items as item (item.id)}
-                                <li>
-                  <button
-                    type="button"
-                    class="music-sidebar-item"
-                    class:active={activeSection === item.id}
-                    aria-current={activeSection === item.id ? 'page' : undefined}
-                    onclick={() => setSection(item.id)}
-                  >
-                    <span class="music-sidebar-icon" aria-hidden="true">
-                      <UiIcon name={item.icon} size={15} />
-                    </span>
-                    <span>{item.label}</span>
-                  </button>
-                </li>
-              {/each}
-            </ul>
-          </section>
-        {/each}
-      </div>
+	{#snippet artistTrackTable(tracks: Song[], showArtist = false)}
+		<div class="music-table-wrap">
+			<table class="music-table music-table--fixed">
+				<thead>
+					<tr>
+						<th class="music-col-status"></th>
+						<th class="music-col-title">Title</th>
+						<th class="music-col-time">Time</th>
+						{#if showArtist}<th class="music-col-artist">Artist</th>{/if}
+						<th class="music-col-album">Album</th>
+						<th class="music-col-action"></th>
+					</tr>
+				</thead>
+				<tbody>
+					{#each tracks as song, i (song.id)}
+						<tr
+							class:is-active={song.id === activeId}
+							role="button"
+							tabindex="0"
+							onclick={() => handleRowClick(song.id)}
+							onkeydown={(e) => {
+								if (e.key === 'Enter' || e.key === ' ') {
+									e.preventDefault();
+									handleRowClick(song.id);
+								}
+							}}
+						>
+							<td class="music-col-status">
+								{#if song.id === activeId && isPlaying}
+									<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+										<rect x="6" y="4" width="4" height="16" />
+										<rect x="14" y="4" width="4" height="16" />
+									</svg>
+								{:else}
+									{i + 1}
+								{/if}
+							</td>
+							<td class="music-col-title"><span class="music-track-main">{song.title}</span></td>
+							<td class="music-col-time">{formatDuration(song.durationSec)}</td>
+							{#if showArtist}<td class="music-col-artist">{song.artist}</td>{/if}
+							<td class="music-col-album">{song.album || '—'}</td>
+							<td class="music-col-action">
+								<button
+									type="button"
+									class:is-fav={song.favorite}
+									onclick={(e) => toggleFavorite(song.id, e)}
+									aria-label="Favorite"
+								>
+									<UiIcon name="Heart" size={13} fill={song.favorite ? 'currentColor' : 'none'} />
+								</button>
+							</td>
+						</tr>
+					{/each}
+				</tbody>
+			</table>
+		</div>
+	{/snippet}
 
-      <div class="music-sidebar-footer">
-        <label class="music-import-btn" title="Import local audio files">
-          <UiIcon name="Plus" size={14} />
-          <span>Add Audio Files</span>
-          <input type="file" accept="audio/*" multiple onchange={handleImport} />
-        </label>
-      </div>
-    </nav>
+	<nav class="music-sidebar" aria-label="Music">
+		<div class="music-traffic-lights">
+			<button
+				type="button"
+				class="music-tl music-tl--close"
+				onclick={ctx.onClose}
+				aria-label="Close Music"
+			></button>
+			<button
+				type="button"
+				class="music-tl music-tl--minimize"
+				onclick={ctx.onMinimize}
+				aria-label="Minimize Music"
+			></button>
+			<button
+				type="button"
+				class="music-tl music-tl--zoom"
+				onclick={ctx.onZoom}
+				aria-label="Zoom Music"
+			></button>
+		</div>
+		<div class="music-sidebar-drag" role="presentation" onmousedown={handleDragMouseDown}></div>
+		<div class="music-sidebar-rows">
+			{#each sidebarGroups as group (group.id)}
+				{#if group.title}
+					<div class="music-sidebar-section-title">{group.title}</div>
+				{/if}
+				{#each group.items as item (item.id)}
+					<button
+						type="button"
+						class="music-sidebar-item"
+						class:active={activeSection === item.id}
+						onclick={() => (item.id === 'search' ? focusSearch() : setSection(item.id))}
+						aria-label={item.label}
+						aria-current={activeSection === item.id ? 'page' : undefined}
+					>
+						<span class="music-sidebar-icon">
+							<MusicSidebarIcon name={item.playlistId ? 'playlist' : item.id} />
+						</span>
+						<span class="music-sidebar-label">{item.label}</span>
+					</button>
+				{/each}
+			{/each}
+		</div>
+	</nav>
 
-    <div class="music-workspace">
-      <div
-        class="music-toolbar"
-        role="toolbar"
-        aria-label="Music toolbar"
-        tabindex="-1"
-        onmousedown={handleDragMouseDown}
-      >
-        <div class="music-toolbar-left">
-          <div class="music-nav-group">
-            <button
-              type="button"
-              class="music-icon-btn"
-              onclick={goBack}
-              disabled={!canGoBack}
-              title="Back"
-              aria-label="Back"
-            >
-              <UiIcon name="ChevronLeft" size={15} />
-            </button>
-            <button
-              type="button"
-              class="music-icon-btn"
-              onclick={goForward}
-              disabled={!canGoForward}
-              title="Forward"
-              aria-label="Forward"
-            >
-              <UiIcon name="ChevronRight" size={15} />
-            </button>
-          </div>
+	<div class="music-content">
+		<div class="music-toolbar" role="presentation" onmousedown={handleDragMouseDown}>
+			{#if activeSection === 'search'}
+				<label class="music-search-field">
+					<UiIcon name="Search" size={20} />
+					<input
+						type="search"
+						bind:this={librarySearchInput}
+						bind:value={librarySearch}
+						placeholder="Library"
+						aria-label="Search library"
+					/>
+				</label>
+			{/if}
+			{#if activeSection !== 'search'}
+				<h1 class="music-toolbar-title">{sectionTitle}</h1>
+			{/if}
 
-          <div class="music-transport">
-            <button
-              type="button"
-              class="music-icon-btn"
-              class:is-active={shuffle}
-              onclick={() => (shuffle = !shuffle)}
-              title="Shuffle"
-              aria-label="Shuffle"
-            >
-              <UiIcon name="Shuffle" size={16} />
-            </button>
-            <button
-              type="button"
-              class="music-icon-btn"
-              onclick={playPrev}
-              disabled={!songs.length}
-              title="Previous"
-              aria-label="Previous"
-            >
-              <UiIcon name="SkipBack" size={14} />
-            </button>
-            <button
-              type="button"
-              class="music-play-btn"
-              onclick={handlePlayPause}
-              disabled={!songs.length}
-              title={isPlaying ? 'Pause' : 'Play'}
-              aria-label={isPlaying ? 'Pause' : 'Play'}
-            >
-              {#if isPlaying}
-                <UiIcon name="Pause" size={15} />
-              {:else}
-                <UiIcon name="Play" size={15} />
-              {/if}
-            </button>
-            <button
-              type="button"
-              class="music-icon-btn"
-              onclick={playNext}
-              disabled={!songs.length}
-              title="Next"
-              aria-label="Next"
-            >
-              <UiIcon name="SkipForward" size={14} />
-            </button>
-            <button
-              type="button"
-              class="music-icon-btn"
-              class:is-active={repeat !== 'none'}
-              onclick={cycleRepeat}
-              title="Repeat"
-              aria-label="Repeat"
-            >
-              {#if repeat === 'one'}
-                <UiIcon name="Repeat1" size={13} />
-              {:else}
-                <UiIcon name="Repeat" size={13} />
-              {/if}
-            </button>
-          </div>
-        </div>
+			{#if activeSection !== 'search'}
+				<div class="music-sort-anchor">
+					<button
+						type="button"
+						class="music-round music-sort-btn"
+						title="Sort Options"
+						aria-label="Sort Options"
+						aria-expanded={toolbarMenu === 'sort'}
+						onclick={() => (toolbarMenu = toolbarMenu === 'sort' ? 'none' : 'sort')}
+					>
+						<svg
+							viewBox="0 0 24 24"
+							width="16"
+							height="16"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.8"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						>
+							<path d="M4 6h16M7 12h10M10 18h4" />
+						</svg>
+					</button>
 
-        <!-- Floating Glass Now Playing LCD Capsule -->
-        <div
-          class="music-capsule"
-          style="--cap-a: hsl({activeSong?.hueA ?? 348} 78% 56%); --cap-b: hsl({activeSong?.hueB ?? 15} 75% 44%)"
-        >
-          <div class="music-capsule-art">
-            <UiIcon name="Disc3" size={17} class={isPlaying ? 'music-spin' : ''} />
-          </div>
+					{#if toolbarMenu !== 'none'}
+						<div class="music-popover" role="menu" aria-label="Sort Options">
+							{#if toolbarMenu === 'sort'}
+								<div class="music-popover-title">Sort by</div>
+								{#each [['default', 'Recently Added'], ['title-asc', 'Title (A–Z)'], ['title-desc', 'Title (Z–A)'], ['artist-asc', 'Artist'], ['duration-desc', 'Duration']] as [mode, label]}
+									<button
+										type="button"
+										role="menuitemradio"
+										aria-checked={sortMode === mode}
+										class:selected={sortMode === mode}
+										onclick={() => {
+											sortMode = mode as SortMode;
+											toolbarMenu = 'none';
+										}}
+									>
+										<span>{label}</span>
+										{#if sortMode === mode}<UiIcon name="Check" size={13} />{/if}
+									</button>
+								{/each}
+								<div class="music-popover-separator"></div>
+								<button
+									type="button"
+									role="menuitem"
+									onclick={() => {
+										creatingPlaylist = true;
+										toolbarMenu = 'none';
+									}}
+								>
+									<UiIcon name="Plus" size={13} />
+									<span>New Playlist…</span>
+								</button>
+								<button type="button" role="menuitem" onclick={() => fileInput?.click()}>
+									<UiIcon name="EighthNote" size={13} />
+									<span>Import Songs…</span>
+								</button>
+							{/if}
+						</div>
+					{/if}
+				</div>
+			{/if}
+			{#if activeSection !== 'search'}
+				<label class="music-find">
+					<UiIcon name="Search" size={16} />
+					<input
+						bind:this={searchInput}
+						type="search"
+						placeholder={`Find in ${sectionTitle}`}
+						value={searchQuery}
+						oninput={handleSearch}
+						aria-label={`Find in ${sectionTitle}`}
+					/>
+					{#if searchQuery}
+						<button
+							type="button"
+							class="music-find-clear"
+							onclick={() => (searchQuery = '')}
+							aria-label="Clear search"
+						>
+							<UiIcon name="X" size={11} />
+						</button>
+					{/if}
+				</label>
+			{/if}
+		</div>
 
-          <div class="music-capsule-body">
-            <div class="music-capsule-top">
-              <span class="music-capsule-title">
-                {activeSong ? activeSong.title : 'Apple Music'}
-              </span>
-              {#if activeSong}
-                <span class="music-capsule-sep">—</span>
-                <span class="music-capsule-artist">{activeSong.artist}</span>
-              {/if}
-              {#if activeSong?.lossless}
-                <span class="music-lossless-badge" title="Lossless Audio">Lossless</span>
-              {/if}
-            </div>
-            <ProgressBar
-              {audioEl}
-              duration={effectiveDuration}
-              externalElapsed={activeSong?.src ? undefined : synthElapsed}
-              onSeekExternal={handleSeekSynth}
-            />
-          </div>
+		{#if creatingPlaylist}
+			<div
+				class="music-dialog-backdrop"
+				role="presentation"
+				onclick={(e) => {
+					if (e.target === e.currentTarget) creatingPlaylist = false;
+				}}
+			>
+				<form
+					class="music-dialog"
+					onsubmit={(e) => {
+						e.preventDefault();
+						createPlaylist();
+					}}
+				>
+					<h2>New Playlist</h2>
+					<input
+						bind:this={playlistInput}
+						type="text"
+						bind:value={newPlaylistName}
+						placeholder="Playlist name"
+						aria-label="Playlist name"
+					/>
+					<div class="music-dialog-actions">
+						<button type="button" onclick={() => (creatingPlaylist = false)}>Cancel</button>
+						<button type="submit" class="primary" disabled={!newPlaylistName.trim()}>Create</button>
+					</div>
+				</form>
+			</div>
+		{/if}
 
-          {#if activeSong}
-            <button
-              type="button"
-              class="music-capsule-fav"
-              class:is-fav={activeSong.favorite}
-              onclick={(e) => toggleFavorite(activeSong.id, e)}
-              title="Favorite"
-              aria-label="Favorite"
-            >
-              <UiIcon name="Heart" size={13} fill={activeSong.favorite ? 'currentColor' : 'none'} />
-            </button>
-          {/if}
-        </div>
+		<main
+			class="music-main"
+			class:music-main--drawer={rightPanel !== 'none'}
+			class:music-main--artists={activeSection === 'artists'}
+		>
+			{#if activeSection === 'search'}
+				<section class="music-search-page" aria-label="Search">
+					{#if librarySearch.trim()}
+						{@const matches = songs.filter((song) =>
+							[song.title, song.artist, song.album ?? ''].some((value) =>
+								value.toLowerCase().includes(librarySearch.trim().toLowerCase())
+							)
+						)}
+						<h2>Songs</h2>
+						{#if matches.length}
+							<div class="music-search-results">
+								{#each matches as song (song.id)}
+									<button
+										type="button"
+										class="music-search-result"
+										onclick={() => loadAndPlay(song)}
+									>
+										<span class="music-search-art" style={artStyle(song.hueA, song.hueB)}>
+											{#if coverFor(song)}
+											<img class="music-cover-image" src={coverFor(song)} alt="" />
+										{:else}
+											<UiIcon name="EighthNote" size={20} />
+										{/if}
+									</span>
+										<span>
+											<strong>{song.title}</strong><small>
+												{song.artist} · {song.album || 'Single'}
+											</small>
+										</span>
+										<UiIcon name="Play" size={15} />
+									</button>
+								{/each}
+							</div>
+						{:else}
+							<p>No results found</p>
+						{/if}
+					{:else}
+						<div class="music-search-placeholder">
+							<UiIcon name="Search" size={54} strokeWidth={2.5} />
+							<h2>Searching Your Library</h2>
+						</div>
+					{/if}
+				</section>
+			{:else if activeSection === 'all-playlists'}
+				<section class="music-library music-library--playlists" aria-label="All Playlists">
+					<div class="music-playlist-grid">
+						{#each playlists as playlist (playlist.id)}
+							<button
+								type="button"
+								class="music-card"
+								onclick={() => setSection(playlist.id)}
+								aria-label={`Open ${playlist.title}, ${playlistSongCount(playlist)} songs`}
+							>
+								<span class="music-card-corner">
+									<UiIcon name="Play" size={11} />
+								</span>
+								<div
+									class="music-art music-card-art"
+									style="--art-a: hsl({playlist.hueA} 76% 56%); --art-b: hsl({playlist.hueB} 72% 42%)"
+								>
+									{#if playlistCover(playlist)}
+										<img class="music-cover-image" src={playlistCover(playlist)} alt="" loading="lazy" />
+									{:else if playlist.kicker}
+										<span class="music-art-kicker">{playlist.kicker}</span>
+										<span class="music-art-subtitle">{playlist.subtitle}</span>
+									{:else}
+										<UiIcon name="EighthNote" size={43} />
+									{/if}
+								</div>
+								<strong class="music-card-title">{playlist.title}</strong>
+								<span class="music-card-subtitle">{playlistSongCount(playlist)} songs</span>
+								{#if playlist.note}
+									<span class="music-card-note">{playlist.note}</span>
+								{/if}
+							</button>
+						{/each}
+					</div>
+				</section>
+			{:else if activeSection === 'radio'}
+				<section class="music-radio-placeholder" aria-label="Radio">
+					<UiIcon name="Radio" size={54} strokeWidth={2} />
+					<h2>Radio</h2>
+					<p>This section will be available in future updates.</p>
+				</section>
+			{:else if activeSection === 'artists'}
+				<div class="music-artists">
+					<div class="music-artist-list" aria-label="Artists">
+						<button
+							type="button"
+							class="music-artist-row"
+							class:active={!selectedArtist}
+							onclick={() => {
+								selectedArtist = null;
+								showAllArtists = true;
+							}}
+						>
+							<span class="music-artist-all"><UiIcon name="Grid" size={16} /></span>
+							<span class="music-artist-name">All Artists</span>
+						</button>
+						{#each artists.filter((a) => a.name
+								.toLowerCase()
+								.includes(searchQuery.trim().toLowerCase())) as artist (artist.name)}
+							<button
+								type="button"
+								class="music-artist-row"
+								class:active={selectedArtist === artist.name}
+								onclick={() => {
+									selectedArtist = artist.name;
+									showAllArtists = false;
+								}}
+							>
+								<span
+									class="music-art music-artist-picture"
+									style={artStyle(artist.hueA, artist.hueB, artist.offset)}
+									aria-hidden="true"
+								>
+									{#if coverFor(artist.tracks[0])}
+										<img class="music-cover-image" src={coverFor(artist.tracks[0])} alt="" />
+									{:else}
+										{artist.name.slice(0, 1).toUpperCase()}
+									{/if}
+								</span>
+								<span class="music-artist-name">{artist.name}</span>
+							</button>
+						{/each}
+					</div>
+					<div class="music-artist-page">
+						{#if !selectedArtistInfo && !showAllArtists}
+							<div class="music-artist-placeholder">Select an Artist</div>
+						{:else}
+							<header class="music-artist-header">
+								<div class="music-artist-heading-wrap">
+									<h2 class="music-artist-heading">{selectedArtistInfo?.name ?? 'All Artists'}</h2>
+									<p class="music-artist-subtitle">
+										{artistPaneSongs.length}
+										{artistPaneSongs.length === 1 ? 'song' : 'songs'}
+									</p>
+								</div>
+								{#if selectedArtistInfo && selectedArtistInfo.tracks.length}
+									<button
+										type="button"
+										class="music-round music-artist-play"
+										aria-label={`Play ${selectedArtistInfo.name}`}
+										onclick={() => loadAndPlay(selectedArtistInfo.tracks[0])}
+									>
+										<UiIcon name="Play" size={11} />
+									</button>
+								{/if}
+							</header>
+							<div class="music-artist-pane">
+								{@render artistTrackTable(artistPaneSongs, !selectedArtistInfo)}
+							</div>
+						{/if}
+					</div>
+				</div>
+			{:else if activeSection === 'albums' || activeSection === 'recently-added'}
+				<section class="music-library music-library--recent" aria-label={sectionTitle}>
+					<div class="music-grid">
+						{#each albums.filter((a) => !searchQuery.trim() || (a.title + ' ' + a.artist)
+									.toLowerCase()
+									.includes(searchQuery.trim().toLowerCase())) as album (album.key)}
+							<div class="music-card">
+								<div class="music-card-art-wrap">
+									<button
+										type="button"
+										class="music-card-art"
+										style={artStyle(album.hueA, album.hueB, album.offset)}
+										onclick={() => (selectedAlbum = selectedAlbum === album.key ? null : album.key)}
+										ondblclick={() => handleRowClick(album.firstSong.id)}
+										aria-label={`Open ${album.title} by ${album.artist}`}
+									>
+										{#if coverFor(album.firstSong)}
+											<img class="music-cover-image" src={coverFor(album.firstSong)} alt="" />
+										{:else}
+											<UiIcon name="EighthNote" size={43} />
+										{/if}
+									</button>
+									<button
+										type="button"
+										class="music-card-corner"
+										onclick={() => loadAndPlay(album.firstSong)}
+										aria-label={`Play ${album.title}`}
+									>
+										<UiIcon name="Play" size={11} />
+									</button>
+								</div>
+								<div class="music-card-labels">
+									<strong class="music-card-title">{album.title}</strong>
+									<span class="music-card-meta">{album.artist}</span>
+								</div>
+							</div>
+						{/each}
+					</div>
+					{#if selectedAlbum}
+						{@const album = albums.find((a) => a.key === selectedAlbum)}
+						{#if album}
+							<section class="music-detail" aria-label={`${album.title} tracks`}>
+								<header class="music-detail-head">
+									<div
+										class="music-art music-detail-art"
+										style={artStyle(album.hueA, album.hueB, album.offset)}
+									>
+										{#if coverFor(album.firstSong)}
+											<img class="music-cover-image" src={coverFor(album.firstSong)} alt="" />
+										{:else}
+											<UiIcon name="Disc3" size={43} />
+										{/if}
+									</div>
+									<div class="music-detail-info">
+										<span class="music-detail-kicker">Album</span>
+										<h2>{album.title}</h2>
+										<p>{album.artist} · {album.tracks.length} songs</p>
+										{#if albumArtwork[album.title]}
+											<a class="music-art-link" href={albumArtwork[album.title].url} target="_blank" rel="noreferrer">View on Apple Music ↗</a>
+										{/if}
+										<button
+											type="button"
+											class="music-detail-play"
+											onclick={() => loadAndPlay(album.firstSong)}
+										>
+											<UiIcon name="Play" size={12} /> Play
+										</button>
+									</div>
+									<button
+										type="button"
+										class="music-detail-close"
+										onclick={() => (selectedAlbum = null)}
+										aria-label="Close album"
+									>
+										<UiIcon name="X" size={14} />
+									</button>
+								</header>
+								{@render artistTrackTable(album.tracks, true)}
+							</section>
+						{/if}
+					{/if}
+				</section>
+			{:else if activePlaylist}
+				<section class="music-library music-library--detail" aria-label={activePlaylist.title}>
+					<div class="music-detail-head">
+						<div
+							class="music-art music-detail-art"
+							class:music-card-art--featured={Boolean(activePlaylist.kicker)}
+							style={artStyle(activePlaylist.hueA, activePlaylist.hueB)}
+						>
+							{#if playlistCover(activePlaylist)}
+								<img class="music-cover-image" src={playlistCover(activePlaylist)} alt="" />
+							{:else if activePlaylist.kicker}
+								<span class="music-art-kicker">{activePlaylist.kicker}</span>
+								<span class="music-art-subtitle">{activePlaylist.subtitle}</span>
+							{:else}
+								<UiIcon name="EighthNote" size={34} />
+							{/if}
+						</div>
+						<div class="music-detail-info">
+							<span class="music-detail-kicker">Playlist</span>
+							<h2>{activePlaylist.title}</h2>
+							<p>
+								{playlistSongCount(activePlaylist)} songs
+								{#if activePlaylist.note}· {activePlaylist.note}{/if}
+							</p>
+							{#if playlistTracks.length}
+								<button
+									type="button"
+									class="music-detail-play"
+									onclick={() => loadAndPlay(playlistTracks[0])}
+								>
+									<UiIcon name="Play" size={12} /> Play
+								</button>
+							{/if}
+						</div>
+					</div>
+					{#if playlistTracks.length}
+						<div class="music-table-wrap">
+							<table class="music-table music-table--fixed">
+								<thead>
+									<tr>
+										<th class="music-col-status"></th>
+										<th class="music-col-title">Title</th>
+										<th class="music-col-time">Time</th>
+										<th class="music-col-artist">Artist</th>
+										<th class="music-col-album">Album</th>
+										<th class="music-col-genre">Genre</th>
+										<th class="music-col-action"></th>
+									</tr>
+								</thead>
+								<tbody>
+									{#each playlistTracks as song (song.id)}
+										<tr
+											class:is-active={song.id === activeId}
+											role="button"
+											tabindex="0"
+											onclick={() => handleRowClick(song.id)}
+											onkeydown={(e) => {
+												if (e.key === 'Enter' || e.key === ' ') {
+													e.preventDefault();
+													handleRowClick(song.id);
+												}
+											}}
+										>
+											<td class="music-col-status">
+												{#if song.id === activeId && isPlaying}
+													<svg viewBox="0 0 24 24" fill="currentColor">
+														<rect x="6" y="4" width="4" height="16" /><rect
+															x="14"
+															y="4"
+															width="4"
+															height="16"
+														/>
+													</svg>
+												{:else}
+													{song._index}
+												{/if}
+											</td>
+											<td class="music-col-title">
+												<span class="music-track-main">{song.title}</span>
+											</td>
+											<td class="music-col-time">{formatDuration(song.durationSec)}</td>
+											<td class="music-col-artist">{song.artist}</td>
+											<td class="music-col-album">{song.album || '—'}</td>
+											<td class="music-col-genre">{song.genre || '—'}</td>
+											<td class="music-col-action">
+												<button
+													type="button"
+													class:is-fav={song.favorite}
+													onclick={(e) => toggleFavorite(song.id, e)}
+													aria-label="Favorite"
+												>
+													<UiIcon
+														name="Heart"
+														size={13}
+														fill={song.favorite ? 'currentColor' : 'none'}
+													/>
+												</button>
+											</td>
+										</tr>
+									{/each}
+								</tbody>
+							</table>
+						</div>
+					{:else}
+						<div class="music-empty">
+							<div class="music-empty-icon"><UiIcon name="EighthNote" size={26} /></div>
+							<p>{activePlaylist.note ?? 'This playlist is empty'}</p>
+							<span>Songs added to this playlist will appear here.</span>
+						</div>
+					{/if}
+				</section>
+			{:else}
+				<section class="music-library music-library--songs" aria-label={sectionTitle}>
+					<div class="music-table-wrap">
+						<table class="music-table music-table--fixed">
+							<thead>
+								<tr>
+									<th class="music-col-status"></th>
+									<th class="music-col-title">
+										<button
+											type="button"
+											onclick={() =>
+												(sortMode = sortMode === 'title-asc' ? 'title-desc' : 'title-asc')}
+										>
+											<span>Title</span>
+										</button>
+									</th>
+									<th class="music-col-time">Time</th>
+									<th class="music-col-artist">
+										<button type="button" onclick={() => (sortMode = 'artist-asc')}>
+											<span>Artist</span>
+										</button>
+									</th>
+									<th class="music-col-album">Album</th>
+									<th class="music-col-genre">Genre</th>
+									<th class="music-col-action"></th>
+								</tr>
+							</thead>
+							<tbody>
+								{#each filteredSongs as song (song.id)}
+									<tr
+										class:is-active={song.id === activeId}
+										role="button"
+										tabindex="0"
+										onclick={() => handleRowClick(song.id)}
+										onkeydown={(e) => {
+											if (e.key === 'Enter' || e.key === ' ') {
+												e.preventDefault();
+												handleRowClick(song.id);
+											}
+										}}
+									>
+										<td class="music-col-status">
+											{#if song.id === activeId}
+												<UiIcon name="Volume2" size={12} />
+											{/if}
+										</td>
+										<td class="music-col-title">
+											<span class="music-track-main">{song.title}</span>
+										</td>
+										<td class="music-col-time">{formatDuration(song.durationSec)}</td>
+										<td class="music-col-artist">{song.artist}</td>
+										<td class="music-col-album">{song.album || '—'}</td>
+										<td class="music-col-genre">{song.genre || '—'}</td>
+										<td class="music-col-action">
+											<button
+												type="button"
+												class:is-fav={song.favorite}
+												onclick={(e) => toggleFavorite(song.id, e)}
+												aria-label="Favorite"
+											>
+												<UiIcon
+													name="Heart"
+													size={13}
+													fill={song.favorite ? 'currentColor' : 'none'}
+												/>
+											</button>
+										</td>
+									</tr>
+								{/each}
+							</tbody>
+						</table>
+					</div>
+					{#if !filteredSongs.length}
+						<div class="music-empty">
+							<p>No songs found</p>
+							<span>Try a different search or import your own music.</span>
+						</div>
+					{/if}
+				</section>
+			{/if}
+		</main>
+	</div>
 
-        <!-- Right Controls: Volume, Lyrics, Queue -->
-        <div class="music-toolbar-right">
-          <div class="music-volume">
-            <button
-              type="button"
-              class="music-icon-btn"
-              onclick={() => (isMuted = !isMuted)}
-              title={isMuted ? 'Unmute' : 'Mute'}
-              aria-label={isMuted ? 'Unmute' : 'Mute'}
-            >
-              {#if isMuted || volume === 0}
-                <UiIcon name="VolumeX" size={14} />
-              {:else}
-                <UiIcon name="Volume2" size={14} />
-              {/if}
-            </button>
-            <input
-              type="range"
-              min="0"
-              max="1"
-              step="0.01"
-              value={isMuted ? 0 : volume}
-              oninput={(e) => {
-                volume = +e.currentTarget.value;
-                isMuted = false;
-              }}
-              style="--vol: {isMuted ? 0 : volume}"
-              class="music-volume-range"
-              aria-label="Volume"
-            />
-          </div>
+	<div class="music-player-bar">
+		<div class="music-player-left">
+			<button
+				type="button"
+				class="music-mode"
+				class:is-active={shuffle}
+				onclick={() => (shuffle = !shuffle)}
+				aria-label="Shuffle"
+				aria-pressed={shuffle}
+			>
+				<UiIcon name="Shuffle" size={14} />
+			</button>
+			<button type="button" onclick={playPrev} disabled={!songs.length} aria-label="Previous">
+				<UiIcon name="SkipBack" size={16} />
+			</button>
+			<button
+				type="button"
+				class="music-play-btn-large"
+				onclick={handlePlayPause}
+				disabled={!songs.length}
+				aria-label={isPlaying ? 'Pause' : 'Play'}
+			>
+				{#if isPlaying}
+					<UiIcon name="Pause" size={16} />
+				{:else}
+					<UiIcon name="Play" size={16} />
+				{/if}
+			</button>
+			<button type="button" onclick={playNext} disabled={!songs.length} aria-label="Next">
+				<UiIcon name="SkipForward" size={16} />
+			</button>
+			<button
+				type="button"
+				class="music-mode"
+				class:is-active={repeat !== 'none'}
+				onclick={cycleRepeat}
+				aria-label={`Repeat: ${repeat}`}
+				aria-pressed={repeat !== 'none'}
+			>
+				{#if repeat === 'one'}
+					<UiIcon name="Repeat1" size={14} />
+				{:else}
+					<UiIcon name="Repeat" size={14} />
+				{/if}
+			</button>
+		</div>
 
-          <div class="music-panel-toggles">
-            <button
-              type="button"
-              class="music-icon-btn"
-              class:is-active={rightPanel === 'lyrics'}
-              onclick={() => (rightPanel = rightPanel === 'lyrics' ? 'none' : 'lyrics')}
-              title="Lyrics"
-              aria-label="Lyrics"
-            >
-              <UiIcon name="MicVocal" size={14} />
-            </button>
-            <button
-              type="button"
-              class="music-icon-btn"
-              class:is-active={rightPanel === 'queue'}
-              onclick={() => (rightPanel = rightPanel === 'queue' ? 'none' : 'queue')}
-              title="Playing Next"
-              aria-label="Playing Next"
-            >
-              <UiIcon name="ListMusic" size={14} />
-            </button>
-          </div>
-        </div>
-      </div>
+		<div class="music-player-center">
+			{#if activeSong}
+				<div
+					class="music-player-art"
+					class:music-player-art--perfect={activeSong.id === 1}
+					style={artStyle(activeSong.hueA, activeSong.hueB)}
+				>
+					{#if coverFor(activeSong)}
+						<img class="music-cover-image" src={coverFor(activeSong)} alt="" />
+					{:else}
+						<UiIcon name="Disc3" size={16} class={isPlaying ? 'music-spin' : ''} />
+					{/if}
+				</div>
+				<div class="music-player-info">
+					<span class="music-player-title">{activeSong.title}</span>
+					<span class="music-player-artist">{activeSong.artist}</span>
+				</div>
+				<div class="music-player-menu-anchor">
+					<button
+						type="button"
+						aria-label="More song options"
+						aria-expanded={playerMenu}
+						onclick={() => (playerMenu = !playerMenu)}
+					>
+						<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+							<circle cx="5" cy="12" r="2" /><circle cx="12" cy="12" r="2" /><circle
+								cx="19"
+								cy="12"
+								r="2"
+							/>
+						</svg>
+					</button>
+					{#if playerMenu}
+						<div class="music-popover music-player-menu" role="menu" aria-label="Song options">
+							<button
+								type="button"
+								role="menuitem"
+								onclick={() => {
+									if (activeSong) toggleFavorite(activeSong.id);
+									playerMenu = false;
+								}}
+							>
+								<UiIcon name="Heart" size={14} />
+								{activeSong.favorite ? 'Remove from Favorites' : 'Add to Favorites'}
+							</button>
+							<button
+								type="button"
+								role="menuitem"
+								onclick={() => {
+									rightPanel = 'queue';
+									playerMenu = false;
+								}}
+							>
+								<UiIcon name="ListMusic" size={14} /> Playing Next
+							</button>
+						</div>
+					{/if}
+				</div>
+			{:else}
+				<div class="music-player-art" style="--art-a: #343434; --art-b: #202020">
+					<UiIcon name="Disc3" size={16} />
+				</div>
+				<div class="music-player-info">
+					<span class="music-player-title">No song playing</span>
+					<span class="music-player-artist">Select a song to play</span>
+				</div>
+			{/if}
+		</div>
 
-      <!-- Content + Optional Slide-over Panel -->
-      <div class="music-stage">
-        <main class="music-main">
-          {#if activeSection === 'home' || activeSection === 'new'}
-            <div class="music-scroll">
-              <div class="music-page-header">
-                <h1>{activeSection === 'home' ? 'Home' : 'New'}</h1>
-                <span class="music-page-sub">macOS 26 · Spatial &amp; Lossless</span>
-              </div>
+		<div class="music-player-right">
+			<div class="music-panel-buttons">
+				<button
+					type="button"
+					class:is-active={rightPanel === 'lyrics'}
+					onclick={() => (rightPanel = rightPanel === 'lyrics' ? 'none' : 'lyrics')}
+					aria-label="Lyrics"
+					aria-pressed={rightPanel === 'lyrics'}
+				>
+					<UiIcon name="MicVocal" size={16} />
+				</button>
+				<button
+					type="button"
+					class:is-active={rightPanel === 'queue'}
+					onclick={() => (rightPanel = rightPanel === 'queue' ? 'none' : 'queue')}
+					aria-label="Playing Next"
+					aria-pressed={rightPanel === 'queue'}
+				>
+					<UiIcon name="ListMusic" size={16} />
+				</button>
+			</div>
 
-              <!-- Spotlight Cards -->
-              <section class="music-spotlight-grid">
-                {#each spotlightCards as card (card.title)}
-                  <button
-                    type="button"
-                    class="music-spotlight-card"
-                    style="--art-a: {card.a}; --art-b: {card.b}"
-                    onclick={() => handleRowClick(card.songId)}
-                  >
-                    <div class="music-spotlight-copy">
-                      <span class="music-kicker">{card.kicker}</span>
-                      <h2>{card.title}</h2>
-                      <p>{card.subtitle}</p>
-                    </div>
-                    <div class="music-spotlight-disc">
-                      <UiIcon name="Play" size={18} />
-                    </div>
-                  </button>
-                {/each}
-              </section>
+			<div class="music-volume">
+				<button
+					type="button"
+					onclick={() => (isMuted = !isMuted)}
+					aria-label={isMuted ? 'Unmute' : 'Mute'}
+				>
+					{#if isMuted || volume === 0}
+						<UiIcon name="VolumeX" size={16} />
+					{:else}
+						<UiIcon name="Volume2" size={16} />
+					{/if}
+				</button>
+				<input
+					type="range"
+					min="0"
+					max="1"
+					step="0.01"
+					value={isMuted ? 0 : volume}
+					oninput={(e) => {
+						volume = +e.currentTarget.value;
+						isMuted = false;
+					}}
+					style={`--vol: ${(isMuted ? 0 : volume) * 100}%`}
+					class="music-volume-range"
+					aria-label="Volume"
+				/>
+			</div>
+		</div>
 
-              <!-- Top Picks / Quick Songs -->
-              <section class="music-section">
-                <div class="music-section-head">
-                  <h3>Top Picks for You</h3>
-                  <button type="button" class="music-see-all" onclick={() => setSection('songs')}>
-                    See All <UiIcon name="ChevronRight" size={13} />
-                  </button>
-                </div>
-                <div class="music-picks-grid">
-                  {#each indexedSongs as song (song.id)}
-                    <button
-                      type="button"
-                      class="music-pick-card"
-                      class:is-playing={song.id === activeId && isPlaying}
-                      onclick={() => handleRowClick(song.id)}
-                    >
-                      <div
-                        class="music-pick-art"
-                        style="--art-a: hsl({song.hueA} 76% 56%); --art-b: hsl({song.hueB} 72% 42%)"
-                      >
-                        <UiIcon name="Disc3" size={28} />
-                        <span class="music-pick-overlay">
-                          {#if song.id === activeId && isPlaying}
-                            <UiIcon name="Pause" size={16} />
-                          {:else}
-                            <UiIcon name="Play" size={16} />
-                          {/if}
-                        </span>
-                      </div>
-                      <span class="music-pick-title">{song.title}</span>
-                      <span class="music-pick-sub">{song.artist}</span>
-                    </button>
-                  {/each}
-                </div>
-              </section>
-            </div>
-          {:else if activeSection === 'radio'}
-            <div class="music-scroll">
-              <div class="music-page-header">
-                <h1>Radio</h1>
-                <span class="music-page-sub">Live &amp; Curated Stations</span>
-              </div>
+		<div class="music-player-progress">
+			<ProgressBar
+				audioEl={activeSong?.src ? audioEl : null}
+				duration={effectiveDuration}
+				externalElapsed={activeSong?.src ? undefined : synthElapsed}
+				onSeekExternal={handleSeek}
+			/>
+		</div>
+	</div>
 
-              <div class="music-radio-grid">
-                {#each radioStations as station (station.name)}
-                  <button
-                    type="button"
-                    class="music-radio-card"
-                    style="--art-a: {station.a}; --art-b: {station.b}"
-                    onclick={() => handleRowClick(station.songId)}
-                  >
-                    <div class="music-radio-badge">
-                      <UiIcon name="Radio" size={13} />
-                      <span>LIVE</span>
-                    </div>
-                    <h2>{station.name}</h2>
-                    <p>{station.tagline}</p>
-                  </button>
-                {/each}
-              </div>
-            </div>
-          {:else if activeSection === 'recently-added' || activeSection === 'albums'}
-            <div class="music-scroll">
-              <div class="music-page-header">
-                <h1>{sectionTitle}</h1>
-                <span class="music-page-sub">{albums.length} Albums</span>
-              </div>
+	{#if audioNotice}
+		<div class="music-audio-notice" role="status">
+			<span>Audio is unavailable for this track.</span>
+			<button
+				type="button"
+				onclick={() => {
+					audioNotice = false;
+					fileInput?.click();
+				}}
+			>
+				Import audio
+			</button>
+			<button type="button" aria-label="Dismiss" onclick={() => (audioNotice = false)}>
+				<UiIcon name="X" size={13} />
+			</button>
+		</div>
+	{/if}
 
-              <div class="music-albums-grid">
-                {#each albums as album (album.title)}
-                  <button
-                    type="button"
-                    class="music-album-tile"
-                    onclick={() => handleRowClick(album.firstSong.id)}
-                  >
-                    <div
-                      class="music-album-cover"
-                      style="--art-a: hsl({album.hueA} 76% 56%); --art-b: hsl({album.hueB} 72% 42%)"
-                    >
-                      <UiIcon name="Disc3" size={34} />
-                      <span class="music-pick-overlay"><UiIcon name="Play" size={18} /></span>
-                    </div>
-                    <div class="music-album-name">{album.title}</div>
-                    <div class="music-album-meta">{album.artist} · {album.genre}</div>
-                  </button>
-                {/each}
-              </div>
-            </div>
-          {:else if activeSection === 'artists'}
-            <div class="music-artists-split">
-              <div class="music-artists-list">
-                {#each artists as artist (artist.name)}
-                  <button
-                    type="button"
-                    class="music-artist-row"
-                    class:active={selectedArtist === artist.name}
-                    onclick={() => (selectedArtist = artist.name)}
-                  >
-                    <span
-                      class="music-artist-avatar"
-                      style="--art-a: hsl({artist.hueA} 76% 56%); --art-b: hsl({artist.hueB} 72% 42%)"
-                    >
-                      {artist.name.slice(0, 1)}
-                    </span>
-                    <span class="music-artist-info">
-                      <strong>{artist.name}</strong>
-                      <small>{artist.tracks.length} {artist.tracks.length === 1 ? 'song' : 'songs'}</small>
-                    </span>
-                  </button>
-                {/each}
-              </div>
-              <div class="music-artists-detail">
-                {#each artists.filter((a) => a.name === selectedArtist) as artist (artist.name)}
-                  <div class="music-artist-hero">
-                    <div
-                      class="music-artist-hero-avatar"
-                      style="--art-a: hsl({artist.hueA} 76% 56%); --art-b: hsl({artist.hueB} 72% 42%)"
-                    >
-                      {artist.name.slice(0, 1)}
-                    </div>
-                    <div>
-                      <h2>{artist.name}</h2>
-                      <p>{artist.tracks.length} tracks in Library</p>
-                    </div>
-                  </div>
-                  <div class="music-track-list">
-                    {#each artist.tracks as song, idx (song.id)}
-                      <div
-                        class="music-track-row"
-                        class:is-active={song.id === activeId}
-                        role="button"
-                        tabindex="0"
-                        onclick={() => handleRowClick(song.id)}
-                        onkeydown={(e) => {
-                          if (e.key === 'Enter' || e.key === ' ') {
-                            e.preventDefault();
-                            handleRowClick(song.id);
-                          }
-                        }}
-                      >
-                        <span class="music-track-num">{idx + 1}</span>
-                        <span class="music-track-names">
-                          <strong>{song.title}</strong>
-                          <small>{song.album}</small>
-                        </span>
-                        <span class="music-track-time">{formatDuration(song.durationSec)}</span>
-                      </div>
-                    {/each}
-                  </div>
-                {/each}
-              </div>
-            </div>
-          {:else}
-            <!-- Songs & Favorite Songs Table -->
-            <div class="music-table-wrap">
-              <div class="music-page-header music-page-header--compact">
-                <h1>{sectionTitle}</h1>
-                <span class="music-page-sub">{filteredSongs.length} songs</span>
-              </div>
-
-              {#if filteredSongs.length === 0}
-                <div class="music-empty">
-                  <UiIcon name="Disc3" size={32} />
-                  <p>No songs found</p>
-                  <span>Import audio files or clear your search filter.</span>
-                </div>
-              {:else}
-                <div class="music-table-head">
-                  <span>#</span>
-                  <span>Title</span>
-                  <span class="hide-sm">Album</span>
-                  <span class="hide-md">Genre</span>
-                  <span class="align-right">Time</span>
-                </div>
-                <div class="music-table-body">
-                  {#each filteredSongs as song (song.id)}
-                    <div
-                      class="music-track-row"
-                      class:is-active={song.id === activeId}
-                      role="button"
-                      tabindex="0"
-                      onclick={() => handleRowClick(song.id)}
-                      onkeydown={(e) => {
-                        if (e.key === 'Enter' || e.key === ' ') {
-                          e.preventDefault();
-                          handleRowClick(song.id);
-                        }
-                      }}
-                    >
-                      <span class="music-track-num">
-                        {#if song.id === activeId && isPlaying}
-                          <span class="music-eq"><span></span><span></span><span></span></span>
-                        {:else}
-                          {song._index}
-                        {/if}
-                      </span>
-
-                      <span class="music-track-title-cell">
-                        <span
-                          class="music-track-thumb"
-                          style="--art-a: hsl({song.hueA} 76% 56%); --art-b: hsl({song.hueB} 72% 42%)"
-                        >
-                          <UiIcon name="Disc3" size={13} />
-                        </span>
-                        <span class="music-track-names">
-                          <strong>{song.title}</strong>
-                          <small>{song.artist}</small>
-                        </span>
-                      </span>
-
-                      <span class="music-track-meta hide-sm">{song.album || '—'}</span>
-                      <span class="music-track-meta hide-md">{song.genre || '—'}</span>
-
-                      <span class="music-track-actions">
-                        <button
-                          type="button"
-                          class="music-row-fav"
-                          class:is-fav={song.favorite}
-                          onclick={(e) => toggleFavorite(song.id, e)}
-                          title="Favorite"
-                          aria-label="Favorite"
-                        >
-                          <UiIcon name="Heart" size={12} fill={song.favorite ? 'currentColor' : 'none'} />
-                        </button>
-                        <span class="music-track-time">{formatDuration(song.durationSec)}</span>
-                      </span>
-                    </div>
-                  {/each}
-                </div>
-              {/if}
-            </div>
-          {/if}
-        </main>
-
-        <!-- Side Drawer: Lyrics or Playing Next -->
-        {#if rightPanel !== 'none'}
-          <aside class="music-drawer" aria-label={rightPanel === 'lyrics' ? 'Lyrics' : 'Playing Next'}>
-            <div class="music-drawer-head">
-              <h3>{rightPanel === 'lyrics' ? 'Lyrics' : 'Playing Next'}</h3>
-            </div>
-            {#if rightPanel === 'lyrics'}
-              <div class="music-lyrics-body">
-                {#if activeSong?.lyrics?.length}
-                  {#each activeSong.lyrics as line, idx (idx)}
-                    <p class:is-current={idx === 0 && isPlaying}>{line}</p>
-                  {/each}
-                {:else}
-                  <p class="music-drawer-empty">No lyrics available for this track.</p>
-                {/if}
-              </div>
-            {:else}
-              <div class="music-queue-body">
-                {#each indexedSongs as item (item.id)}
-                  <button
-                    type="button"
-                    class="music-queue-item"
-                    class:is-active={item.id === activeId}
-                    onclick={() => handleRowClick(item.id)}
-                  >
-                    <span
-                      class="music-track-thumb"
-                      style="--art-a: hsl({item.hueA} 76% 56%); --art-b: hsl({item.hueB} 72% 42%)"
-                    >
-                      <UiIcon name="Disc3" size={12} />
-                    </span>
-                    <span class="music-queue-copy">
-                      <strong>{item.title}</strong>
-                      <small>{item.artist}</small>
-                    </span>
-                  </button>
-                {/each}
-              </div>
-            {/if}
-          </aside>
-        {/if}
-      </div>
-    </div>
-  </div>
+	{#if rightPanel !== 'none'}
+		<aside class="music-drawer" aria-label={rightPanel === 'lyrics' ? 'Lyrics' : 'Playing Next'}>
+			<div class="music-drawer-head">
+				<h3>{rightPanel === 'lyrics' ? 'Lyrics' : 'Playing Next'}</h3>
+				<button
+					type="button"
+					class="music-drawer-close"
+					onclick={() => (rightPanel = 'none')}
+					aria-label="Close panel"
+				>
+					<UiIcon name="X" size={13} />
+				</button>
+			</div>
+			<div class="music-drawer-scroll">
+				{#if rightPanel === 'lyrics'}
+					<div class="music-lyrics">
+						{#if activeSong?.lyrics?.length}
+							{#each activeSong.lyrics as line, idx (idx)}
+								<p class="music-lyric-line" aria-current={idx === activeLyricIndex && isPlaying}>
+									{line}
+								</p>
+							{/each}
+						{:else}
+							<p class="music-lyric-line">No lyrics available for this track.</p>
+						{/if}
+					</div>
+				{:else}
+					<table class="music-queue">
+						<tbody>
+							{#each queue as item (item.id)}
+								<tr
+									class:is-active={item.id === activeId}
+									role="button"
+									tabindex="0"
+									onclick={() => handleRowClick(item.id)}
+									onkeydown={(e) => {
+										if (e.key === 'Enter' || e.key === ' ') {
+											e.preventDefault();
+											handleRowClick(item.id);
+										}
+									}}
+								>
+									<td>
+										<div class="music-art" style={artStyle(item.hueA, item.hueB)}>
+											<UiIcon name="Disc3" size={16} />
+										</div>
+									</td>
+									<td>
+										<strong>{item.title}</strong>
+										<span>{item.artist}</span>
+									</td>
+									<td class="music-queue-time">{formatDuration(item.durationSec)}</td>
+								</tr>
+							{/each}
+						</tbody>
+					</table>
+				{/if}
+			</div>
+		</aside>
+	{/if}
 </div>
