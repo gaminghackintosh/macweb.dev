@@ -1,0 +1,1 @@
+import{av as d,c1 as c,bs as n,am as u,bx as p}from"./CNFhNB8n.js";function m(f,o,r){d(()=>{var a=c(()=>o(f,r?.())||{});if(r&&a?.update){var t=!1,s={};n(()=>{var e=r();u(e),t&&p(s,e)&&(s=e,a.update(e))}),t=!0}if(a?.destroy)return()=>a.destroy()})}export{m as a};

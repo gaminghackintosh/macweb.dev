@@ -6,12 +6,12 @@
   "openIssues": 0,
   "contributors": 0,
   "latestCommit": {
-    "sha": "a53bed3",
-    "message": "feat: fix svg icons in sidebar finder",
-    "url": "https://github.com/gaminghackintosh/macweb.dev/commit/a53bed376081fba5cf94490f14970e2b4c04ef18"
+    "sha": "89c800d",
+    "message": "feat(music) upd. design",
+    "url": "https://github.com/gaminghackintosh/macweb.dev/commit/89c800d1ff501205b0e0fea5ed6aaff1b0e1b20e"
   },
   "latestRelease": null,
   "ciStatus": "success",
-  "ciUrl": "https://github.com/gaminghackintosh/macweb.dev/actions/runs/52286934087",
-  "updatedAt": "2026-12-28T11:37:43Z"
+  "ciUrl": "https://github.com/gaminghackintosh/macweb.dev/actions/runs/52719170162",
+  "updatedAt": "2026-12-30T09:15:21Z"
 }
