@@ -1,0 +1,144 @@
+name: Deploy to GitHub Pages (React + Svelte)
+
+on:
+  push:
+    branches: [svelte-new, react-source]
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Svelte branch
+        uses: actions/checkout@v4
+        with:
+          ref: svelte-new
+          path: svelte-src
+
+      - name: Checkout React branch
+        uses: actions/checkout@v4
+        with:
+          ref: react-source
+          path: react-src
+
+      - name: Fetch GitHub repository status
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: gaminghackintosh/macweb.dev
+        run: |
+          set -euo pipefail
+          mkdir -p svelte-src/static/data
+          api() {
+            curl -fsSL \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -H "Accept: application/vnd.github+json" \
+              "https://api.github.com$1"
+          }
+
+          repo_json=$(api "/repos/$REPO")
+          commit_json=$(api "/repos/$REPO/commits?sha=svelte-new&per_page=1")
+          release_json=$(curl -sSL \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$REPO/releases/latest")
+          contributors_headers=$(curl -fsSL -D - -o /tmp/contributors.json \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$REPO/contributors?per_page=1&anon=1")
+          contributors=0
+          link=$(printf '%s' "$contributors_headers" | tr -d '\r' | awk -F': ' 'tolower($1)=="link"{print $2}')
+          if [ -n "$link" ] && printf '%s' "$link" | grep -q 'rel="last"'; then
+            contributors=$(printf '%s' "$link" | sed -n 's/.*[?&]page=\([0-9][0-9]*\)>; rel="last".*/\1/p')
+          fi
+          if [ -z "$contributors" ]; then
+            contributors=$(jq 'length' /tmp/contributors.json)
+          fi
+
+          release_tag=$(printf '%s' "$release_json" | jq -r '.tag_name // empty')
+          if [ -z "$release_tag" ] || [ "$release_tag" = "null" ]; then
+            release_tag=null
+          else
+            release_tag=$(printf '%s' "$release_tag" | jq -R .)
+          fi
+
+          updated_at=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+          ci_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+
+          jq -n \
+            --arg repository "$REPO" \
+            --arg url "https://github.com/$REPO" \
+            --argjson stars "$(printf '%s' "$repo_json" | jq '.stargazers_count // 0')" \
+            --argjson forks "$(printf '%s' "$repo_json" | jq '.forks_count // 0')" \
+            --argjson openIssues "$(printf '%s' "$repo_json" | jq '.open_issues_count // 0')" \
+            --argjson contributors "$contributors" \
+            --arg sha "$(printf '%s' "$commit_json" | jq -r '.[0].sha[0:7] // ""')" \
+            --arg message "$(printf '%s' "$commit_json" | jq -r '.[0].commit.message | split("\n")[0] // "No data yet"')" \
+            --arg commitUrl "$(printf '%s' "$commit_json" | jq -r '.[0].html_url // "https://github.com/'"$REPO"'/commits/svelte-new"')" \
+            --argjson latestRelease "$release_tag" \
+            --arg ciUrl "$ci_url" \
+            --arg updatedAt "$updated_at" \
+            '{
+              repository: $repository,
+              url: $url,
+              stars: $stars,
+              forks: $forks,
+              openIssues: $openIssues,
+              contributors: $contributors,
+              latestCommit: { sha: $sha, message: $message, url: $commitUrl },
+              latestRelease: $latestRelease,
+              ciStatus: "pending",
+              ciUrl: $ciUrl,
+              updatedAt: $updatedAt
+            }' > svelte-src/static/data/github-status.json
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: |
+            svelte-src/package-lock.json
+            react-src/package-lock.json
+
+      - name: Build React version
+        run: |
+          cd react-src
+          npm ci
+          npx vite build --base /macweb.dev/react/
+
+      - name: Build Svelte version
+        run: |
+          cd svelte-src
+          npm ci
+          npm run build
+
+      - name: Mark build status as successful
+        run: |
+          status_file=svelte-src/static/data/github-status.json
+          jq '.ciStatus = "success"' "$status_file" > /tmp/github-status.json
+          mv /tmp/github-status.json "$status_file"
+          mkdir -p svelte-src/build/data
+          cp "$status_file" svelte-src/build/data/github-status.json
+
+      - name: Assemble site
+        run: |
+          mkdir -p site/react
+          cp -R svelte-src/build/. site/
+          cp -R react-src/dist/. site/react/
+          touch site/.nojekyll
+
+      - name: Deploy to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: ./site
