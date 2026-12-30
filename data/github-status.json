@@ -6,12 +6,12 @@
   "openIssues": 0,
   "contributors": 0,
   "latestCommit": {
-    "sha": "89c800d",
-    "message": "feat(music) upd. design",
-    "url": "https://github.com/gaminghackintosh/macweb.dev/commit/89c800d1ff501205b0e0fea5ed6aaff1b0e1b20e"
+    "sha": "eea8bc6",
+    "message": "feat(settings) upd. locaclisation",
+    "url": "https://github.com/gaminghackintosh/macweb.dev/commit/eea8bc64faffb81afc1808ea4185a3183aa0b119"
   },
   "latestRelease": null,
   "ciStatus": "success",
-  "ciUrl": "https://github.com/gaminghackintosh/macweb.dev/actions/runs/52719170162",
-  "updatedAt": "2026-12-30T09:15:21Z"
+  "ciUrl": "https://github.com/gaminghackintosh/macweb.dev/actions/runs/52757319372",
+  "updatedAt": "2026-12-30T13:13:25Z"
 }
