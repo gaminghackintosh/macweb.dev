@@ -6,12 +6,12 @@
   "openIssues": 0,
   "contributors": 0,
   "latestCommit": {
-    "sha": "d90d2e1",
-    "message": "feat(Classic-Mode): add preloader, fix structure",
-    "url": "https://github.com/gaminghackintosh/macweb.dev/commit/d90d2e16314d9f3b23e655473565eef7d7b55b63"
+    "sha": "ee26510",
+    "message": "feat(Settings): upd style display-resolution-row; fix style search-icon",
+    "url": "https://github.com/gaminghackintosh/macweb.dev/commit/ee265104cea1297ef05350b7221ead48541fc0f4"
   },
   "latestRelease": null,
   "ciStatus": "success",
-  "ciUrl": "https://github.com/gaminghackintosh/macweb.dev/actions/runs/53280918762",
-  "updatedAt": "2027-01-02T09:52:24Z"
+  "ciUrl": "https://github.com/gaminghackintosh/macweb.dev/actions/runs/53296926095",
+  "updatedAt": "2027-01-02T12:24:09Z"
 }
