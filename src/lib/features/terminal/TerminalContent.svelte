@@ -794,23 +794,21 @@
 
   function handleHeaderMouseDown(event: MouseEvent) {
     const target = event.target;
-    if (target instanceof Element && target.closest('.terminal-btn')) return;
+    if (target instanceof Element && target.closest('.finder-traffic-light')) return;
     ctx.onTitleMouseDown(event);
   }
 </script>
 
 <div class="terminal-container">
   <div class="terminal-window-header" role="presentation" onmousedown={handleHeaderMouseDown}>
-    <div class="terminal-traffic-lights">
-      <button class="terminal-btn terminal-btn--close" onclick={ctx.onClose} aria-label="Close"
-      ></button>
+    <div class="terminal-traffic-lights finder-traffic-lights">
+      <button class="finder-traffic-light finder-traffic-light--close" onclick={ctx.onClose} aria-label="Close"></button>
       <button
-        class="terminal-btn terminal-btn--minimize"
+        class="finder-traffic-light finder-traffic-light--minimize"
         onclick={ctx.onMinimize}
         aria-label="Minimize"
       ></button>
-      <button class="terminal-btn terminal-btn--zoom" onclick={ctx.onZoom} aria-label="Zoom"
-      ></button>
+      <button class="finder-traffic-light finder-traffic-light--maximize" onclick={ctx.onZoom} aria-label="Maximize"></button>
     </div>
     <div class="terminal-window-title">
       <UiIcon name="TerminalSquare" class="terminal-header-icon" size={14} />

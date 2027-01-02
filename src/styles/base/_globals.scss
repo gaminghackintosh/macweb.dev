@@ -12,11 +12,10 @@
 // из `_fonts.scss`, т.е. к тому же шрифту из бандла — вид одинаковый везде.
 :root {
   --system-font-family:
-    -apple-system, BlinkMacSystemFont, 'SF Pro', 'SF Pro Text', 'SF Pro Display', 'Helvetica Neue',
-    'Helvetica', 'Arial', sans-serif;
+    -apple-system, BlinkMacSystemFont, 'SF Pro', system-ui, 'Segoe UI', Roboto, sans-serif;
 
   --monospace-font-family:
-    ui-monospace, 'SF Mono', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'Liberation Mono',
+    'SF Mono', ui-monospace, 'Menlo', 'Monaco', 'Consolas', 'Liberation Mono',
     'Courier New', monospace;
 }
 
@@ -54,15 +53,17 @@ textarea,
 }
 
 // ─── Typography ────────────────────────────────────────────────────
-* {
-  font-family: var(--system-font-family);
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
 }
 
 code,
 pre,
-[class*='terminal'],
-[class*='code'],
-[class*='Terminal'] {
+kbd,
+samp {
   font-family: var(--monospace-font-family);
 }
 

@@ -308,10 +308,10 @@
     tabindex="-1"
     onmousedown={onTitleBarMouseDown}
   >
-    <div class="calendar-traffic-lights">
-      <button class="calendar-traffic-light calendar-traffic-light--close" aria-label={t('Close')} onclick={ctx.onClose}></button>
-      <button class="calendar-traffic-light calendar-traffic-light--minimize" aria-label={t('Minimize')} onclick={ctx.onMinimize}></button>
-      <button class="calendar-traffic-light calendar-traffic-light--zoom" aria-label={t('Zoom')} onclick={ctx.onZoom}></button>
+    <div class="calendar-traffic-lights finder-traffic-lights">
+      <button class="finder-traffic-light finder-traffic-light--close" aria-label={t('Close')} onclick={ctx.onClose}></button>
+      <button class="finder-traffic-light finder-traffic-light--minimize" aria-label={t('Minimize')} onclick={ctx.onMinimize}></button>
+      <button class="finder-traffic-light finder-traffic-light--maximize" aria-label={t('Maximize')} onclick={ctx.onZoom}></button>
     </div>
 
     <div class="cal-toolbar-center">

@@ -200,10 +200,11 @@
 
 <div class="calculator" bind:this={rootEl}>
   <div class="calculator__header" onmousedown={handleTitleMouseDown}>
-    <button class="traffic-light traffic-light--close" onclick={onClose} type="button"></button>
-    <button class="traffic-light traffic-light--minimize" onclick={onMinimize} type="button"
-    ></button>
-    <button class="traffic-light traffic-light--disabled" disabled type="button"></button>
+    <div class="finder-traffic-lights">
+      <button class="finder-traffic-light finder-traffic-light--close" onclick={onClose} aria-label="Close" type="button"></button>
+      <button class="finder-traffic-light finder-traffic-light--minimize" onclick={onMinimize} aria-label="Minimize" type="button"></button>
+      <button class="finder-traffic-light finder-traffic-light--maximize finder-traffic-light--disabled" disabled aria-label="Maximize" type="button"></button>
+    </div>
   </div>
 
   <div class="calculator__display">

@@ -9,7 +9,7 @@
 
 <span
 	class="finder-sidebar-svg-wrapper {className}"
-	style="width:16px;height:16px;display:flex;flex-shrink:0"
+	style="width:16px;height:16px;display:flex;flex-shrink:0;"
 	aria-hidden="true"
 >
 	{#if name === 'airdrop'}

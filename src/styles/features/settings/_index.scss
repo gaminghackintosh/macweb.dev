@@ -12,7 +12,7 @@
 // ═══════════════════════════════════════════════════════════════════
 
 // ─── Window shell, shared controls ─────────────────────────────────
-@use 'tokens'; // SCSS variables only
+@use '../tokens'; // SCSS variables only
 @use 'shell'; // window, sidebar, traffic lights, search, tabs
 @use 'panel-frame'; // .settings-content / .settings-panel / panel header
 @use 'controls'; // .sg-*, .sr-*, .toggle, .ctrl-*, buttons
@@ -52,3 +52,4 @@
 
 // ─── Reusable components (mirrors components/*.svelte) ─────────────
 @use 'components';
+

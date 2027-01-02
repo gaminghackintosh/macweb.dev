@@ -621,18 +621,22 @@
 }
 
 .bt-settings-page .bt-info-btn {
-  width: 24px;
-  height: 24px;
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  box-shadow: none;
   background: transparent;
+  color: var(--text-secondary, #a5a5aa);
 
-  svg {
-    width: 16px;
-    height: 16px;
-  }
+  &:hover { background: rgb(128 128 128 / 16%); }
+  &:focus-visible { outline: 2px solid #0a84ff; outline-offset: 2px; }
 
-  &:hover {
-    background: transparent;
-  }
+  svg { width: 16px; height: 16px; }
 }
 
 .bt-settings-page .bt-connect-btn,
@@ -803,21 +807,4 @@
     border: 0.5px solid rgba(255, 255, 255, 0.14);
     color: rgba(255, 255, 255, 0.86);
   }
-}
-
-.bt-settings-page .bt-info-btn {
-  display: inline-grid;
-  place-items: center;
-  flex: 0 0 26px;
-  width: 26px;
-  height: 26px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  box-shadow: none;
-  background: transparent;
-  color: var(--text-secondary, #a5a5aa);
-
-  &:hover { background: rgb(128 128 128 / 16%); }
-  &:focus-visible { outline: 2px solid #0a84ff; outline-offset: 2px; }
 }

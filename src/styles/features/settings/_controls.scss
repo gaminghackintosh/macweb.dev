@@ -1,6 +1,6 @@
 // Shared Settings controls. Feature styles should only override appearance or
 // placement when their context genuinely differs.
-@use 'tokens' as *;
+@use '../tokens' as *;
 
 .apple-btn-secondary {
 	display: inline-flex;

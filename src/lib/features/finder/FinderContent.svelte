@@ -362,7 +362,8 @@
 </script>
 
 <script lang="ts">
-  import { t } from '$lib/i18n/locale.svelte';
+	import { tick } from 'svelte';
+	import { t } from '$lib/i18n/locale.svelte';
 	import { onDestroy, onMount } from 'svelte';
 	import UiIcon from '$lib/components/icons/UiIcon.svelte';
 	import { useWindowContext } from '$lib/context/window';
@@ -402,6 +403,15 @@
 	let selectedFile = $state<string | null>(null);
 	let selectedFiles = $state<string[]>([]);
 	let currentFolder = $state('macos');
+	let searchOpen = $state(false);
+	let searchInput: HTMLInputElement | null = $state(null);
+
+	async function openToolbarSearch() {
+		searchOpen = true;
+		await tick();
+		searchInput?.focus();
+	}
+
 	let viewMode = $state<'list' | 'grid' | 'columns'>('grid');
 	let searchQuery = $state('');
 	let debouncedSearchQuery = $state('');
@@ -746,7 +756,7 @@
 
 			<div class="finder-sidebar-inner">
 				<div class="finder-sidebar-section finder-sidebar-section--favorites">
-					<div class="finder-sidebar-title">{t("Favorites")}</div>
+					<div class="finder-sidebar-title">{t('Favorites')}</div>
 					{#each sidebar.favorites as item (item.name)}
 						<div
 							class="finder-sidebar-item finder-sidebar-item--favorites finder-sidebar-item--{item.action} {currentFolder ===
@@ -826,7 +836,6 @@
 
 		<!-- RIGHT PANEL -->
 		<div class="finder-right">
-			<!-- svelte-ignore a11y_no_static_element_interactions -->
 			<div
 				class="finder-toolbar"
 				onmousedown={(event) =>
@@ -839,10 +848,15 @@
 						aria-label={t('Back')}
 						onclick={() => navigateToFolder('macos')}
 					>
-						<UiIcon name="ChevronLeft" size={24} strokeWidth={1.5} />
+						<UiIcon name="ChevronLeft" size={20} strokeWidth={1.7} />
 					</button>
-					<button class="finder-toolbar-button" title={t('Forward')} aria-label={t('Forward')} disabled>
-						<UiIcon name="ChevronRight" size={24} strokeWidth={1.5} />
+					<button
+						class="finder-toolbar-button"
+						title={t('Forward')}
+						aria-label={t('Forward')}
+						disabled
+					>
+						<UiIcon name="ChevronRight" size={20} strokeWidth={1.7} />
 					</button>
 				</div>
 
@@ -875,6 +889,7 @@
 							<UiIcon name="Columns3" size={15} strokeWidth={1.5} />
 						</button>
 					</div>
+					<div class="finder-toolbar-utilities">
 					<button class="finder-toolbar-action" title={t('Share')} aria-label={t('Share')}>
 						<UiIcon name="Share2" size={15} strokeWidth={1.9} />
 					</button>
@@ -884,17 +899,31 @@
 					<button class="finder-toolbar-action" title={t('More')} aria-label={t('More')}>
 						<UiIcon name="Ellipsis" size={15} strokeWidth={1.5} />
 					</button>
-					<div class="finder-search-container">
-						<UiIcon name="Search" size={13} strokeWidth={1.5} class="finder-search-icon" />
-						<input
-							type="text"
-							placeholder={t('Search')}
-							aria-label={t('Search')}
-							class="finder-search-input"
-							value={searchQuery}
-							oninput={(event) => (searchQuery = (event.currentTarget as HTMLInputElement).value)}
-						/>
 					</div>
+					{#if searchOpen}
+						<div class="finder-search-container">
+							<UiIcon name="Search" size={16} strokeWidth={1.5} class="finder-search-icon" />
+							<input
+								bind:this={searchInput}
+								type="text"
+								placeholder={t('Search')}
+								aria-label={t('Search')}
+								class="finder-search-input"
+								bind:value={searchQuery}
+								onkeydown={(event) => {
+									if (event.key === 'Escape') {
+										searchQuery = '';
+										searchOpen = false;
+									}
+								}}
+								onblur={() => { if (!searchQuery) searchOpen = false; }}
+							/>
+						</div>
+					{:else}
+						<button class="finder-toolbar-search" aria-label={t('Search')} title={t('Search')} onclick={openToolbarSearch}>
+							<UiIcon name="Search" size={19} strokeWidth={1.7} />
+						</button>
+					{/if}
 				</div>
 			</div>
 

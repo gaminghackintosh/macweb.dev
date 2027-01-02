@@ -656,10 +656,10 @@
     onmousedown={handleToolbarMouseDown}
   >
     <div class="sf__tl-group">
-      <div class="sf__tl-traffic-lights">
-        <button class="sf__tl sf__tl--close" onclick={closeWindow} title={t('Close')}></button>
-        <button class="sf__tl sf__tl--minimize" onclick={minimizeWindow} title={t('Minimize')}></button>
-        <button class="sf__tl sf__tl--zoom" onclick={zoomWindow} title={t('Zoom')}></button>
+      <div class="sf__tl-traffic-lights finder-traffic-lights">
+        <button class="finder-traffic-light finder-traffic-light--close" onclick={closeWindow} title={t('Close')}></button>
+        <button class="finder-traffic-light finder-traffic-light--minimize" onclick={minimizeWindow} title={t('Minimize')}></button>
+        <button class="finder-traffic-light finder-traffic-light--maximize" onclick={zoomWindow} title={t('Maximize')}></button>
       </div>
       <button
         class="sf__icon-btn"

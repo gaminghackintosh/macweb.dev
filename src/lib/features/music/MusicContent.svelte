@@ -3,7 +3,8 @@
 	import UiIcon from '$lib/components/icons/UiIcon.svelte';
 	import type { IconName } from '$lib/icons/uiIcons';
 	import { useWindowContext } from '$lib/context/window';
-	import { onDestroy, untrack } from 'svelte';
+	import { onDestroy, onMount, untrack } from 'svelte';
+	import { nowPlaying } from '$lib/stores/nowPlaying.svelte';
 	import ProgressBar from './ProgressBar.svelte';
 
 	import { albumArtwork } from './albumArtwork';
@@ -400,6 +401,18 @@
 
 	const indexedSongs = $derived<IndexedSong[]>(songs.map((s, i) => ({ ...s, _index: i + 1 })));
 	const activeSong = $derived<Song | null>(songs.find((s) => s.id === activeId) ?? null);
+	onMount(() => {
+		nowPlaying.controls = { toggle: handlePlayPause, previous: playPrev, next: playNext };
+		return () => {
+			nowPlaying.controls = null;
+			nowPlaying.track = null;
+		};
+	});
+	$effect(() => {
+		nowPlaying.track = activeSong
+			? { title: activeSong.title, artist: activeSong.artist, artwork: coverFor(activeSong), playing: isPlaying }
+			: null;
+	});
 	const effectiveDuration = $derived(activeSong ? activeSong.durationSec || duration : 0);
 	const elapsed = $derived(activeSong?.src ? nativeElapsed : synthElapsed);
 	const canGoBack = $derived(historyIndex > 0);
@@ -983,22 +996,22 @@
 	{/snippet}
 
 	<nav class="music-sidebar" aria-label="Music">
-		<div class="music-traffic-lights">
+		<div class="music-traffic-lights finder-traffic-lights">
 			<button
 				type="button"
-				class="music-tl music-tl--close"
+				class="finder-traffic-light finder-traffic-light--close"
 				onclick={ctx.onClose}
 				aria-label="Close Music"
 			></button>
 			<button
 				type="button"
-				class="music-tl music-tl--minimize"
+				class="finder-traffic-light finder-traffic-light--minimize"
 				onclick={ctx.onMinimize}
 				aria-label="Minimize Music"
 			></button>
 			<button
 				type="button"
-				class="music-tl music-tl--zoom"
+				class="finder-traffic-light finder-traffic-light--maximize"
 				onclick={ctx.onZoom}
 				aria-label="Zoom Music"
 			></button>

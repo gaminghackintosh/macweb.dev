@@ -74,8 +74,7 @@
 	color: var(--m-text);
 	backdrop-filter: blur(40px) saturate(180%);
 	-webkit-backdrop-filter: blur(40px) saturate(180%);
-	font-family:
-		-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Helvetica Neue', sans-serif;
+	font-family: var(--system-font-family);
 	font-size: 13px;
 	letter-spacing: -0.01em;
 	-webkit-font-smoothing: antialiased;
@@ -197,25 +196,6 @@
 	padding: 0 14px;
 }
 
-.music-tl {
-	position: relative;
-	width: 12px;
-	height: 12px;
-	padding: 0;
-	border-radius: 50%;
-	box-shadow: inset 0 0 0 0.5px var(--m-tl-border);
-
-	&.music-tl--close {
-		background: var(--m-tl-close);
-	}
-	&.music-tl--minimize {
-		background: var(--m-tl-minimize);
-	}
-	&.music-tl--zoom {
-		background: var(--m-tl-zoom);
-	}
-}
-
 // ─── Sidebar (Music.app source list) ───────────────────────────────
 .music-sidebar {
 	position: relative;
@@ -285,6 +265,7 @@
 
 	&.active {
 		background: var(--m-active);
+		color: var(--m-accent);
 		font-weight: 560;
 	}
 }
@@ -1064,11 +1045,15 @@
 		}
 	}
 
+	tbody tr:nth-child(even) {
+		background: var(--m-hover);
+	}
+
 	tbody tr {
 		cursor: pointer;
 		transition: background 0.08s ease;
 		&:hover {
-			background: var(--m-hover);
+			background: var(--m-active);
 		}
 		&.is-active {
 			background: var(--m-row-active);
@@ -1589,19 +1574,4 @@ body.light-theme .music {
 	overflow: hidden;
 }
 
-.music-sidebar-item.active {
-	background: var(--m-active);
-	color: var(--m-accent);
-}
 
-.music-table tbody tr:nth-child(even) {
-	background: var(--m-hover);
-}
-
-.music-table tbody tr:hover {
-	background: var(--m-active);
-}
-
-.music-table tbody tr.is-active {
-	background: var(--m-row-active);
-}

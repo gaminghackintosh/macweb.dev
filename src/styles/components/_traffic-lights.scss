@@ -1,0 +1,91 @@
+@use '../base/variables' as *;
+
+.finder-traffic-lights {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-shrink: 0;
+	box-sizing: border-box;
+	-webkit-app-region: no-drag;
+}
+
+.finder-traffic-light {
+	width: 13px;
+	height: 13px;
+	border-radius: 50%;
+	border: none;
+	cursor: pointer;
+	padding: 0;
+	flex-shrink: 0;
+	transition:
+		transform 0.12s ease-out,
+		filter 0.12s;
+	position: relative;
+	will-change: transform;
+
+	&:hover {
+		transform: scale(1.08);
+	}
+
+	&:active {
+		transform: scale(0.95);
+	}
+
+	&::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		border-radius: 50%;
+		opacity: 0;
+		transition: opacity 0.12s;
+	}
+
+	&:hover::after {
+		opacity: 1;
+	}
+
+	&--close {
+		background: $tl-close;
+
+		&::after {
+			background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3 3l4 4M7 3l-4 4' stroke='%23600' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E")
+				center / 8px no-repeat;
+		}
+	}
+
+	&--minimize {
+		background: $tl-min;
+
+		&::after {
+			background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 5h6' stroke='%23855600' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E")
+				center / 8px no-repeat;
+		}
+	}
+
+	&--maximize {
+		background: $tl-zoom;
+
+		&::after {
+			background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 5h6M5 2v6' stroke='%23006500' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E")
+				center / 8px no-repeat;
+		}
+	}
+
+	&--disabled {
+		background: #4d4d4d;
+		box-shadow: none;
+		cursor: default;
+
+		&::after {
+			display: none;
+		}
+
+		&:hover {
+			transform: none;
+		}
+	}
+}
+
+.light-theme .finder-traffic-light--disabled {
+	background: #dcdcdc;
+}

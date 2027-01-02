@@ -2,6 +2,8 @@
   import { t } from '$lib/i18n/locale.svelte';
   import UiIcon from '$lib/components/icons/UiIcon.svelte';
 
+  import { windowManager } from '$lib/stores/windowManager.svelte';
+  import { nowPlaying } from '$lib/stores/nowPlaying.svelte';
   import { theme } from '$lib/stores/theme.svelte';
   import { wifiState } from '$lib/stores/wifi.svelte';
   import { bluetoothState } from '$lib/stores/bluetooth.svelte';
@@ -30,6 +32,16 @@
   }: Props = $props();
 
   let ccEl: HTMLDivElement | null = $state(null);
+  let previousVolume = 55;
+
+  function toggleMute() {
+    if (volume > 0) {
+      previousVolume = volume;
+      volume = 0;
+    } else {
+      volume = previousVolume;
+    }
+  }
 
   $effect(() => {
     const handleOutsideClick = (event: MouseEvent) => {
@@ -77,101 +89,63 @@
 {/snippet}
 
 <div class="cc-panel" class:cc-panel--dark={!theme.isLightTheme} bind:this={ccEl}>
-  <div class="cc-panel__context">
-    <span class="cc-panel__context-icon">
-      <UiIcon name="Headphones" size={12} />
-    </span>
-    <span class="cc-panel__context-label">Audio Routing Kit (ARK)</span>
-  </div>
+  <div class="cc-glass-grid">
+    <button class="cc-glass-button cc-glass-wifi" type="button"
+      class:is-on={wifiState.enabled} aria-pressed={wifiState.enabled} onclick={wifiState.toggle}>
+      <span class="cc-glass-icon"><UiIcon name="Wifi" size={19} /></span>
+      <span class="cc-glass-copy"><strong>{t('Wi-Fi')}</strong>
+        <small>{wifiState.enabled ? (wifiState.connectedName ?? t('Not Connected')) : t('Off')}</small>
+      </span>
+    </button>
 
-  <div class="cc-panel__grid">
-    <section class="cc-tile cc-connectivity" aria-label={t('Connectivity')}>
-      <button
-        class="cc-connectivity__item"
-        class:is-active={wifiState.enabled}
-        type="button"
-        onclick={wifiState.toggle}
-      >
-        <span class="cc-connectivity__icon" class:is-active={wifiState.enabled}>
-          <UiIcon name="Wifi" size={14} />
+    <div class="cc-glass-button cc-glass-music">
+      <button class="cc-glass-music-open" type="button"
+        onclick={() => { windowManager.openApp('music'); onClose(); }}>
+        <span class="cc-glass-music-art">
+          {#if nowPlaying.track?.artwork}
+            <img src={nowPlaying.track.artwork} alt="" />
+          {:else}
+            <UiIcon name="EighthNote" size={24} />
+          {/if}
         </span>
-        <span class="cc-connectivity__text">
-          <span class="cc-connectivity__title">{t("Wi-Fi")}</span>
-          <span class="cc-connectivity__subtitle">
-            {wifiState.enabled ? (wifiState.connectedName ?? t('Not Connected')) : t('Off')}
-          </span>
-        </span>
+        <strong>{nowPlaying.track?.title ?? t('Music')}</strong>
+        <small>{nowPlaying.track?.artist ?? t('Open Music')}</small>
       </button>
-
-      <button
-        class="cc-connectivity__item"
-        class:is-active={bluetoothState.enabled}
-        type="button"
-        onclick={bluetoothState.toggle}
-      >
-        <span class="cc-connectivity__icon" class:is-active={bluetoothState.enabled}>
-          <UiIcon name="Bluetooth" size={14} />
-        </span>
-        <span class="cc-connectivity__text">
-          <span class="cc-connectivity__title">{t("Bluetooth")}</span>
-          <span class="cc-connectivity__subtitle">{bluetoothState.enabled ? t('On') : t('Off')}</span>
-        </span>
-      </button>
-
-      <button
-        class="cc-connectivity__item"
-        class:is-active={airdrop}
-        type="button"
-        onclick={() => (airdrop = !airdrop)}
-      >
-        <span class="cc-connectivity__icon" class:is-active={airdrop}>
-          {@render airdropIcon()}
-        </span>
-        <span class="cc-connectivity__text">
-          <span class="cc-connectivity__title">AirDrop</span>
-          <span class="cc-connectivity__subtitle">{airdrop ? 'Everyone' : 'Off'}</span>
-        </span>
-      </button>
-    </section>
-
-    <div class="cc-panel__side">
-      <button
-        class="cc-tile cc-tile--focus"
-        class:is-active={focus}
-        type="button"
-        onclick={() => (focus = !focus)}
-      >
-        <span class="cc-tile__icon">
-          {@render focusIcon()}
-        </span>
-        <span class="cc-tile__label">Focus</span>
-      </button>
-
-      <div class="cc-panel__utilities">
-        <button
-          class="cc-tile cc-tile--utility"
-          class:is-active={stageManager}
-          type="button"
-          onclick={() => (stageManager = !stageManager)}
-        >
-          <span class="cc-tile__glyph">
-            {@render stageManagerIcon()}
-          </span>
-          <span class="cc-tile__label">Stage Manager</span>
-        </button>
-        <button
-          class="cc-tile cc-tile--utility"
-          class:is-active={screenMirror}
-          type="button"
-          onclick={() => (screenMirror = !screenMirror)}
-        >
-          <span class="cc-tile__glyph">
-            {@render screenMirroringIcon()}
-          </span>
-          <span class="cc-tile__label">Screen Mirroring</span>
-        </button>
-      </div>
+      {#if nowPlaying.controls}
+        <div class="cc-glass-playback">
+          <button type="button" aria-label={t('Previous')} onclick={nowPlaying.controls.previous}><UiIcon name="SkipBack" size={15} /></button>
+          <button type="button" aria-label={nowPlaying.track?.playing ? t('Pause') : t('Play')} onclick={nowPlaying.controls.toggle}><UiIcon name={nowPlaying.track?.playing ? 'Pause' : 'Play'} size={16} /></button>
+          <button type="button" aria-label={t('Next')} onclick={nowPlaying.controls.next}><UiIcon name="SkipForward" size={15} /></button>
+        </div>
+      {/if}
     </div>
+
+    <button class="cc-glass-button cc-glass-round" type="button"
+      class:is-on={bluetoothState.enabled} aria-label={t('Bluetooth')}
+      aria-pressed={bluetoothState.enabled} onclick={bluetoothState.toggle}>
+      <UiIcon name="Bluetooth" size={23} />
+    </button>
+    <button class="cc-glass-button cc-glass-round" type="button"
+      class:is-on={airdrop} aria-label="AirDrop" aria-pressed={airdrop}
+      onclick={() => (airdrop = !airdrop)}>
+      {@render airdropIcon()}
+    </button>
+
+    <button class="cc-glass-button cc-glass-focus" type="button"
+      class:is-on={focus} aria-pressed={focus} onclick={() => (focus = !focus)}>
+      <span class="cc-glass-icon"><UiIcon name="Moon" size={18} /></span>
+      <strong>{t('Focus')}</strong>
+    </button>
+    <button class="cc-glass-button cc-glass-round" type="button"
+      class:is-on={stageManager} aria-label="Stage Manager" aria-pressed={stageManager}
+      onclick={() => (stageManager = !stageManager)}>
+      {@render stageManagerIcon()}
+    </button>
+    <button class="cc-glass-button cc-glass-round" type="button"
+      class:is-on={screenMirror} aria-label="Screen Mirroring" aria-pressed={screenMirror}
+      onclick={() => (screenMirror = !screenMirror)}>
+      {@render screenMirroringIcon()}
+    </button>
   </div>
 
   <div class="cc-panel__sliders">
@@ -200,19 +174,20 @@
         <button
           class="cc-slider-tile__output"
           type="button"
-          title={t('Output device')}
-          aria-label={t('Output device')}
+          title={volume === 0 ? t('Unmute') : t('Mute')}
+          aria-label={volume === 0 ? t('Unmute') : t('Mute')}
+          onclick={toggleMute}
         >
-          <UiIcon name="Radio" size={28} />
+          <UiIcon name={volume === 0 ? 'VolumeX' : 'Volume2'} size={14} />
         </button>
       </div>
     </section>
   </div>
 
-  <button class="cc-tile cc-recognition" type="button">
-    <span class="cc-recognition__icon">
-      <UiIcon name="Activity" size={16} />
-    </span>
-    <span class="cc-tile__label">Music Recognition</span>
-  </button>
+  <div class="cc-glass-shortcuts">
+    <button class="cc-glass-button cc-glass-round" type="button" aria-label={t('Display settings')} onclick={onOpenDisplay}><UiIcon name="Sun" size={21} /></button>
+    <button class="cc-glass-button cc-glass-round" type="button" aria-label={t('Calculator')} onclick={() => { windowManager.openApp('calculator'); onClose(); }}><UiIcon name="Grid" size={21} /></button>
+    <button class="cc-glass-button cc-glass-round" type="button" aria-label={t('Settings')} onclick={() => { windowManager.openApp('settings'); onClose(); }}><UiIcon name="SlidersHorizontal" size={21} /></button>
+    <button class="cc-glass-button cc-glass-round" type="button" aria-label={t('Music')} onclick={() => { windowManager.openApp('music'); onClose(); }}><UiIcon name="EighthNote" size={21} /></button>
+  </div>
 </div>

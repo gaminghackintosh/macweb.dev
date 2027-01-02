@@ -9,13 +9,24 @@
 //  APP WINDOW — shell, title bar, traffic lights, resize handle
 // ═══════════════════════════════════════════════════════════════════
 
+:root {
+  --app-window-radius: 25px;
+  --settings-sidebar-bg: rgb(245 245 247 / 85%);
+  --settings-sidebar-border: rgb(0 0 0 / 10%);
+}
+
+.dark-theme {
+  --settings-sidebar-bg: rgb(24 35 42 / 52%);
+  --settings-sidebar-border: rgb(255 255 255 / 12%);
+}
+
 .app-window {
   position: fixed;
   display: flex;
   flex-direction: column;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 25px;
+  border-radius: var(--app-window-radius);
   background: rgb(28 28 32 / 92%);
   transform-origin: 50% 100%;
   animation: app-window-open 0.24s cubic-bezier(0.16, 1, 0.3, 1);
@@ -141,107 +152,6 @@
 
     &--inactive {
       color: var(--sys-text-tertiary);
-    }
-  }
-}
-
-// ═══════════════════════════════════════════════════════════════════
-//  Traffic lights
-// ═══════════════════════════════════════════════════════════════════
-
-.traffic-lights {
-  display: flex;
-  gap: 7px;
-  z-index: 1;
-
-  &--inactive .traffic-light {
-    opacity: 0.4;
-    box-shadow: none;
-    pointer-events: none;
-  }
-
-  &--active .traffic-light {
-    opacity: 1;
-    box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.3);
-  }
-}
-
-.traffic-light {
-  position: relative;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  -webkit-font-smoothing: antialiased;
-  transition:
-    background-color 0.15s ease-out,
-    transform 0.1s ease-out;
-
-  &:hover {
-    transform: scale(1.08);
-  }
-
-  &:active {
-    transform: scale(0.95);
-  }
-
-  &::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 8px;
-    height: 8px;
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0);
-    transition:
-      opacity 0.15s ease-out,
-      transform 0.15s ease-out;
-  }
-
-  &:hover::before {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-  }
-
-  // ─── Close ───────────────────────────────────────────────────────
-  &--close {
-    background: #ff5f57;
-    background-image: none;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: 8px 8px;
-    cursor: pointer;
-
-    &:hover {
-      background-color: #ff6b64;
-    }
-  }
-
-  // ─── Minimize ────────────────────────────────────────────────────
-  &--minimize {
-    background: #ffbd2e;
-    background-image: none;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: 8px 8px;
-    cursor: pointer;
-
-    &:hover {
-      background-color: #ffc83d;
-    }
-  }
-
-  // ─── Zoom ────────────────────────────────────────────────────────
-  &--zoom {
-    background: #28c840;
-    background-image: none;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: 8px 8px;
-    cursor: pointer;
-
-    &:hover {
-      background-color: #34d052;
     }
   }
 }

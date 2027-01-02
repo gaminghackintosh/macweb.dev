@@ -74,7 +74,7 @@
 
   function handleTitleMouseDown(event: MouseEvent) {
     const target = event.target as HTMLElement | null;
-    if (target?.closest('.notes-traffic-light')) return;
+    if (target?.closest('.finder-traffic-light')) return;
     ctx.onTitleMouseDown(event);
   }
 </script>
@@ -82,21 +82,21 @@
 <div class="notes">
   <!-- ── Custom Title Bar ── -->
   <div class="notes-titlebar" onmousedown={handleTitleMouseDown}>
-    <div class="notes-traffic-lights">
+    <div class="notes-traffic-lights finder-traffic-lights">
       <button
-        class="notes-traffic-light notes-traffic-light--close"
+        class="finder-traffic-light finder-traffic-light--close"
         onclick={ctx.onClose}
         title={t('Close')}
       ></button>
       <button
-        class="notes-traffic-light notes-traffic-light--minimize"
+        class="finder-traffic-light finder-traffic-light--minimize"
         onclick={ctx.onMinimize}
         title={t('Minimize')}
       ></button>
       <button
-        class="notes-traffic-light notes-traffic-light--zoom"
+        class="finder-traffic-light finder-traffic-light--maximize"
         onclick={ctx.onZoom}
-        title={t('Zoom')}
+        title={t('Maximize')}
       ></button>
     </div>
     <span class="notes-title">{t("Notes")}</span>

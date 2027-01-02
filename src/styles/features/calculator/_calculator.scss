@@ -141,41 +141,6 @@
   }
 }
 
-// ─── Traffic lights (shared shell control) ─────────────────────────
-.traffic-light {
-  width: 12px;
-  height: 12px;
-  padding: 0;
-  border: none;
-  border-radius: 50%;
-  outline: none;
-  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.15);
-  cursor: pointer;
-  -webkit-app-region: no-drag;
-
-  &--close {
-    background-color: #ff5f56;
-
-    &:active {
-      background-color: #bf4942;
-    }
-  }
-
-  &--minimize {
-    background-color: #ffbd2e;
-
-    &:active {
-      background-color: #bf8e22;
-    }
-  }
-
-  &--disabled {
-    background-color: #4d4d4d;
-    box-shadow: none;
-    cursor: default;
-  }
-}
-
 // ═══════════════════════════════════════════════════════════════════
 //  Light theme
 // ═══════════════════════════════════════════════════════════════════
@@ -194,9 +159,6 @@
     color: rgba(0, 0, 0, 0.45);
   }
 
-  .traffic-light--disabled {
-    background-color: #dcdcdc;
-  }
 
   .calc__btn:not(.calc__btn--function):not(.calc__btn--operator) {
     background: #ffffff;

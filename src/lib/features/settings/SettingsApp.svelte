@@ -50,7 +50,7 @@
   });
 
   function handleTabClick(id: string) {
-    activeTab = id === 'appleid' ? 'about' : id;
+    activeTab = id;
   }
 
   function handleWallpaperChange(wp: Wallpaper) {
@@ -92,7 +92,7 @@
   >
     {#if activeTab === 'wallpaper'}
       <WallpaperPanel {currentWallpaper} onWallpaperChange={handleWallpaperChange} />
-    {:else if activeTab === 'about' || activeTab === 'appleid'}
+    {:else if activeTab === 'about'}
       <AboutPanel />
     {:else if PanelComponent}
       <PanelComponent />

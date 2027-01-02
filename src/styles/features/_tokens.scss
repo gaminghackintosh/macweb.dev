@@ -1,8 +1,6 @@
 // SETTINGS TOKENS — SCSS variables (colors, sizes) for the Settings window
 // (split from _settings.scss — rules preserved verbatim)
 
-@use '../../base/variables' as *;
-
 // ═══════════════════════════════════════════════════════════════════
 //  macOS System Settings — Authentic Design Tokens
 // ═══════════════════════════════════════════════════════════════════
@@ -11,40 +9,41 @@ $sidebar-w: 234px;
 $radius-card: 8px;
 $radius-sm: 5px;
 $accent: var(--sys-accent);
+$sidebar-settings-l: rgba(71, 71, 71);
 
 // ─── Dark Theme ─────────────────────────────────────────────────────
 $text-primary-d: rgba(255, 255, 255, 0.92);
 $text-secondary-d: rgba(255, 255, 255, 0.52);
 $text-tertiary-d: rgba(255, 255, 255, 0.32);
-$divider-d: rgba(255, 255, 255, 0.07);
-$sidebar-bg-d: rgba(40, 40, 42, 0.67);
-$sidebar-hover-d: rgba(255, 255, 255, 0.06);
-$sidebar-active-d: #0059d1;
-$search-bg-d: rgba(40, 40, 42, 0.5);
-$search-border-d: rgba(255, 255, 255, 0.08);
-$content-bg-d: rgba(20, 20, 22, 0.99);
-$card-bg-d: rgba(255, 255, 255, 0.055);
-$card-border-d: rgba(255, 255, 255, 0.07);
+$divider-d: rgba(255, 255, 255, 0.08);
+$sidebar-bg-d: rgba(30, 30, 32, 0.85);
+$sidebar-hover-d: rgba(255, 255, 255, 0.08);
+$sidebar-active-d: $accent;
+$search-bg-d: rgba(30, 30, 32, 0.6);
+$search-border-d: rgba(255, 255, 255, 0.1);
+$content-bg-d: rgba(18, 18, 20, 0.99);
+$card-bg-d: rgba(255, 255, 255, 0.05);
+$card-border-d: rgba(255, 255, 255, 0.08);
 $badge-red-d: var(--sys-danger);
 
 // ─── Light Theme ────────────────────────────────────────────────────
 $text-primary-l: #1d1d1f;
 $text-secondary-l: rgba(29, 29, 31, 0.52);
 $text-tertiary-l: rgba(29, 29, 31, 0.35);
-$divider-l: rgba(0, 0, 0, 0.07);
-$sidebar-bg-l: rgba(246, 246, 248, 0.99);
+$divider-l: rgba(0, 0, 0, 0.08);
+$sidebar-bg-l: rgba(255, 255, 255, 0.85);
 $sidebar-hover-l: rgba(0, 0, 0, 0.05);
-$sidebar-active-l: var(--sys-accent);
-$search-bg-l: rgba(255, 255, 255, 0.75);
-$search-border-l: rgba(0, 0, 0, 0.1);
+$sidebar-active-l: $accent;
+$search-bg-l: rgba(245, 245, 247, 0.8);
+$search-border-l: rgba(0, 0, 0, 0.12);
 $content-bg-l: rgba(246, 246, 248, 0.99);
 $card-bg-l: rgba(255, 255, 255, 0.82);
-$card-border-l: rgba(0, 0, 0, 0.07);
+$card-border-l: rgba(0, 0, 0, 0.08);
 $surface-radius: 25px;
 // macOS 26 sheets: inset sidebar card radius (measured on the reference sheet).
-$sheet-radius: 15px;
-$surface-shadow-d: 0 1px 3px rgba(0, 0, 0, 0.16);
-$surface-shadow-l: 0 1px 3px rgba(0, 0, 0, 0.08);
+$sheet-radius: 20px;
+$surface-shadow-d: 0 2px 8px rgba(0, 0, 0, 0.3);
+$surface-shadow-l: 0 2px 8px rgba(0, 0, 0, 0.12);
 $badge-red-l: var(--sys-danger);
 
 // ═══════════════════════════════════════════════════════════════════

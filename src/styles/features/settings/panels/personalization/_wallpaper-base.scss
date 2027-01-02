@@ -1,7 +1,7 @@
 // WALLPAPER — group/grid/card/thumbnail base (from _settings.scss)
 // (split from _settings.scss — rules preserved verbatim)
 
-@use '../../tokens' as *;
+@use '../../../tokens' as *;
 
 .wallpaper-group {
   margin-bottom: 28px;

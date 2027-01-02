@@ -25,11 +25,11 @@
   const ctx = useWindowContext();
 
   function handleAppleIdClick() {
-    onTabClick('appleid');
+    onTabClick('about');
   }
 
   function handleMouseDown(event: MouseEvent) {
-    if ((event.target as HTMLElement)?.closest('button, input')) return;
+    if ((event.target as HTMLElement)?.closest('.finder-traffic-light, input')) return;
     ctx.onTitleMouseDown(event);
   }
 </script>
