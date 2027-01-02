@@ -1,0 +1,159 @@
+// ═══════════════════════════════════════════════════════════════════
+//  SYSTEM 7 BOOT SCREEN — crisp paper, hard borders, stepped fill
+// ═══════════════════════════════════════════════════════════════════
+
+$ink: #000;
+$paper: #fff;
+$face: #d8d8d8;
+$face-dark: #a8a8a8;
+
+.classic-boot {
+	position: fixed;
+	inset: 0;
+	z-index: 99999;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 16px;
+	overflow: hidden;
+	background-color: #efefef;
+	background-image:
+		linear-gradient(45deg, #bdbdbd 25%, transparent 25%),
+		linear-gradient(-45deg, #bdbdbd 25%, transparent 25%),
+		linear-gradient(45deg, transparent 75%, #bdbdbd 75%),
+		linear-gradient(-45deg, transparent 75%, #bdbdbd 75%);
+	background-size: 8px 8px;
+	color: $ink;
+	font-family: 'Chicago', 'Geneva', 'Lucida Grande', 'Charleston', system-ui, sans-serif;
+	font-size: 12px;
+	-webkit-font-smoothing: none;
+	-moz-osx-font-smoothing: unset;
+	text-rendering: geometricPrecision;
+	animation: classic-boot-snap-out 0.08s steps(1, end) 3.45s both;
+}
+
+.classic-boot__dialog {
+	width: min(320px, 90vw);
+	border: 2px solid $ink;
+	background: $paper;
+	box-shadow: 3px 3px 0 $ink;
+	animation: classic-boot-pop 0.16s steps(2, end) both;
+}
+
+.classic-boot__titlebar {
+	display: flex;
+	height: 21px;
+	align-items: center;
+	justify-content: center;
+	padding: 0 8px;
+	border-bottom: 2px solid $ink;
+	background: repeating-linear-gradient(180deg, $paper 0, $paper 2px, $face 2px, $face 4px);
+	user-select: none;
+}
+
+.classic-boot__title {
+	padding: 0 8px;
+	background: $paper;
+	font-size: 11px;
+	font-weight: 700;
+	line-height: 1;
+}
+
+.classic-boot__body {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 12px;
+	padding: 20px 18px 18px;
+}
+
+.classic-boot__logo {
+	width: 72px;
+	height: 72px;
+	object-fit: contain;
+	user-select: none;
+	-webkit-user-drag: none;
+	// Делаем иконку строгой монохромной под System 7
+	filter: grayscale(1) contrast(180%);
+}
+
+.classic-boot__label {
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+}
+
+// ─── Classic progress bar ──────────────────────────────────────────
+
+.classic-boot__progress {
+	width: 100%;
+	height: 16px;
+	padding: 2px;
+	border: 2px solid $ink;
+	background: $paper;
+	box-shadow:
+		inset 1px 1px 0 $face-dark,
+		inset -1px -1px 0 $paper;
+	overflow: hidden;
+}
+
+.classic-boot__progress-fill {
+	width: 100%;
+	height: 100%;
+	transform: scaleX(0);
+	transform-origin: left center;
+	background: repeating-linear-gradient(90deg, $ink 0, $ink 8px, $paper 8px, $paper 10px);
+	animation: classic-boot-fill 2.7s steps(12, end) 0.25s both;
+}
+
+// ═══════════════════════════════════════════════════════════════════
+//  Animations
+// ═══════════════════════════════════════════════════════════════════
+
+@keyframes classic-boot-pop {
+	from {
+		opacity: 0;
+		transform: translateY(4px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes classic-boot-fill {
+	0% {
+		transform: scaleX(0.05);
+	}
+	25% {
+		transform: scaleX(0.28);
+	}
+	50% {
+		transform: scaleX(0.54);
+	}
+	75% {
+		transform: scaleX(0.82);
+	}
+	100% {
+		transform: scaleX(1);
+	}
+}
+
+@keyframes classic-boot-snap-out {
+	from {
+		opacity: 1;
+	}
+	to {
+		opacity: 0;
+		pointer-events: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.classic-boot,
+	.classic-boot__dialog,
+	.classic-boot__progress-fill {
+		animation-duration: 0.01ms;
+		animation-delay: 0ms;
+	}
+}

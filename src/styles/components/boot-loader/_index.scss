@@ -1,0 +1,7 @@
+// ═══════════════════════════════════════════════════════════════════
+//  BOOT LOADER — loading screens for different modes
+//  Each mode has its own subfolder with component-specific styles
+// ═══════════════════════════════════════════════════════════════════
+
+@use 'modes/modern/_modern';
+@use 'modes/classic/_classic';
