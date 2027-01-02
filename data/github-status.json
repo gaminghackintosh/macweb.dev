@@ -6,12 +6,12 @@
   "openIssues": 0,
   "contributors": 0,
   "latestCommit": {
-    "sha": "988979b",
-    "message": "feat(menuBar, ControlCenter) upd. style in Liquid Glass",
-    "url": "https://github.com/gaminghackintosh/macweb.dev/commit/988979bac626e8a5199d160c6ec9c6d828e5f529"
+    "sha": "cd8d1e2",
+    "message": "del readme",
+    "url": "https://github.com/gaminghackintosh/macweb.dev/commit/cd8d1e27bd77b17af1fd34cda9f9d8d0f726137e"
   },
   "latestRelease": null,
   "ciStatus": "success",
-  "ciUrl": "https://github.com/gaminghackintosh/macweb.dev/actions/runs/53338195587",
-  "updatedAt": "2027-01-02T18:19:27Z"
+  "ciUrl": "https://github.com/gaminghackintosh/macweb.dev/actions/runs/53338968640",
+  "updatedAt": "2027-01-02T18:25:36Z"
 }
