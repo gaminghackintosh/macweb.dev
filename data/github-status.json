@@ -6,12 +6,12 @@
   "openIssues": 0,
   "contributors": 0,
   "latestCommit": {
-    "sha": "ee26510",
-    "message": "feat(Settings): upd style display-resolution-row; fix style search-icon",
-    "url": "https://github.com/gaminghackintosh/macweb.dev/commit/ee265104cea1297ef05350b7221ead48541fc0f4"
+    "sha": "988979b",
+    "message": "feat(menuBar, ControlCenter) upd. style in Liquid Glass",
+    "url": "https://github.com/gaminghackintosh/macweb.dev/commit/988979bac626e8a5199d160c6ec9c6d828e5f529"
   },
   "latestRelease": null,
   "ciStatus": "success",
-  "ciUrl": "https://github.com/gaminghackintosh/macweb.dev/actions/runs/53296926095",
-  "updatedAt": "2027-01-02T12:24:09Z"
+  "ciUrl": "https://github.com/gaminghackintosh/macweb.dev/actions/runs/53338195587",
+  "updatedAt": "2027-01-02T18:19:27Z"
 }
